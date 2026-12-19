@@ -1,0 +1,136 @@
+:root {
+  --bg: #f6f3ec;
+  --card: #ffffff;
+  --ink: #1f2a24;
+  --muted: #6b766f;
+  --line: #e3ded2;
+  --green: #1f8a4c;
+  --green-soft: #e3f4e9;
+  --amber: #b7791f;
+  --amber-soft: #fdf1da;
+  --red: #b83232;
+  --red-soft: #fbe5e5;
+  --brand: #14532d;
+  --radius: 14px;
+}
+* { box-sizing: border-box; }
+html { font-size: 17px; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", Tahoma, sans-serif;
+  line-height: 1.6;
+}
+a { color: var(--brand); }
+.center { text-align: center; }
+.muted { color: var(--muted); }
+.small { font-size: .85rem; }
+main { max-width: 860px; margin: 0 auto; padding: 1rem 1rem 3rem; }
+footer { padding: 2rem 1rem; }
+
+/* header */
+header#top {
+  background: var(--brand); color: #fff;
+  display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem;
+  padding: .7rem 1rem;
+}
+header .brand { font-weight: 700; font-size: 1.15rem; color: #fff; text-decoration: none; margin-inline-end: auto; }
+header nav { display: flex; flex-wrap: wrap; gap: .3rem .9rem; align-items: center; }
+header nav a, header nav button.link {
+  color: #e8f5ec; text-decoration: none; background: none; border: 0; font: inherit; cursor: pointer; padding: .2rem 0;
+}
+header nav a:hover, header nav button.link:hover { color: #fff; text-decoration: underline; }
+.langbtn {
+  background: rgba(255,255,255,.15); color: #fff; border: 1px solid rgba(255,255,255,.4);
+  border-radius: 999px; padding: .2rem .8rem; cursor: pointer; font: inherit;
+}
+
+/* buttons / inputs */
+button, .btn {
+  font: inherit; cursor: pointer; border: 1px solid var(--line); background: #fff; color: var(--ink);
+  border-radius: 10px; padding: .55rem 1rem; text-decoration: none; display: inline-block;
+}
+button:hover { background: #f2efe7; }
+button.primary { background: var(--green); border-color: var(--green); color: #fff; }
+button.primary:hover { background: #197a43; }
+button.danger { background: var(--red); border-color: var(--red); color: #fff; }
+button.warn { background: var(--amber); border-color: var(--amber); color: #fff; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+input, select, textarea {
+  font: inherit; width: 100%; padding: .6rem .75rem; border: 1px solid var(--line);
+  border-radius: 10px; background: #fff; color: var(--ink);
+}
+label { display: block; margin: .8rem 0 .25rem; font-weight: 600; }
+.row { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+.row > * { flex: 0 0 auto; }
+.row .grow { flex: 1 1 200px; }
+
+/* cards */
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 1rem 1.2rem; margin: .8rem 0;
+}
+.authbox { max-width: 420px; margin: 2rem auto; }
+.msg { padding: .6rem .9rem; border-radius: 10px; margin: .8rem 0; }
+.msg.err { background: var(--red-soft); color: var(--red); }
+.msg.ok { background: var(--green-soft); color: var(--green); }
+
+/* surah grid */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: .7rem; margin-top: 1rem; }
+.surah {
+  display: flex; align-items: center; gap: .8rem; background: var(--card);
+  border: 1px solid var(--line); border-radius: var(--radius); padding: .7rem .9rem;
+  text-decoration: none; color: inherit;
+}
+.surah:hover { border-color: var(--green); }
+.surah.done { border-color: var(--green); background: var(--green-soft); }
+.surah .num {
+  width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--bg);
+  display: grid; place-items: center; font-weight: 700; font-size: .9rem; flex: none;
+}
+.surah .names { flex: 1; min-width: 0; }
+.surah .ar { font-family: "Amiri", serif; font-size: 1.3rem; line-height: 1.3; }
+.surah .en { font-size: .85rem; color: var(--muted); }
+.check { color: var(--green); font-weight: 700; font-size: 1.2rem; }
+.progress { font-size: .78rem; color: var(--green); white-space: nowrap; }
+
+/* surah page */
+.surahhead { text-align: center; }
+.surahhead h1 { font-family: "Amiri", serif; font-size: 2.2rem; margin: .2rem 0; }
+.basmala { font-family: "Amiri Quran", "Amiri", serif; font-size: 1.8rem; text-align: center; margin: 1rem 0; }
+.ayah {
+  display: flex; gap: .8rem; align-items: flex-start; padding: .8rem .6rem;
+  border-bottom: 1px solid var(--line); border-radius: 8px;
+}
+.ayah.playing { background: #fff8d9; }
+.ayah .tools { display: flex; flex-direction: column; align-items: center; gap: .3rem; flex: none; width: 2.6rem; }
+.ayah .tools .n { font-size: .8rem; color: var(--muted); }
+.ayah .tools button { padding: .2rem .5rem; border-radius: 999px; }
+.ayah .body { flex: 1; min-width: 0; }
+.ayah .quran { font-family: "Amiri Quran", "Amiri", serif; font-size: 1.9rem; line-height: 2.3; direction: rtl; text-align: right; }
+.ayah .trans { color: var(--muted); direction: ltr; text-align: left; font-size: .95rem; }
+.ayah.ok .tools .n::after { content: " ✓"; color: var(--green); font-weight: 700; }
+
+.recpanel { border: 2px dashed var(--green); background: #fbfffc; }
+.recdot { display: inline-block; width: .8rem; height: .8rem; background: var(--red); border-radius: 50%; animation: pulse 1s infinite; margin-inline-end: .4rem; }
+@keyframes pulse { 50% { opacity: .25; } }
+
+/* badges */
+.badge { display: inline-block; padding: .15rem .7rem; border-radius: 999px; font-size: .85rem; font-weight: 600; }
+.badge.pending { background: var(--amber-soft); color: var(--amber); }
+.badge.approved { background: var(--green-soft); color: var(--green); }
+.badge.retry { background: var(--red-soft); color: var(--red); }
+.rec h3 { margin: 0 0 .3rem; }
+.rec audio { width: 100%; margin: .5rem 0; }
+.rec .quran-snip {
+  font-family: "Amiri Quran", "Amiri", serif; direction: rtl; text-align: right;
+  font-size: 1.4rem; line-height: 2.1; background: var(--bg); border-radius: 10px;
+  padding: .5rem .9rem; margin: .5rem 0; max-height: 11rem; overflow: auto;
+}
+.note { background: var(--bg); border-radius: 10px; padding: .5rem .8rem; margin-top: .5rem; }
+.tabs { display: flex; gap: .5rem; margin: 1rem 0; }
+.tabs button.active { background: var(--brand); color: #fff; border-color: var(--brand); }
+
+@media (max-width: 520px) {
+  html { font-size: 16px; }
+  .ayah .quran { font-size: 1.6rem; }
+}
