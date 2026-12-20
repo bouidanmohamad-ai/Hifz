@@ -42,6 +42,7 @@ const I18N = {
     resetTitle: 'Choose a new password', newPassword: 'New password', savePassword: 'Save password',
     passUpdated: 'Your password has been updated.',
     resetInvalid: 'This link is invalid or has expired. Please request a new one (open it in the same browser you used to request it).',
+    showPass: 'Show password', hidePass: 'Hide password',
   },
   ar: {
     surahs: 'السور', mine: 'تسجيلاتي', review: 'المراجعة', login: 'تسجيل الدخول', signup: 'إنشاء حساب',
@@ -70,6 +71,7 @@ const I18N = {
     resetTitle: 'اختيار كلمة مرور جديدة', newPassword: 'كلمة المرور الجديدة', savePassword: 'حفظ كلمة المرور',
     passUpdated: 'تم تحديث كلمة المرور.',
     resetInvalid: 'الرابط غير صالح أو منتهي الصلاحية. اطلب رابطًا جديدًا (وافتحه في نفس المتصفح الذي طلبته منه).',
+    showPass: 'إظهار كلمة المرور', hidePass: 'إخفاء كلمة المرور',
   },
 };
 
@@ -355,6 +357,32 @@ function setupRecorder(n, total) {
   }
 }
 
+/* ---- password eye (show / hide) ---- */
+const EYE = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
+const EYE_OFF = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
+
+function pwInput(id, autocomplete) {
+  return `<div style="position:relative">
+    <input id="${id}" type="password" required minlength="6" autocomplete="${autocomplete}" style="padding-inline-end:2.8rem">
+    <button type="button" class="pwtoggle" data-for="${id}" aria-label="${t('showPass')}" title="${t('showPass')}"
+      style="position:absolute;inset-inline-end:.3rem;top:50%;transform:translateY(-50%);background:none;border:0;padding:.35rem .5rem;line-height:0;color:#6b766f">${EYE}</button>
+  </div>`;
+}
+
+function wirePwToggles() {
+  $$('.pwtoggle').forEach((b) => {
+    b.onclick = () => {
+      const inp = document.getElementById(b.dataset.for);
+      const show = inp.type === 'password';
+      inp.type = show ? 'text' : 'password';
+      b.innerHTML = show ? EYE_OFF : EYE;
+      const label = show ? t('hidePass') : t('showPass');
+      b.setAttribute('aria-label', label);
+      b.title = label;
+    };
+  });
+}
+
 /* ---- login / signup ---- */
 function viewAuth(mode) {
   const app = $('#app');
@@ -365,8 +393,7 @@ function viewAuth(mode) {
       <form id="authform">
         ${signup ? `<label>${t('fullName')}</label><input id="fn" required autocomplete="name">` : ''}
         <label>${t('email')}</label><input id="em" type="email" required autocomplete="email">
-        <label>${t('password')}</label><input id="pw" type="password" required minlength="6"
-          autocomplete="${signup ? 'new-password' : 'current-password'}">
+        <label>${t('password')}</label>${pwInput('pw', signup ? 'new-password' : 'current-password')}
         ${signup ? '' : `<p class="small" style="margin:.4rem 0 0"><a href="#/forgot">${t('forgot')}</a></p>`}
         <div id="authmsg"></div>
         <p><button class="primary" style="width:100%" id="authbtn">${signup ? t('signup') : t('login')}</button></p>
@@ -374,6 +401,7 @@ function viewAuth(mode) {
       <p class="center muted">${signup ? t('haveAccount') : t('noAccount')}
         <a href="#/${signup ? 'login' : 'signup'}">${signup ? t('login') : t('signup')}</a></p>
     </div>`;
+  wirePwToggles();
   $('#authform').onsubmit = async (e) => {
     e.preventDefault();
     const email = $('#em').value.trim(), password = $('#pw').value;
@@ -430,11 +458,12 @@ function viewReset() {
       <h2>${t('resetTitle')}</h2>
       <form id="resetform">
         <label>${t('newPassword')}</label>
-        <input id="np" type="password" required minlength="6" autocomplete="new-password">
+        ${pwInput('np', 'new-password')}
         <div id="rmsg"></div>
         <p><button class="primary" style="width:100%" id="rbtn">${t('savePassword')}</button></p>
       </form>
     </div>`;
+  wirePwToggles();
   $('#resetform').onsubmit = async (e) => {
     e.preventDefault();
     const pw = $('#np').value, btn = $('#rbtn'), msg = $('#rmsg');
