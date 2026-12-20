@@ -45,6 +45,16 @@ const I18N = {
     resetInvalid: 'This link is invalid or has expired. Please request a new one (open it in the same browser you used to request it).',
     showPass: 'Show password', hidePass: 'Hide password',
     privacy: 'Privacy Policy', agreePre: 'By creating an account you agree to our',
+    darkMode: 'Switch to dark mode', lightMode: 'Switch to light mode', allSurahs: 'All surahs',
+    greeting: 'Assalamu alaykum',
+    progressLine: '{a} of {b} ayahs approved by your teachers.',
+    progressNone: 'Choose a surah below and record your first ayah.',
+    heroTitle: 'Memorize with a teacher listening.',
+    heroText: 'Record the ayahs you have memorized. A teacher listens and approves them with a green check.',
+    sampleRef: 'Surah Al-Ikhlas, ayah 1', sampleOk: 'Approved by your teacher',
+    step1Title: 'Listen and read', step1Text: 'Follow the text while the reciter recites each ayah.',
+    step2Title: 'Record yourself', step2Text: 'Say the ayahs you memorized and send the recording.',
+    step3Title: 'Get the green check', step3Text: 'A teacher reviews it and approves each ayah, or tells you what to fix.',
   },
   ar: {
     surahs: 'السور', mine: 'تسجيلاتي', review: 'المراجعة', login: 'تسجيل الدخول', signup: 'إنشاء حساب',
@@ -75,11 +85,25 @@ const I18N = {
     resetInvalid: 'الرابط غير صالح أو منتهي الصلاحية. اطلب رابطًا جديدًا (وافتحه في نفس المتصفح الذي طلبته منه).',
     showPass: 'إظهار كلمة المرور', hidePass: 'إخفاء كلمة المرور',
     privacy: 'سياسة الخصوصية', agreePre: 'بإنشاء حساب فإنك توافق على',
+    darkMode: 'التبديل إلى الوضع الداكن', lightMode: 'التبديل إلى الوضع الفاتح', allSurahs: 'جميع السور',
+    greeting: 'السلام عليكم',
+    progressLine: '{a} من {b} آية اعتمدها معلموك.',
+    progressNone: 'اختر سورة من الأسفل وسجّل أول آية لك.',
+    heroTitle: 'احفظ ومعلّمك يستمع إليك.',
+    heroText: 'سجّل الآيات التي حفظتها. يستمع إليها المعلم ويعتمدها بعلامة خضراء.',
+    sampleRef: 'سورة الإخلاص، الآية ١', sampleOk: 'اعتمده معلمك',
+    step1Title: 'استمع واقرأ', step1Text: 'تابع النص مع صوت القارئ لكل آية.',
+    step2Title: 'سجّل تلاوتك', step2Text: 'اقرأ ما حفظتَه وأرسل التسجيل.',
+    step3Title: 'احصل على العلامة الخضراء', step3Text: 'يراجعه المعلم ويعتمد كل آية، أو يخبرك بما تصحّحه.',
   },
 };
 
 /* ---------------- state ---------------- */
-let lang = localStorage.getItem('lang') ||
+const store = {   // browser memory for small preferences; never crashes if the browser blocks it
+  get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* ignore */ } },
+};
+let lang = store.get('lang') ||
   ((navigator.language || '').toLowerCase().startsWith('ar') ? 'ar' : 'en');
 let session = null;
 let profile = null;
@@ -170,7 +194,29 @@ function applyLang() {
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
   document.title = CONFIG.APP_NAME[lang];
-  $('#foot').innerHTML = `${esc(t('footer'))}<br><a href="#/privacy">${t('privacy')}</a>`;
+  const foot = esc(t('footer')).replace(/(alquran\.cloud|everyayah\.com)/g, '<bdi>$1</bdi>');   // keep site names in order inside Arabic text
+  $('#foot').innerHTML = `${foot}<br><a href="#/privacy">${t('privacy')}</a>`;
+}
+
+/* logo: two overlapping squares (an eight-pointed star) around a check mark */
+const LOGO = '<svg class="logo" width="36" height="36" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect class="ring" x="8" y="8" width="24" height="24" rx="2.5" stroke-width="2"/><rect class="ring" x="8" y="8" width="24" height="24" rx="2.5" stroke-width="2" transform="rotate(45 20 20)"/><path class="tick" d="M14.5 20.5l4 4 7.5-8.5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const ICON_MOON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+const ICON_SUN = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
+const CHECK_CIRCLE = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M7 12.5l3.2 3.2L17 8.8" stroke="#0a3529" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+const currentTheme = () => (document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+
+function toggleTheme() {
+  const next = currentTheme() === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  store.set('theme', next);
+  renderHeader();
+}
+
+function markNav() {   // underline the menu link of the page you are on
+  const h = location.hash || '#/';
+  const here = h.startsWith('#/surah/') ? '#/' : h;
+  $$('header nav a').forEach((a) => a.classList.toggle('active', a.getAttribute('href') === here));
 }
 
 function renderHeader() {
@@ -180,23 +226,31 @@ function renderHeader() {
   links.push(session
     ? `<button class="link" id="logout">${t('logout')}</button>`
     : `<a href="#/login">${t('login')}</a>`);
+  const dark = currentTheme() === 'dark';
+  const themeLabel = dark ? t('lightMode') : t('darkMode');
   $('#top').innerHTML = `
-    <a class="brand" href="#/">${esc(CONFIG.APP_NAME[lang])}</a>
+    <a class="brand" href="#/">${LOGO}<span>${esc(CONFIG.APP_NAME[lang])}</span></a>
     <nav>${links.join('')}</nav>
-    <button class="langbtn" id="langbtn">${lang === 'ar' ? 'English' : 'العربية'}</button>`;
+    <div class="hdrtools">
+      <button class="iconbtn" id="themebtn" aria-label="${esc(themeLabel)}" title="${esc(themeLabel)}">${dark ? ICON_SUN : ICON_MOON}</button>
+      <button class="langbtn" id="langbtn">${lang === 'ar' ? 'English' : 'العربية'}</button>
+    </div>`;
+  $('#themebtn').onclick = toggleTheme;
   $('#langbtn').onclick = () => {
     lang = lang === 'ar' ? 'en' : 'ar';
-    localStorage.setItem('lang', lang);
+    store.set('lang', lang);
     applyLang(); renderHeader(); route();
   };
   const lo = $('#logout');
   if (lo) lo.onclick = async () => { await db.auth.signOut(); location.hash = '#/'; };
+  markNav();
 }
 
 async function route() {
   stopPlayback();
   const app = $('#app');
   const h = location.hash || '#/';
+  markNav();
   app.innerHTML = `<p class="muted center">${t('loading')}</p>`;
   try {
     await loadSurahList();
@@ -216,9 +270,51 @@ async function route() {
 }
 
 /* ---------------- views ---------------- */
+function homeHero() {
+  const TOTAL_AYAHS = 6236;
+  if (session) {
+    const approved = Object.values(covered).reduce((sum, set) => sum + set.size, 0);
+    const first = profile && profile.full_name ? profile.full_name.trim().split(/\s+/)[0] : '';
+    const sep = lang === 'ar' ? '، ' : ', ';
+    const pct = approved ? Math.max(0.8, (approved / TOTAL_AYAHS) * 100) : 0;
+    const line = approved
+      ? t('progressLine').replace('{a}', approved.toLocaleString('en')).replace('{b}', TOTAL_AYAHS.toLocaleString('en'))
+      : t('progressNone');
+    return `<section class="hero compact">
+      <div>
+        <h1>${esc(t('greeting'))}${first ? sep + esc(first) : ''}</h1>
+        <p>${esc(line)}</p>
+        <div class="quranbar" role="img" aria-label="${esc(line)}"><i style="width:${pct}%"></i></div>
+      </div>
+    </section>`;
+  }
+  return `<section class="hero">
+      <div>
+        <h1>${t('heroTitle')}</h1>
+        <p>${t('heroText')}</p>
+        <div class="actions">
+          <a class="btn gold" href="#/signup">${t('signup')}</a>
+          <a class="btn ghost" href="#/login">${t('login')}</a>
+        </div>
+      </div>
+      <div class="sample" aria-hidden="true">
+        <div class="quran">قُلْ هُوَ ٱللَّهُ أَحَدٌ ﴿١﴾</div>
+        <div class="ref">${t('sampleRef')}</div>
+        <div class="verified">${CHECK_CIRCLE}<span>${t('sampleOk')}</span></div>
+      </div>
+    </section>
+    <ol class="steps">
+      <li><b>1</b><h3>${t('step1Title')}</h3><p>${t('step1Text')}</p></li>
+      <li><b>2</b><h3>${t('step2Title')}</h3><p>${t('step2Text')}</p></li>
+      <li><b>3</b><h3>${t('step3Title')}</h3><p>${t('step3Text')}</p></li>
+    </ol>`;
+}
+
 function viewHome() {
   const app = $('#app');
   app.innerHTML = `
+    ${homeHero()}
+    <div class="sectionhead"><h2>${t('allSurahs')}</h2></div>
     <input id="q" type="search" placeholder="${esc(t('search'))}">
     <div class="grid" id="grid"></div>`;
   const draw = (q) => {
@@ -229,12 +325,14 @@ function viewHome() {
     $('#grid').innerHTML = list.map((s) => {
       const got = covered[s.number] ? covered[s.number].size : 0;
       const done = got >= s.numberOfAyahs;
+      const pct = Math.round((got / s.numberOfAyahs) * 100);
       const mark = done ? `<span class="check" title="${esc(t('completed'))}">✓</span>`
         : got ? `<span class="progress">${got}/${s.numberOfAyahs}</span>` : '';
+      const bar = got && !done ? `<span class="bar"><i style="width:${pct}%"></i></span>` : '';
       return `<a class="surah ${done ? 'done' : ''}" href="#/surah/${s.number}">
         <span class="num">${s.number}</span>
         <span class="names"><div class="ar">${esc(s.name)}</div>
-          <div class="en">${esc(s.englishName)} · ${s.numberOfAyahs} ${t('ayahs')}</div></span>${mark}</a>`;
+          <div class="en"><bdi>${esc(s.englishName)}</bdi>, ${s.numberOfAyahs} ${t('ayahs')}</div>${bar}</span>${mark}</a>`;
     }).join('');
   };
   draw('');
@@ -277,10 +375,10 @@ async function viewSurah(n) {
       <a class="btn primary" href="#/login">${t('login')}</a></div>`;
 
   app.innerHTML = `
-    <p><a href="#/">${t('back')}</a></p>
+    <p><a class="backlink" href="#/">${t('back')}</a></p>
     <div class="surahhead">
       <h1>${esc(s.name)}</h1>
-      <div class="muted">${esc(s.englishName)} — ${esc(s.englishNameTranslation)} · ${total} ${t('ayahs')}</div>
+      <div class="meta"><bdi>${esc(s.englishName)} — ${esc(s.englishNameTranslation)}</bdi> · ${total} ${t('ayahs')}</div>
       <p><button class="primary" id="playall">${t('playAll')}</button></p>
     </div>
     ${n !== 1 && n !== 9 ? '<div class="basmala">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>' : ''}
@@ -320,6 +418,7 @@ function setupRecorder(n, total) {
     mr.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
     mr.onstop = () => {
       clearInterval(timer);
+      btn.classList.remove('recording');
       stream.getTracks().forEach((tr) => tr.stop());
       blob = new Blob(chunks, { type: mr.mimeType || mime || 'audio/webm' });
       btn.textContent = t('rerecord');
@@ -330,6 +429,7 @@ function setupRecorder(n, total) {
       $('#sendbtn').onclick = send;
     };
     mr.start();
+    btn.classList.add('recording');
     secs = 0;
     btn.textContent = t('stopRec');
     timerEl.innerHTML = `<span class="recdot"></span>0:00`;
@@ -369,7 +469,7 @@ function pwInput(id, autocomplete) {
   return `<div style="position:relative">
     <input id="${id}" type="password" required minlength="6" autocomplete="${autocomplete}" style="padding-inline-end:2.8rem">
     <button type="button" class="pwtoggle" data-for="${id}" aria-label="${t('showPass')}" title="${t('showPass')}"
-      style="position:absolute;inset-inline-end:.3rem;top:50%;transform:translateY(-50%);background:none;border:0;padding:.35rem .5rem;line-height:0;color:#6b766f">${EYE}</button>
+      style="position:absolute;inset-inline-end:.3rem;top:50%;transform:translateY(-50%);background:none;border:0;padding:.35rem .5rem;line-height:0;color:var(--muted)">${EYE}</button>
   </div>`;
 }
 
