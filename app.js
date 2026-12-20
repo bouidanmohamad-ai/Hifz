@@ -7,6 +7,7 @@ const CONFIG = {
   SUPABASE_KEY: 'sb_publishable_9UXn7lVrsU-TZLQeyd8z3g_zKyZdJo5',
   RECITER: 'Alafasy_128kbps',          // folder name on everyayah.com
   APP_NAME: { en: 'HifzReview', ar: 'مراجعة الحفظ' },
+  CONTACT_EMAIL: 'contact@hifzreview.com',   // shown on the privacy page: where people ask to delete their data
 };
 
 const db = supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_KEY, {
@@ -43,6 +44,7 @@ const I18N = {
     passUpdated: 'Your password has been updated.',
     resetInvalid: 'This link is invalid or has expired. Please request a new one (open it in the same browser you used to request it).',
     showPass: 'Show password', hidePass: 'Hide password',
+    privacy: 'Privacy Policy', agreePre: 'By creating an account you agree to our',
   },
   ar: {
     surahs: 'السور', mine: 'تسجيلاتي', review: 'المراجعة', login: 'تسجيل الدخول', signup: 'إنشاء حساب',
@@ -72,6 +74,7 @@ const I18N = {
     passUpdated: 'تم تحديث كلمة المرور.',
     resetInvalid: 'الرابط غير صالح أو منتهي الصلاحية. اطلب رابطًا جديدًا (وافتحه في نفس المتصفح الذي طلبته منه).',
     showPass: 'إظهار كلمة المرور', hidePass: 'إخفاء كلمة المرور',
+    privacy: 'سياسة الخصوصية', agreePre: 'بإنشاء حساب فإنك توافق على',
   },
 };
 
@@ -167,7 +170,7 @@ function applyLang() {
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
   document.title = CONFIG.APP_NAME[lang];
-  $('#foot').textContent = t('footer');
+  $('#foot').innerHTML = `${esc(t('footer'))}<br><a href="#/privacy">${t('privacy')}</a>`;
 }
 
 function renderHeader() {
@@ -201,6 +204,7 @@ async function route() {
     if (h === '#/login') return viewAuth('login');
     if (h === '#/signup') return viewAuth('signup');
     if (h === '#/forgot') return viewForgot();
+    if (h === '#/privacy') return viewPrivacy();
     if (h === '#/reset') return viewReset();
     if (h === '#/mine') return await viewMine();
     if (h === '#/review') return await viewReview();
@@ -397,6 +401,7 @@ function viewAuth(mode) {
         ${signup ? '' : `<p class="small" style="margin:.4rem 0 0"><a href="#/forgot">${t('forgot')}</a></p>`}
         <div id="authmsg"></div>
         <p><button class="primary" style="width:100%" id="authbtn">${signup ? t('signup') : t('login')}</button></p>
+        ${signup ? `<p class="center muted small">${t('agreePre')} <a href="#/privacy">${t('privacy')}</a></p>` : ''}
       </form>
       <p class="center muted">${signup ? t('haveAccount') : t('noAccount')}
         <a href="#/${signup ? 'login' : 'signup'}">${signup ? t('login') : t('signup')}</a></p>
@@ -419,6 +424,64 @@ function viewAuth(mode) {
     if (signup && !res.data.session) { msg.innerHTML = `<div class="msg ok">${t('checkEmail')}</div>`; return; }
     location.hash = '#/';
   };
+}
+
+/* ---- privacy policy ---- */
+const PRIVACY = {
+  en: {
+    title: 'Privacy Policy',
+    updated: 'Last updated: December 2026',
+    sections: [
+      { h: 'What HifzReview is', p: 'HifzReview is a platform where students read the Quran, listen to recitation, record their memorization, and have it reviewed by a teacher.' },
+      { h: 'What we collect', list: [
+        'Your full name and email address.',
+        'Your password. It is stored in scrambled (hashed) form by our login provider, and we cannot read it.',
+        'The audio recordings you choose to send, together with the surah and ayah range, the date, and the teacher\'s review (status and note).',
+        'Technical data kept in your browser so that you stay logged in and keep your language choice.',
+      ] },
+      { h: 'Who can hear your recordings', p: 'Only you and the teachers and administrators of HifzReview. Recordings are private: they are not public and are not shown to other students. The links used to play them expire after about an hour.' },
+      { h: 'How we use your data', p: 'Only to run the service: so teachers can review your recordings, so you can see your progress, and to send account emails (email confirmation and password reset). We do not sell your data, show ads, or use it for marketing.' },
+      { h: 'Services we use', p: 'Supabase (accounts, database and audio storage), Vercel (hosting) and Resend (account emails). Your browser also loads the Quran text from alquran.cloud, the recitation audio from everyayah.com and fonts from Google Fonts, so those services can see your IP address, as with any website.' },
+      { h: 'Cookies and tracking', p: 'We do not use advertising or analytics trackers. The site stores in your browser only what is needed for logging in and for your language choice.' },
+      { h: 'How long we keep it', p: 'For as long as your account exists.' },
+      { h: 'Your choices', p: 'You can ask us at any time to show you, correct or delete your account and recordings by writing to {email}.' },
+      { h: 'Children', p: 'If you are under 18, please use HifzReview with the knowledge of a parent or guardian.' },
+      { h: 'Changes', p: 'We may update this page. The date at the top shows the latest version.' },
+    ],
+  },
+  ar: {
+    title: 'سياسة الخصوصية',
+    updated: 'آخر تحديث: ديسمبر 2026',
+    sections: [
+      { h: 'ما هو HifzReview', p: 'HifzReview منصة يقرأ فيها الطلاب القرآن الكريم، ويستمعون إلى التلاوة، ويسجّلون حفظهم، ثم يراجعه معلم.' },
+      { h: 'البيانات التي نجمعها', list: [
+        'اسمك الكامل وبريدك الإلكتروني.',
+        'كلمة المرور. تُحفظ بصيغة مشفّرة لدى مزوّد تسجيل الدخول، ولا نستطيع قراءتها.',
+        'التسجيلات الصوتية التي تختار إرسالها، مع السورة ونطاق الآيات والتاريخ ومراجعة المعلم (الحالة والملاحظة).',
+        'بيانات تقنية تُحفظ في متصفحك لإبقائك مسجّلًا للدخول ولحفظ اختيار اللغة.',
+      ] },
+      { h: 'من يستطيع سماع تسجيلاتك', p: 'أنت فقط ومعلمو HifzReview ومسؤولوه. التسجيلات خاصة: ليست عامة ولا تُعرض على الطلاب الآخرين. وروابط الاستماع إليها تنتهي صلاحيتها بعد نحو ساعة.' },
+      { h: 'كيف نستخدم بياناتك', p: 'فقط لتشغيل الخدمة: ليراجع المعلمون تسجيلاتك، وليظهر لك تقدّمك، ولإرسال رسائل الحساب (تأكيد البريد واستعادة كلمة المرور). لا نبيع بياناتك، ولا نعرض إعلانات، ولا نستخدمها للتسويق.' },
+      { h: 'الخدمات التي نستعين بها', p: 'Supabase (الحسابات وقاعدة البيانات وتخزين الصوت)، وVercel (الاستضافة)، وResend (رسائل الحساب). كما يحمّل متصفحك نص القرآن من alquran.cloud والتلاوة من everyayah.com والخطوط من Google Fonts، لذلك قد ترى هذه الخدمات عنوان IP الخاص بك، كما يحدث في أي موقع.' },
+      { h: 'ملفات تعريف الارتباط والتتبّع', p: 'لا نستخدم أدوات تتبّع إعلانية أو تحليلية. يحفظ الموقع في متصفحك فقط ما يلزم لتسجيل الدخول واختيار اللغة.' },
+      { h: 'مدة الاحتفاظ بالبيانات', p: 'ما دام حسابك قائمًا.' },
+      { h: 'خياراتك', p: 'يمكنك في أي وقت أن تطلب الاطّلاع على حسابك وتسجيلاتك أو تصحيحها أو حذفها بمراسلتنا على {email}.' },
+      { h: 'الأطفال', p: 'إن كان عمرك أقل من 18 عامًا فنرجو استخدام HifzReview بعلم أحد والديك أو وليّ أمرك.' },
+      { h: 'التغييرات', p: 'قد نحدّث هذه الصفحة، والتاريخ في أعلاها يوضح آخر نسخة.' },
+    ],
+  },
+};
+
+function viewPrivacy() {
+  const P = PRIVACY[lang] || PRIVACY.en;
+  const mail = `<a href="mailto:${esc(CONFIG.CONTACT_EMAIL)}">${esc(CONFIG.CONTACT_EMAIL)}</a>`;
+  const body = P.sections.map((s) =>
+    `<h3>${esc(s.h)}</h3>` +
+    (s.p ? `<p>${esc(s.p).replace('{email}', mail)}</p>` : '') +
+    (s.list ? `<ul>${s.list.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>` : '')
+  ).join('');
+  $('#app').innerHTML = `<div class="card"><h2>${esc(P.title)}</h2>
+    <p class="muted small">${esc(P.updated)}</p>${body}</div>`;
 }
 
 /* ---- forgot / reset password ---- */
