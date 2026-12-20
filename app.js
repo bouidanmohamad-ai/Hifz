@@ -9,7 +9,9 @@ const CONFIG = {
   APP_NAME: { en: 'HifzReview', ar: 'مراجعة الحفظ' },
 };
 
-const db = supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_KEY);
+const db = supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_KEY, {
+  auth: { flowType: 'pkce' },   // safer reset links; works with the page's #/ routing
+});
 
 /* ---------------- translations ---------------- */
 const I18N = {
@@ -33,6 +35,13 @@ const I18N = {
     notTeacher: 'This page is for teachers only.', passMin: 'Password must be at least 6 characters.',
     footer: 'Quran text and translation: alquran.cloud · Recitation: Mishary Alafasy via everyayah.com',
     verified: 'Teacher-verified',
+    forgot: 'Forgot password?', forgotTitle: 'Reset your password',
+    forgotHelp: "Enter your email and we'll send you a link to choose a new password.",
+    sendLink: 'Send reset link', backToLogin: '← Back to log in',
+    resetSent: 'If this email has an account, we have sent it a link to choose a new password. Please check your inbox (and spam folder).',
+    resetTitle: 'Choose a new password', newPassword: 'New password', savePassword: 'Save password',
+    passUpdated: 'Your password has been updated.',
+    resetInvalid: 'This link is invalid or has expired. Please request a new one (open it in the same browser you used to request it).',
   },
   ar: {
     surahs: 'السور', mine: 'تسجيلاتي', review: 'المراجعة', login: 'تسجيل الدخول', signup: 'إنشاء حساب',
@@ -54,6 +63,13 @@ const I18N = {
     notTeacher: 'هذه الصفحة للمعلمين فقط.', passMin: 'يجب ألا تقل كلمة المرور عن ٦ أحرف.',
     footer: 'نص القرآن والترجمة: alquran.cloud · التلاوة: مشاري العفاسي عبر everyayah.com',
     verified: 'معتمد من المعلم',
+    forgot: 'نسيت كلمة المرور؟', forgotTitle: 'استعادة كلمة المرور',
+    forgotHelp: 'أدخل بريدك الإلكتروني وسنرسل لك رابطًا لاختيار كلمة مرور جديدة.',
+    sendLink: 'إرسال رابط الاستعادة', backToLogin: '→ العودة إلى تسجيل الدخول',
+    resetSent: 'إن كان لهذا البريد حساب لدينا فقد أرسلنا إليه رابطًا لاختيار كلمة مرور جديدة. تفقّد بريدك (ومجلد الرسائل غير المرغوبة).',
+    resetTitle: 'اختيار كلمة مرور جديدة', newPassword: 'كلمة المرور الجديدة', savePassword: 'حفظ كلمة المرور',
+    passUpdated: 'تم تحديث كلمة المرور.',
+    resetInvalid: 'الرابط غير صالح أو منتهي الصلاحية. اطلب رابطًا جديدًا (وافتحه في نفس المتصفح الذي طلبته منه).',
   },
 };
 
@@ -182,6 +198,8 @@ async function route() {
     if (h.startsWith('#/surah/')) return await viewSurah(parseInt(h.split('/')[2], 10));
     if (h === '#/login') return viewAuth('login');
     if (h === '#/signup') return viewAuth('signup');
+    if (h === '#/forgot') return viewForgot();
+    if (h === '#/reset') return viewReset();
     if (h === '#/mine') return await viewMine();
     if (h === '#/review') return await viewReview();
     return viewHome();
@@ -349,6 +367,7 @@ function viewAuth(mode) {
         <label>${t('email')}</label><input id="em" type="email" required autocomplete="email">
         <label>${t('password')}</label><input id="pw" type="password" required minlength="6"
           autocomplete="${signup ? 'new-password' : 'current-password'}">
+        ${signup ? '' : `<p class="small" style="margin:.4rem 0 0"><a href="#/forgot">${t('forgot')}</a></p>`}
         <div id="authmsg"></div>
         <p><button class="primary" style="width:100%" id="authbtn">${signup ? t('signup') : t('login')}</button></p>
       </form>
@@ -371,6 +390,61 @@ function viewAuth(mode) {
     if (res.error) { msg.innerHTML = `<div class="msg err">${esc(res.error.message)}</div>`; return; }
     if (signup && !res.data.session) { msg.innerHTML = `<div class="msg ok">${t('checkEmail')}</div>`; return; }
     location.hash = '#/';
+  };
+}
+
+/* ---- forgot / reset password ---- */
+function viewForgot() {
+  $('#app').innerHTML = `
+    <div class="card authbox">
+      <h2>${t('forgotTitle')}</h2>
+      <p class="muted">${t('forgotHelp')}</p>
+      <form id="forgotform">
+        <label>${t('email')}</label><input id="em" type="email" required autocomplete="email">
+        <div id="fmsg"></div>
+        <p><button class="primary" style="width:100%" id="fbtn">${t('sendLink')}</button></p>
+      </form>
+      <p class="center"><a href="#/login">${t('backToLogin')}</a></p>
+    </div>`;
+  $('#forgotform').onsubmit = async (e) => {
+    e.preventDefault();
+    const btn = $('#fbtn'), msg = $('#fmsg');
+    btn.disabled = true;
+    const { error } = await db.auth.resetPasswordForEmail($('#em').value.trim(), {
+      redirectTo: location.origin + '/',
+    });
+    btn.disabled = false;
+    if (error) { msg.innerHTML = `<div class="msg err">${esc(error.message)}</div>`; return; }
+    msg.innerHTML = `<div class="msg ok">${t('resetSent')}</div>`;
+  };
+}
+
+function viewReset() {
+  if (!session) {
+    $('#app').innerHTML = `<div class="card authbox"><div class="msg err">${t('resetInvalid')}</div>
+      <p class="center"><a href="#/forgot">${t('forgot')}</a></p></div>`;
+    return;
+  }
+  $('#app').innerHTML = `
+    <div class="card authbox">
+      <h2>${t('resetTitle')}</h2>
+      <form id="resetform">
+        <label>${t('newPassword')}</label>
+        <input id="np" type="password" required minlength="6" autocomplete="new-password">
+        <div id="rmsg"></div>
+        <p><button class="primary" style="width:100%" id="rbtn">${t('savePassword')}</button></p>
+      </form>
+    </div>`;
+  $('#resetform').onsubmit = async (e) => {
+    e.preventDefault();
+    const pw = $('#np').value, btn = $('#rbtn'), msg = $('#rmsg');
+    if (pw.length < 6) { msg.innerHTML = `<div class="msg err">${t('passMin')}</div>`; return; }
+    btn.disabled = true;
+    const { error } = await db.auth.updateUser({ password: pw });
+    btn.disabled = false;
+    if (error) { msg.innerHTML = `<div class="msg err">${esc(error.message)}</div>`; return; }
+    msg.innerHTML = `<div class="msg ok">${t('passUpdated')}</div>`;
+    setTimeout(() => { location.hash = '#/'; }, 1500);
   };
 }
 
@@ -468,6 +542,14 @@ async function refreshAuth(s) {
 }
 
 db.auth.onAuthStateChange((event, s) => {
+  if (event === 'PASSWORD_RECOVERY') {
+    // The person clicked the reset link in their email: show the "new password" page.
+    setTimeout(async () => {
+      await refreshAuth(s);
+      if (location.hash === '#/reset') route(); else location.hash = '#/reset';
+    }, 0);
+    return;
+  }
   if (event === 'SIGNED_IN' || event === 'SIGNED_OUT') {
     setTimeout(async () => { await refreshAuth(s); route(); }, 0);
   }
