@@ -652,3 +652,13 @@ body::before {
 .jtile.prog .jicon { background: #e4b93c; }
 .jtile { padding-bottom: 1.4rem; }
 .jtile .sline { inset-inline: 22%; bottom: 10px; }
+
+/* goals as folding cards */
+details.goal > summary { list-style: none; cursor: pointer; }
+details.goal > summary::-webkit-details-marker { display: none; }
+details.goal > summary .goalbar { margin-bottom: .5rem; }
+.goalopen { display: flex; align-items: center; gap: .3rem; color: var(--primary); font-weight: 600; font-size: .92rem; }
+.goalopen b { display: inline-block; transition: transform .2s; font-size: 1.2rem; line-height: 1; }
+details.goal[open] .goalopen b { transform: rotate(180deg); }
+details.goal[open] > summary { margin-bottom: .8rem; }
+details.goal > summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; border-radius: 8px; }
