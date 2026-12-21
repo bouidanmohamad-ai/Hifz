@@ -324,3 +324,6 @@ label { display: block; margin: .85rem 0 .25rem; font-weight: 600; }
 .stunum.hot b { color: #b8741a; }
 @media (max-width: 520px) { .card.stu { flex-wrap: wrap; } .card.stu .grow { flex-basis: 100%; } .stunum { align-items: flex-start; text-align: start; } }
 .card.stu .grow { flex: 1 1 auto; min-width: 0; }
+
+.rec .danger { margin-top: .4rem; color: #b3261e; border-color: currentColor; }
+[data-theme='dark'] .rec .danger { color: #f2a49e; }
