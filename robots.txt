@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Disallow: /login
+Disallow: /signup
+Disallow: /forgot
+Disallow: /reset
+Disallow: /map
+Disallow: /mine
+Disallow: /review
+
+Sitemap: https://www.hifzreview.com/sitemap.xml
