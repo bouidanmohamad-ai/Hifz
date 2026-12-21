@@ -637,3 +637,18 @@ body::before {
 .sprog { color: var(--muted); font-size: .85rem; }
 .step .jbar { position: absolute; inset-inline: .9rem; bottom: 4px; width: auto; margin: 0; height: 3px; }
 @media (max-width: 760px) { .jstrip .jtile:nth-child(n+5) { display: none; } }
+
+/* status line: green = memorized, yellow = almost there, white = not started */
+.sline { position: absolute; inset-inline: 14px; bottom: 5px; height: 4px; border-radius: 3px; background: #fff; border: 1px solid var(--line); box-sizing: content-box; }
+:root[data-theme="dark"] .sline { background: var(--surface-2); }
+.done > .sline { background: var(--fresh-bd); border-color: var(--fresh-bd); }
+.prog > .sline { background: #e4b93c; border-color: #e4b93c; }
+.step { padding-bottom: 1.05rem; }
+.step.prog { background: var(--surface); border-color: var(--line); }
+.step.prog .sdot { border-color: #e4b93c; }
+.slabel { font-size: .82rem; color: var(--muted); }
+.step.done .slabel { color: var(--green); }
+.jtile.prog { background: var(--surface); border-color: var(--line); }
+.jtile.prog .jicon { background: #e4b93c; }
+.jtile { padding-bottom: 1.4rem; }
+.jtile .sline { inset-inline: 22%; bottom: 10px; }
