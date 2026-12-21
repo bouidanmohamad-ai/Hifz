@@ -83,7 +83,7 @@ const I18N = {
     step1Title: 'Listen and read', step1Text: 'Follow the text while the reciter recites each ayah.',
     step2Title: 'Record yourself', step2Text: 'Say the ayahs you memorized and send the recording.',
     step3Title: 'Get the green check', step3Text: 'A teacher reviews it and approves each ayah, or tells you what to fix.',
-    previewTitle: 'A quick look inside', navGoals: 'My goals', goalLabel: 'Goal {n} of {m}', goalLocked: 'Opens after goal {n}', goalDone: 'Goal complete', goalAllDone: 'You finished every goal, Masha\u2019Allah! New goals are coming soon.', goalStepsN: '{n} steps', goalsIntro: 'Work through your goals one at a time. Each step is a surah, or a part of one.', goalNext: 'Next step', seeGoal: 'See all steps', partAyahs: 'Ayahs {a}\u2013{b}', previewSoon: 'A short video showing each step is coming soon.', browse: 'Browse surahs', riwayaMenu: 'Recitation', loginShort: 'Log in',
+    previewTitle: 'A quick look inside', navGoals: 'My goals', goalLabel: 'Goal {n} of {m}', goalLocked: 'Opens after goal {n}', goalDone: 'Goal complete', goalAllDone: 'You finished every goal, Masha\u2019Allah! New goals are coming soon.', goalStepsN: '{n} steps', goalsIntro: 'Work through your goals one at a time. Each step is a surah, or a part of one.', goalNext: 'Next step', stMemorized: 'Memorized', stAlmost: 'Almost there', seeGoal: 'See all steps', partAyahs: 'Ayahs {a}\u2013{b}', previewSoon: 'A short video showing each step is coming soon.', browse: 'Browse surahs', riwayaMenu: 'Recitation', loginShort: 'Log in',
   },
   ar: {
     surahs: 'السور', mine: 'تسجيلاتي', review: 'المراجعة', login: 'تسجيل الدخول', signup: 'إنشاء حساب',
@@ -124,7 +124,7 @@ const I18N = {
     step1Title: 'اقرأ واستمع', step1Text: 'تابع الآيات وأنت تسمع القارئ آية بعد آية.',
     step2Title: 'سجّل تلاوتك', step2Text: 'اقرأ ما حفظته من الآيات ثم أرسل التسجيل.',
     step3Title: 'نل العلامة الخضراء', step3Text: 'يستمع إليه معلمك فيعتمد الآيات المتقنة، أو يدلّك على ما تصلحه.',
-    previewTitle: 'نظرة سريعة على الموقع', navGoals: 'أهدافي', goalLabel: 'الهدف {n} من {m}', goalLocked: 'يُفتح بعد إتمام الهدف {n}', goalDone: 'أتممت هذا الهدف', goalAllDone: 'أتممت كل الأهداف، ما شاء الله! ستُضاف أهداف جديدة قريبًا.', goalStepsN: '{n} خطوات', goalsIntro: 'امضِ في أهدافك هدفًا بعد هدف. كل خطوة سورة كاملة أو جزء منها.', goalNext: 'الخطوة التالية', seeGoal: 'كل الخطوات', partAyahs: 'الآيات {a}–{b}', previewSoon: 'فيديو قصير يشرح لك الخطوات سيظهر هنا قريبًا.', browse: 'تصفّح السور', riwayaMenu: 'الرواية', loginShort: 'دخول',
+    previewTitle: 'نظرة سريعة على الموقع', navGoals: 'أهدافي', goalLabel: 'الهدف {n} من {m}', goalLocked: 'يُفتح بعد إتمام الهدف {n}', goalDone: 'أتممت هذا الهدف', goalAllDone: 'أتممت كل الأهداف، ما شاء الله! ستُضاف أهداف جديدة قريبًا.', goalStepsN: '{n} خطوات', goalsIntro: 'امضِ في أهدافك هدفًا بعد هدف. كل خطوة سورة كاملة أو جزء منها.', goalNext: 'الخطوة التالية', stMemorized: 'محفوظة', stAlmost: 'قيد الإتقان', seeGoal: 'كل الخطوات', partAyahs: 'الآيات {a}–{b}', previewSoon: 'فيديو قصير يشرح لك الخطوات سيظهر هنا قريبًا.', browse: 'تصفّح السور', riwayaMenu: 'الرواية', loginShort: 'دخول',
   },
 };
 
@@ -671,12 +671,11 @@ function homeHero(dash) {
       const idx = curGoal.steps.findIndex((x) => x.state !== 'done');
       const from = Math.max(0, Math.min(idx - 1, curGoal.steps.length - 5));
       const strip = curGoal.steps.slice(from, from + 5).map((x) => {
-        const p = Math.round(x.got / x.total * 100);
-        const label = x.state === 'done' ? t('completed') : x.state === 'prog' ? `${t('inProgress')} \u00b7 ${p}%` : t('legNone');
+        const label = x.state === 'done' ? t('stMemorized') : x.state === 'prog' ? t('stAlmost') : t('legNone');
         return `<a class="jtile ${x.state}" href="${stepLink(x)}">
             <span class="jicon">${x.state === 'done' ? ICONS.check : x.state === 'prog' ? ICONS.wave : ICONS.book}</span>
             <b>${esc(surahName(x.s))}</b>${x.whole ? '' : `<small>${esc(t('partAyahs').replace('{a}', x.a).replace('{b}', x.b))}</small>`}<small>${esc(label)}</small>
-            ${x.state === 'prog' ? `<i class="jbar"><u style="width:${p}%"></u></i>` : ''}</a>`;
+            <i class="sline"></i></a>`;
       }).join('');
       const gp = Math.round(curGoal.got / curGoal.total * 100);
       goalHtml = `<section class="journey">
@@ -804,18 +803,18 @@ function viewGoals() {
         <span class="gstat">${complete ? `<b class="ok">${ICONS.check}${t('goalDone')}</b>` : locked ? `<b class="lock">${ICONS.lock}${esc(t('goalLocked').replace('{n}', i))}</b>` : `<b>${gp}%</b>`}</span></div>`;
     if (locked) return `<section class="goal locked card">${head}<p class="muted">${esc(t('goalStepsN').replace('{n}', x.steps.length))}</p></section>`;
     const rows = x.steps.map((st) => {
-      const p = Math.round(st.got / st.total * 100);
       return `<a class="step ${st.state}" href="${stepLink(st)}">
           <span class="sdot">${st.state === 'done' ? ICONS.check : ''}</span>
           <span class="sname"><b>${esc(surahName(st.s))}</b>${st.whole ? '' : `<small>${esc(t('partAyahs').replace('{a}', st.a).replace('{b}', st.b))}</small>`}</span>
-          <span class="sprog">${st.state === 'done' ? '' : st.got ? `${st.got}/${st.total}` : ''}</span>
-          ${st.state === 'prog' ? `<i class="jbar"><u style="width:${p}%"></u></i>` : ''}</a>`;
+          <span class="slabel">${esc(st.state === 'done' ? t('stMemorized') : st.state === 'prog' ? t('stAlmost') : '')}</span>
+          <i class="sline"></i></a>`;
     }).join('');
     return `<section class="goal card ${complete ? 'complete' : 'current'}">${head}
       <div class="goalbar"><i style="width:${gp}%"></i><span>${gp}%</span></div>
       <div class="steps3">${rows}</div></section>`;
   }).join('');
-  $('#app').innerHTML = `<div class="sectionhead"><h2>${t('navGoals')}</h2></div><p class="muted">${t('goalsIntro')}</p>${html}
+  $('#app').innerHTML = `<div class="sectionhead"><h2>${t('navGoals')}</h2></div><p class="muted">${t('goalsIntro')}</p>
+    <div class="legend"><span><i class="dot fresh"></i>${t('stMemorized')}</span><span><i class="dot aging"></i>${t('stAlmost')}</span><span><i class="dot none"></i>${t('legNone')}</span></div>${html}
     ${gs.cur < 0 ? `<div class="card center">${t('goalAllDone')}</div>` : ''}`;
 }
 
