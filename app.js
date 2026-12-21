@@ -32,7 +32,7 @@ const I18N = {
     micDenied: 'Could not access the microphone. Please allow microphone access in your browser.',
     back: '← All surahs', completed: 'Completed', loginToRecord: 'Log in to record and send your memorization to a teacher.',
     checkEmail: 'Account created. Please check your email to confirm it, then log in.',
-    pendingTab: 'To review', doneTab: 'Reviewed', studentsTab: 'Students', noStudents: 'No students yet.', allStudents: 'All students', stApproved: 'Ayahs approved', stPending: 'To review', stLast: 'Last recording', stNone: 'No recordings yet', stRecordings: 'All recordings', openSurah: 'Open surah', ayahRange: 'Ayahs',
+    deleteRec: 'Delete', confirmDelete: 'Delete this recording? This cannot be undone.', pendingTab: 'To review', doneTab: 'Reviewed', studentsTab: 'Students', noStudents: 'No students yet.', allStudents: 'All students', stApproved: 'Ayahs approved', stPending: 'To review', stLast: 'Last recording', stNone: 'No recordings yet', stRecordings: 'All recordings', openSurah: 'Open surah', ayahRange: 'Ayahs',
     notTeacher: 'This page is for teachers only.', passMin: 'Password must be at least 6 characters.',
     footer: 'Quran text and translation: alquran.cloud · Recitation: Mishary Alafasy via everyayah.com',
     verified: 'Teacher-verified',
@@ -72,7 +72,7 @@ const I18N = {
     micDenied: 'تعذّر الوصول إلى الميكروفون. يرجى السماح بالوصول إليه من المتصفح.',
     back: '→ كل السور', completed: 'مكتملة', loginToRecord: 'سجّل الدخول لتسجيل حفظك وإرساله إلى المعلم.',
     checkEmail: 'تم إنشاء الحساب. تفقّد بريدك لتأكيده ثم سجّل الدخول.',
-    pendingTab: 'للمراجعة', doneTab: 'تمت مراجعتها', studentsTab: 'الطلاب', noStudents: 'لا يوجد طلاب بعد.', allStudents: 'كل الطلاب', stApproved: 'آيات معتمدة', stPending: 'للمراجعة', stLast: 'آخر تسجيل', stNone: 'لا توجد تسجيلات بعد', stRecordings: 'كل التسجيلات', openSurah: 'فتح السورة', ayahRange: 'الآيات',
+    deleteRec: 'حذف', confirmDelete: 'هل تريد حذف هذا التسجيل؟ لا يمكن التراجع عن ذلك.', pendingTab: 'للمراجعة', doneTab: 'تمت مراجعتها', studentsTab: 'الطلاب', noStudents: 'لا يوجد طلاب بعد.', allStudents: 'كل الطلاب', stApproved: 'آيات معتمدة', stPending: 'للمراجعة', stLast: 'آخر تسجيل', stNone: 'لا توجد تسجيلات بعد', stRecordings: 'كل التسجيلات', openSurah: 'فتح السورة', ayahRange: 'الآيات',
     notTeacher: 'هذه الصفحة للمعلمين فقط.', passMin: 'يجب ألا تقل كلمة المرور عن ٦ أحرف.',
     footer: 'نص القرآن والترجمة: alquran.cloud · التلاوة: مشاري العفاسي عبر everyayah.com',
     verified: 'معتمد من المعلم',
@@ -665,8 +665,19 @@ async function viewMine() {
       <div class="muted small">${fmtDate(r.created_at)}</div>
       <audio controls preload="none" data-path="${esc(r.audio_path)}"></audio>
       ${r.teacher_note ? `<div class="note"><b>${t('teacherNote')}:</b> ${esc(r.teacher_note)}</div>` : ''}
+      ${r.status !== 'approved' ? `<button class="ghost danger" data-del="${r.id}" data-path="${esc(r.audio_path)}">${t('deleteRec')}</button>` : ''}
     </div>`).join('');
   $$('audio[data-path]').forEach(async (a) => { a.src = await signedUrl(a.dataset.path); });
+  $$('[data-del]').forEach((b) => {
+    b.onclick = async () => {
+      if (!confirm(t('confirmDelete'))) return;
+      b.disabled = true;
+      const { error: e1 } = await db.from('recordings').delete().eq('id', b.dataset.del).eq('student_id', session.user.id);
+      if (e1) { console.error(e1); b.disabled = false; alert(t('errGeneric')); return; }
+      await db.storage.from('recordings').remove([b.dataset.path]);
+      viewMine();
+    };
+  });
 }
 
 /* ---- teacher: review queue + students dashboard ---- */
