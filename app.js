@@ -15,6 +15,20 @@ const CONFIG = {
     { id: 'dosari', folder: 'Warsh/Warsh_Ibrahim_Aldosary_128kbps', en: 'Ibrahim Al-Dosari (Warsh)', ar: 'إبراهيم الدوسري (ورش)', warsh: true },
     { id: 'jazairy', folder: 'Warsh/Warsh_Yassin_Al_Jazaery_64kbps', en: 'Yassin Al-Jazairi (Warsh)', ar: 'ياسين الجزائري (ورش)', warsh: true },
   ],
+  // Goals: students work through them in order. Each step is [surah] for the whole surah,
+  // or [surah, fromAyah, toAyah] for a part (leave toAyah out for "until the end of the surah").
+  GOALS: [
+    { id: 'g1', en: 'From Al-Fatiha and An-Nas to Al-Qadr', ar: 'من الفاتحة والناس إلى القدر', steps: [
+      [1], [114], [113], [112], [111], [110], [109], [108], [107], [106], [105], [104], [103], [102], [101], [100], [99],
+      [98, 1, 6], [98, 7], [97],
+    ] },
+    { id: 'g2', en: "From Al-Alaq to Al-A'la", ar: 'من العلق إلى الأعلى', steps: [
+      [96, 1, 8], [96, 9], [95], [94], [93],
+      [92, 1, 10], [92, 11], [91, 1, 8], [91, 9], [90, 1, 10], [90, 11],
+      [89, 1, 14], [89, 15, 22], [89, 23],
+      [88, 1, 16], [88, 17], [87, 1, 7], [87, 8],
+    ] },
+  ],
   APP_NAME: { en: 'HifzReview', ar: 'مراجعة الحفظ' },
   CONTACT_EMAIL: 'contact@hifzreview.com',
   // Preview video on the home page. When your video is ready, paste its link here between the quotes:
@@ -46,7 +60,7 @@ const I18N = {
     micDenied: 'Could not access the microphone. Please allow microphone access in your browser.',
     back: '← All surahs', completed: 'Completed', loginToRecord: 'Log in to record and send your memorization to a teacher.',
     checkEmail: 'Account created. Please check your email to confirm it, then log in.',
-    heroTrust: 'For every age and level · Every recording is heard by a real teacher', sampleNote: 'Masha\u2019Allah, clear and steady. Keep going.', whyTitle: 'Reviewed by a real person', whyText: 'Apps can count mistakes, but a teacher hears how you recite. Every recording you send is listened to by a teacher, who approves it with a green check or tells you what to fix, so you always know where you stand.', faqTitle: 'Questions', faq1q: 'Who can join?', faq1a: 'Anyone, at any age and any level. Start with a short surah or a few ayahs.', faq2q: 'What do I need?', faq2a: 'A phone or computer with a microphone and an internet connection.', faq3q: 'Who can hear my recordings?', faq3a: 'Only you and your teacher. You can delete a recording before it is approved.', faq4q: 'What if I make a mistake?', faq4a: 'Your teacher marks it \u201cTry again\u201d with a note. Listen, then record it again.', chipAll: 'All', chipShort: 'Juz\u2019 Amma', chipPopular: 'Popular', navMap: 'My map', mapTitle: 'Your memorization map', mapIntro: 'Each tile is a surah. Green is fresh. It fades to gold and then amber as revision becomes due. Tap a tile to revise.', legFresh: 'Fresh', legAging: 'Revise soon', legDue: 'Due for revision', legNone: 'Not started', mapEmpty: 'Your map will light up as your teacher approves your recordings.', allFresh: 'Everything is fresh. Masha\u2019Allah!', dueCount: 'Surahs to revise: {n}', dueBanner: 'Time to revise ayahs {a}\u2013{b}. They were last approved {d} days ago. Record them again to turn them green.', stDue: 'Due revision', daysAgo: 'd ago', reciterLabel: 'Reciter', warshNote: 'This reciter reads in Warsh. The text on screen is in Hafs, so a few words may look different from what you hear.', reciterError: 'This recording could not be loaded. Try another reciter.', riwayaBtn: '{r} \u21c4', riwayaTitle: 'Choose the riwaya (recitation style)', riwayaHafs: 'Hafs', riwayaWarsh: 'Warsh', navHome: 'Home', navHow: 'How it works', menuLabel: 'Menu', featTitle: 'Built for serious memorizers', f1t: 'Hafs and Warsh', f1x: 'Study in the riwaya you know, with matching text and reciters.', f2t: 'A map of your memory', f2x: 'See at a glance what is fresh and what needs revision.', f3t: 'Notes from a real teacher', f3x: 'Approved, or \u201cTry again\u201d with a clear note on what to fix.', f4t: 'Private and simple', f4x: 'Only you and your teacher hear your recordings. Works on any phone.', ctaTitle: 'Ready to start memorizing?', ctaText: 'Create your account and send your first recording today.', footTagline: 'Memorize the Quran with a teacher who listens.', footExplore: 'Explore', footAbout: 'About', footContact: 'Contact us', rs1: 'Choose the ayahs', rs2: 'Record', rs3: 'Send', metaSurah: 'Read, listen to and memorize Surah {name} ({n} ayahs). Record yourself and get a teacher\u2019s green check.', notFoundTitle: 'Page not found', notFoundText: 'This page does not exist. It may have moved.', dashContinue: 'Continue with {name}', dashStart: 'Start with {name}', ringLabel: 'of the Quran', journeyTitle: 'Your memorization journey', inProgress: 'In progress', feedTitle: 'Latest from your teacher', feedNone: 'Your teacher\u2019s feedback will appear here after your first recording is reviewed.', feedAll: 'All my recordings', surahsDone: 'Surahs completed: {n}', tabRec: 'Recordings', closeLabel: 'Close', deleteRec: 'Delete', confirmDelete: 'Delete this recording? This cannot be undone.', pendingTab: 'To review', doneTab: 'Reviewed', studentsTab: 'Students', noStudents: 'No students yet.', allStudents: 'All students', stApproved: 'Ayahs approved', stPending: 'To review', stLast: 'Last recording', stNone: 'No recordings yet', stRecordings: 'All recordings', openSurah: 'Open surah', ayahRange: 'Ayahs',
+    heroTrust: 'For every age and level · Every recording is heard by a real teacher', sampleNote: 'Masha\u2019Allah, clear and steady. Keep going.', whyTitle: 'Reviewed by a real person', whyText: 'Apps can count mistakes, but a teacher hears how you recite. Every recording you send is listened to by a teacher, who approves it with a green check or tells you what to fix, so you always know where you stand.', faqTitle: 'Questions', faq1q: 'Who can join?', faq1a: 'Anyone, at any age and any level. Start with a short surah or a few ayahs.', faq2q: 'What do I need?', faq2a: 'A phone or computer with a microphone and an internet connection.', faq3q: 'Who can hear my recordings?', faq3a: 'Only you and your teacher. You can delete a recording before it is approved.', faq4q: 'What if I make a mistake?', faq4a: 'Your teacher marks it \u201cTry again\u201d with a note. Listen, then record it again.', chipAll: 'All', chipShort: 'Juz\u2019 Amma', chipPopular: 'Popular', navMap: 'My map', mapTitle: 'Your memorization map', mapIntro: 'Each tile is a surah. Green is fresh. It fades to gold and then amber as revision becomes due. Tap a tile to revise.', legFresh: 'Fresh', legAging: 'Revise soon', legDue: 'Due for revision', legNone: 'Not started', mapEmpty: 'Your map will light up as your teacher approves your recordings.', allFresh: 'Everything is fresh. Masha\u2019Allah!', dueCount: 'Surahs to revise: {n}', dueBanner: 'Time to revise ayahs {a}\u2013{b}. They were last approved {d} days ago. Record them again to turn them green.', stDue: 'Due revision', daysAgo: 'd ago', reciterLabel: 'Reciter', warshNote: 'This reciter reads in Warsh. The text on screen is in Hafs, so a few words may look different from what you hear.', reciterError: 'This recording could not be loaded. Try another reciter.', riwayaBtn: '{r} \u21c4', riwayaTitle: 'Choose the riwaya (recitation style)', riwayaHafs: 'Hafs', riwayaWarsh: 'Warsh', navHome: 'Home', navHow: 'How it works', menuLabel: 'Menu', featTitle: 'Built for serious memorizers', f1t: 'Hafs and Warsh', f1x: 'Study in the riwaya you know, with matching text and reciters.', f2t: 'A map of your memory', f2x: 'See at a glance what is fresh and what needs revision.', f3t: 'Notes from a real teacher', f3x: 'Approved, or \u201cTry again\u201d with a clear note on what to fix.', f4t: 'Private and simple', f4x: 'Only you and your teacher hear your recordings. Works on any phone.', ctaTitle: 'Ready to start memorizing?', ctaText: 'Create your account and send your first recording today.', footTagline: 'Memorize the Quran with a teacher who listens.', footExplore: 'Explore', footAbout: 'About', footContact: 'Contact us', rs1: 'Choose the ayahs', rs2: 'Record', rs3: 'Send', metaSurah: 'Read, listen to and memorize Surah {name} ({n} ayahs). Record yourself and get a teacher\u2019s green check.', notFoundTitle: 'Page not found', notFoundText: 'This page does not exist. It may have moved.', dashContinue: 'Continue with {name}', dashStart: 'Start with {name}', ringLabel: 'of the Quran', journeyTitle: 'Your memorization journey', inProgress: 'In progress', feedTitle: 'Latest from your teacher', feedNone: 'Your teacher\u2019s feedback will appear here after your first recording is reviewed.', feedAll: 'All my recordings', surahsDone: 'Steps completed: {n} of {m}', tabRec: 'Recordings', closeLabel: 'Close', deleteRec: 'Delete', confirmDelete: 'Delete this recording? This cannot be undone.', pendingTab: 'To review', doneTab: 'Reviewed', studentsTab: 'Students', noStudents: 'No students yet.', allStudents: 'All students', stApproved: 'Ayahs approved', stPending: 'To review', stLast: 'Last recording', stNone: 'No recordings yet', stRecordings: 'All recordings', openSurah: 'Open surah', ayahRange: 'Ayahs',
     notTeacher: 'This page is for teachers only.', passMin: 'Password must be at least 6 characters.',
     footer: 'Quran text and translation: alquran.cloud · Warsh text: King Fahd Glorious Quran Printing Complex · Recitations via everyayah.com',
     verified: 'Teacher-verified',
@@ -69,7 +83,7 @@ const I18N = {
     step1Title: 'Listen and read', step1Text: 'Follow the text while the reciter recites each ayah.',
     step2Title: 'Record yourself', step2Text: 'Say the ayahs you memorized and send the recording.',
     step3Title: 'Get the green check', step3Text: 'A teacher reviews it and approves each ayah, or tells you what to fix.',
-    previewTitle: 'A quick look inside', previewSoon: 'A short video showing each step is coming soon.', browse: 'Browse surahs', riwayaMenu: 'Recitation', loginShort: 'Log in',
+    previewTitle: 'A quick look inside', navGoals: 'My goals', goalLabel: 'Goal {n} of {m}', goalLocked: 'Opens after goal {n}', goalDone: 'Goal complete', goalAllDone: 'You finished every goal, Masha\u2019Allah! New goals are coming soon.', goalStepsN: '{n} steps', goalsIntro: 'Work through your goals one at a time. Each step is a surah, or a part of one.', goalNext: 'Next step', seeGoal: 'See all steps', partAyahs: 'Ayahs {a}\u2013{b}', previewSoon: 'A short video showing each step is coming soon.', browse: 'Browse surahs', riwayaMenu: 'Recitation', loginShort: 'Log in',
   },
   ar: {
     surahs: 'السور', mine: 'تسجيلاتي', review: 'المراجعة', login: 'تسجيل الدخول', signup: 'إنشاء حساب',
@@ -87,7 +101,7 @@ const I18N = {
     micDenied: 'لا يمكن استخدام الميكروفون. اسمح للموقع بالوصول إليه من إعدادات المتصفح.',
     back: '→ كل السور', completed: 'مكتملة', loginToRecord: 'سجّل دخولك لتسجّل تلاوتك وترسلها إلى معلمك.',
     checkEmail: 'تم إنشاء حسابك. افتح بريدك لتأكيده ثم سجّل دخولك.',
-    heroTrust: 'للصغار والكبار، مبتدئين ومتقدمين · يستمع إلى كل تسجيل معلّم حقيقي', sampleNote: 'ما شاء الله، تلاوة واضحة وثابتة. واصل.', whyTitle: 'معلّم حقيقي يستمع إليك', whyText: 'التطبيقات تعدّ الأخطاء، أما المعلم فيسمع تلاوتك كما هي. يستمع معلمك إلى كل تسجيل ترسله، ثم يضع لك علامة خضراء أو يخبرك بما تصلحه، فتعرف دائمًا موضعك من الحفظ.', faqTitle: 'أسئلة شائعة', faq1q: 'من يستطيع الانضمام؟', faq1a: 'كل من يريد أن يحفظ، صغيرًا كان أو كبيرًا، مبتدئًا أو متقدمًا. ابدأ بسورة قصيرة أو بضع آيات.', faq2q: 'ماذا أحتاج؟', faq2a: 'هاتف أو حاسوب فيه ميكروفون، واتصال بالإنترنت.', faq3q: 'من يسمع تسجيلاتي؟', faq3a: 'أنت ومعلمك فقط، ويمكنك حذف التسجيل قبل اعتماده.', faq4q: 'ماذا لو أخطأت؟', faq4a: 'يضع لك المعلم «تحتاج إلى إعادة» مع ملاحظة. استمع إليها ثم أعد التسجيل.', chipAll: 'الكل', chipShort: 'جزء عمّ', chipPopular: 'الأشهر', navMap: 'خريطة حفظي', mapTitle: 'خريطة حفظي', mapIntro: 'كل مربع يمثل سورة. يكون أخضر ما دامت طازجة، ثم يصفرّ فيبرتقل كلما اقترب وقت مراجعتها. اضغط على أي سورة لتراجعها.', legFresh: 'حاضرة في ذاكرتك', legAging: 'راجعها قريبًا', legDue: 'حان وقت مراجعتها', legNone: 'لم تبدأ', mapEmpty: 'ستمتلئ الخريطة بالألوان كلما اعتمد معلمك تسجيلاتك.', allFresh: 'كل سورة حفظتها ما زالت طازجة، ما شاء الله!', dueCount: 'سور تنتظر مراجعتك: {n}', dueBanner: 'حان وقت مراجعة الآيات {a}–{b}، فقد مرّ {d} يومًا على آخر اعتماد لها. سجّلها من جديد لتعود خضراء.', stDue: 'مراجعة مستحقة', daysAgo: 'يوم', reciterLabel: 'القارئ', warshNote: 'هذا القارئ يقرأ برواية ورش، والنص المعروض برواية حفص، فقد تختلف بعض الكلمات عمّا تسمعه.', reciterError: 'تعذّر تحميل هذا التسجيل. جرّب قارئًا آخر.', riwayaBtn: '{r} \u21c4', riwayaTitle: 'اختر الرواية', riwayaHafs: 'حفص', riwayaWarsh: 'ورش', navHome: 'الرئيسية', navHow: 'كيف تبدأ', menuLabel: 'القائمة', featTitle: 'كل ما يحتاجه الحافظ', f1t: 'حفص وورش', f1x: 'ادرس بالرواية التي تحفظ بها، مع نص وقارئ على الرواية نفسها.', f2t: 'خريطة لذاكرتك', f2x: 'ترى بنظرة واحدة ما هو حاضر في ذاكرتك وما يحتاج إلى مراجعة.', f3t: 'ملاحظات من معلمك', f3x: 'اعتماد، أو ملاحظة واضحة تدلّك على ما تصلحه.', f4t: 'خاص وبسيط', f4x: 'لا يسمع تسجيلاتك إلا أنت ومعلمك. ويعمل على أي هاتف.', ctaTitle: 'هل أنت مستعد لتبدأ؟', ctaText: 'أنشئ حسابك وأرسل أول تسجيل اليوم.', footTagline: 'احفظ القرآن ومعلّمك يستمع إليك.', footExplore: 'استكشف', footAbout: 'عن الموقع', footContact: 'تواصل معنا', rs1: 'اختر الآيات', rs2: 'سجّل', rs3: 'أرسل', metaSurah: 'اقرأ سورة {name} ({n} آية) واستمع إليها واحفظها، ثم سجّل تلاوتك واحصل على اعتماد معلمك.', notFoundTitle: 'الصفحة غير موجودة', notFoundText: 'هذه الصفحة غير موجودة، وربما تم نقلها.', dashContinue: 'واصل سورة {name}', dashStart: 'ابدأ سورة {name}', ringLabel: 'من القرآن', journeyTitle: 'رحلتك في الحفظ', inProgress: 'قيد الحفظ', feedTitle: 'من معلمك', feedNone: 'ستجد هنا ملاحظات معلمك بعد أن يراجع أول تسجيل لك.', feedAll: 'كل تسجيلاتي', surahsDone: 'سور أتممتها: {n}', tabRec: 'تسجيلاتي', closeLabel: 'إغلاق', deleteRec: 'حذف', confirmDelete: 'هل تريد حذف هذا التسجيل؟ لا يمكن التراجع عن ذلك.', pendingTab: 'للمراجعة', doneTab: 'تمت مراجعتها', studentsTab: 'الطلاب', noStudents: 'لا يوجد طلاب بعد.', allStudents: 'كل الطلاب', stApproved: 'آيات معتمدة', stPending: 'للمراجعة', stLast: 'آخر تسجيل', stNone: 'لا توجد تسجيلات بعد', stRecordings: 'كل التسجيلات', openSurah: 'فتح السورة', ayahRange: 'الآيات',
+    heroTrust: 'للصغار والكبار، مبتدئين ومتقدمين · يستمع إلى كل تسجيل معلّم حقيقي', sampleNote: 'ما شاء الله، تلاوة واضحة وثابتة. واصل.', whyTitle: 'معلّم حقيقي يستمع إليك', whyText: 'التطبيقات تعدّ الأخطاء، أما المعلم فيسمع تلاوتك كما هي. يستمع معلمك إلى كل تسجيل ترسله، ثم يضع لك علامة خضراء أو يخبرك بما تصلحه، فتعرف دائمًا موضعك من الحفظ.', faqTitle: 'أسئلة شائعة', faq1q: 'من يستطيع الانضمام؟', faq1a: 'كل من يريد أن يحفظ، صغيرًا كان أو كبيرًا، مبتدئًا أو متقدمًا. ابدأ بسورة قصيرة أو بضع آيات.', faq2q: 'ماذا أحتاج؟', faq2a: 'هاتف أو حاسوب فيه ميكروفون، واتصال بالإنترنت.', faq3q: 'من يسمع تسجيلاتي؟', faq3a: 'أنت ومعلمك فقط، ويمكنك حذف التسجيل قبل اعتماده.', faq4q: 'ماذا لو أخطأت؟', faq4a: 'يضع لك المعلم «تحتاج إلى إعادة» مع ملاحظة. استمع إليها ثم أعد التسجيل.', chipAll: 'الكل', chipShort: 'جزء عمّ', chipPopular: 'الأشهر', navMap: 'خريطة حفظي', mapTitle: 'خريطة حفظي', mapIntro: 'كل مربع يمثل سورة. يكون أخضر ما دامت طازجة، ثم يصفرّ فيبرتقل كلما اقترب وقت مراجعتها. اضغط على أي سورة لتراجعها.', legFresh: 'حاضرة في ذاكرتك', legAging: 'راجعها قريبًا', legDue: 'حان وقت مراجعتها', legNone: 'لم تبدأ', mapEmpty: 'ستمتلئ الخريطة بالألوان كلما اعتمد معلمك تسجيلاتك.', allFresh: 'كل سورة حفظتها ما زالت طازجة، ما شاء الله!', dueCount: 'سور تنتظر مراجعتك: {n}', dueBanner: 'حان وقت مراجعة الآيات {a}–{b}، فقد مرّ {d} يومًا على آخر اعتماد لها. سجّلها من جديد لتعود خضراء.', stDue: 'مراجعة مستحقة', daysAgo: 'يوم', reciterLabel: 'القارئ', warshNote: 'هذا القارئ يقرأ برواية ورش، والنص المعروض برواية حفص، فقد تختلف بعض الكلمات عمّا تسمعه.', reciterError: 'تعذّر تحميل هذا التسجيل. جرّب قارئًا آخر.', riwayaBtn: '{r} \u21c4', riwayaTitle: 'اختر الرواية', riwayaHafs: 'حفص', riwayaWarsh: 'ورش', navHome: 'الرئيسية', navHow: 'كيف تبدأ', menuLabel: 'القائمة', featTitle: 'كل ما يحتاجه الحافظ', f1t: 'حفص وورش', f1x: 'ادرس بالرواية التي تحفظ بها، مع نص وقارئ على الرواية نفسها.', f2t: 'خريطة لذاكرتك', f2x: 'ترى بنظرة واحدة ما هو حاضر في ذاكرتك وما يحتاج إلى مراجعة.', f3t: 'ملاحظات من معلمك', f3x: 'اعتماد، أو ملاحظة واضحة تدلّك على ما تصلحه.', f4t: 'خاص وبسيط', f4x: 'لا يسمع تسجيلاتك إلا أنت ومعلمك. ويعمل على أي هاتف.', ctaTitle: 'هل أنت مستعد لتبدأ؟', ctaText: 'أنشئ حسابك وأرسل أول تسجيل اليوم.', footTagline: 'احفظ القرآن ومعلّمك يستمع إليك.', footExplore: 'استكشف', footAbout: 'عن الموقع', footContact: 'تواصل معنا', rs1: 'اختر الآيات', rs2: 'سجّل', rs3: 'أرسل', metaSurah: 'اقرأ سورة {name} ({n} آية) واستمع إليها واحفظها، ثم سجّل تلاوتك واحصل على اعتماد معلمك.', notFoundTitle: 'الصفحة غير موجودة', notFoundText: 'هذه الصفحة غير موجودة، وربما تم نقلها.', dashContinue: 'واصل سورة {name}', dashStart: 'ابدأ سورة {name}', ringLabel: 'من القرآن', journeyTitle: 'رحلتك في الحفظ', inProgress: 'قيد الحفظ', feedTitle: 'من معلمك', feedNone: 'ستجد هنا ملاحظات معلمك بعد أن يراجع أول تسجيل لك.', feedAll: 'كل تسجيلاتي', surahsDone: 'خطوات أنجزتها: {n} من {m}', tabRec: 'تسجيلاتي', closeLabel: 'إغلاق', deleteRec: 'حذف', confirmDelete: 'هل تريد حذف هذا التسجيل؟ لا يمكن التراجع عن ذلك.', pendingTab: 'للمراجعة', doneTab: 'تمت مراجعتها', studentsTab: 'الطلاب', noStudents: 'لا يوجد طلاب بعد.', allStudents: 'كل الطلاب', stApproved: 'آيات معتمدة', stPending: 'للمراجعة', stLast: 'آخر تسجيل', stNone: 'لا توجد تسجيلات بعد', stRecordings: 'كل التسجيلات', openSurah: 'فتح السورة', ayahRange: 'الآيات',
     notTeacher: 'هذه الصفحة للمعلمين فقط.', passMin: 'كلمة المرور قصيرة، اكتب ٦ أحرف على الأقل.',
     footer: 'نص القرآن والترجمة: alquran.cloud · نص ورش: مجمع الملك فهد لطباعة المصحف الشريف · التلاوات عبر everyayah.com',
     verified: 'معتمد من المعلم',
@@ -110,7 +124,7 @@ const I18N = {
     step1Title: 'اقرأ واستمع', step1Text: 'تابع الآيات وأنت تسمع القارئ آية بعد آية.',
     step2Title: 'سجّل تلاوتك', step2Text: 'اقرأ ما حفظته من الآيات ثم أرسل التسجيل.',
     step3Title: 'نل العلامة الخضراء', step3Text: 'يستمع إليه معلمك فيعتمد الآيات المتقنة، أو يدلّك على ما تصلحه.',
-    previewTitle: 'نظرة سريعة على الموقع', previewSoon: 'فيديو قصير يشرح لك الخطوات سيظهر هنا قريبًا.', browse: 'تصفّح السور', riwayaMenu: 'الرواية', loginShort: 'دخول',
+    previewTitle: 'نظرة سريعة على الموقع', navGoals: 'أهدافي', goalLabel: 'الهدف {n} من {m}', goalLocked: 'يُفتح بعد إتمام الهدف {n}', goalDone: 'أتممت هذا الهدف', goalAllDone: 'أتممت كل الأهداف، ما شاء الله! ستُضاف أهداف جديدة قريبًا.', goalStepsN: '{n} خطوات', goalsIntro: 'امضِ في أهدافك هدفًا بعد هدف. كل خطوة سورة كاملة أو جزء منها.', goalNext: 'الخطوة التالية', seeGoal: 'كل الخطوات', partAyahs: 'الآيات {a}–{b}', previewSoon: 'فيديو قصير يشرح لك الخطوات سيظهر هنا قريبًا.', browse: 'تصفّح السور', riwayaMenu: 'الرواية', loginShort: 'دخول',
   },
 };
 
@@ -226,6 +240,33 @@ function dueSurahs() {
   return Object.keys(covered).map(Number).filter((n) => freshness(n).state === 'due');
 }
 
+/* ---------------- goals ---------------- */
+function goalSteps(g) {
+  return g.steps.map((it) => {
+    const s = it[0], n = ayahCount(s), a = it[1] || 1, b = Math.min(it[2] || n, n);
+    if (a > n) return null;
+    const whole = a === 1 && b === n;
+    const got = covered[s] ? [...covered[s]].filter((x) => x >= a && x <= b).length : 0;
+    const total = b - a + 1;
+    const missing = covered[s] ? (() => { for (let x = a; x <= b; x++) if (!covered[s].has(x)) return x; return a; })() : a;
+    return { s, a, b, whole, got, total, missing, state: got >= total ? 'done' : got ? 'prog' : 'new' };
+  }).filter(Boolean);
+}
+function goalsState() {
+  const list = CONFIG.GOALS.map((g) => {
+    const steps = goalSteps(g);
+    return { g, steps, done: steps.filter((x) => x.state === 'done').length,
+      got: steps.reduce((m, x) => m + x.got, 0), total: steps.reduce((m, x) => m + x.total, 0) };
+  });
+  const cur = list.findIndex((x) => x.done < x.steps.length);
+  return { list, cur };   // cur is -1 when every goal is complete
+}
+const stepName = (st) => {
+  const nm = surahName(st.s);
+  return st.whole ? nm : `${nm} (${st.a}\u2013${st.b})`;
+};
+const stepLink = (st) => `/surah/${st.s}${st.whole && st.state === 'new' ? '' : `?from=${st.missing}&to=${st.b}`}`;
+
 /* ---------------- audio playback (recitation) ---------------- */
 const player = { audio: null, token: 0 };
 const recitersFor = () => CONFIG.RECITERS.filter((r) => !!r.warsh === (riwaya === 'warsh'));
@@ -328,6 +369,7 @@ const path = () => (location.pathname.replace(/\/+$/, '') || '/');   // the page
 const scrollToId = (id) => { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
 const svgi = (d) => `<svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const ICONS = {
+  flag: svgi('<path d="M5 21V4"/><path d="M5 4h12l-2 4 2 4H5"/>'),
   home: svgi('<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>'),
   book: svgi('<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 21.5V5.5"/><path d="M9 8h7M9 12h5"/>'),
   grid: svgi('<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>'),
@@ -352,7 +394,7 @@ const closeNav = () => document.body.classList.remove('navopen');
 
 function renderHeader() {
   const items = session
-    ? [['/', 'home', t('navHome')], ['/surahs', 'book', t('surahs')], ['/map', 'grid', t('navMap')], ['/mine', 'wave', t('mine')]]
+    ? [['/', 'home', t('navHome')], ['/goals', 'flag', t('navGoals')], ['/surahs', 'book', t('surahs')], ['/map', 'grid', t('navMap')], ['/mine', 'wave', t('mine')]]
         .concat(isTeacher() ? [['/review', 'check', t('review')]] : [])
     : [['/', 'home', t('navHome')], ['/#how', 'list', t('navHow'), 'how'], ['/surahs', 'book', t('surahs')], ['/#faq', 'help', t('faqTitle'), 'faq']];
   const link = (it, cls = '') => `<a class="${cls}" href="${it[0]}"${it[3] ? ` data-scroll="${it[3]}"` : ''}>${ICONS[it[1]]}<span>${esc(it[2])}</span></a>`;
@@ -382,7 +424,7 @@ function renderHeader() {
       ${session ? '' : `<a class="loginlink hide-s" href="/login">${t('login')}</a><a class="btn gold small" href="/signup">${t('signup')}</a>`}
     </div>`;
 
-  const tabs = session ? [items[0], items[1], items[2], items[3]].map((it, i) => (i === 3 ? [it[0], it[1], t('tabRec'), it[3]] : it)) : [];
+  const tabs = session ? [items[0], items[1], items[3], [items[4][0], items[4][1], t('tabRec')]] : [];
   $('#tabbar').innerHTML = tabs.map((it) => link(it)).join('');
   document.body.classList.toggle('hastab', !!session);
 
@@ -501,6 +543,7 @@ async function routeInner() {
     if (h === '/privacy') return viewPrivacy();
     if (h === '/reset') return viewReset();
     if (h === '/surahs') return viewSurahs();
+    if (h === '/goals') return viewGoals();
     if (h === '/map') return viewMap();
     if (h === '/mine') return await viewMine();
     if (h === '/review') return await viewReview();
@@ -612,42 +655,49 @@ function homeHero(dash) {
     const line = approved
       ? t('progressLine').replace('{a}', approved.toLocaleString('en')).replace('{b}', TOTAL_AYAHS.toLocaleString('en'))
       : t('progressNone');
-    const ordered = orderedSurahs();
-    const state = (n) => { const got = covered[n] ? covered[n].size : 0; return got >= ayahCount(n) ? 'done' : got ? 'prog' : 'new'; };
-    const doneCount = ordered.filter((x) => state(x.number) === 'done').length;
-    const cur = ordered.find((x) => state(x.number) === 'prog') || ordered.find((x) => state(x.number) === 'new') || ordered[0];
-    const curName = lang === 'ar' ? cur.name : cur.englishName;
-    const cta = (state(cur.number) === 'prog' ? t('dashContinue') : t('dashStart')).replace('{name}', curName);
+    const gs = goalsState();
+    const curGoal = gs.cur >= 0 ? gs.list[gs.cur] : null;
+    const nextStep = curGoal ? (curGoal.steps.find((x) => x.state === 'prog') || curGoal.steps.find((x) => x.state !== 'done')) : null;
+    const cta = nextStep ? (nextStep.state === 'prog' ? t('dashContinue') : t('dashStart')).replace('{name}', stepName(nextStep)) : '';
+    const ctaHref = nextStep ? stepLink(nextStep) : '/surahs';
+    const allSteps = gs.list.reduce((m, x) => m + x.steps.length, 0), allDone = gs.list.reduce((m, x) => m + x.done, 0);
     const R = 54, C = 2 * Math.PI * R, off = C * (1 - Math.min(1, approved / TOTAL_AYAHS));
     const ring = `<div class="ring" role="img" aria-label="${esc(line)}">
         <svg viewBox="0 0 140 140" width="150" height="150"><circle cx="70" cy="70" r="${R}" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="11"/>
           <circle cx="70" cy="70" r="${R}" fill="none" stroke="var(--hero-gold)" stroke-width="11" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" transform="rotate(-90 70 70)"/></svg>
         <div class="ringtxt"><b>${(approved / TOTAL_AYAHS * 100).toFixed(approved / TOTAL_AYAHS < 0.1 ? 1 : 0)}%</b><span>${t('ringLabel')}</span></div></div>`;
-    // the journey strip: a few completed surahs, the current one, and what is coming next
-    const idx = ordered.findIndex((x) => state(x.number) !== 'done');
-    const from = Math.max(0, Math.min(idx < 0 ? 0 : idx - 1, ordered.length - 5));
-    const strip = ordered.slice(from, from + 5).map((x) => {
-      const st = state(x.number), got = covered[x.number] ? covered[x.number].size : 0, p = Math.round(got / ayahCount(x.number) * 100);
-      const label = st === 'done' ? t('completed') : st === 'prog' ? `${t('inProgress')} · ${p}%` : t('legNone');
-      return `<a class="jtile ${st}" href="/surah/${x.number}">
-          <span class="jicon">${st === 'done' ? ICONS.check : st === 'prog' ? ICONS.wave : ICONS.book}</span>
-          <b>${esc(lang === 'ar' ? x.name : x.englishName)}</b><small>${esc(label)}</small>
-          ${st === 'prog' ? `<i class="jbar"><u style="width:${p}%"></u></i>` : ''}</a>`;
-    }).join('');
+    let goalHtml;
+    if (curGoal) {
+      const idx = curGoal.steps.findIndex((x) => x.state !== 'done');
+      const from = Math.max(0, Math.min(idx - 1, curGoal.steps.length - 5));
+      const strip = curGoal.steps.slice(from, from + 5).map((x) => {
+        const p = Math.round(x.got / x.total * 100);
+        const label = x.state === 'done' ? t('completed') : x.state === 'prog' ? `${t('inProgress')} \u00b7 ${p}%` : t('legNone');
+        return `<a class="jtile ${x.state}" href="${stepLink(x)}">
+            <span class="jicon">${x.state === 'done' ? ICONS.check : x.state === 'prog' ? ICONS.wave : ICONS.book}</span>
+            <b>${esc(surahName(x.s))}</b>${x.whole ? '' : `<small>${esc(t('partAyahs').replace('{a}', x.a).replace('{b}', x.b))}</small>`}<small>${esc(label)}</small>
+            ${x.state === 'prog' ? `<i class="jbar"><u style="width:${p}%"></u></i>` : ''}</a>`;
+      }).join('');
+      const gp = Math.round(curGoal.got / curGoal.total * 100);
+      goalHtml = `<section class="journey">
+        <div class="sectionhead"><div><small class="goalno">${esc(t('goalLabel').replace('{n}', gs.cur + 1).replace('{m}', gs.list.length))}</small><h2>${esc(curGoal.g[lang])}</h2></div><a class="more" href="/goals">${t('seeGoal')}</a></div>
+        <div class="goalbar" role="img" aria-label="${gp}%"><i style="width:${gp}%"></i><span>${gp}%</span></div>
+        <div class="jstrip">${strip}</div>
+      </section>`;
+    } else {
+      goalHtml = `<section class="journey"><div class="card center">${t('goalAllDone')}</div></section>`;
+    }
     return `<section class="hero2 orn dash">
         <div class="hero2-text">
           <h1>${esc(t('greeting'))}${first ? sep + esc(first) : ''}</h1>
           <p>${esc(line)}</p>
-          <div class="actions"><a class="btn gold" href="/surah/${cur.number}">${esc(cta)}</a>
+          <div class="actions"><a class="btn gold" href="${ctaHref}">${esc(cta || t('allSurahs'))}</a>
             ${dueSurahs().length ? `<a class="btn ghost" href="/map">${esc(t('dueCount').replace('{n}', dueSurahs().length))}</a>` : ''}</div>
-          <div class="trust">${esc(t('surahsDone').replace('{n}', doneCount))}</div>
+          <div class="trust">${esc(t('surahsDone').replace('{n}', allDone).replace('{m}', allSteps))}</div>
         </div>
         ${ring}
       </section>
-      <section class="journey">
-        <div class="sectionhead"><h2>${t('journeyTitle')}</h2><a class="more" href="/surahs">${t('allSurahs')}</a></div>
-        <div class="jstrip">${strip}</div>
-      </section>
+      ${goalHtml}
       ${dash || ''}`;
   }
   return `<section class="hero2 orn">
@@ -743,6 +793,32 @@ async function viewHome() {
   if (location.hash.length > 1) setTimeout(() => scrollToId(location.hash.slice(1)), 60);   // e.g. /#faq
 }
 
+function viewGoals() {
+  if (!session) { location.assign('/login'); return; }
+  const gs = goalsState();
+  const html = gs.list.map((x, i) => {
+    const locked = gs.cur >= 0 && i > gs.cur, complete = x.done === x.steps.length;
+    const gp = Math.round(x.got / x.total * 100);
+    const head = `<div class="ghead"><div><small class="goalno">${esc(t('goalLabel').replace('{n}', i + 1).replace('{m}', gs.list.length))}</small>
+        <h2>${esc(x.g[lang])}</h2></div>
+        <span class="gstat">${complete ? `<b class="ok">${ICONS.check}${t('goalDone')}</b>` : locked ? `<b class="lock">${ICONS.lock}${esc(t('goalLocked').replace('{n}', i))}</b>` : `<b>${gp}%</b>`}</span></div>`;
+    if (locked) return `<section class="goal locked card">${head}<p class="muted">${esc(t('goalStepsN').replace('{n}', x.steps.length))}</p></section>`;
+    const rows = x.steps.map((st) => {
+      const p = Math.round(st.got / st.total * 100);
+      return `<a class="step ${st.state}" href="${stepLink(st)}">
+          <span class="sdot">${st.state === 'done' ? ICONS.check : ''}</span>
+          <span class="sname"><b>${esc(surahName(st.s))}</b>${st.whole ? '' : `<small>${esc(t('partAyahs').replace('{a}', st.a).replace('{b}', st.b))}</small>`}</span>
+          <span class="sprog">${st.state === 'done' ? '' : st.got ? `${st.got}/${st.total}` : ''}</span>
+          ${st.state === 'prog' ? `<i class="jbar"><u style="width:${p}%"></u></i>` : ''}</a>`;
+    }).join('');
+    return `<section class="goal card ${complete ? 'complete' : 'current'}">${head}
+      <div class="goalbar"><i style="width:${gp}%"></i><span>${gp}%</span></div>
+      <div class="steps3">${rows}</div></section>`;
+  }).join('');
+  $('#app').innerHTML = `<div class="sectionhead"><h2>${t('navGoals')}</h2></div><p class="muted">${t('goalsIntro')}</p>${html}
+    ${gs.cur < 0 ? `<div class="card center">${t('goalAllDone')}</div>` : ''}`;
+}
+
 function viewSurahs() {
   const app = $('#app');
   app.innerHTML = `
@@ -806,6 +882,9 @@ async function viewSurah(n) {
   const fr = session ? freshness(n) : { due: [] };
   const dueFrom = fr.due.length ? fr.due[0] : null;
   const dueTo = fr.due.length ? fr.due[fr.due.length - 1] : null;
+  const qp = new URLSearchParams(location.search);
+  const clampA = (v, d) => { const x = parseInt(v, 10); return x >= 1 && x <= total ? x : d; };
+  const qFrom = clampA(qp.get('from'), 1), qTo = clampA(qp.get('to'), Math.min(total, 5));
   const dueBanner = dueFrom ? `<div class="duebanner">${esc(t('dueBanner').replace('{a}', dueFrom).replace('{b}', dueTo).replace('{d}', fr.days))}</div>` : '';
 
   const recPanel = session ? `
@@ -816,9 +895,9 @@ async function viewSurah(n) {
       <p class="muted">${t('recordHelp')}</p>
       <div class="row">
         <div class="grow"><label>${t('fromAyah')}</label>
-          <input type="number" id="from" min="1" max="${total}" value="${dueFrom || 1}"></div>
+          <input type="number" id="from" min="1" max="${total}" value="${dueFrom || qFrom}"></div>
         <div class="grow"><label>${t('toAyah')}</label>
-          <input type="number" id="to" min="1" max="${total}" value="${dueTo || Math.min(total, 5)}"></div>
+          <input type="number" id="to" min="1" max="${total}" value="${dueTo || qTo}"></div>
       </div>
       <div class="row" style="margin-top:1rem">
         <button class="primary" id="recbtn">${t('record')}</button>
