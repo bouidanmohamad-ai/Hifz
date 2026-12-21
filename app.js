@@ -207,12 +207,27 @@ function stopPlayback() {
   const pa = $('#playall'); if (pa) pa.textContent = t('playAll');
 }
 
-function playAyah(s, a, onEnd) {
+const preloaded = {};   // url -> Audio that is already downloading, so the next ayah starts with no gap
+
+function preload(s, a, total) {
+  if (a > total) return;
+  const url = ayahUrl(s, a);
+  if (preloaded[url]) return;
+  const au = new Audio(url);
+  au.preload = 'auto';
+  au.load();
+  preloaded[url] = au;
+}
+
+function playAyah(s, a, onEnd, total) {
   stopPlayback();
   const my = player.token;
   const row = document.getElementById('ayah-' + a);
   if (row) { row.classList.add('playing'); row.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
-  const au = new Audio(ayahUrl(s, a));
+  const url = ayahUrl(s, a);
+  const au = preloaded[url] || new Audio(url);
+  delete preloaded[url];
+  au.currentTime = 0;
   player.audio = au;
   au.onended = () => { if (player.token !== my) return; if (row) row.classList.remove('playing'); if (onEnd) onEnd(); };
   au.onerror = () => {
@@ -220,6 +235,7 @@ function playAyah(s, a, onEnd) {
     if (player.token === my) { const m = $('#playmsg'); if (m) m.textContent = t('reciterError'); }
   };
   au.play().catch(() => {});
+  if (total) { preload(s, a + 1, total); preload(s, a + 2, total); }   // get the next two ayahs ready while this one plays
 }
 
 function playFrom(s, a, total) {
@@ -227,7 +243,7 @@ function playFrom(s, a, total) {
   playAyah(s, a, () => {
     if (a < total) playFrom(s, a + 1, total);
     else { const b = $('#playall'); if (b) b.textContent = t('playAll'); }
-  });
+  }, total);
 }
 
 /* ---------------- header / routing ---------------- */
@@ -516,6 +532,7 @@ async function viewSurah(n) {
   });
   $('#reciter').onchange = (e) => {
     store.set('reciter', e.target.value);
+    Object.keys(preloaded).forEach((k) => delete preloaded[k]);
     stopPlayback();
     $('#playmsg').textContent = currentReciter().warsh ? t('warshNote') : '';
   };
