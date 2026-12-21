@@ -83,7 +83,7 @@ const I18N = {
     step1Title: 'Listen and read', step1Text: 'Follow the text while the reciter recites each ayah.',
     step2Title: 'Record yourself', step2Text: 'Say the ayahs you memorized and send the recording.',
     step3Title: 'Get the green check', step3Text: 'A teacher reviews it and approves each ayah, or tells you what to fix.',
-    previewTitle: 'A quick look inside', navGoals: 'My goals', goalLabel: 'Goal {n} of {m}', goalLocked: 'Opens after goal {n}', goalDone: 'Goal complete', goalAllDone: 'You finished every goal, Masha\u2019Allah! New goals are coming soon.', goalStepsN: '{n} steps', goalsIntro: 'Work through your goals one at a time. Each step is a surah, or a part of one.', goalNext: 'Next step', stMemorized: 'Memorized', stAlmost: 'Almost there', seeGoal: 'See all steps', partAyahs: 'Ayahs {a}\u2013{b}', previewSoon: 'A short video showing each step is coming soon.', browse: 'Browse surahs', riwayaMenu: 'Recitation', loginShort: 'Log in',
+    previewTitle: 'A quick look inside', navGoals: 'My goals', goalLabel: 'Goal {n} of {m}', goalLocked: 'Opens after goal {n}', goalDone: 'Goal complete', goalAllDone: 'You finished every goal, Masha\u2019Allah! New goals are coming soon.', goalStepsN: '{n} steps', goalsIntro: 'Work through your goals one at a time. Tap a goal to see its surahs.', goalNext: 'Next step', goalShow: 'Show surahs', stMemorized: 'Memorized', stAlmost: 'Almost there', seeGoal: 'See all steps', partAyahs: 'Ayahs {a}\u2013{b}', previewSoon: 'A short video showing each step is coming soon.', browse: 'Browse surahs', riwayaMenu: 'Recitation', loginShort: 'Log in',
   },
   ar: {
     surahs: 'السور', mine: 'تسجيلاتي', review: 'المراجعة', login: 'تسجيل الدخول', signup: 'إنشاء حساب',
@@ -124,7 +124,7 @@ const I18N = {
     step1Title: 'اقرأ واستمع', step1Text: 'تابع الآيات وأنت تسمع القارئ آية بعد آية.',
     step2Title: 'سجّل تلاوتك', step2Text: 'اقرأ ما حفظته من الآيات ثم أرسل التسجيل.',
     step3Title: 'نل العلامة الخضراء', step3Text: 'يستمع إليه معلمك فيعتمد الآيات المتقنة، أو يدلّك على ما تصلحه.',
-    previewTitle: 'نظرة سريعة على الموقع', navGoals: 'أهدافي', goalLabel: 'الهدف {n} من {m}', goalLocked: 'يُفتح بعد إتمام الهدف {n}', goalDone: 'أتممت هذا الهدف', goalAllDone: 'أتممت كل الأهداف، ما شاء الله! ستُضاف أهداف جديدة قريبًا.', goalStepsN: '{n} خطوات', goalsIntro: 'امضِ في أهدافك هدفًا بعد هدف. كل خطوة سورة كاملة أو جزء منها.', goalNext: 'الخطوة التالية', stMemorized: 'محفوظة', stAlmost: 'قيد الإتقان', seeGoal: 'كل الخطوات', partAyahs: 'الآيات {a}–{b}', previewSoon: 'فيديو قصير يشرح لك الخطوات سيظهر هنا قريبًا.', browse: 'تصفّح السور', riwayaMenu: 'الرواية', loginShort: 'دخول',
+    previewTitle: 'نظرة سريعة على الموقع', navGoals: 'أهدافي', goalLabel: 'الهدف {n} من {m}', goalLocked: 'يُفتح بعد إتمام الهدف {n}', goalDone: 'أتممت هذا الهدف', goalAllDone: 'أتممت كل الأهداف، ما شاء الله! ستُضاف أهداف جديدة قريبًا.', goalStepsN: '{n} خطوات', goalsIntro: 'امضِ في أهدافك هدفًا بعد هدف. اضغط على الهدف لترى سوره.', goalNext: 'الخطوة التالية', goalShow: 'عرض السور', stMemorized: 'محفوظة', stAlmost: 'قيد الإتقان', seeGoal: 'كل الخطوات', partAyahs: 'الآيات {a}–{b}', previewSoon: 'فيديو قصير يشرح لك الخطوات سيظهر هنا قريبًا.', browse: 'تصفّح السور', riwayaMenu: 'الرواية', loginShort: 'دخول',
   },
 };
 
@@ -801,7 +801,6 @@ function viewGoals() {
     const head = `<div class="ghead"><div><small class="goalno">${esc(t('goalLabel').replace('{n}', i + 1).replace('{m}', gs.list.length))}</small>
         <h2>${esc(x.g[lang])}</h2></div>
         <span class="gstat">${complete ? `<b class="ok">${ICONS.check}${t('goalDone')}</b>` : locked ? `<b class="lock">${ICONS.lock}${esc(t('goalLocked').replace('{n}', i))}</b>` : `<b>${gp}%</b>`}</span></div>`;
-    if (locked) return `<section class="goal locked card">${head}<p class="muted">${esc(t('goalStepsN').replace('{n}', x.steps.length))}</p></section>`;
     const rows = x.steps.map((st) => {
       return `<a class="step ${st.state}" href="${stepLink(st)}">
           <span class="sdot">${st.state === 'done' ? ICONS.check : ''}</span>
@@ -809,9 +808,10 @@ function viewGoals() {
           <span class="slabel">${esc(st.state === 'done' ? t('stMemorized') : st.state === 'prog' ? t('stAlmost') : '')}</span>
           <i class="sline"></i></a>`;
     }).join('');
-    return `<section class="goal card ${complete ? 'complete' : 'current'}">${head}
-      <div class="goalbar"><i style="width:${gp}%"></i><span>${gp}%</span></div>
-      <div class="steps3">${rows}</div></section>`;
+    return `<details class="goal card ${complete ? 'complete' : locked ? 'locked' : 'current'}">
+      <summary>${head}<div class="goalbar"><i style="width:${gp}%"></i><span>${gp}%</span></div>
+        <span class="goalopen">${esc(t('goalShow'))}<b aria-hidden="true">\u2304</b></span></summary>
+      <div class="steps3">${rows}</div></details>`;
   }).join('');
   $('#app').innerHTML = `<div class="sectionhead"><h2>${t('navGoals')}</h2></div><p class="muted">${t('goalsIntro')}</p>
     <div class="legend"><span><i class="dot fresh"></i>${t('stMemorized')}</span><span><i class="dot aging"></i>${t('stAlmost')}</span><span><i class="dot none"></i>${t('legNone')}</span></div>${html}
