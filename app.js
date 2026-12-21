@@ -16,7 +16,9 @@ const CONFIG = {
     { id: 'jazairy', folder: 'Warsh/Warsh_Yassin_Al_Jazaery_64kbps', en: 'Yassin Al-Jazairi (Warsh)', ar: 'ياسين الجزائري (ورش)', warsh: true },
   ],
   APP_NAME: { en: 'HifzReview', ar: 'مراجعة الحفظ' },
-  CONTACT_EMAIL: 'contact@hifzreview.com',   // shown on the privacy page: where people ask to delete their data
+  CONTACT_EMAIL: 'contact@hifzreview.com',
+  // Warsh text (King Fahd Glorious Quran Printing Complex data, pinned to one version so it never changes under us)
+  WARSH_DATA_URL: 'https://cdn.jsdelivr.net/gh/thetruetruth/quran-data-kfgqpc@281dbbe8eed1370daa5a023b6cd81655cbfd6473/warsh/data/warshData_v10.json',   // shown on the privacy page: where people ask to delete their data
 };
 
 const db = supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_KEY, {
@@ -41,9 +43,9 @@ const I18N = {
     micDenied: 'Could not access the microphone. Please allow microphone access in your browser.',
     back: '← All surahs', completed: 'Completed', loginToRecord: 'Log in to record and send your memorization to a teacher.',
     checkEmail: 'Account created. Please check your email to confirm it, then log in.',
-    heroTrust: 'For every age and level · Every recording is heard by a real teacher', sampleNote: 'Masha\u2019Allah, clear and steady. Keep going.', whyTitle: 'Reviewed by a real person', whyText: 'Apps can count mistakes, but a teacher hears how you recite. Every recording you send is listened to by a teacher, who approves it with a green check or tells you what to fix, so you always know where you stand.', faqTitle: 'Questions', faq1q: 'Who can join?', faq1a: 'Anyone, at any age and any level. Start with a short surah or a few ayahs.', faq2q: 'What do I need?', faq2a: 'A phone or computer with a microphone and an internet connection.', faq3q: 'Who can hear my recordings?', faq3a: 'Only you and your teacher. You can delete a recording before it is approved.', faq4q: 'What if I make a mistake?', faq4a: 'Your teacher marks it \u201cTry again\u201d with a note. Listen, then record it again.', chipAll: 'All', chipShort: 'Juz\u2019 Amma', chipPopular: 'Popular', navMap: 'My map', mapTitle: 'Your memorization map', mapIntro: 'Each tile is a surah. Green is fresh. It fades to gold and then amber as revision becomes due. Tap a tile to revise.', legFresh: 'Fresh', legAging: 'Revise soon', legDue: 'Due for revision', legNone: 'Not started', mapEmpty: 'Your map will light up as your teacher approves your recordings.', allFresh: 'Everything is fresh. Masha\u2019Allah!', dueCount: 'Surahs to revise: {n}', dueBanner: 'Time to revise ayahs {a}\u2013{b}. They were last approved {d} days ago. Record them again to turn them green.', stDue: 'Due revision', daysAgo: 'd ago', reciterLabel: 'Reciter', warshNote: 'This reciter reads in Warsh. The text on screen is in Hafs, so a few words may look different from what you hear.', reciterError: 'This recording could not be loaded. Try another reciter.', deleteRec: 'Delete', confirmDelete: 'Delete this recording? This cannot be undone.', pendingTab: 'To review', doneTab: 'Reviewed', studentsTab: 'Students', noStudents: 'No students yet.', allStudents: 'All students', stApproved: 'Ayahs approved', stPending: 'To review', stLast: 'Last recording', stNone: 'No recordings yet', stRecordings: 'All recordings', openSurah: 'Open surah', ayahRange: 'Ayahs',
+    heroTrust: 'For every age and level · Every recording is heard by a real teacher', sampleNote: 'Masha\u2019Allah, clear and steady. Keep going.', whyTitle: 'Reviewed by a real person', whyText: 'Apps can count mistakes, but a teacher hears how you recite. Every recording you send is listened to by a teacher, who approves it with a green check or tells you what to fix, so you always know where you stand.', faqTitle: 'Questions', faq1q: 'Who can join?', faq1a: 'Anyone, at any age and any level. Start with a short surah or a few ayahs.', faq2q: 'What do I need?', faq2a: 'A phone or computer with a microphone and an internet connection.', faq3q: 'Who can hear my recordings?', faq3a: 'Only you and your teacher. You can delete a recording before it is approved.', faq4q: 'What if I make a mistake?', faq4a: 'Your teacher marks it \u201cTry again\u201d with a note. Listen, then record it again.', chipAll: 'All', chipShort: 'Juz\u2019 Amma', chipPopular: 'Popular', navMap: 'My map', mapTitle: 'Your memorization map', mapIntro: 'Each tile is a surah. Green is fresh. It fades to gold and then amber as revision becomes due. Tap a tile to revise.', legFresh: 'Fresh', legAging: 'Revise soon', legDue: 'Due for revision', legNone: 'Not started', mapEmpty: 'Your map will light up as your teacher approves your recordings.', allFresh: 'Everything is fresh. Masha\u2019Allah!', dueCount: 'Surahs to revise: {n}', dueBanner: 'Time to revise ayahs {a}\u2013{b}. They were last approved {d} days ago. Record them again to turn them green.', stDue: 'Due revision', daysAgo: 'd ago', reciterLabel: 'Reciter', warshNote: 'This reciter reads in Warsh. The text on screen is in Hafs, so a few words may look different from what you hear.', reciterError: 'This recording could not be loaded. Try another reciter.', riwayaBtn: '{r} \u21c4', riwayaTitle: 'Choose the riwaya (recitation style)', riwayaHafs: 'Hafs', riwayaWarsh: 'Warsh', deleteRec: 'Delete', confirmDelete: 'Delete this recording? This cannot be undone.', pendingTab: 'To review', doneTab: 'Reviewed', studentsTab: 'Students', noStudents: 'No students yet.', allStudents: 'All students', stApproved: 'Ayahs approved', stPending: 'To review', stLast: 'Last recording', stNone: 'No recordings yet', stRecordings: 'All recordings', openSurah: 'Open surah', ayahRange: 'Ayahs',
     notTeacher: 'This page is for teachers only.', passMin: 'Password must be at least 6 characters.',
-    footer: 'Quran text and translation: alquran.cloud · Recitation: Mishary Alafasy via everyayah.com',
+    footer: 'Quran text and translation: alquran.cloud · Warsh text: King Fahd Glorious Quran Printing Complex · Recitations via everyayah.com',
     verified: 'Teacher-verified',
     forgot: 'Forgot password?', forgotTitle: 'Reset your password',
     forgotHelp: "Enter your email and we'll send you a link to choose a new password.",
@@ -81,9 +83,9 @@ const I18N = {
     micDenied: 'تعذّر الوصول إلى الميكروفون. يرجى السماح بالوصول إليه من المتصفح.',
     back: '→ كل السور', completed: 'مكتملة', loginToRecord: 'سجّل الدخول لتسجيل حفظك وإرساله إلى المعلم.',
     checkEmail: 'تم إنشاء الحساب. تفقّد بريدك لتأكيده ثم سجّل الدخول.',
-    heroTrust: 'لكل الأعمار والمستويات · كل تسجيل يستمع إليه معلم حقيقي', sampleNote: 'ما شاء الله، تلاوة واضحة ومتقنة. واصل.', whyTitle: 'يراجعك إنسان حقيقي', whyText: 'التطبيقات تحصي الأخطاء، أما المعلم فيسمع كيف تتلو. كل تسجيل ترسله يستمع إليه معلم، فيعتمده بعلامة صح خضراء أو يخبرك بما يحتاج إلى تصحيح، فتعرف دائمًا أين وصلت.', faqTitle: 'أسئلة شائعة', faq1q: 'من يستطيع الانضمام؟', faq1a: 'الجميع، من كل الأعمار والمستويات. ابدأ بسورة قصيرة أو بضع آيات.', faq2q: 'ماذا أحتاج؟', faq2a: 'هاتف أو حاسوب به ميكروفون واتصال بالإنترنت.', faq3q: 'من يستطيع سماع تسجيلاتي؟', faq3a: 'أنت ومعلمك فقط. ويمكنك حذف التسجيل قبل اعتماده.', faq4q: 'ماذا لو أخطأت؟', faq4a: 'يضع المعلم علامة «أعد المحاولة» مع ملاحظة. استمع ثم سجّل من جديد.', chipAll: 'الكل', chipShort: 'جزء عمّ', chipPopular: 'الأكثر قراءة', navMap: 'خريطتي', mapTitle: 'خريطة حفظك', mapIntro: 'كل مربع سورة. الأخضر يعني أنها طازجة، ثم يتحول إلى الذهبي ثم البرتقالي كلما حان وقت المراجعة. اضغط على مربع لتراجعه.', legFresh: 'طازجة', legAging: 'راجعها قريبًا', legDue: 'حان وقت مراجعتها', legNone: 'لم تبدأ', mapEmpty: 'ستضيء خريطتك كلما اعتمد معلمك تسجيلاتك.', allFresh: 'كل شيء طازج، ما شاء الله!', dueCount: 'سور تحتاج إلى مراجعة: {n}', dueBanner: 'حان وقت مراجعة الآيات {a}–{b}. آخر اعتماد لها كان قبل {d} يومًا. سجّلها من جديد لتعود خضراء.', stDue: 'مراجعة مستحقة', daysAgo: 'يوم', reciterLabel: 'القارئ', warshNote: 'هذا القارئ يقرأ برواية ورش، والنص المعروض برواية حفص، فقد تختلف بعض الكلمات عمّا تسمعه.', reciterError: 'تعذّر تحميل هذا التسجيل. جرّب قارئًا آخر.', deleteRec: 'حذف', confirmDelete: 'هل تريد حذف هذا التسجيل؟ لا يمكن التراجع عن ذلك.', pendingTab: 'للمراجعة', doneTab: 'تمت مراجعتها', studentsTab: 'الطلاب', noStudents: 'لا يوجد طلاب بعد.', allStudents: 'كل الطلاب', stApproved: 'آيات معتمدة', stPending: 'للمراجعة', stLast: 'آخر تسجيل', stNone: 'لا توجد تسجيلات بعد', stRecordings: 'كل التسجيلات', openSurah: 'فتح السورة', ayahRange: 'الآيات',
+    heroTrust: 'لكل الأعمار والمستويات · كل تسجيل يستمع إليه معلم حقيقي', sampleNote: 'ما شاء الله، تلاوة واضحة ومتقنة. واصل.', whyTitle: 'يراجعك إنسان حقيقي', whyText: 'التطبيقات تحصي الأخطاء، أما المعلم فيسمع كيف تتلو. كل تسجيل ترسله يستمع إليه معلم، فيعتمده بعلامة صح خضراء أو يخبرك بما يحتاج إلى تصحيح، فتعرف دائمًا أين وصلت.', faqTitle: 'أسئلة شائعة', faq1q: 'من يستطيع الانضمام؟', faq1a: 'الجميع، من كل الأعمار والمستويات. ابدأ بسورة قصيرة أو بضع آيات.', faq2q: 'ماذا أحتاج؟', faq2a: 'هاتف أو حاسوب به ميكروفون واتصال بالإنترنت.', faq3q: 'من يستطيع سماع تسجيلاتي؟', faq3a: 'أنت ومعلمك فقط. ويمكنك حذف التسجيل قبل اعتماده.', faq4q: 'ماذا لو أخطأت؟', faq4a: 'يضع المعلم علامة «أعد المحاولة» مع ملاحظة. استمع ثم سجّل من جديد.', chipAll: 'الكل', chipShort: 'جزء عمّ', chipPopular: 'الأكثر قراءة', navMap: 'خريطتي', mapTitle: 'خريطة حفظك', mapIntro: 'كل مربع سورة. الأخضر يعني أنها طازجة، ثم يتحول إلى الذهبي ثم البرتقالي كلما حان وقت المراجعة. اضغط على مربع لتراجعه.', legFresh: 'طازجة', legAging: 'راجعها قريبًا', legDue: 'حان وقت مراجعتها', legNone: 'لم تبدأ', mapEmpty: 'ستضيء خريطتك كلما اعتمد معلمك تسجيلاتك.', allFresh: 'كل شيء طازج، ما شاء الله!', dueCount: 'سور تحتاج إلى مراجعة: {n}', dueBanner: 'حان وقت مراجعة الآيات {a}–{b}. آخر اعتماد لها كان قبل {d} يومًا. سجّلها من جديد لتعود خضراء.', stDue: 'مراجعة مستحقة', daysAgo: 'يوم', reciterLabel: 'القارئ', warshNote: 'هذا القارئ يقرأ برواية ورش، والنص المعروض برواية حفص، فقد تختلف بعض الكلمات عمّا تسمعه.', reciterError: 'تعذّر تحميل هذا التسجيل. جرّب قارئًا آخر.', riwayaBtn: '{r} \u21c4', riwayaTitle: 'اختر الرواية', riwayaHafs: 'حفص', riwayaWarsh: 'ورش', deleteRec: 'حذف', confirmDelete: 'هل تريد حذف هذا التسجيل؟ لا يمكن التراجع عن ذلك.', pendingTab: 'للمراجعة', doneTab: 'تمت مراجعتها', studentsTab: 'الطلاب', noStudents: 'لا يوجد طلاب بعد.', allStudents: 'كل الطلاب', stApproved: 'آيات معتمدة', stPending: 'للمراجعة', stLast: 'آخر تسجيل', stNone: 'لا توجد تسجيلات بعد', stRecordings: 'كل التسجيلات', openSurah: 'فتح السورة', ayahRange: 'الآيات',
     notTeacher: 'هذه الصفحة للمعلمين فقط.', passMin: 'يجب ألا تقل كلمة المرور عن ٦ أحرف.',
-    footer: 'نص القرآن والترجمة: alquran.cloud · التلاوة: مشاري العفاسي عبر everyayah.com',
+    footer: 'نص القرآن والترجمة: alquran.cloud · نص ورش: مجمع الملك فهد لطباعة المصحف الشريف · التلاوات عبر everyayah.com',
     verified: 'معتمد من المعلم',
     forgot: 'نسيت كلمة المرور؟', forgotTitle: 'استعادة كلمة المرور',
     forgotHelp: 'أدخل بريدك الإلكتروني وسنرسل لك رابطًا لاختيار كلمة مرور جديدة.',
@@ -114,6 +116,8 @@ const store = {   // browser memory for small preferences; never crashes if the 
 };
 let lang = store.get('lang') ||
   ((navigator.language || '').toLowerCase().startsWith('ar') ? 'ar' : 'en');
+let riwaya = store.get('riwaya') === 'warsh' ? 'warsh' : 'hafs';   // which recitation style the person studies
+document.documentElement.setAttribute('data-riwaya', riwaya);
 let session = null;
 let profile = null;
 let surahs = [];                 // list of 114
@@ -128,6 +132,7 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 const pad3 = (n) => String(n).padStart(3, '0');
 const isTeacher = () => profile && (profile.role === 'teacher' || profile.role === 'admin');
 const surahName = (n) => { const s = surahs[n - 1]; return s ? (lang === 'ar' ? s.name : s.englishName) : ''; };
+const ayahCount = (n) => (riwaya === 'warsh' && warshData && warshData.counts[n]) || (surahs[n - 1] ? surahs[n - 1].numberOfAyahs : 0);
 const fmtDate = (d) => new Date(d).toLocaleDateString(lang === 'ar' ? 'ar-MA' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 
 /* ---------------- data helpers ---------------- */
@@ -150,6 +155,28 @@ async function loadSurah(n) {
   return surahCache[n];
 }
 
+let warshData = null;   // { texts: {surah: [ayah, ...]}, counts: {surah: n} }
+async function ensureWarsh() {
+  if (warshData) return warshData;
+  const r = await fetch(CONFIG.WARSH_DATA_URL);
+  if (!r.ok) throw new Error('Warsh data failed to load');
+  const rows = await r.json();
+  const texts = {};
+  rows.forEach((x) => {
+    (texts[x.sura_no] = texts[x.sura_no] || [])[x.aya_no - 1] = String(x.aya_text).replace(/[\s\u00a0]*[\u0660-\u06690-9]+\s*$/, '');   // drop the ayah number the file puts at the end
+  });
+  const counts = {};
+  Object.keys(texts).forEach((k) => { counts[k] = texts[k].length; });
+  warshData = { texts, counts };
+  return warshData;
+}
+
+// text of one surah in the chosen riwaya: { ar: [...], en: [...] }
+async function loadAyahs(n, rw) {
+  if (rw === 'warsh') { const w = await ensureWarsh(); return { ar: w.texts[n] || [], en: [] }; }
+  return loadSurah(n);
+}
+
 async function loadProfile() {
   profile = null;
   if (!session) return;
@@ -160,8 +187,10 @@ async function loadProfile() {
 async function loadCovered() {
   covered = {}; coveredAt = {};
   if (!session) return;
-  const { data } = await db.from('recordings').select('surah_number,from_ayah,to_ayah,reviewed_at,created_at')
+  const base = () => db.from('recordings').select('surah_number,from_ayah,to_ayah,reviewed_at,created_at')
     .eq('student_id', session.user.id).eq('status', 'approved');
+  let { data, error } = await base().eq('riwaya', riwaya);
+  if (error && riwaya === 'hafs') ({ data } = await base());   // before the database has the riwaya column
   (data || []).forEach((r) => {
     const ts = new Date(r.reviewed_at || r.created_at).getTime();
     covered[r.surah_number] = covered[r.surah_number] || new Set();
@@ -194,9 +223,11 @@ function dueSurahs() {
 
 /* ---------------- audio playback (recitation) ---------------- */
 const player = { audio: null, token: 0 };
+const recitersFor = () => CONFIG.RECITERS.filter((r) => !!r.warsh === (riwaya === 'warsh'));
 const currentReciter = () => {
-  const id = store.get('reciter');
-  return CONFIG.RECITERS.find((r) => r.id === id) || CONFIG.RECITERS[0];
+  const list = recitersFor();
+  const id = store.get('reciter_' + riwaya);
+  return list.find((r) => r.id === id) || list[0];
 };
 const ayahUrl = (s, a) => `https://everyayah.com/data/${currentReciter().folder}/${pad3(s)}${pad3(a)}.mp3`;
 
@@ -291,9 +322,19 @@ function renderHeader() {
     <nav>${links.join('')}</nav>
     <div class="hdrtools">
       <button class="iconbtn" id="themebtn" aria-label="${esc(themeLabel)}" title="${esc(themeLabel)}">${dark ? ICON_SUN : ICON_MOON}</button>
+      <button class="langbtn" id="riwbtn" title="${esc(t('riwayaTitle'))}">${esc(t('riwayaBtn').replace('{r}', riwaya === 'warsh' ? t('riwayaWarsh') : t('riwayaHafs')))}</button>
       <button class="langbtn" id="langbtn">${lang === 'ar' ? 'English' : 'العربية'}</button>
     </div>`;
   $('#themebtn').onclick = toggleTheme;
+  $('#riwbtn').onclick = async () => {
+    riwaya = riwaya === 'warsh' ? 'hafs' : 'warsh';
+    store.set('riwaya', riwaya);
+    document.documentElement.setAttribute('data-riwaya', riwaya);
+    Object.keys(preloaded).forEach((k) => delete preloaded[k]);
+    stopPlayback();
+    await loadCovered();
+    renderHeader(); route();
+  };
   $('#langbtn').onclick = () => {
     lang = lang === 'ar' ? 'en' : 'ar';
     store.set('lang', lang);
@@ -312,6 +353,7 @@ async function route() {
   app.innerHTML = `<p class="muted center">${t('loading')}</p>`;
   try {
     await loadSurahList();
+    if (riwaya === 'warsh') await ensureWarsh();
     if (h.startsWith('#/surah/')) return await viewSurah(parseInt(h.split('/')[2], 10));
     if (h === '#/login') return viewAuth('login');
     if (h === '#/signup') return viewAuth('signup');
@@ -352,7 +394,7 @@ function homeFaq() {
 }
 
 function homeHero() {
-  const TOTAL_AYAHS = 6236;
+  const TOTAL_AYAHS = riwaya === 'warsh' ? 6214 : 6236;
   if (session) {
     const approved = Object.values(covered).reduce((sum, set) => sum + set.size, 0);
     const first = profile && profile.full_name ? profile.full_name.trim().split(/\s+/)[0] : '';
@@ -403,7 +445,7 @@ function viewMap() {
   const tiles = orderedSurahs().map((s) => {
     const f = freshness(s.number);
     const got = covered[s.number] ? covered[s.number].size : 0;
-    const pct = Math.round((got / s.numberOfAyahs) * 100);
+    const pct = Math.round((got / ayahCount(s.number)) * 100);
     return `<a class="tile ${f.state}" href="#/surah/${s.number}" title="${esc(s.englishName)}">
       <span class="tnum">${s.number}</span>
       <span class="tname">${esc(s.name.replace('سُورَةُ ', ''))}</span>
@@ -448,15 +490,15 @@ function viewHome() {
       s.englishNameTranslation.toLowerCase().includes(q)));
     $('#grid').innerHTML = list.map((s) => {
       const got = covered[s.number] ? covered[s.number].size : 0;
-      const done = got >= s.numberOfAyahs;
-      const pct = Math.round((got / s.numberOfAyahs) * 100);
+      const done = got >= ayahCount(s.number);
+      const pct = Math.round((got / ayahCount(s.number)) * 100);
       const mark = done ? `<span class="check" title="${esc(t('completed'))}">✓</span>`
-        : got ? `<span class="progress">${got}/${s.numberOfAyahs}</span>` : '';
+        : got ? `<span class="progress">${got}/${ayahCount(s.number)}</span>` : '';
       const bar = got && !done ? `<span class="bar"><i style="width:${pct}%"></i></span>` : '';
       return `<a class="surah ${done ? 'done' : ''}" href="#/surah/${s.number}">
         <span class="num">${s.number}</span>
         <span class="names"><div class="ar">${esc(s.name)}</div>
-          <div class="en"><bdi>${esc(s.englishName)}</bdi>, ${s.numberOfAyahs} ${t('ayahs')}</div>${bar}</span>${mark}</a>`;
+          <div class="en"><bdi>${esc(s.englishName)}</bdi>, ${ayahCount(s.number)} ${t('ayahs')}</div>${bar}</span>${mark}</a>`;
     }).join('');
   };
   draw('');
@@ -474,17 +516,17 @@ async function viewSurah(n) {
   const app = $('#app');
   if (!n || n < 1 || n > 114) { location.hash = '#/'; return; }
   const s = surahs[n - 1];
-  const txt = await loadSurah(n);
+  const txt = await loadAyahs(n, riwaya);
   const cov = covered[n] || new Set();
-  const total = s.numberOfAyahs;
+  const total = ayahCount(s.number);
 
   const ayahsHtml = txt.ar.map((a, i) => {
     const num = i + 1;
     return `<div class="ayah ${cov.has(num) ? 'ok' : ''}" id="ayah-${num}">
       <div class="tools"><span class="n">${num}</span>
         <button data-play="${num}" aria-label="play">${t('play')}</button></div>
-      <div class="body"><div class="quran">${esc(a)}</div>
-        ${lang === 'en' ? `<div class="trans">${esc(txt.en[i])}</div>` : ''}</div></div>`;
+      <div class="body"><div class="quran ${riwaya === 'warsh' ? 'warsh' : ''}">${esc(a)}</div>
+        ${lang === 'en' && riwaya === 'hafs' ? `<div class="trans">${esc(txt.en[i])}</div>` : ''}</div></div>`;
   }).join('');
 
   const fr = session ? freshness(n) : { due: [] };
@@ -519,22 +561,24 @@ async function viewSurah(n) {
       <p><button class="primary" id="playall">${t('playAll')}</button></p>
       <div class="reciterbox">
         <label for="reciter">${t('reciterLabel')}</label>
-        <select id="reciter">${CONFIG.RECITERS.map((r) => `<option value="${r.id}" ${r.id === currentReciter().id ? 'selected' : ''}>${esc(r[lang])}</option>`).join('')}</select>
-        <div class="muted small" id="playmsg">${currentReciter().warsh ? esc(t('warshNote')) : ''}</div>
+        <select id="reciter">${recitersFor().map((r) => `<option value="${r.id}" ${r.id === currentReciter().id ? 'selected' : ''}>${esc(r[lang])}</option>`).join('')}</select>
+        <div class="muted small" id="playmsg"></div>
       </div>
     </div>
     ${recPanel}
-    ${n !== 1 && n !== 9 ? '<div class="basmala">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>' : ''}
+    ${riwaya === 'warsh'
+      ? (n !== 9 ? '<div class="basmala warsh">بِسْمِ اِ۬للهِ اِ۬لرَّحْمَٰنِ اِ۬لرَّحِيمِ</div>' : '')
+      : (n !== 1 && n !== 9 ? '<div class="basmala">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>' : '')}
     <div class="card">${ayahsHtml}</div>`;
 
   $$('[data-play]').forEach((b) => {
     b.onclick = () => playAyah(n, parseInt(b.dataset.play, 10));
   });
   $('#reciter').onchange = (e) => {
-    store.set('reciter', e.target.value);
+    store.set('reciter_' + riwaya, e.target.value);
     Object.keys(preloaded).forEach((k) => delete preloaded[k]);
     stopPlayback();
-    $('#playmsg').textContent = currentReciter().warsh ? t('warshNote') : '';
+    $('#playmsg').textContent = '';
   };
   $('#playall').onclick = () => {
     if (player.audio) stopPlayback(); else playFrom(n, 1, total);
@@ -596,6 +640,7 @@ function setupRecorder(n, total) {
       if (up.error) throw up.error;
       const ins = await db.from('recordings').insert({
         student_id: session.user.id, surah_number: n, from_ayah: from, to_ayah: to, audio_path: path,
+        ...(riwaya === 'warsh' ? { riwaya: 'warsh' } : {}),
       });
       if (ins.error) throw ins.error;
       result.innerHTML = `<div class="msg ok">${t('submitted')} <a href="#/mine">${t('mine')}</a></div>`;
@@ -794,6 +839,8 @@ async function signedUrl(path) {
   return data ? data.signedUrl : '';
 }
 
+const rwBadge = (r) => (r.riwaya === 'warsh' ? `<span class="badge rw">${t('riwayaWarsh')}</span> ` : '');
+
 function statusBadge(st) {
   const label = st === 'approved' ? t('approved') : st === 'retry' ? t('retry') : t('pending');
   return `<span class="badge ${st}">${label}</span>`;
@@ -809,7 +856,7 @@ async function viewMine() {
   app.innerHTML = data.map((r) => `
     <div class="card rec">
       <div class="row"><h3 class="grow">${esc(surahName(r.surah_number))} · ${t('ayahRange')} ${r.from_ayah}–${r.to_ayah}</h3>
-        ${statusBadge(r.status)}</div>
+        ${rwBadge(r)}${statusBadge(r.status)}</div>
       <div class="muted small">${fmtDate(r.created_at)}</div>
       <audio controls preload="none" data-path="${esc(r.audio_path)}"></audio>
       ${r.teacher_note ? `<div class="note"><b>${t('teacherNote')}:</b> ${esc(r.teacher_note)}</div>` : ''}
@@ -836,9 +883,9 @@ function recCard(r, showStudent) {
   return `
     <div class="card rec" data-id="${r.id}">
       <div class="row"><h3 class="grow">${esc(surahName(r.surah_number))} · ${t('ayahRange')} ${r.from_ayah}–${r.to_ayah}</h3>
-        ${statusBadge(r.status)}</div>
+        ${rwBadge(r)}${statusBadge(r.status)}</div>
       <div class="muted small">${showStudent ? `${t('student')}: <b>${esc((r.student && r.student.full_name) || '—')}</b> · ` : ''}${fmtDate(r.created_at)}</div>
-      <div class="quran-snip" data-snip="${r.surah_number}:${r.from_ayah}:${r.to_ayah}">…</div>
+      <div class="quran-snip ${r.riwaya === 'warsh' ? 'warsh' : ''}" data-snip="${r.surah_number}:${r.from_ayah}:${r.to_ayah}:${r.riwaya === 'warsh' ? 'warsh' : 'hafs'}">…</div>
       <audio controls preload="none" data-path="${esc(r.audio_path)}"></audio>
       ${r.status === 'pending' ? `
         <textarea rows="2" placeholder="${esc(t('note'))}"></textarea>
@@ -852,8 +899,9 @@ function recCard(r, showStudent) {
 function wireRecCards() {
   $$('audio[data-path]').forEach(async (a) => { a.src = await signedUrl(a.dataset.path); });
   $$('[data-snip]').forEach(async (el) => {
-    const [s, f, to] = el.dataset.snip.split(':').map(Number);
-    const txt = await loadSurah(s);
+    const parts = el.dataset.snip.split(':');
+    const [s, f, to] = parts.slice(0, 3).map(Number);
+    const txt = await loadAyahs(s, parts[3]);
     el.textContent = txt.ar.slice(f - 1, to).map((a, i) => `${a} ﴿${f + i}﴾`).join(' ');
   });
   $$('[data-act]').forEach((b) => {
@@ -895,7 +943,7 @@ async function viewReview() {
     };
     const [pr, rc] = await Promise.all([
       getStudents(),
-      db.from('recordings').select('id,student_id,surah_number,from_ayah,to_ayah,status,created_at,reviewed_at'),
+      db.from('recordings').select('*'),
     ]);
     if (pr.error) throw pr.error;
     if (rc.error) throw rc.error;
@@ -906,7 +954,7 @@ async function viewReview() {
       if (r.status === 'approved') {
         const ts = new Date(r.reviewed_at || r.created_at).getTime();
         for (let a = r.from_ayah; a <= r.to_ayah; a++) {
-          const k = r.surah_number * 1000 + a;
+          const k = (r.riwaya === 'warsh' ? 1000000 : 0) + r.surah_number * 1000 + a;
           st.ayahs.add(k);
           if (!(st.appr[k] > ts)) st.appr[k] = ts;
         }
