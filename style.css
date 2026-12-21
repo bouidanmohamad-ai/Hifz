@@ -464,3 +464,12 @@ body::before {
 [dir="rtl"] .recsteps li { padding: .2rem .3rem .2rem .8rem; }
 .recsteps li::before { content: counter(rs); display: grid; place-items: center; width: 1.45rem; height: 1.45rem; border-radius: 50%; background: var(--primary); color: var(--primary-ink); font-size: .78rem; font-weight: 700; }
 #recbtn { padding: .85rem 1.7rem; font-size: 1.05rem; box-shadow: 0 6px 16px -8px var(--primary); }
+
+/* ---------- page change feel ---------- */
+#progress { position: fixed; top: 0; inset-inline: 0; height: 3px; z-index: 100; background: var(--gold); transform-origin: left; transform: scaleX(0); opacity: 0; pointer-events: none; }
+[dir="rtl"] #progress { transform-origin: right; }
+#progress.run { opacity: 1; transform: scaleX(.8); transition: transform 1.2s cubic-bezier(.1, .7, .2, 1); }
+#progress.done { opacity: 0; transform: scaleX(1); transition: transform .2s ease-out, opacity .35s ease .2s; }
+#app.enter { animation: pagein .35s ease both; }
+@keyframes pagein { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { #app.enter { animation: none; } #progress { transition: none !important; } }
