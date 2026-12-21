@@ -83,7 +83,7 @@ const I18N = {
     step1Title: 'Listen and read', step1Text: 'Follow the text while the reciter recites each ayah.',
     step2Title: 'Record yourself', step2Text: 'Say the ayahs you memorized and send the recording.',
     step3Title: 'Get the green check', step3Text: 'A teacher reviews it and approves each ayah, or tells you what to fix.',
-    previewTitle: 'A quick look inside', navGoals: 'My goals', goalLabel: 'Goal {n} of {m}', goalLocked: 'Opens after goal {n}', goalDone: 'Goal complete', goalAllDone: 'You finished every goal, Masha\u2019Allah! New goals are coming soon.', goalStepsN: '{n} steps', goalsIntro: 'Work through your goals one at a time. Tap a goal to see its surahs.', goalNext: 'Next step', goalShow: 'Show surahs', stMemorized: 'Memorized', stAlmost: 'Almost there', seeGoal: 'See all steps', partAyahs: 'Ayahs {a}\u2013{b}', previewSoon: 'A short video showing each step is coming soon.', browse: 'Browse surahs', riwayaMenu: 'Recitation', loginShort: 'Log in',
+    previewTitle: 'A quick look inside', navGoals: 'My goals', goalLabel: 'Goal {n} of {m}', goalLocked: 'Opens after goal {n}', goalDone: 'Goal complete', goalAllDone: 'You finished every goal, Masha\u2019Allah! New goals are coming soon.', goalStepsN: '{n} steps', goalsIntro: 'Work through your goals one at a time. Tap a goal to see its surahs.', goalNext: 'Next step', approveWhole: '\u2713 Approve whole step', approveWholeHelp: 'Approve and mark the whole step of the goal as memorized, even though the recording covers only part of it', wholeSurah: 'Whole range of this step', teachHeroNone: 'No recordings are waiting. You are all caught up.', teachHeroN: '{n} recording(s) are waiting for your review.', reviewBtn: 'Review recordings', goalShow: 'Show surahs', stMemorized: 'Memorized', stAlmost: 'Almost there', seeGoal: 'See all steps', partAyahs: 'Ayahs {a}\u2013{b}', previewSoon: 'A short video showing each step is coming soon.', browse: 'Browse surahs', riwayaMenu: 'Recitation', loginShort: 'Log in',
   },
   ar: {
     surahs: 'السور', mine: 'تسجيلاتي', review: 'المراجعة', login: 'تسجيل الدخول', signup: 'إنشاء حساب',
@@ -124,7 +124,7 @@ const I18N = {
     step1Title: 'اقرأ واستمع', step1Text: 'تابع الآيات وأنت تسمع القارئ آية بعد آية.',
     step2Title: 'سجّل تلاوتك', step2Text: 'اقرأ ما حفظته من الآيات ثم أرسل التسجيل.',
     step3Title: 'نل العلامة الخضراء', step3Text: 'يستمع إليه معلمك فيعتمد الآيات المتقنة، أو يدلّك على ما تصلحه.',
-    previewTitle: 'نظرة سريعة على الموقع', navGoals: 'أهدافي', goalLabel: 'الهدف {n} من {m}', goalLocked: 'يُفتح بعد إتمام الهدف {n}', goalDone: 'أتممت هذا الهدف', goalAllDone: 'أتممت كل الأهداف، ما شاء الله! ستُضاف أهداف جديدة قريبًا.', goalStepsN: '{n} خطوات', goalsIntro: 'امضِ في أهدافك هدفًا بعد هدف. اضغط على الهدف لترى سوره.', goalNext: 'الخطوة التالية', goalShow: 'عرض السور', stMemorized: 'محفوظة', stAlmost: 'قيد الإتقان', seeGoal: 'كل الخطوات', partAyahs: 'الآيات {a}–{b}', previewSoon: 'فيديو قصير يشرح لك الخطوات سيظهر هنا قريبًا.', browse: 'تصفّح السور', riwayaMenu: 'الرواية', loginShort: 'دخول',
+    previewTitle: 'نظرة سريعة على الموقع', navGoals: 'أهدافي', goalLabel: 'الهدف {n} من {m}', goalLocked: 'يُفتح بعد إتمام الهدف {n}', goalDone: 'أتممت هذا الهدف', goalAllDone: 'أتممت كل الأهداف، ما شاء الله! ستُضاف أهداف جديدة قريبًا.', goalStepsN: '{n} خطوات', goalsIntro: 'امضِ في أهدافك هدفًا بعد هدف. اضغط على الهدف لترى سوره.', goalNext: 'الخطوة التالية', approveWhole: '\u2713 اعتماد الخطوة كاملة', approveWholeHelp: 'اعتماد التسجيل وتعليم الخطوة كاملة من الهدف على أنها محفوظة، وإن كان التسجيل يغطي جزءًا منها فقط', wholeSurah: 'كل آيات هذه الخطوة', teachHeroNone: 'لا توجد تسجيلات تنتظر المراجعة. أنهيت كل شيء.', teachHeroN: 'تسجيلات تنتظر مراجعتك: {n}', reviewBtn: 'مراجعة التسجيلات', goalShow: 'عرض السور', stMemorized: 'محفوظة', stAlmost: 'قيد الإتقان', seeGoal: 'كل الخطوات', partAyahs: 'الآيات {a}–{b}', previewSoon: 'فيديو قصير يشرح لك الخطوات سيظهر هنا قريبًا.', browse: 'تصفّح السور', riwayaMenu: 'الرواية', loginShort: 'دخول',
   },
 };
 
@@ -393,9 +393,10 @@ function markNav() {   // highlight the menu link of the page you are on
 const closeNav = () => document.body.classList.remove('navopen');
 
 function renderHeader() {
-  const items = session
+  const items = session && isTeacher()
+    ? [['/', 'home', t('navHome')], ['/review', 'check', t('review')], ['/surahs', 'book', t('surahs')]]
+    : session
     ? [['/', 'home', t('navHome')], ['/goals', 'flag', t('navGoals')], ['/surahs', 'book', t('surahs')], ['/map', 'grid', t('navMap')], ['/mine', 'wave', t('mine')]]
-        .concat(isTeacher() ? [['/review', 'check', t('review')]] : [])
     : [['/', 'home', t('navHome')], ['/#how', 'list', t('navHow'), 'how'], ['/surahs', 'book', t('surahs')], ['/#faq', 'help', t('faqTitle'), 'faq']];
   const link = (it, cls = '') => `<a class="${cls}" href="${it[0]}"${it[3] ? ` data-scroll="${it[3]}"` : ''}>${ICONS[it[1]]}<span>${esc(it[2])}</span></a>`;
   const who = (profile && profile.full_name) || (session && session.user && session.user.email) || '';
@@ -424,7 +425,7 @@ function renderHeader() {
       ${session ? '' : `<a class="loginlink hide-s" href="/login">${t('login')}</a><a class="btn gold small" href="/signup">${t('signup')}</a>`}
     </div>`;
 
-  const tabs = session ? [items[0], items[1], items[3], [items[4][0], items[4][1], t('tabRec')]] : [];
+  const tabs = !session ? [] : isTeacher() ? items : [items[0], items[1], items[3], [items[4][0], items[4][1], t('tabRec')]];
   $('#tabbar').innerHTML = tabs.map((it) => link(it)).join('');
   document.body.classList.toggle('hastab', !!session);
 
@@ -543,6 +544,7 @@ async function routeInner() {
     if (h === '/privacy') return viewPrivacy();
     if (h === '/reset') return viewReset();
     if (h === '/surahs') return viewSurahs();
+    if (session && isTeacher() && ['/goals', '/map', '/mine'].includes(h)) { location.replace('/review'); return; }
     if (h === '/goals') return viewGoals();
     if (h === '/map') return viewMap();
     if (h === '/mine') return await viewMine();
@@ -645,7 +647,19 @@ const HERO_ART = `<svg class="heroart" viewBox="0 0 360 400" role="img" aria-lab
 
 const STEP_ICONS = ['headphones', 'mic', 'check'];
 
-function homeHero(dash) {
+function homeHero(dash, pending) {
+  if (session && isTeacher()) {
+    const first = profile && profile.full_name ? profile.full_name.trim().split(/\s+/)[0] : '';
+    const sep = lang === 'ar' ? '\u060c ' : ', ';
+    return `<section class="hero2 orn dash">
+        <div class="hero2-text">
+          <h1>${esc(t('greeting'))}${first ? sep + esc(first) : ''}</h1>
+          <p>${esc(pending ? t('teachHeroN').replace('{n}', pending) : t('teachHeroNone'))}</p>
+          <div class="actions"><a class="btn gold" href="/review">${esc(t('reviewBtn'))}</a></div>
+        </div>
+        <div class="ring plain"><div class="ringtxt"><b>${pending}</b><span>${esc(t('pendingTab'))}</span></div></div>
+      </section>`;
+  }
   const TOTAL_AYAHS = riwaya === 'warsh' ? 6214 : 6236;
   if (session) {
     const approved = Object.values(covered).reduce((sum, set) => sum + set.size, 0);
@@ -782,9 +796,14 @@ async function homeFeedback() {
 
 async function viewHome() {
   const app = $('#app');
-  const dash = session ? await homeFeedback() : '';
+  const student = session && !isTeacher();
+  const dash = student ? await homeFeedback() : '';
+  let pending = 0;
+  if (session && isTeacher()) {
+    try { const { data } = await db.from('recordings').select('id').eq('status', 'pending'); pending = (data || []).length; } catch (e) { /* ignore */ }
+  }
   app.innerHTML = `
-    ${homeHero(dash)}
+    ${homeHero(dash, pending)}
     ${homeWhy()}
     ${homeFeatures()}
     ${homeFaq()}
@@ -883,10 +902,12 @@ async function viewSurah(n) {
   const dueTo = fr.due.length ? fr.due[fr.due.length - 1] : null;
   const qp = new URLSearchParams(location.search);
   const clampA = (v, d) => { const x = parseInt(v, 10); return x >= 1 && x <= total ? x : d; };
-  const qFrom = clampA(qp.get('from'), 1), qTo = clampA(qp.get('to'), Math.min(total, 5));
+  // default range: the part the student's goals still need, so one click records the whole step
+  const gStep = session ? CONFIG.GOALS.flatMap((g) => goalSteps(g)).find((x) => x.s === n && x.state !== 'done') : null;
+  const qFrom = clampA(qp.get('from'), gStep ? gStep.missing : 1), qTo = clampA(qp.get('to'), gStep ? gStep.b : Math.min(total, 5));
   const dueBanner = dueFrom ? `<div class="duebanner">${esc(t('dueBanner').replace('{a}', dueFrom).replace('{b}', dueTo).replace('{d}', fr.days))}</div>` : '';
 
-  const recPanel = session ? `
+  const recPanel = session && isTeacher() ? '' : session ? `
     <div class="card recpanel" id="recpanel">
       <h3>🎙 ${t('recordTitle')}</h3>
       ${dueBanner}
@@ -898,6 +919,7 @@ async function viewSurah(n) {
         <div class="grow"><label>${t('toAyah')}</label>
           <input type="number" id="to" min="1" max="${total}" value="${dueTo || qTo}"></div>
       </div>
+      ${gStep ? `<p class="small"><button type="button" class="linkbtn" id="stepbtn">${esc(t('wholeSurah'))}: ${gStep.a}\u2013${gStep.b}</button></p>` : ''}
       <div class="row" style="margin-top:1rem">
         <button class="primary" id="recbtn">${t('record')}</button>
         <span id="rectimer" class="muted"></span>
@@ -924,6 +946,7 @@ async function viewSurah(n) {
       : (n !== 1 && n !== 9 ? '<div class="basmala">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>' : '')}
     <div class="card">${ayahsHtml}</div>`;
 
+  if ($('#stepbtn')) $('#stepbtn').onclick = () => { $('#from').value = gStep.a; $('#to').value = gStep.b; };
   $$('[data-play]').forEach((b) => {
     b.onclick = () => playAyah(n, parseInt(b.dataset.play, 10));
   });
@@ -941,6 +964,7 @@ async function viewSurah(n) {
 
 /* ---- recorder ---- */
 function setupRecorder(n, total) {
+  if (!$("#recbtn")) return;   // teachers and visitors have no recording panel
   let mr = null, stream = null, chunks = [], blob = null, mime = '', timer = null, secs = 0;
   const btn = $('#recbtn'), result = $('#recresult'), timerEl = $('#rectimer');
 
@@ -1232,7 +1256,25 @@ async function viewMine() {
 let reviewTab = 'pending';
 let reviewStudent = null;   // student id when looking at one student
 
+/* if this recording is part of a goal step, the full range of that step (so one click can mark all of it) */
+function wholeStepRange(r) {
+  const n = r.surah_number;
+  const warsh = r.riwaya === 'warsh';
+  if (warsh && !(typeof warshData !== 'undefined' && warshData && warshData.counts[n])) return null;
+  const count = (warsh && warshData.counts[n]) || (surahs[n - 1] && surahs[n - 1].numberOfAyahs);
+  if (!count) return null;
+  let from = r.from_ayah, to = r.to_ayah, hit = false;
+  CONFIG.GOALS.forEach((g) => g.steps.forEach((it) => {
+    if (it[0] !== n) return;
+    const a = it[1] || 1, b = Math.min(it[2] || count, count);
+    if (a > count || a > r.to_ayah || b < r.from_ayah) return;
+    hit = true; from = Math.min(from, a); to = Math.max(to, b);
+  }));
+  return hit && (from !== r.from_ayah || to !== r.to_ayah) ? { from, to } : null;
+}
+
 function recCard(r, showStudent) {
+  const whole = r.status === 'pending' ? wholeStepRange(r) : null;
   return `
     <div class="card rec" data-id="${r.id}">
       <div class="row"><h3 class="grow">${esc(surahName(r.surah_number))} · ${t('ayahRange')} ${r.from_ayah}–${r.to_ayah}</h3>
@@ -1244,6 +1286,7 @@ function recCard(r, showStudent) {
         <textarea rows="2" placeholder="${esc(t('note'))}"></textarea>
         <div class="row" style="margin-top:.6rem">
           <button class="primary" data-act="approved">${t('approve')}</button>
+          ${whole ? `<button class="primary" data-act="approved" data-from="${whole.from}" data-to="${whole.to}" title="${esc(t('approveWholeHelp'))}">${t('approveWhole')} (${whole.from}\u2013${whole.to})</button>` : ''}
           <button class="warn" data-act="retry">${t('tryAgain')}</button>
         </div>` : (r.teacher_note ? `<div class="note"><b>${t('teacherNote')}:</b> ${esc(r.teacher_note)}</div>` : '')}
     </div>`;
@@ -1265,6 +1308,7 @@ function wireRecCards() {
       const { error: err } = await db.from('recordings').update({
         status: b.dataset.act, teacher_note: note || null,
         teacher_id: session.user.id, reviewed_at: new Date().toISOString(),
+        ...(b.dataset.from ? { from_ayah: +b.dataset.from, to_ayah: +b.dataset.to } : {}),
       }).eq('id', card.dataset.id);
       if (err) { console.error(err); $$('button', card).forEach((x) => (x.disabled = false)); alert(t('errGeneric')); return; }
       viewReview();
