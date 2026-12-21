@@ -5,6 +5,8 @@
 const CONFIG = {
   SUPABASE_URL: 'https://jlrabnjzvouaywdngyfl.supabase.co',
   SUPABASE_KEY: 'sb_publishable_9UXn7lVrsU-TZLQeyd8z3g_zKyZdJo5',
+  AGING_DAYS: 14,                       // after this many days an approved surah turns gold (revise soon)
+  DUE_DAYS: 30,                         // after this many days it turns amber (due for revision)
   RECITER: 'Alafasy_128kbps',          // folder name on everyayah.com
   APP_NAME: { en: 'HifzReview', ar: 'مراجعة الحفظ' },
   CONTACT_EMAIL: 'contact@hifzreview.com',   // shown on the privacy page: where people ask to delete their data
@@ -32,7 +34,7 @@ const I18N = {
     micDenied: 'Could not access the microphone. Please allow microphone access in your browser.',
     back: '← All surahs', completed: 'Completed', loginToRecord: 'Log in to record and send your memorization to a teacher.',
     checkEmail: 'Account created. Please check your email to confirm it, then log in.',
-    heroTrust: 'For every age and level · Every recording is heard by a real teacher', sampleNote: 'Masha\u2019Allah, clear and steady. Keep going.', whyTitle: 'Reviewed by a real person', whyText: 'Apps can count mistakes, but a teacher hears how you recite. Every recording you send is listened to by a teacher, who approves it with a green check or tells you what to fix, so you always know where you stand.', faqTitle: 'Questions', faq1q: 'Who can join?', faq1a: 'Anyone, at any age and any level. Start with a short surah or a few ayahs.', faq2q: 'What do I need?', faq2a: 'A phone or computer with a microphone and an internet connection.', faq3q: 'Who can hear my recordings?', faq3a: 'Only you and your teacher. You can delete a recording before it is approved.', faq4q: 'What if I make a mistake?', faq4a: 'Your teacher marks it \u201cTry again\u201d with a note. Listen, then record it again.', chipAll: 'All', chipShort: 'Juz\u2019 Amma', chipPopular: 'Popular', deleteRec: 'Delete', confirmDelete: 'Delete this recording? This cannot be undone.', pendingTab: 'To review', doneTab: 'Reviewed', studentsTab: 'Students', noStudents: 'No students yet.', allStudents: 'All students', stApproved: 'Ayahs approved', stPending: 'To review', stLast: 'Last recording', stNone: 'No recordings yet', stRecordings: 'All recordings', openSurah: 'Open surah', ayahRange: 'Ayahs',
+    heroTrust: 'For every age and level · Every recording is heard by a real teacher', sampleNote: 'Masha\u2019Allah, clear and steady. Keep going.', whyTitle: 'Reviewed by a real person', whyText: 'Apps can count mistakes, but a teacher hears how you recite. Every recording you send is listened to by a teacher, who approves it with a green check or tells you what to fix, so you always know where you stand.', faqTitle: 'Questions', faq1q: 'Who can join?', faq1a: 'Anyone, at any age and any level. Start with a short surah or a few ayahs.', faq2q: 'What do I need?', faq2a: 'A phone or computer with a microphone and an internet connection.', faq3q: 'Who can hear my recordings?', faq3a: 'Only you and your teacher. You can delete a recording before it is approved.', faq4q: 'What if I make a mistake?', faq4a: 'Your teacher marks it \u201cTry again\u201d with a note. Listen, then record it again.', chipAll: 'All', chipShort: 'Juz\u2019 Amma', chipPopular: 'Popular', navMap: 'My map', mapTitle: 'Your memorization map', mapIntro: 'Each tile is a surah. Green is fresh. It fades to gold and then amber as revision becomes due. Tap a tile to revise.', legFresh: 'Fresh', legAging: 'Revise soon', legDue: 'Due for revision', legNone: 'Not started', mapEmpty: 'Your map will light up as your teacher approves your recordings.', allFresh: 'Everything is fresh. Masha\u2019Allah!', dueCount: 'Surahs to revise: {n}', dueBanner: 'Time to revise ayahs {a}\u2013{b}. They were last approved {d} days ago. Record them again to turn them green.', stDue: 'Due revision', daysAgo: 'd ago', deleteRec: 'Delete', confirmDelete: 'Delete this recording? This cannot be undone.', pendingTab: 'To review', doneTab: 'Reviewed', studentsTab: 'Students', noStudents: 'No students yet.', allStudents: 'All students', stApproved: 'Ayahs approved', stPending: 'To review', stLast: 'Last recording', stNone: 'No recordings yet', stRecordings: 'All recordings', openSurah: 'Open surah', ayahRange: 'Ayahs',
     notTeacher: 'This page is for teachers only.', passMin: 'Password must be at least 6 characters.',
     footer: 'Quran text and translation: alquran.cloud · Recitation: Mishary Alafasy via everyayah.com',
     verified: 'Teacher-verified',
@@ -72,7 +74,7 @@ const I18N = {
     micDenied: 'تعذّر الوصول إلى الميكروفون. يرجى السماح بالوصول إليه من المتصفح.',
     back: '→ كل السور', completed: 'مكتملة', loginToRecord: 'سجّل الدخول لتسجيل حفظك وإرساله إلى المعلم.',
     checkEmail: 'تم إنشاء الحساب. تفقّد بريدك لتأكيده ثم سجّل الدخول.',
-    heroTrust: 'لكل الأعمار والمستويات · كل تسجيل يستمع إليه معلم حقيقي', sampleNote: 'ما شاء الله، تلاوة واضحة ومتقنة. واصل.', whyTitle: 'يراجعك إنسان حقيقي', whyText: 'التطبيقات تحصي الأخطاء، أما المعلم فيسمع كيف تتلو. كل تسجيل ترسله يستمع إليه معلم، فيعتمده بعلامة صح خضراء أو يخبرك بما يحتاج إلى تصحيح، فتعرف دائمًا أين وصلت.', faqTitle: 'أسئلة شائعة', faq1q: 'من يستطيع الانضمام؟', faq1a: 'الجميع، من كل الأعمار والمستويات. ابدأ بسورة قصيرة أو بضع آيات.', faq2q: 'ماذا أحتاج؟', faq2a: 'هاتف أو حاسوب به ميكروفون واتصال بالإنترنت.', faq3q: 'من يستطيع سماع تسجيلاتي؟', faq3a: 'أنت ومعلمك فقط. ويمكنك حذف التسجيل قبل اعتماده.', faq4q: 'ماذا لو أخطأت؟', faq4a: 'يضع المعلم علامة «أعد المحاولة» مع ملاحظة. استمع ثم سجّل من جديد.', chipAll: 'الكل', chipShort: 'جزء عمّ', chipPopular: 'الأكثر قراءة', deleteRec: 'حذف', confirmDelete: 'هل تريد حذف هذا التسجيل؟ لا يمكن التراجع عن ذلك.', pendingTab: 'للمراجعة', doneTab: 'تمت مراجعتها', studentsTab: 'الطلاب', noStudents: 'لا يوجد طلاب بعد.', allStudents: 'كل الطلاب', stApproved: 'آيات معتمدة', stPending: 'للمراجعة', stLast: 'آخر تسجيل', stNone: 'لا توجد تسجيلات بعد', stRecordings: 'كل التسجيلات', openSurah: 'فتح السورة', ayahRange: 'الآيات',
+    heroTrust: 'لكل الأعمار والمستويات · كل تسجيل يستمع إليه معلم حقيقي', sampleNote: 'ما شاء الله، تلاوة واضحة ومتقنة. واصل.', whyTitle: 'يراجعك إنسان حقيقي', whyText: 'التطبيقات تحصي الأخطاء، أما المعلم فيسمع كيف تتلو. كل تسجيل ترسله يستمع إليه معلم، فيعتمده بعلامة صح خضراء أو يخبرك بما يحتاج إلى تصحيح، فتعرف دائمًا أين وصلت.', faqTitle: 'أسئلة شائعة', faq1q: 'من يستطيع الانضمام؟', faq1a: 'الجميع، من كل الأعمار والمستويات. ابدأ بسورة قصيرة أو بضع آيات.', faq2q: 'ماذا أحتاج؟', faq2a: 'هاتف أو حاسوب به ميكروفون واتصال بالإنترنت.', faq3q: 'من يستطيع سماع تسجيلاتي؟', faq3a: 'أنت ومعلمك فقط. ويمكنك حذف التسجيل قبل اعتماده.', faq4q: 'ماذا لو أخطأت؟', faq4a: 'يضع المعلم علامة «أعد المحاولة» مع ملاحظة. استمع ثم سجّل من جديد.', chipAll: 'الكل', chipShort: 'جزء عمّ', chipPopular: 'الأكثر قراءة', navMap: 'خريطتي', mapTitle: 'خريطة حفظك', mapIntro: 'كل مربع سورة. الأخضر يعني أنها طازجة، ثم يتحول إلى الذهبي ثم البرتقالي كلما حان وقت المراجعة. اضغط على مربع لتراجعه.', legFresh: 'طازجة', legAging: 'راجعها قريبًا', legDue: 'حان وقت مراجعتها', legNone: 'لم تبدأ', mapEmpty: 'ستضيء خريطتك كلما اعتمد معلمك تسجيلاتك.', allFresh: 'كل شيء طازج، ما شاء الله!', dueCount: 'سور تحتاج إلى مراجعة: {n}', dueBanner: 'حان وقت مراجعة الآيات {a}–{b}. آخر اعتماد لها كان قبل {d} يومًا. سجّلها من جديد لتعود خضراء.', stDue: 'مراجعة مستحقة', daysAgo: 'يوم', deleteRec: 'حذف', confirmDelete: 'هل تريد حذف هذا التسجيل؟ لا يمكن التراجع عن ذلك.', pendingTab: 'للمراجعة', doneTab: 'تمت مراجعتها', studentsTab: 'الطلاب', noStudents: 'لا يوجد طلاب بعد.', allStudents: 'كل الطلاب', stApproved: 'آيات معتمدة', stPending: 'للمراجعة', stLast: 'آخر تسجيل', stNone: 'لا توجد تسجيلات بعد', stRecordings: 'كل التسجيلات', openSurah: 'فتح السورة', ayahRange: 'الآيات',
     notTeacher: 'هذه الصفحة للمعلمين فقط.', passMin: 'يجب ألا تقل كلمة المرور عن ٦ أحرف.',
     footer: 'نص القرآن والترجمة: alquran.cloud · التلاوة: مشاري العفاسي عبر everyayah.com',
     verified: 'معتمد من المعلم',
@@ -109,6 +111,7 @@ let session = null;
 let profile = null;
 let surahs = [];                 // list of 114
 const surahCache = {};           // number -> {ar:[], en:[]}
+let coveredAt = {};             // surah -> {ayah: last approval time (ms)}
 let covered = {};                // surah -> Set(ayah) approved for this student
 
 const t = (k) => (I18N[lang] && I18N[lang][k]) || I18N.en[k] || k;
@@ -148,14 +151,36 @@ async function loadProfile() {
 }
 
 async function loadCovered() {
-  covered = {};
+  covered = {}; coveredAt = {};
   if (!session) return;
-  const { data } = await db.from('recordings').select('surah_number,from_ayah,to_ayah')
+  const { data } = await db.from('recordings').select('surah_number,from_ayah,to_ayah,reviewed_at,created_at')
     .eq('student_id', session.user.id).eq('status', 'approved');
   (data || []).forEach((r) => {
+    const ts = new Date(r.reviewed_at || r.created_at).getTime();
     covered[r.surah_number] = covered[r.surah_number] || new Set();
-    for (let a = r.from_ayah; a <= r.to_ayah; a++) covered[r.surah_number].add(a);
+    coveredAt[r.surah_number] = coveredAt[r.surah_number] || {};
+    for (let a = r.from_ayah; a <= r.to_ayah; a++) {
+      covered[r.surah_number].add(a);
+      if (!(coveredAt[r.surah_number][a] > ts)) coveredAt[r.surah_number][a] = ts;
+    }
   });
+}
+
+/* freshness: how long ago was the OLDEST approved ayah of this surah last approved? */
+const DAY = 86400000;
+function freshness(n) {
+  const m = coveredAt[n];
+  if (!m) return { state: 'none', days: 0, due: [] };
+  const now = Date.now();
+  const days = (a) => Math.floor((now - m[a]) / DAY);
+  const ayahs = Object.keys(m).map(Number);
+  const oldest = Math.max(...ayahs.map(days));
+  const due = ayahs.filter((a) => days(a) >= CONFIG.AGING_DAYS).sort((x, y) => x - y);
+  const state = oldest >= CONFIG.DUE_DAYS ? 'due' : oldest >= CONFIG.AGING_DAYS ? 'aging' : 'fresh';
+  return { state, days: oldest, due };
+}
+function dueSurahs() {
+  return Object.keys(covered).map(Number).filter((n) => freshness(n).state === 'due');
 }
 
 /* ---------------- audio playback (recitation) ---------------- */
@@ -221,6 +246,7 @@ function markNav() {   // underline the menu link of the page you are on
 
 function renderHeader() {
   const links = [`<a href="#/">${t('surahs')}</a>`];
+  if (session) links.push(`<a href="#/map">${t('navMap')}</a>`);
   if (session) links.push(`<a href="#/mine">${t('mine')}</a>`);
   if (isTeacher()) links.push(`<a href="#/review">${t('review')}</a>`);
   links.push(session
@@ -260,6 +286,7 @@ async function route() {
     if (h === '#/forgot') return viewForgot();
     if (h === '#/privacy') return viewPrivacy();
     if (h === '#/reset') return viewReset();
+    if (h === '#/map') return viewMap();
     if (h === '#/mine') return await viewMine();
     if (h === '#/review') return await viewReview();
     return viewHome();
@@ -307,6 +334,7 @@ function homeHero() {
         <h1>${esc(t('greeting'))}${first ? sep + esc(first) : ''}</h1>
         <p>${esc(line)}</p>
         <div class="quranbar" role="img" aria-label="${esc(line)}"><i style="width:${pct}%"></i></div>
+        ${dueSurahs().length ? `<a class="duelink" href="#/map">${esc(t('dueCount').replace('{n}', dueSurahs().length))} ${lang === 'ar' ? '←' : '→'}</a>` : ''}
       </div>
     </section>`;
   }
@@ -333,6 +361,35 @@ function homeHero() {
       <li><b>2</b><h3>${t('step2Title')}</h3><p>${t('step2Text')}</p></li>
       <li><b>3</b><h3>${t('step3Title')}</h3><p>${t('step3Text')}</p></li>
     </ol>`;
+}
+
+function viewMap() {
+  const app = $('#app');
+  if (!session) { location.hash = '#/login'; return; }
+  const total = Object.keys(covered).length;
+  const due = dueSurahs().length;
+  const tiles = surahs.map((s) => {
+    const f = freshness(s.number);
+    const got = covered[s.number] ? covered[s.number].size : 0;
+    const pct = Math.round((got / s.numberOfAyahs) * 100);
+    return `<a class="tile ${f.state}" href="#/surah/${s.number}" title="${esc(s.englishName)}">
+      <span class="tnum">${s.number}</span>
+      <span class="tname">${esc(s.name.replace('سُورَةُ ', ''))}</span>
+      <span class="tbar"><i style="width:${pct}%"></i></span>
+    </a>`;
+  }).join('');
+  app.innerHTML = `
+    <div class="sectionhead"><h2>${t('mapTitle')}</h2></div>
+    <p class="muted">${t('mapIntro')}</p>
+    <div class="legend">
+      <span><i class="dot fresh"></i>${t('legFresh')}</span>
+      <span><i class="dot aging"></i>${t('legAging')}</span>
+      <span><i class="dot due"></i>${t('legDue')}</span>
+      <span><i class="dot none"></i>${t('legNone')}</span>
+    </div>
+    ${!total ? `<div class="card center muted">${t('mapEmpty')}</div>`
+      : `<div class="card center mapsum">${due ? esc(t('dueCount').replace('{n}', due)) : t('allFresh')}</div>`}
+    <div class="tiles">${tiles}</div>`;
 }
 
 function viewHome() {
@@ -398,15 +455,21 @@ async function viewSurah(n) {
         ${lang === 'en' ? `<div class="trans">${esc(txt.en[i])}</div>` : ''}</div></div>`;
   }).join('');
 
+  const fr = session ? freshness(n) : { due: [] };
+  const dueFrom = fr.due.length ? fr.due[0] : null;
+  const dueTo = fr.due.length ? fr.due[fr.due.length - 1] : null;
+  const dueBanner = dueFrom ? `<div class="duebanner">${esc(t('dueBanner').replace('{a}', dueFrom).replace('{b}', dueTo).replace('{d}', fr.days))}</div>` : '';
+
   const recPanel = session ? `
     <div class="card recpanel" id="recpanel">
       <h3>🎙 ${t('recordTitle')}</h3>
+      ${dueBanner}
       <p class="muted">${t('recordHelp')}</p>
       <div class="row">
         <div class="grow"><label>${t('fromAyah')}</label>
-          <input type="number" id="from" min="1" max="${total}" value="1"></div>
+          <input type="number" id="from" min="1" max="${total}" value="${dueFrom || 1}"></div>
         <div class="grow"><label>${t('toAyah')}</label>
-          <input type="number" id="to" min="1" max="${total}" value="${Math.min(total, 5)}"></div>
+          <input type="number" id="to" min="1" max="${total}" value="${dueTo || Math.min(total, 5)}"></div>
       </div>
       <div class="row" style="margin-top:1rem">
         <button class="primary" id="recbtn">${t('record')}</button>
@@ -789,17 +852,33 @@ async function viewReview() {
     };
     const [pr, rc] = await Promise.all([
       getStudents(),
-      db.from('recordings').select('id,student_id,surah_number,from_ayah,to_ayah,status,created_at'),
+      db.from('recordings').select('id,student_id,surah_number,from_ayah,to_ayah,status,created_at,reviewed_at'),
     ]);
     if (pr.error) throw pr.error;
     if (rc.error) throw rc.error;
     const stats = {};
-    (pr.data || []).forEach((p) => { stats[p.id] = { p, ayahs: new Set(), pending: 0, last: null }; });
+    (pr.data || []).forEach((p) => { stats[p.id] = { p, ayahs: new Set(), pending: 0, last: null, appr: {} }; });
     (rc.data || []).forEach((r) => {
       const st = stats[r.student_id]; if (!st) return;
-      if (r.status === 'approved') for (let a = r.from_ayah; a <= r.to_ayah; a++) st.ayahs.add(r.surah_number * 1000 + a);
+      if (r.status === 'approved') {
+        const ts = new Date(r.reviewed_at || r.created_at).getTime();
+        for (let a = r.from_ayah; a <= r.to_ayah; a++) {
+          const k = r.surah_number * 1000 + a;
+          st.ayahs.add(k);
+          if (!(st.appr[k] > ts)) st.appr[k] = ts;
+        }
+      }
       if (r.status === 'pending') st.pending++;
       if (!st.last || r.created_at > st.last) st.last = r.created_at;
+    });
+
+    Object.values(stats).forEach((st) => {   // surahs whose oldest approval is past the "due" limit
+      const oldest = {};
+      Object.entries(st.appr).forEach(([k, ts]) => {
+        const sn = Math.floor(k / 1000);
+        if (!(oldest[sn] < ts)) oldest[sn] = ts;   // keep the smallest (oldest) time
+      });
+      st.due = Object.values(oldest).filter((ts) => (Date.now() - ts) / DAY >= CONFIG.DUE_DAYS).length;
     });
 
     /* one student */
@@ -833,6 +912,7 @@ async function viewReview() {
             <div class="muted small">${st.last ? `${t('stLast')}: ${fmtDate(st.last)}` : t('stNone')}</div>
           </div>
           <div class="stunum"><b>${st.ayahs.size.toLocaleString('en')}</b><span>${t('stApproved')}</span></div>
+          <div class="stunum ${st.due ? 'hot' : ''}"><b>${st.due}</b><span>${t('stDue')}</span></div>
           <div class="stunum ${st.pending ? 'hot' : ''}"><b>${st.pending}</b><span>${t('stPending')}</span></div>
         </button>`).join('')}</div>` : `<div class="card center muted">${t('noStudents')}</div>`}`;
     wireTabs();
