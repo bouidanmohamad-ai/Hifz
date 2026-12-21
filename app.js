@@ -22,7 +22,7 @@ const CONFIG = {
 };
 
 const db = supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_KEY, {
-  auth: { flowType: 'pkce' },   // safer reset links; works with the page's #/ routing
+  auth: { flowType: 'pkce' },   // safer reset links; each page has a real address like /surah/36
 });
 
 /* ---------------- translations ---------------- */
@@ -43,7 +43,7 @@ const I18N = {
     micDenied: 'Could not access the microphone. Please allow microphone access in your browser.',
     back: '← All surahs', completed: 'Completed', loginToRecord: 'Log in to record and send your memorization to a teacher.',
     checkEmail: 'Account created. Please check your email to confirm it, then log in.',
-    heroTrust: 'For every age and level · Every recording is heard by a real teacher', sampleNote: 'Masha\u2019Allah, clear and steady. Keep going.', whyTitle: 'Reviewed by a real person', whyText: 'Apps can count mistakes, but a teacher hears how you recite. Every recording you send is listened to by a teacher, who approves it with a green check or tells you what to fix, so you always know where you stand.', faqTitle: 'Questions', faq1q: 'Who can join?', faq1a: 'Anyone, at any age and any level. Start with a short surah or a few ayahs.', faq2q: 'What do I need?', faq2a: 'A phone or computer with a microphone and an internet connection.', faq3q: 'Who can hear my recordings?', faq3a: 'Only you and your teacher. You can delete a recording before it is approved.', faq4q: 'What if I make a mistake?', faq4a: 'Your teacher marks it \u201cTry again\u201d with a note. Listen, then record it again.', chipAll: 'All', chipShort: 'Juz\u2019 Amma', chipPopular: 'Popular', navMap: 'My map', mapTitle: 'Your memorization map', mapIntro: 'Each tile is a surah. Green is fresh. It fades to gold and then amber as revision becomes due. Tap a tile to revise.', legFresh: 'Fresh', legAging: 'Revise soon', legDue: 'Due for revision', legNone: 'Not started', mapEmpty: 'Your map will light up as your teacher approves your recordings.', allFresh: 'Everything is fresh. Masha\u2019Allah!', dueCount: 'Surahs to revise: {n}', dueBanner: 'Time to revise ayahs {a}\u2013{b}. They were last approved {d} days ago. Record them again to turn them green.', stDue: 'Due revision', daysAgo: 'd ago', reciterLabel: 'Reciter', warshNote: 'This reciter reads in Warsh. The text on screen is in Hafs, so a few words may look different from what you hear.', reciterError: 'This recording could not be loaded. Try another reciter.', riwayaBtn: '{r} \u21c4', riwayaTitle: 'Choose the riwaya (recitation style)', riwayaHafs: 'Hafs', riwayaWarsh: 'Warsh', navHome: 'Home', navHow: 'How it works', menuLabel: 'Menu', featTitle: 'Built for serious memorizers', f1t: 'Hafs and Warsh', f1x: 'Study in the riwaya you know, with matching text and reciters.', f2t: 'A map of your memory', f2x: 'See at a glance what is fresh and what needs revision.', f3t: 'Notes from a real teacher', f3x: 'Approved, or \u201cTry again\u201d with a clear note on what to fix.', f4t: 'Private and simple', f4x: 'Only you and your teacher hear your recordings. Works on any phone.', ctaTitle: 'Ready to start memorizing?', ctaText: 'Create your account and send your first recording today.', footTagline: 'Memorize the Quran with a teacher who listens.', footExplore: 'Explore', footAbout: 'About', footContact: 'Contact us', rs1: 'Choose the ayahs', rs2: 'Record', rs3: 'Send', deleteRec: 'Delete', confirmDelete: 'Delete this recording? This cannot be undone.', pendingTab: 'To review', doneTab: 'Reviewed', studentsTab: 'Students', noStudents: 'No students yet.', allStudents: 'All students', stApproved: 'Ayahs approved', stPending: 'To review', stLast: 'Last recording', stNone: 'No recordings yet', stRecordings: 'All recordings', openSurah: 'Open surah', ayahRange: 'Ayahs',
+    heroTrust: 'For every age and level · Every recording is heard by a real teacher', sampleNote: 'Masha\u2019Allah, clear and steady. Keep going.', whyTitle: 'Reviewed by a real person', whyText: 'Apps can count mistakes, but a teacher hears how you recite. Every recording you send is listened to by a teacher, who approves it with a green check or tells you what to fix, so you always know where you stand.', faqTitle: 'Questions', faq1q: 'Who can join?', faq1a: 'Anyone, at any age and any level. Start with a short surah or a few ayahs.', faq2q: 'What do I need?', faq2a: 'A phone or computer with a microphone and an internet connection.', faq3q: 'Who can hear my recordings?', faq3a: 'Only you and your teacher. You can delete a recording before it is approved.', faq4q: 'What if I make a mistake?', faq4a: 'Your teacher marks it \u201cTry again\u201d with a note. Listen, then record it again.', chipAll: 'All', chipShort: 'Juz\u2019 Amma', chipPopular: 'Popular', navMap: 'My map', mapTitle: 'Your memorization map', mapIntro: 'Each tile is a surah. Green is fresh. It fades to gold and then amber as revision becomes due. Tap a tile to revise.', legFresh: 'Fresh', legAging: 'Revise soon', legDue: 'Due for revision', legNone: 'Not started', mapEmpty: 'Your map will light up as your teacher approves your recordings.', allFresh: 'Everything is fresh. Masha\u2019Allah!', dueCount: 'Surahs to revise: {n}', dueBanner: 'Time to revise ayahs {a}\u2013{b}. They were last approved {d} days ago. Record them again to turn them green.', stDue: 'Due revision', daysAgo: 'd ago', reciterLabel: 'Reciter', warshNote: 'This reciter reads in Warsh. The text on screen is in Hafs, so a few words may look different from what you hear.', reciterError: 'This recording could not be loaded. Try another reciter.', riwayaBtn: '{r} \u21c4', riwayaTitle: 'Choose the riwaya (recitation style)', riwayaHafs: 'Hafs', riwayaWarsh: 'Warsh', navHome: 'Home', navHow: 'How it works', menuLabel: 'Menu', featTitle: 'Built for serious memorizers', f1t: 'Hafs and Warsh', f1x: 'Study in the riwaya you know, with matching text and reciters.', f2t: 'A map of your memory', f2x: 'See at a glance what is fresh and what needs revision.', f3t: 'Notes from a real teacher', f3x: 'Approved, or \u201cTry again\u201d with a clear note on what to fix.', f4t: 'Private and simple', f4x: 'Only you and your teacher hear your recordings. Works on any phone.', ctaTitle: 'Ready to start memorizing?', ctaText: 'Create your account and send your first recording today.', footTagline: 'Memorize the Quran with a teacher who listens.', footExplore: 'Explore', footAbout: 'About', footContact: 'Contact us', rs1: 'Choose the ayahs', rs2: 'Record', rs3: 'Send', metaSurah: 'Read, listen to and memorize Surah {name} ({n} ayahs). Record yourself and get a teacher\u2019s green check.', notFoundTitle: 'Page not found', notFoundText: 'This page does not exist. It may have moved.', deleteRec: 'Delete', confirmDelete: 'Delete this recording? This cannot be undone.', pendingTab: 'To review', doneTab: 'Reviewed', studentsTab: 'Students', noStudents: 'No students yet.', allStudents: 'All students', stApproved: 'Ayahs approved', stPending: 'To review', stLast: 'Last recording', stNone: 'No recordings yet', stRecordings: 'All recordings', openSurah: 'Open surah', ayahRange: 'Ayahs',
     notTeacher: 'This page is for teachers only.', passMin: 'Password must be at least 6 characters.',
     footer: 'Quran text and translation: alquran.cloud · Warsh text: King Fahd Glorious Quran Printing Complex · Recitations via everyayah.com',
     verified: 'Teacher-verified',
@@ -83,7 +83,7 @@ const I18N = {
     micDenied: 'تعذّر الوصول إلى الميكروفون. يرجى السماح بالوصول إليه من المتصفح.',
     back: '→ كل السور', completed: 'مكتملة', loginToRecord: 'سجّل الدخول لتسجيل حفظك وإرساله إلى المعلم.',
     checkEmail: 'تم إنشاء الحساب. تفقّد بريدك لتأكيده ثم سجّل الدخول.',
-    heroTrust: 'لكل الأعمار والمستويات · كل تسجيل يستمع إليه معلم حقيقي', sampleNote: 'ما شاء الله، تلاوة واضحة ومتقنة. واصل.', whyTitle: 'يراجعك إنسان حقيقي', whyText: 'التطبيقات تحصي الأخطاء، أما المعلم فيسمع كيف تتلو. كل تسجيل ترسله يستمع إليه معلم، فيعتمده بعلامة صح خضراء أو يخبرك بما يحتاج إلى تصحيح، فتعرف دائمًا أين وصلت.', faqTitle: 'أسئلة شائعة', faq1q: 'من يستطيع الانضمام؟', faq1a: 'الجميع، من كل الأعمار والمستويات. ابدأ بسورة قصيرة أو بضع آيات.', faq2q: 'ماذا أحتاج؟', faq2a: 'هاتف أو حاسوب به ميكروفون واتصال بالإنترنت.', faq3q: 'من يستطيع سماع تسجيلاتي؟', faq3a: 'أنت ومعلمك فقط. ويمكنك حذف التسجيل قبل اعتماده.', faq4q: 'ماذا لو أخطأت؟', faq4a: 'يضع المعلم علامة «أعد المحاولة» مع ملاحظة. استمع ثم سجّل من جديد.', chipAll: 'الكل', chipShort: 'جزء عمّ', chipPopular: 'الأكثر قراءة', navMap: 'خريطتي', mapTitle: 'خريطة حفظك', mapIntro: 'كل مربع سورة. الأخضر يعني أنها طازجة، ثم يتحول إلى الذهبي ثم البرتقالي كلما حان وقت المراجعة. اضغط على مربع لتراجعه.', legFresh: 'طازجة', legAging: 'راجعها قريبًا', legDue: 'حان وقت مراجعتها', legNone: 'لم تبدأ', mapEmpty: 'ستضيء خريطتك كلما اعتمد معلمك تسجيلاتك.', allFresh: 'كل شيء طازج، ما شاء الله!', dueCount: 'سور تحتاج إلى مراجعة: {n}', dueBanner: 'حان وقت مراجعة الآيات {a}–{b}. آخر اعتماد لها كان قبل {d} يومًا. سجّلها من جديد لتعود خضراء.', stDue: 'مراجعة مستحقة', daysAgo: 'يوم', reciterLabel: 'القارئ', warshNote: 'هذا القارئ يقرأ برواية ورش، والنص المعروض برواية حفص، فقد تختلف بعض الكلمات عمّا تسمعه.', reciterError: 'تعذّر تحميل هذا التسجيل. جرّب قارئًا آخر.', riwayaBtn: '{r} \u21c4', riwayaTitle: 'اختر الرواية', riwayaHafs: 'حفص', riwayaWarsh: 'ورش', navHome: 'الرئيسية', navHow: 'كيف يعمل', menuLabel: 'القائمة', featTitle: 'مصمَّم لمن يأخذ الحفظ بجدّ', f1t: 'حفص وورش', f1x: 'ادرس بالرواية التي تعرفها، بنص وقرّاء يطابقانها.', f2t: 'خريطة لذاكرتك', f2x: 'اعرف بنظرة واحدة ما هو طازج وما يحتاج إلى مراجعة.', f3t: 'ملاحظات من معلم حقيقي', f3x: 'اعتماد، أو «أعد المحاولة» مع ملاحظة واضحة بما يجب تصحيحه.', f4t: 'خاص وبسيط', f4x: 'أنت ومعلمك فقط تسمعان تسجيلاتك. يعمل على أي هاتف.', ctaTitle: 'جاهز لتبدأ الحفظ؟', ctaText: 'أنشئ حسابك وأرسل أول تسجيل لك اليوم.', footTagline: 'احفظ القرآن مع معلم يستمع إليك.', footExplore: 'استكشف', footAbout: 'عن الموقع', footContact: 'تواصل معنا', rs1: 'اختر الآيات', rs2: 'سجّل', rs3: 'أرسل', deleteRec: 'حذف', confirmDelete: 'هل تريد حذف هذا التسجيل؟ لا يمكن التراجع عن ذلك.', pendingTab: 'للمراجعة', doneTab: 'تمت مراجعتها', studentsTab: 'الطلاب', noStudents: 'لا يوجد طلاب بعد.', allStudents: 'كل الطلاب', stApproved: 'آيات معتمدة', stPending: 'للمراجعة', stLast: 'آخر تسجيل', stNone: 'لا توجد تسجيلات بعد', stRecordings: 'كل التسجيلات', openSurah: 'فتح السورة', ayahRange: 'الآيات',
+    heroTrust: 'لكل الأعمار والمستويات · كل تسجيل يستمع إليه معلم حقيقي', sampleNote: 'ما شاء الله، تلاوة واضحة ومتقنة. واصل.', whyTitle: 'يراجعك إنسان حقيقي', whyText: 'التطبيقات تحصي الأخطاء، أما المعلم فيسمع كيف تتلو. كل تسجيل ترسله يستمع إليه معلم، فيعتمده بعلامة صح خضراء أو يخبرك بما يحتاج إلى تصحيح، فتعرف دائمًا أين وصلت.', faqTitle: 'أسئلة شائعة', faq1q: 'من يستطيع الانضمام؟', faq1a: 'الجميع، من كل الأعمار والمستويات. ابدأ بسورة قصيرة أو بضع آيات.', faq2q: 'ماذا أحتاج؟', faq2a: 'هاتف أو حاسوب به ميكروفون واتصال بالإنترنت.', faq3q: 'من يستطيع سماع تسجيلاتي؟', faq3a: 'أنت ومعلمك فقط. ويمكنك حذف التسجيل قبل اعتماده.', faq4q: 'ماذا لو أخطأت؟', faq4a: 'يضع المعلم علامة «أعد المحاولة» مع ملاحظة. استمع ثم سجّل من جديد.', chipAll: 'الكل', chipShort: 'جزء عمّ', chipPopular: 'الأكثر قراءة', navMap: 'خريطتي', mapTitle: 'خريطة حفظك', mapIntro: 'كل مربع سورة. الأخضر يعني أنها طازجة، ثم يتحول إلى الذهبي ثم البرتقالي كلما حان وقت المراجعة. اضغط على مربع لتراجعه.', legFresh: 'طازجة', legAging: 'راجعها قريبًا', legDue: 'حان وقت مراجعتها', legNone: 'لم تبدأ', mapEmpty: 'ستضيء خريطتك كلما اعتمد معلمك تسجيلاتك.', allFresh: 'كل شيء طازج، ما شاء الله!', dueCount: 'سور تحتاج إلى مراجعة: {n}', dueBanner: 'حان وقت مراجعة الآيات {a}–{b}. آخر اعتماد لها كان قبل {d} يومًا. سجّلها من جديد لتعود خضراء.', stDue: 'مراجعة مستحقة', daysAgo: 'يوم', reciterLabel: 'القارئ', warshNote: 'هذا القارئ يقرأ برواية ورش، والنص المعروض برواية حفص، فقد تختلف بعض الكلمات عمّا تسمعه.', reciterError: 'تعذّر تحميل هذا التسجيل. جرّب قارئًا آخر.', riwayaBtn: '{r} \u21c4', riwayaTitle: 'اختر الرواية', riwayaHafs: 'حفص', riwayaWarsh: 'ورش', navHome: 'الرئيسية', navHow: 'كيف يعمل', menuLabel: 'القائمة', featTitle: 'مصمَّم لمن يأخذ الحفظ بجدّ', f1t: 'حفص وورش', f1x: 'ادرس بالرواية التي تعرفها، بنص وقرّاء يطابقانها.', f2t: 'خريطة لذاكرتك', f2x: 'اعرف بنظرة واحدة ما هو طازج وما يحتاج إلى مراجعة.', f3t: 'ملاحظات من معلم حقيقي', f3x: 'اعتماد، أو «أعد المحاولة» مع ملاحظة واضحة بما يجب تصحيحه.', f4t: 'خاص وبسيط', f4x: 'أنت ومعلمك فقط تسمعان تسجيلاتك. يعمل على أي هاتف.', ctaTitle: 'جاهز لتبدأ الحفظ؟', ctaText: 'أنشئ حسابك وأرسل أول تسجيل لك اليوم.', footTagline: 'احفظ القرآن مع معلم يستمع إليك.', footExplore: 'استكشف', footAbout: 'عن الموقع', footContact: 'تواصل معنا', rs1: 'اختر الآيات', rs2: 'سجّل', rs3: 'أرسل', metaSurah: 'اقرأ سورة {name} ({n} آية) واستمع إليها واحفظها، ثم سجّل تلاوتك واحصل على اعتماد معلمك.', notFoundTitle: 'الصفحة غير موجودة', notFoundText: 'هذه الصفحة غير موجودة، وربما تم نقلها.', deleteRec: 'حذف', confirmDelete: 'هل تريد حذف هذا التسجيل؟ لا يمكن التراجع عن ذلك.', pendingTab: 'للمراجعة', doneTab: 'تمت مراجعتها', studentsTab: 'الطلاب', noStudents: 'لا يوجد طلاب بعد.', allStudents: 'كل الطلاب', stApproved: 'آيات معتمدة', stPending: 'للمراجعة', stLast: 'آخر تسجيل', stNone: 'لا توجد تسجيلات بعد', stRecordings: 'كل التسجيلات', openSurah: 'فتح السورة', ayahRange: 'الآيات',
     notTeacher: 'هذه الصفحة للمعلمين فقط.', passMin: 'يجب ألا تقل كلمة المرور عن ٦ أحرف.',
     footer: 'نص القرآن والترجمة: alquran.cloud · نص ورش: مجمع الملك فهد لطباعة المصحف الشريف · التلاوات عبر everyayah.com',
     verified: 'معتمد من المعلم',
@@ -286,24 +286,20 @@ function applyLang() {
   $('#foot').innerHTML = `
     <div class="foot">
       <div class="foot-brand">
-        <a class="brand" href="#/">${LOGO}<span>${esc(CONFIG.APP_NAME[lang])}</span></a>
+        <a class="brand" href="/">${LOGO}<span>${esc(CONFIG.APP_NAME[lang])}</span></a>
         <p>${t('footTagline')}</p>
       </div>
       <div><h4>${t('footExplore')}</h4>
-        <a href="#/" data-scroll="how">${t('navHow')}</a>
-        <a href="#/" data-scroll="surahs">${t('surahs')}</a>
-        <a href="#/" data-scroll="faq">${t('faqTitle')}</a></div>
+        <a href="/#how" data-scroll="how">${t('navHow')}</a>
+        <a href="/#surahs" data-scroll="surahs">${t('surahs')}</a>
+        <a href="/#faq" data-scroll="faq">${t('faqTitle')}</a></div>
       <div><h4>${t('footAbout')}</h4>
-        <a href="#/privacy">${t('privacy')}</a>
+        <a href="/privacy">${t('privacy')}</a>
         <a href="mailto:${CONFIG.CONTACT_EMAIL}"><bdi>${t('footContact')}</bdi></a></div>
     </div>
     <div class="credits">${credits}</div>`;
   $$('#foot [data-scroll]').forEach((a) => {
-    a.onclick = (e) => {
-      e.preventDefault();
-      if ((location.hash || '#/') === '#/') scrollToId(a.dataset.scroll);
-      else { pendingScroll = a.dataset.scroll; location.hash = '#/'; }
-    };
+    a.onclick = (e) => { if (path() === '/') { e.preventDefault(); scrollToId(a.dataset.scroll); } };
   });
 }
 
@@ -322,38 +318,38 @@ function toggleTheme() {
   renderHeader();
 }
 
+const path = () => (location.pathname.replace(/\/+$/, '') || '/');   // the page address, e.g. /surah/36
+
 function markNav() {   // highlight the menu link of the page you are on
-  const h = location.hash || '#/';
-  const here = h.startsWith('#/surah/') ? '#/' : h;
+  const here = path().startsWith('/surah/') ? '/' : path();
   $$('header nav a').forEach((a) => a.classList.toggle('active', !a.dataset.scroll && a.getAttribute('href') === here));
 }
 
-let pendingScroll = null;
 const scrollToId = (id) => { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
 const ICON_MENU = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>';
 
 function renderHeader() {
   const wasOpen = $('#top').classList.contains('open');
-  const links = [`<a href="#/">${t('navHome')}</a>`];
+  const links = [`<a href="/">${t('navHome')}</a>`];
   if (!session) {
-    links.push(`<a href="#/" data-scroll="how">${t('navHow')}</a>`);
-    links.push(`<a href="#/" data-scroll="surahs">${t('surahs')}</a>`);
-    links.push(`<a href="#/" data-scroll="faq">${t('faqTitle')}</a>`);
+    links.push(`<a href="/#how" data-scroll="how">${t('navHow')}</a>`);
+    links.push(`<a href="/#surahs" data-scroll="surahs">${t('surahs')}</a>`);
+    links.push(`<a href="/#faq" data-scroll="faq">${t('faqTitle')}</a>`);
   } else {
-    links.push(`<a href="#/" data-scroll="surahs">${t('surahs')}</a>`);
-    links.push(`<a href="#/map">${t('navMap')}</a>`);
-    links.push(`<a href="#/mine">${t('mine')}</a>`);
-    if (isTeacher()) links.push(`<a href="#/review">${t('review')}</a>`);
+    links.push(`<a href="/#surahs" data-scroll="surahs">${t('surahs')}</a>`);
+    links.push(`<a href="/map">${t('navMap')}</a>`);
+    links.push(`<a href="/mine">${t('mine')}</a>`);
+    if (isTeacher()) links.push(`<a href="/review">${t('review')}</a>`);
   }
   const who = (profile && profile.full_name) || (session && session.user && session.user.email) || '';
   const auth = session
     ? `<span class="avatar" title="${esc(who)}">${esc(who.trim().charAt(0).toUpperCase())}</span><button class="langbtn" id="logout">${t('logout')}</button>`
-    : `<a class="loginlink" href="#/login">${t('login')}</a><a class="btn gold small" href="#/signup">${t('signup')}</a>`;
+    : `<a class="loginlink" href="/login">${t('login')}</a><a class="btn gold small" href="/signup">${t('signup')}</a>`;
   const dark = currentTheme() === 'dark';
   const themeLabel = dark ? t('lightMode') : t('darkMode');
   $('#top').innerHTML = `
     <div class="hdr">
-      <a class="brand" href="#/">${LOGO}<span>${esc(CONFIG.APP_NAME[lang])}</span></a>
+      <a class="brand" href="/">${LOGO}<span>${esc(CONFIG.APP_NAME[lang])}</span></a>
       <button class="iconbtn menubtn" id="menubtn" aria-label="${esc(t('menuLabel'))}" aria-expanded="${wasOpen}" aria-controls="menu">${ICON_MENU}</button>
       <div class="hdr-menu" id="menu">
         <nav>${links.join('')}</nav>
@@ -373,11 +369,7 @@ function renderHeader() {
   $$('#menu a').forEach((a) => {
     a.addEventListener('click', (e) => {
       $('#top').classList.remove('open');
-      if (a.dataset.scroll) {
-        e.preventDefault();
-        if ((location.hash || '#/') === '#/') scrollToId(a.dataset.scroll);
-        else { pendingScroll = a.dataset.scroll; location.hash = '#/'; }
-      }
+      if (a.dataset.scroll && path() === '/') { e.preventDefault(); scrollToId(a.dataset.scroll); }
     });
   });
   $('#themebtn').onclick = toggleTheme;
@@ -396,7 +388,7 @@ function renderHeader() {
     applyLang(); renderHeader(); route(true);
   };
   const lo = $('#logout');
-  if (lo) lo.onclick = async () => { await db.auth.signOut(); location.hash = '#/'; };
+  if (lo) lo.onclick = async () => { await db.auth.signOut(); location.assign('/'); };
   markNav();
 }
 
@@ -414,33 +406,74 @@ async function endProgress(started) {
 async function route(keepScroll) {
   const started = Date.now();
   startProgress();
-  if (keepScroll !== true && !pendingScroll) window.scrollTo(0, 0);
+  if (keepScroll !== true && !location.hash) window.scrollTo(0, 0);
   try { await routeInner(); } finally {
     const app = $('#app'); app.classList.remove('enter'); void app.offsetWidth; app.classList.add('enter');
     endProgress(started);
   }
 }
 
+/* page title, description and search-engine hints for every page */
+function setMeta(title, desc, index) {
+  document.title = title;
+  const put = (sel, make, attr, val) => {
+    let el = document.head.querySelector(sel);
+    if (!el) { el = document.createElement(make); document.head.appendChild(el); }
+    Object.entries(attr).forEach(([k, v]) => el.setAttribute(k, v));
+    return el;
+  };
+  put('meta[name="description"]', 'meta', { name: 'description', content: desc });
+  put('link[rel="canonical"]', 'link', { rel: 'canonical', href: location.origin + (path() === '/' ? '/' : path()) });
+  put('meta[property="og:title"]', 'meta', { property: 'og:title', content: title });
+  put('meta[property="og:description"]', 'meta', { property: 'og:description', content: desc });
+  put('meta[property="og:url"]', 'meta', { property: 'og:url', content: location.origin + path() });
+  const robots = document.head.querySelector('meta[name="robots"]');
+  if (index) { if (robots) robots.remove(); }
+  else put('meta[name="robots"]', 'meta', { name: 'robots', content: 'noindex' });
+}
+
+function seoFor(h) {
+  const app = CONFIG.APP_NAME[lang];
+  if (h === '/') return setMeta(`${app} | ${t('heroTitle')}`, t('heroText'), true);
+  if (h.startsWith('/surah/')) {
+    const s = surahs[parseInt(h.split('/')[2], 10) - 1];
+    if (s) {
+      const nm = lang === 'ar' ? s.name : s.englishName;
+      return setMeta(`${lang === 'ar' ? s.name : `${s.englishName} (${s.name})`} | ${app}`,
+        t('metaSurah').replace('{name}', nm).replace('{n}', s.numberOfAyahs), true);
+    }
+  }
+  if (h === '/privacy') return setMeta(`${t('privacy')} | ${app}`, `${t('privacy')} | ${app}`, true);
+  return setMeta(app, t('heroText'), false);
+}
+
+function viewNotFound() {
+  $('#app').innerHTML = `<div class="card center"><h2>${t('notFoundTitle')}</h2><p class="muted">${t('notFoundText')}</p>
+    <a class="btn primary" href="/">${t('navHome')}</a></div>`;
+}
+
 async function routeInner() {
   stopPlayback();
   const app = $('#app');
-  const h = location.hash || '#/';
+  const h = path();
   markNav();
   $('#top').classList.remove('open'); { const mb = $('#menubtn'); if (mb) mb.setAttribute('aria-expanded', 'false'); }
   app.innerHTML = `<p class="muted center">${t('loading')}</p>`;
   try {
     await loadSurahList();
     if (riwaya === 'warsh') await ensureWarsh();
-    if (h.startsWith('#/surah/')) return await viewSurah(parseInt(h.split('/')[2], 10));
-    if (h === '#/login') return viewAuth('login');
-    if (h === '#/signup') return viewAuth('signup');
-    if (h === '#/forgot') return viewForgot();
-    if (h === '#/privacy') return viewPrivacy();
-    if (h === '#/reset') return viewReset();
-    if (h === '#/map') return viewMap();
-    if (h === '#/mine') return await viewMine();
-    if (h === '#/review') return await viewReview();
-    return viewHome();
+    seoFor(h);
+    if (h.startsWith('/surah/')) return await viewSurah(parseInt(h.split('/')[2], 10));
+    if (h === '/login') return viewAuth('login');
+    if (h === '/signup') return viewAuth('signup');
+    if (h === '/forgot') return viewForgot();
+    if (h === '/privacy') return viewPrivacy();
+    if (h === '/reset') return viewReset();
+    if (h === '/map') return viewMap();
+    if (h === '/mine') return await viewMine();
+    if (h === '/review') return await viewReview();
+    if (h === '/') return viewHome();
+    return viewNotFound();
   } catch (e) {
     console.error(e);
     app.innerHTML = `<div class="msg err">${t('errGeneric')}</div>`;
@@ -489,7 +522,7 @@ function homeCta() {
         <h2>${t('ctaTitle')}</h2>
         <p>${t('ctaText')}</p>
       </div>
-      <a class="btn gold" href="#/signup">${t('signup')}</a>
+      <a class="btn gold" href="/signup">${t('signup')}</a>
     </section>`;
 }
 
@@ -516,7 +549,7 @@ function homeHero() {
         <h1>${esc(t('greeting'))}${first ? sep + esc(first) : ''}</h1>
         <p>${esc(line)}</p>
         <div class="quranbar" role="img" aria-label="${esc(line)}"><i style="width:${pct}%"></i></div>
-        ${dueSurahs().length ? `<a class="duelink" href="#/map">${esc(t('dueCount').replace('{n}', dueSurahs().length))} ${lang === 'ar' ? '←' : '→'}</a>` : ''}
+        ${dueSurahs().length ? `<a class="duelink" href="/map">${esc(t('dueCount').replace('{n}', dueSurahs().length))} ${lang === 'ar' ? '←' : '→'}</a>` : ''}
       </div>
     </section>`;
   }
@@ -525,8 +558,8 @@ function homeHero() {
         <h1>${t('heroTitle')}</h1>
         <p>${t('heroText')}</p>
         <div class="actions">
-          <a class="btn gold" href="#/signup">${t('signup')}</a>
-          <a class="btn ghost" href="#/login">${t('login')}</a>
+          <a class="btn gold" href="/signup">${t('signup')}</a>
+          <a class="btn ghost" href="/login">${t('login')}</a>
         </div>
         <div class="trust">${t('heroTrust')}</div>
       </div>
@@ -547,14 +580,14 @@ function homeHero() {
 
 function viewMap() {
   const app = $('#app');
-  if (!session) { location.hash = '#/login'; return; }
+  if (!session) { location.assign('/login'); return; }
   const total = Object.keys(covered).length;
   const due = dueSurahs().length;
   const tiles = orderedSurahs().map((s) => {
     const f = freshness(s.number);
     const got = covered[s.number] ? covered[s.number].size : 0;
     const pct = Math.round((got / ayahCount(s.number)) * 100);
-    return `<a class="tile ${f.state}" href="#/surah/${s.number}" title="${esc(s.englishName)}">
+    return `<a class="tile ${f.state}" href="/surah/${s.number}" title="${esc(s.englishName)}">
       <span class="tnum">${s.number}</span>
       <span class="tname">${esc(s.name.replace('سُورَةُ ', ''))}</span>
       <span class="tbar"><i style="width:${pct}%"></i></span>
@@ -605,7 +638,7 @@ function viewHome() {
       const mark = done ? `<span class="check" title="${esc(t('completed'))}">✓</span>`
         : got ? `<span class="progress">${got}/${ayahCount(s.number)}</span>` : '';
       const bar = got && !done ? `<span class="bar"><i style="width:${pct}%"></i></span>` : '';
-      return `<a class="surah ${done ? 'done' : ''}" href="#/surah/${s.number}">
+      return `<a class="surah ${done ? 'done' : ''}" href="/surah/${s.number}">
         <span class="num">${s.number}</span>
         <span class="names"><div class="ar">${esc(s.name)}</div>
           <div class="en"><bdi>${esc(s.englishName)}</bdi>, ${ayahCount(s.number)} ${t('ayahs')}</div>${bar}</span>${mark}</a>`;
@@ -620,12 +653,12 @@ function viewHome() {
       draw($('#q').value);
     };
   });
-  if (pendingScroll) { const id = pendingScroll; pendingScroll = null; setTimeout(() => scrollToId(id), 60); }
+  if (location.hash.length > 1) setTimeout(() => scrollToId(location.hash.slice(1)), 60);   // e.g. /#faq
 }
 
 async function viewSurah(n) {
   const app = $('#app');
-  if (!n || n < 1 || n > 114) { location.hash = '#/'; return; }
+  if (!n || n < 1 || n > 114) { location.replace('/'); return; }
   const s = surahs[n - 1];
   const txt = await loadAyahs(n, riwaya);
   const cov = covered[n] || new Set();
@@ -663,10 +696,10 @@ async function viewSurah(n) {
       </div>
       <div id="recresult"></div>
     </div>` : `<div class="card center"><p>${t('loginToRecord')}</p>
-      <a class="btn primary" href="#/login">${t('login')}</a></div>`;
+      <a class="btn primary" href="/login">${t('login')}</a></div>`;
 
   app.innerHTML = `
-    <p><a class="backlink" href="#/">${t('back')}</a></p>
+    <p><a class="backlink" href="/">${t('back')}</a></p>
     <div class="surahhead">
       <h1>${esc(s.name)}</h1>
       <div class="meta"><bdi>${esc(s.englishName)} — ${esc(s.englishNameTranslation)}</bdi> · ${total} ${t('ayahs')}</div>
@@ -755,7 +788,7 @@ function setupRecorder(n, total) {
         ...(riwaya === 'warsh' ? { riwaya: 'warsh' } : {}),
       });
       if (ins.error) throw ins.error;
-      result.innerHTML = `<div class="msg ok">${t('submitted')} <a href="#/mine">${t('mine')}</a></div>`;
+      result.innerHTML = `<div class="msg ok">${t('submitted')} <a href="/mine">${t('mine')}</a></div>`;
       btn.textContent = t('record');
       blob = null;
     } catch (e) {
@@ -803,13 +836,13 @@ function viewAuth(mode) {
         ${signup ? `<label>${t('fullName')}</label><input id="fn" required autocomplete="name">` : ''}
         <label>${t('email')}</label><input id="em" type="email" required autocomplete="email">
         <label>${t('password')}</label>${pwInput('pw', signup ? 'new-password' : 'current-password')}
-        ${signup ? '' : `<p class="small" style="margin:.4rem 0 0"><a href="#/forgot">${t('forgot')}</a></p>`}
+        ${signup ? '' : `<p class="small" style="margin:.4rem 0 0"><a href="/forgot">${t('forgot')}</a></p>`}
         <div id="authmsg"></div>
         <p><button class="primary" style="width:100%" id="authbtn">${signup ? t('signup') : t('login')}</button></p>
-        ${signup ? `<p class="center muted small">${t('agreePre')} <a href="#/privacy">${t('privacy')}</a></p>` : ''}
+        ${signup ? `<p class="center muted small">${t('agreePre')} <a href="/privacy">${t('privacy')}</a></p>` : ''}
       </form>
       <p class="center muted">${signup ? t('haveAccount') : t('noAccount')}
-        <a href="#/${signup ? 'login' : 'signup'}">${signup ? t('login') : t('signup')}</a></p>
+        <a href="/${signup ? 'login' : 'signup'}">${signup ? t('login') : t('signup')}</a></p>
     </div>`;
   wirePwToggles();
   $('#authform').onsubmit = async (e) => {
@@ -827,7 +860,7 @@ function viewAuth(mode) {
     btn.disabled = false;
     if (res.error) { msg.innerHTML = `<div class="msg err">${esc(res.error.message)}</div>`; return; }
     if (signup && !res.data.session) { msg.innerHTML = `<div class="msg ok">${t('checkEmail')}</div>`; return; }
-    location.hash = '#/';
+    location.assign('/');
   };
 }
 
@@ -900,7 +933,7 @@ function viewForgot() {
         <div id="fmsg"></div>
         <p><button class="primary" style="width:100%" id="fbtn">${t('sendLink')}</button></p>
       </form>
-      <p class="center"><a href="#/login">${t('backToLogin')}</a></p>
+      <p class="center"><a href="/login">${t('backToLogin')}</a></p>
     </div>`;
   $('#forgotform').onsubmit = async (e) => {
     e.preventDefault();
@@ -918,7 +951,7 @@ function viewForgot() {
 function viewReset() {
   if (!session) {
     $('#app').innerHTML = `<div class="card authbox"><div class="msg err">${t('resetInvalid')}</div>
-      <p class="center"><a href="#/forgot">${t('forgot')}</a></p></div>`;
+      <p class="center"><a href="/forgot">${t('forgot')}</a></p></div>`;
     return;
   }
   $('#app').innerHTML = `
@@ -941,7 +974,7 @@ function viewReset() {
     btn.disabled = false;
     if (error) { msg.innerHTML = `<div class="msg err">${esc(error.message)}</div>`; return; }
     msg.innerHTML = `<div class="msg ok">${t('passUpdated')}</div>`;
-    setTimeout(() => { location.hash = '#/'; }, 1500);
+    setTimeout(() => { location.assign('/'); }, 1500);
   };
 }
 
@@ -960,7 +993,7 @@ function statusBadge(st) {
 
 async function viewMine() {
   const app = $('#app');
-  if (!session) { location.hash = '#/login'; return; }
+  if (!session) { location.assign('/login'); return; }
   const { data, error } = await db.from('recordings').select('*')
     .eq('student_id', session.user.id).order('created_at', { ascending: false });
   if (error) throw error;
@@ -1033,7 +1066,7 @@ function wireRecCards() {
 
 async function viewReview() {
   const app = $('#app');
-  if (!session) { location.hash = '#/login'; return; }
+  if (!session) { location.assign('/login'); return; }
   if (!isTeacher()) { app.innerHTML = `<div class="msg err">${t('notTeacher')}</div>`; return; }
 
   const tabs = `
@@ -1149,7 +1182,7 @@ db.auth.onAuthStateChange((event, s) => {
     // The person clicked the reset link in their email: show the "new password" page.
     setTimeout(async () => {
       await refreshAuth(s);
-      if (location.hash === '#/reset') route(); else location.hash = '#/reset';
+      if (path() === '/reset') route(); else { history.replaceState(null, '', '/reset'); route(); }
     }, 0);
     return;
   }
@@ -1164,9 +1197,9 @@ db.auth.onAuthStateChange((event, s) => {
 });
 
 (async function init() {
+  if (location.hash.startsWith('#/')) { location.replace(location.hash.slice(1)); return; }   // old-style links
   applyLang();
   const { data } = await db.auth.getSession();
   await refreshAuth(data.session);
-  window.addEventListener('hashchange', () => route());
   route();
 })();
