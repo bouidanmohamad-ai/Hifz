@@ -1,329 +1,847 @@
-/* =========================================================
-   HifzReview — calm, modern, green and gold. Light + dark.
-   Gold is used for hairlines and markers, never as a fill.
-   ========================================================= */
-:root {
-  --bg: #f2f6f3;
-  --surface: #ffffff;
-  --surface-2: #e8efea;
-  --ink: #14261f;
-  --muted: #54665d;
-  --line: #d9e3dc;
-  --link: #0d4636;
+/* ============================================================
+   HifzReview | مراجعة الحفظ — first version
+   Change the values in this CONFIG block if you ever need to.
+   ============================================================ */
+const CONFIG = {
+  SUPABASE_URL: 'https://jlrabnjzvouaywdngyfl.supabase.co',
+  SUPABASE_KEY: 'sb_publishable_9UXn7lVrsU-TZLQeyd8z3g_zKyZdJo5',
+  RECITER: 'Alafasy_128kbps',          // folder name on everyayah.com
+  APP_NAME: { en: 'HifzReview', ar: 'مراجعة الحفظ' },
+  CONTACT_EMAIL: 'contact@hifzreview.com',   // shown on the privacy page: where people ask to delete their data
+};
 
-  --primary: #0d4636;
-  --primary-ink: #ffffff;
-  --primary-hover: #0a3629;
+const db = supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_KEY, {
+  auth: { flowType: 'pkce' },   // safer reset links; works with the page's #/ routing
+});
 
-  --green: #166a49;
-  --green-soft: #e0f2e9;
-  --on-green: #ffffff;
+/* ---------------- translations ---------------- */
+const I18N = {
+  en: {
+    surahs: 'Surahs', mine: 'My recordings', review: 'Review', login: 'Log in', signup: 'Sign up',
+    logout: 'Log out', email: 'Email', password: 'Password', fullName: 'Full name',
+    noAccount: "Don't have an account?", haveAccount: 'Already have an account?',
+    search: 'Search by name or number…', ayahs: 'ayahs', playAll: '▶ Play surah', stop: '■ Stop',
+    play: '▶', record: '🎙 Start recording', stopRec: '■ Stop recording', rerecord: 'Record again',
+    submit: 'Send to teacher', sending: 'Sending…', fromAyah: 'From ayah', toAyah: 'To ayah',
+    recordTitle: 'Record your memorization', recordHelp: 'Choose the ayahs you memorized, record yourself reciting them, then send it to your teacher.',
+    pending: 'Waiting for review', approved: 'Approved ✓', retry: 'Try again',
+    submitted: 'Sent! Your teacher will review it soon.', teacherNote: "Teacher's note",
+    approve: '✓ Approve', tryAgain: '↻ Ask to retry', note: 'Optional note for the student…',
+    noRecordings: 'You have not sent any recordings yet.', noPending: 'Nothing here.',
+    student: 'Student', loading: 'Loading…', errGeneric: 'Something went wrong. Please try again.',
+    micDenied: 'Could not access the microphone. Please allow microphone access in your browser.',
+    back: '← All surahs', completed: 'Completed', loginToRecord: 'Log in to record and send your memorization to a teacher.',
+    checkEmail: 'Account created. Please check your email to confirm it, then log in.',
+    deleteRec: 'Delete', confirmDelete: 'Delete this recording? This cannot be undone.', pendingTab: 'To review', doneTab: 'Reviewed', studentsTab: 'Students', noStudents: 'No students yet.', allStudents: 'All students', stApproved: 'Ayahs approved', stPending: 'To review', stLast: 'Last recording', stNone: 'No recordings yet', stRecordings: 'All recordings', openSurah: 'Open surah', ayahRange: 'Ayahs',
+    notTeacher: 'This page is for teachers only.', passMin: 'Password must be at least 6 characters.',
+    footer: 'Quran text and translation: alquran.cloud · Recitation: Mishary Alafasy via everyayah.com',
+    verified: 'Teacher-verified',
+    forgot: 'Forgot password?', forgotTitle: 'Reset your password',
+    forgotHelp: "Enter your email and we'll send you a link to choose a new password.",
+    sendLink: 'Send reset link', backToLogin: '← Back to log in',
+    resetSent: 'If this email has an account, we have sent it a link to choose a new password. Please check your inbox (and spam folder).',
+    resetTitle: 'Choose a new password', newPassword: 'New password', savePassword: 'Save password',
+    passUpdated: 'Your password has been updated.',
+    resetInvalid: 'This link is invalid or has expired. Please request a new one (open it in the same browser you used to request it).',
+    showPass: 'Show password', hidePass: 'Hide password',
+    privacy: 'Privacy Policy', agreePre: 'By creating an account you agree to our',
+    darkMode: 'Switch to dark mode', lightMode: 'Switch to light mode', allSurahs: 'All surahs',
+    greeting: 'Assalamu alaykum',
+    progressLine: '{a} of {b} ayahs approved by your teachers.',
+    progressNone: 'Choose a surah below and record your first ayah.',
+    heroTitle: 'Memorize with a teacher listening.',
+    heroText: 'Record the ayahs you have memorized. A teacher listens and approves them with a green check.',
+    sampleRef: 'Surah Al-Ikhlas, ayah 1', sampleOk: 'Approved by your teacher',
+    step1Title: 'Listen and read', step1Text: 'Follow the text while the reciter recites each ayah.',
+    step2Title: 'Record yourself', step2Text: 'Say the ayahs you memorized and send the recording.',
+    step3Title: 'Get the green check', step3Text: 'A teacher reviews it and approves each ayah, or tells you what to fix.',
+  },
+  ar: {
+    surahs: 'السور', mine: 'تسجيلاتي', review: 'المراجعة', login: 'تسجيل الدخول', signup: 'إنشاء حساب',
+    logout: 'تسجيل الخروج', email: 'البريد الإلكتروني', password: 'كلمة المرور', fullName: 'الاسم الكامل',
+    noAccount: 'ليس لديك حساب؟', haveAccount: 'لديك حساب بالفعل؟',
+    search: 'ابحث بالاسم أو الرقم…', ayahs: 'آية', playAll: '▶ استماع للسورة', stop: '■ إيقاف',
+    play: '▶', record: '🎙 ابدأ التسجيل', stopRec: '■ إيقاف التسجيل', rerecord: 'إعادة التسجيل',
+    submit: 'إرسال إلى المعلم', sending: 'جارٍ الإرسال…', fromAyah: 'من الآية', toAyah: 'إلى الآية',
+    recordTitle: 'سجّل حفظك', recordHelp: 'اختر الآيات التي حفظتها، وسجّل تلاوتك لها، ثم أرسلها إلى معلمك.',
+    pending: 'بانتظار المراجعة', approved: 'تم الاعتماد ✓', retry: 'أعد المحاولة',
+    submitted: 'تم الإرسال! سيراجعه المعلم قريبًا.', teacherNote: 'ملاحظة المعلم',
+    approve: '✓ اعتماد', tryAgain: '↻ طلب الإعادة', note: 'ملاحظة اختيارية للطالب…',
+    noRecordings: 'لم ترسل أي تسجيلات بعد.', noPending: 'لا يوجد شيء هنا.',
+    student: 'الطالب', loading: 'جارٍ التحميل…', errGeneric: 'حدث خطأ. حاول مرة أخرى.',
+    micDenied: 'تعذّر الوصول إلى الميكروفون. يرجى السماح بالوصول إليه من المتصفح.',
+    back: '→ كل السور', completed: 'مكتملة', loginToRecord: 'سجّل الدخول لتسجيل حفظك وإرساله إلى المعلم.',
+    checkEmail: 'تم إنشاء الحساب. تفقّد بريدك لتأكيده ثم سجّل الدخول.',
+    deleteRec: 'حذف', confirmDelete: 'هل تريد حذف هذا التسجيل؟ لا يمكن التراجع عن ذلك.', pendingTab: 'للمراجعة', doneTab: 'تمت مراجعتها', studentsTab: 'الطلاب', noStudents: 'لا يوجد طلاب بعد.', allStudents: 'كل الطلاب', stApproved: 'آيات معتمدة', stPending: 'للمراجعة', stLast: 'آخر تسجيل', stNone: 'لا توجد تسجيلات بعد', stRecordings: 'كل التسجيلات', openSurah: 'فتح السورة', ayahRange: 'الآيات',
+    notTeacher: 'هذه الصفحة للمعلمين فقط.', passMin: 'يجب ألا تقل كلمة المرور عن ٦ أحرف.',
+    footer: 'نص القرآن والترجمة: alquran.cloud · التلاوة: مشاري العفاسي عبر everyayah.com',
+    verified: 'معتمد من المعلم',
+    forgot: 'نسيت كلمة المرور؟', forgotTitle: 'استعادة كلمة المرور',
+    forgotHelp: 'أدخل بريدك الإلكتروني وسنرسل لك رابطًا لاختيار كلمة مرور جديدة.',
+    sendLink: 'إرسال رابط الاستعادة', backToLogin: '→ العودة إلى تسجيل الدخول',
+    resetSent: 'إن كان لهذا البريد حساب لدينا فقد أرسلنا إليه رابطًا لاختيار كلمة مرور جديدة. تفقّد بريدك (ومجلد الرسائل غير المرغوبة).',
+    resetTitle: 'اختيار كلمة مرور جديدة', newPassword: 'كلمة المرور الجديدة', savePassword: 'حفظ كلمة المرور',
+    passUpdated: 'تم تحديث كلمة المرور.',
+    resetInvalid: 'الرابط غير صالح أو منتهي الصلاحية. اطلب رابطًا جديدًا (وافتحه في نفس المتصفح الذي طلبته منه).',
+    showPass: 'إظهار كلمة المرور', hidePass: 'إخفاء كلمة المرور',
+    privacy: 'سياسة الخصوصية', agreePre: 'بإنشاء حساب فإنك توافق على',
+    darkMode: 'التبديل إلى الوضع الداكن', lightMode: 'التبديل إلى الوضع الفاتح', allSurahs: 'جميع السور',
+    greeting: 'السلام عليكم',
+    progressLine: '{a} من {b} آية اعتمدها معلموك.',
+    progressNone: 'اختر سورة من الأسفل وسجّل أول آية لك.',
+    heroTitle: 'احفظ ومعلّمك يستمع إليك.',
+    heroText: 'سجّل الآيات التي حفظتها. يستمع إليها المعلم ويعتمدها بعلامة خضراء.',
+    sampleRef: 'سورة الإخلاص، الآية ١', sampleOk: 'اعتمده معلمك',
+    step1Title: 'استمع واقرأ', step1Text: 'تابع النص مع صوت القارئ لكل آية.',
+    step2Title: 'سجّل تلاوتك', step2Text: 'اقرأ ما حفظتَه وأرسل التسجيل.',
+    step3Title: 'احصل على العلامة الخضراء', step3Text: 'يراجعه المعلم ويعتمد كل آية، أو يخبرك بما تصحّحه.',
+  },
+};
 
-  --gold: #b48a2c;
-  --gold-soft: #f3ecd6;
-  --gold-ink: #74540f;
-  --gold-btn: #e0bc63;
+/* ---------------- state ---------------- */
+const store = {   // browser memory for small preferences; never crashes if the browser blocks it
+  get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* ignore */ } },
+};
+let lang = store.get('lang') ||
+  ((navigator.language || '').toLowerCase().startsWith('ar') ? 'ar' : 'en');
+let session = null;
+let profile = null;
+let surahs = [];                 // list of 114
+const surahCache = {};           // number -> {ar:[], en:[]}
+let covered = {};                // surah -> Set(ayah) approved for this student
 
-  --amber: #9a5f12;
-  --on-amber: #ffffff;
-  --red: #b13a3a;
-  --red-soft: #fae6e6;
-  --on-red: #ffffff;
-  --playing: #fbf5d9;
+const t = (k) => (I18N[lang] && I18N[lang][k]) || I18N.en[k] || k;
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const pad3 = (n) => String(n).padStart(3, '0');
+const isTeacher = () => profile && (profile.role === 'teacher' || profile.role === 'admin');
+const surahName = (n) => { const s = surahs[n - 1]; return s ? (lang === 'ar' ? s.name : s.englishName) : ''; };
+const fmtDate = (d) => new Date(d).toLocaleDateString(lang === 'ar' ? 'ar-MA' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 
-  --hero: linear-gradient(135deg, #0d4636 0%, #0a3529 100%);
-  --hero-ink: #f3f7f4;
-  --hero-muted: #c3d8cd;
-  --hero-gold: #e5c46b;
-
-  --font-ui: "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", Roboto, Tahoma, sans-serif;
-  --font-title: "Amiri", "IBM Plex Sans Arabic", Georgia, serif;
-  --font-quran: "Amiri Quran", "Amiri", serif;
-  color-scheme: light;
-}
-
-:root[data-theme="dark"] {
-  --bg: #0b1512;
-  --surface: #111f1a;
-  --surface-2: #182a23;
-  --ink: #e6eee9;
-  --muted: #9bada3;
-  --line: #223730;
-  --link: #7ad4ab;
-
-  --primary: #52c795;
-  --primary-ink: #06241a;
-  --primary-hover: #6fd5a9;
-
-  --green: #52c795;
-  --green-soft: #12302a;
-  --on-green: #06241a;
-
-  --gold: #d9b45a;
-  --gold-soft: #2a2512;
-  --gold-ink: #e7cc86;
-  --gold-btn: #e0bc63;
-
-  --amber: #e3a94f;
-  --on-amber: #2b1a05;
-  --red: #f08a8a;
-  --red-soft: #3a1c1c;
-  --on-red: #2a0c0c;
-  --playing: #26270f;
-
-  --hero: linear-gradient(135deg, #0f3a2d 0%, #0a2a21 100%);
-  --hero-ink: #eef5f0;
-  --hero-muted: #b9cfc4;
-  --hero-gold: #e0bc63;
-  color-scheme: dark;
-}
-
-* { box-sizing: border-box; }
-html { font-size: 17px; -webkit-text-size-adjust: 100%; }
-body {
-  margin: 0; background: var(--bg); color: var(--ink);
-  font-family: var(--font-ui); line-height: 1.65;
-  transition: background-color .2s, color .2s;
-}
-h1, h2, h3 { font-family: var(--font-title); font-weight: 700; line-height: 1.25; margin: 0 0 .5rem; }
-a { color: var(--link); }
-:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
-.center { text-align: center; }
-.muted { color: var(--muted); }
-.small { font-size: .85rem; }
-main { max-width: 880px; margin: 0 auto; padding: .6rem 1rem 3rem; }
-footer { padding: 2.2rem 1rem 3rem; color: var(--muted); }
-footer a { color: var(--muted); }
-
-/* ---------- header ---------- */
-header#top {
-  position: sticky; top: 0; z-index: 30;
-  display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem;
-  padding: .55rem max(1rem, calc((100vw - 880px) / 2));
-  background: var(--bg); border-bottom: 1px solid var(--line);
-}
-header .brand {
-  display: flex; align-items: center; gap: .55rem; margin-inline-end: auto;
-  text-decoration: none; color: var(--ink);
-  font-family: var(--font-title); font-weight: 700; font-size: 1.5rem; line-height: 1;
-}
-.logo .ring { fill: var(--gold-soft); stroke: var(--gold); }
-.logo .tick { stroke: var(--primary); }
-header nav { display: flex; flex-wrap: wrap; align-items: center; gap: .1rem .3rem; }
-header nav a, header nav button.link {
-  color: var(--muted); text-decoration: none; background: none; border: 0; border-radius: 0;
-  font: inherit; font-weight: 500; cursor: pointer; padding: .4rem .7rem;
-}
-header nav a:hover, header nav button.link:hover { color: var(--ink); background: none; }
-header nav a.active { color: var(--ink); box-shadow: inset 0 -2px 0 var(--gold); }
-.hdrtools { display: flex; align-items: center; gap: .45rem; }
-.iconbtn {
-  width: 2.4rem; height: 2.4rem; padding: 0; display: grid; place-items: center;
-  border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--ink);
-}
-.langbtn {
-  border: 1px solid var(--line); background: var(--surface); color: var(--ink);
-  border-radius: 999px; padding: .35rem .95rem; font: inherit; font-weight: 500; cursor: pointer;
-}
-
-/* ---------- buttons and inputs ---------- */
-button, .btn {
-  font: inherit; font-weight: 500; cursor: pointer; display: inline-block;
-  border: 1px solid var(--line); background: var(--surface); color: var(--ink);
-  border-radius: 999px; padding: .55rem 1.15rem; text-decoration: none;
-  transition: background-color .15s, border-color .15s;
-}
-button:hover, .btn:hover { background: var(--surface-2); }
-button.primary, .btn.primary { background: var(--primary); border-color: var(--primary); color: var(--primary-ink); }
-button.primary:hover, .btn.primary:hover { background: var(--primary-hover); }
-button.warn { background: var(--amber); border-color: var(--amber); color: var(--on-amber); }
-button.danger { background: var(--red); border-color: var(--red); color: var(--on-red); }
-.btn.gold { background: var(--gold-btn); border-color: var(--gold-btn); color: #2b2208; }
-.btn.gold:hover { background: #ecd088; }
-.btn.ghost { background: transparent; border-color: rgba(255, 255, 255, .45); color: var(--hero-ink); }
-.btn.ghost:hover { background: rgba(255, 255, 255, .1); }
-button:disabled { opacity: .5; cursor: not-allowed; }
-input, select, textarea {
-  font: inherit; width: 100%; padding: .65rem .8rem; color: var(--ink);
-  border: 1px solid var(--line); border-radius: 10px; background: var(--surface);
-}
-input:focus, textarea:focus { border-color: var(--gold); }
-#q { border-radius: 999px; padding: .75rem 1.2rem; }
-label { display: block; margin: .85rem 0 .25rem; font-weight: 600; }
-.row { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
-.row > * { flex: 0 0 auto; }
-.row .grow { flex: 1 1 200px; }
-
-/* ---------- cards and messages ---------- */
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1.1rem 1.3rem; margin: .9rem 0; }
-.authbox { max-width: 420px; margin: 2rem auto; }
-.authbox h2 { font-size: 1.7rem; }
-.msg { padding: .65rem .9rem; border-radius: 10px; margin: .8rem 0; }
-.msg.err { background: var(--red-soft); color: var(--red); }
-.msg.ok { background: var(--green-soft); color: var(--green); }
-
-/* ---------- home: hero ---------- */
-.hero {
-  position: relative; overflow: hidden;
-  display: grid; grid-template-columns: 1.15fr .85fr; gap: 1.6rem; align-items: center;
-  background: var(--hero); color: var(--hero-ink);
-  border-radius: 20px; padding: 2.1rem; margin: 1rem 0 1.8rem;
-}
-.hero > * { position: relative; z-index: 1; }
-.hero::after {
-  content: ""; position: absolute; inset-inline-end: -70px; bottom: -80px; width: 280px; height: 280px;
-  opacity: .1; pointer-events: none;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%23e5c46b' stroke-width='1.4'%3E%3Crect x='18' y='18' width='64' height='64'/%3E%3Crect x='18' y='18' width='64' height='64' transform='rotate(45 50 50)'/%3E%3Crect x='32' y='32' width='36' height='36'/%3E%3Crect x='32' y='32' width='36' height='36' transform='rotate(45 50 50)'/%3E%3C/svg%3E") no-repeat center / contain;
-}
-.hero h1 { font-size: clamp(1.9rem, 5vw, 2.75rem); margin: 0 0 .7rem; color: var(--hero-ink); }
-.hero p { margin: 0 0 1.3rem; color: var(--hero-muted); max-width: 36ch; }
-.hero .actions { display: flex; flex-wrap: wrap; gap: .6rem; }
-.hero.compact { grid-template-columns: 1fr; padding: 1.7rem 2.1rem; }
-.hero.compact p { margin-bottom: .2rem; max-width: none; }
-.quranbar { height: 8px; border-radius: 99px; background: rgba(255, 255, 255, .16); overflow: hidden; margin: 1rem 0 .55rem; }
-.quranbar i { display: block; height: 100%; border-radius: inherit; background: var(--hero-gold); }
-
-/* the sample: an ayah carrying a teacher's green check */
-.sample {
-  text-align: center; padding: 1.3rem 1.2rem 1.1rem; border-radius: 16px;
-  border: 1px solid rgba(229, 196, 107, .5); background: rgba(255, 255, 255, .05);
-}
-.sample .quran {
-  font-family: var(--font-quran); font-size: clamp(1.9rem, 5vw, 2.5rem); line-height: 2.1;
-  direction: rtl; color: #f7f4e8;
-}
-.sample .ref { color: var(--hero-muted); font-size: .88rem; margin-top: .1rem; }
-.sample .verified {
-  display: inline-flex; align-items: center; gap: .5rem; margin-top: .8rem;
-  padding: .3rem .9rem .3rem .5rem; border-radius: 999px;
-  background: rgba(82, 199, 149, .16); color: #7fdcb2; font-weight: 600; font-size: .92rem;
+/* ---------------- data helpers ---------------- */
+async function loadSurahList() {
+  if (surahs.length) return;
+  const r = await fetch('https://api.alquran.cloud/v1/surah');
+  const j = await r.json();
+  surahs = j.data;
 }
 
-/* how it works: a real sequence, so numbered */
-.steps {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1.3rem 1.6rem;
-  list-style: none; margin: 0 0 1.6rem; padding: 0;
-}
-.steps li { border-top: 1px solid var(--line); padding-top: .8rem; }
-.steps b {
-  display: inline-grid; place-items: center; width: 1.8rem; height: 1.8rem; margin-bottom: .45rem;
-  border: 1.5px solid var(--gold); border-radius: 50%; color: var(--gold-ink); font-size: .88rem;
-}
-.steps h3 { font-size: 1.25rem; margin-bottom: .15rem; }
-.steps p { margin: 0; color: var(--muted); font-size: .95rem; }
-
-.sectionhead { margin: 1.8rem 0 .8rem; }
-.sectionhead h2 { font-size: 1.7rem; margin: 0; }
-
-/* ---------- surah list ---------- */
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: .6rem; margin-top: .9rem; }
-.surah {
-  display: flex; align-items: center; gap: .8rem; padding: .7rem .9rem;
-  background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
-  text-decoration: none; color: inherit; transition: border-color .15s;
-}
-.surah:hover { border-color: var(--gold); }
-.surah.done { border-color: var(--green); background: var(--green-soft); }
-.surah .num {
-  flex: none; width: 2.35rem; height: 2.35rem; display: grid; place-items: center;
-  border: 1.5px solid var(--gold); border-radius: 50%; color: var(--gold-ink); font-weight: 600; font-size: .85rem;
-}
-.surah .names { flex: 1; min-width: 0; }
-.surah .ar { font-family: var(--font-title); font-size: 1.4rem; line-height: 1.35; }
-.surah .en { font-size: .82rem; color: var(--muted); }
-.bar { display: block; height: 4px; margin-top: .4rem; border-radius: 99px; background: var(--line); overflow: hidden; }
-.bar i { display: block; height: 100%; background: var(--green); border-radius: inherit; }
-.check {
-  flex: none; width: 1.75rem; height: 1.75rem; display: grid; place-items: center;
-  border-radius: 50%; background: var(--green); color: var(--on-green); font-weight: 700; font-size: .95rem;
-}
-.progress { font-size: .78rem; color: var(--green); white-space: nowrap; font-weight: 600; }
-
-/* ---------- reading page ---------- */
-.backlink { display: inline-block; margin: .5rem 0 0; color: var(--muted); text-decoration: none; }
-.backlink:hover { color: var(--ink); }
-.surahhead { text-align: center; padding: .8rem 0 .4rem; }
-.surahhead h1 { font-size: clamp(2.3rem, 7vw, 3.2rem); margin: 0; }
-.surahhead .meta { color: var(--muted); }
-.basmala { font-family: var(--font-quran); font-size: 1.9rem; text-align: center; margin: .6rem 0 1rem; color: var(--gold-ink); }
-.ayah {
-  display: flex; gap: .9rem; align-items: flex-start; padding: 1rem .4rem;
-  border-bottom: 1px solid var(--line); border-radius: 8px; transition: background-color .2s;
-}
-.ayah:last-child { border-bottom: 0; }
-.ayah.playing { background: var(--playing); }
-.ayah .tools { display: flex; flex-direction: column; align-items: center; gap: .4rem; flex: none; width: 2.7rem; }
-.ayah .tools .n {
-  min-width: 1.95rem; height: 1.95rem; padding: 0 .3rem; display: grid; place-items: center;
-  border: 1.5px solid var(--gold); border-radius: 50%; color: var(--gold-ink); font-size: .8rem; font-weight: 600;
-}
-.ayah .tools button {
-  width: 2.1rem; height: 2.1rem; padding: 0; display: grid; place-items: center;
-  border-radius: 50%; font-size: .75rem; line-height: 1;
-}
-.ayah.ok .tools::after { content: "✓"; color: var(--green); font-weight: 700; }
-.ayah .body { flex: 1; min-width: 0; }
-.ayah .quran {
-  font-family: var(--font-quran); font-size: clamp(1.7rem, 4.2vw, 2.15rem);
-  line-height: 2.25; direction: rtl; text-align: right;
-}
-.ayah .trans { color: var(--muted); direction: ltr; text-align: left; font-size: .95rem; margin-top: 0; }
-
-/* ---------- recorder ---------- */
-.recpanel { border-color: var(--gold); }
-.recpanel h3 { font-size: 1.4rem; }
-#recbtn { min-width: 12rem; padding: .75rem 1.4rem; }
-#recbtn.recording { background: var(--red); border-color: var(--red); color: var(--on-red); }
-.recdot { display: inline-block; width: .8rem; height: .8rem; background: var(--red); border-radius: 50%; margin-inline-end: .4rem; animation: pulse 1s infinite; }
-@keyframes pulse { 50% { opacity: .25; } }
-
-/* ---------- recordings and review ---------- */
-.badge { display: inline-block; padding: .15rem .75rem; border-radius: 999px; font-size: .85rem; font-weight: 600; }
-.badge.pending { background: var(--gold-soft); color: var(--gold-ink); }
-.badge.approved { background: var(--green-soft); color: var(--green); }
-.badge.retry { background: var(--red-soft); color: var(--red); }
-.rec h3 { font-size: 1.3rem; margin: 0 0 .2rem; }
-.rec audio { width: 100%; margin: .5rem 0; }
-.rec .quran-snip {
-  font-family: var(--font-quran); direction: rtl; text-align: right; font-size: 1.45rem; line-height: 2.1;
-  background: var(--surface-2); border-radius: 10px; padding: .5rem .9rem; margin: .5rem 0; max-height: 11rem; overflow: auto;
-}
-.note { background: var(--surface-2); border-radius: 10px; padding: .5rem .8rem; margin-top: .5rem; }
-.tabs { display: flex; gap: .5rem; margin: 1rem 0; }
-.tabs button.active { background: var(--primary); color: var(--primary-ink); border-color: var(--primary); }
-
-/* ---------- privacy page ---------- */
-.card h3 { font-size: 1.25rem; margin: 1.3rem 0 .2rem; }
-.card ul { margin: .3rem 0; padding-inline-start: 1.3rem; }
-
-/* ---------- small screens ---------- */
-@media (max-width: 760px) {
-  .hero { grid-template-columns: 1fr; padding: 1.6rem 1.3rem; }
-  .hero.compact { padding: 1.4rem 1.3rem; }
-}
-@media (max-width: 640px) {
-  header#top nav { order: 3; width: 100%; margin-inline-start: -.7rem; }
-}
-@media (max-width: 520px) {
-  html { font-size: 16px; }
-  .ayah .quran { font-size: 1.65rem; }
-}
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
+async function loadSurah(n) {
+  if (surahCache[n]) return surahCache[n];
+  const r = await fetch(`https://api.alquran.cloud/v1/surah/${n}/editions/quran-uthmani,en.sahih`);
+  const j = await r.json();
+  const ar = j.data[0].ayahs.map((a) => a.text);
+  const en = j.data[1].ayahs.map((a) => a.text);
+  // The API puts the Basmala at the start of ayah 1 for most surahs; show it separately instead.
+  if (n !== 1 && n !== 9 && ar[0]) ar[0] = ar[0].split(' ').slice(4).join(' ');
+  surahCache[n] = { ar, en };
+  return surahCache[n];
 }
 
-/* teacher: students dashboard */
-.stulist { display: grid; gap: .6rem; margin-top: .5rem; }
-.card.stu { display: flex; align-items: center; gap: 1rem; width: 100%; margin: 0; text-align: start; cursor: pointer; font: inherit; color: inherit; }
-.card.stu:hover { border-color: var(--primary); }
-.card.stu:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
-.stuname { font-weight: 600; font-size: 1.05rem; }
-.stunum { display: flex; flex-direction: column; align-items: center; min-width: 4.5rem; text-align: center; }
-.stunum b { font-size: 1.25rem; color: var(--primary); }
-.stunum span { font-size: .75rem; color: var(--muted); }
-.stunum.hot b { color: #b8741a; }
-@media (max-width: 520px) { .card.stu { flex-wrap: wrap; } .card.stu .grow { flex-basis: 100%; } .stunum { align-items: flex-start; text-align: start; } }
-.card.stu .grow { flex: 1 1 auto; min-width: 0; }
+async function loadProfile() {
+  profile = null;
+  if (!session) return;
+  const { data } = await db.from('profiles').select('*').eq('id', session.user.id).single();
+  profile = data;
+}
 
-.rec button.danger { margin-top: .4rem; background: transparent; color: var(--red); border-color: var(--red); }
-.rec button.danger:hover { background: var(--red); color: var(--on-red); }
+async function loadCovered() {
+  covered = {};
+  if (!session) return;
+  const { data } = await db.from('recordings').select('surah_number,from_ayah,to_ayah')
+    .eq('student_id', session.user.id).eq('status', 'approved');
+  (data || []).forEach((r) => {
+    covered[r.surah_number] = covered[r.surah_number] || new Set();
+    for (let a = r.from_ayah; a <= r.to_ayah; a++) covered[r.surah_number].add(a);
+  });
+}
+
+/* ---------------- audio playback (recitation) ---------------- */
+const player = { audio: null, token: 0 };
+const ayahUrl = (s, a) => `https://everyayah.com/data/${CONFIG.RECITER}/${pad3(s)}${pad3(a)}.mp3`;
+
+function stopPlayback() {
+  player.token++;
+  if (player.audio) { player.audio.pause(); player.audio = null; }
+  $$('.ayah.playing').forEach((e) => e.classList.remove('playing'));
+  const pa = $('#playall'); if (pa) pa.textContent = t('playAll');
+}
+
+function playAyah(s, a, onEnd) {
+  stopPlayback();
+  const my = player.token;
+  const row = document.getElementById('ayah-' + a);
+  if (row) { row.classList.add('playing'); row.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+  const au = new Audio(ayahUrl(s, a));
+  player.audio = au;
+  au.onended = () => { if (player.token !== my) return; if (row) row.classList.remove('playing'); if (onEnd) onEnd(); };
+  au.onerror = () => { if (row) row.classList.remove('playing'); };
+  au.play().catch(() => {});
+}
+
+function playFrom(s, a, total) {
+  const pa = $('#playall'); if (pa) pa.textContent = t('stop');
+  playAyah(s, a, () => {
+    if (a < total) playFrom(s, a + 1, total);
+    else { const b = $('#playall'); if (b) b.textContent = t('playAll'); }
+  });
+}
+
+/* ---------------- header / routing ---------------- */
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.title = CONFIG.APP_NAME[lang];
+  const foot = esc(t('footer')).replace(/(alquran\.cloud|everyayah\.com)/g, '<bdi>$1</bdi>');   // keep site names in order inside Arabic text
+  $('#foot').innerHTML = `${foot}<br><a href="#/privacy">${t('privacy')}</a>`;
+}
+
+/* logo: two overlapping squares (an eight-pointed star) around a check mark */
+const LOGO = '<svg class="logo" width="36" height="36" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect class="ring" x="8" y="8" width="24" height="24" rx="2.5" stroke-width="2"/><rect class="ring" x="8" y="8" width="24" height="24" rx="2.5" stroke-width="2" transform="rotate(45 20 20)"/><path class="tick" d="M14.5 20.5l4 4 7.5-8.5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const ICON_MOON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+const ICON_SUN = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
+const CHECK_CIRCLE = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M7 12.5l3.2 3.2L17 8.8" stroke="#0a3529" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+const currentTheme = () => (document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+
+function toggleTheme() {
+  const next = currentTheme() === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  store.set('theme', next);
+  renderHeader();
+}
+
+function markNav() {   // underline the menu link of the page you are on
+  const h = location.hash || '#/';
+  const here = h.startsWith('#/surah/') ? '#/' : h;
+  $$('header nav a').forEach((a) => a.classList.toggle('active', a.getAttribute('href') === here));
+}
+
+function renderHeader() {
+  const links = [`<a href="#/">${t('surahs')}</a>`];
+  if (session) links.push(`<a href="#/mine">${t('mine')}</a>`);
+  if (isTeacher()) links.push(`<a href="#/review">${t('review')}</a>`);
+  links.push(session
+    ? `<button class="link" id="logout">${t('logout')}</button>`
+    : `<a href="#/login">${t('login')}</a>`);
+  const dark = currentTheme() === 'dark';
+  const themeLabel = dark ? t('lightMode') : t('darkMode');
+  $('#top').innerHTML = `
+    <a class="brand" href="#/">${LOGO}<span>${esc(CONFIG.APP_NAME[lang])}</span></a>
+    <nav>${links.join('')}</nav>
+    <div class="hdrtools">
+      <button class="iconbtn" id="themebtn" aria-label="${esc(themeLabel)}" title="${esc(themeLabel)}">${dark ? ICON_SUN : ICON_MOON}</button>
+      <button class="langbtn" id="langbtn">${lang === 'ar' ? 'English' : 'العربية'}</button>
+    </div>`;
+  $('#themebtn').onclick = toggleTheme;
+  $('#langbtn').onclick = () => {
+    lang = lang === 'ar' ? 'en' : 'ar';
+    store.set('lang', lang);
+    applyLang(); renderHeader(); route();
+  };
+  const lo = $('#logout');
+  if (lo) lo.onclick = async () => { await db.auth.signOut(); location.hash = '#/'; };
+  markNav();
+}
+
+async function route() {
+  stopPlayback();
+  const app = $('#app');
+  const h = location.hash || '#/';
+  markNav();
+  app.innerHTML = `<p class="muted center">${t('loading')}</p>`;
+  try {
+    await loadSurahList();
+    if (h.startsWith('#/surah/')) return await viewSurah(parseInt(h.split('/')[2], 10));
+    if (h === '#/login') return viewAuth('login');
+    if (h === '#/signup') return viewAuth('signup');
+    if (h === '#/forgot') return viewForgot();
+    if (h === '#/privacy') return viewPrivacy();
+    if (h === '#/reset') return viewReset();
+    if (h === '#/mine') return await viewMine();
+    if (h === '#/review') return await viewReview();
+    return viewHome();
+  } catch (e) {
+    console.error(e);
+    app.innerHTML = `<div class="msg err">${t('errGeneric')}</div>`;
+  }
+}
+
+/* ---------------- views ---------------- */
+function homeHero() {
+  const TOTAL_AYAHS = 6236;
+  if (session) {
+    const approved = Object.values(covered).reduce((sum, set) => sum + set.size, 0);
+    const first = profile && profile.full_name ? profile.full_name.trim().split(/\s+/)[0] : '';
+    const sep = lang === 'ar' ? '، ' : ', ';
+    const pct = approved ? Math.max(0.8, (approved / TOTAL_AYAHS) * 100) : 0;
+    const line = approved
+      ? t('progressLine').replace('{a}', approved.toLocaleString('en')).replace('{b}', TOTAL_AYAHS.toLocaleString('en'))
+      : t('progressNone');
+    return `<section class="hero compact">
+      <div>
+        <h1>${esc(t('greeting'))}${first ? sep + esc(first) : ''}</h1>
+        <p>${esc(line)}</p>
+        <div class="quranbar" role="img" aria-label="${esc(line)}"><i style="width:${pct}%"></i></div>
+      </div>
+    </section>`;
+  }
+  return `<section class="hero">
+      <div>
+        <h1>${t('heroTitle')}</h1>
+        <p>${t('heroText')}</p>
+        <div class="actions">
+          <a class="btn gold" href="#/signup">${t('signup')}</a>
+          <a class="btn ghost" href="#/login">${t('login')}</a>
+        </div>
+      </div>
+      <div class="sample" aria-hidden="true">
+        <div class="quran">قُلْ هُوَ ٱللَّهُ أَحَدٌ ﴿١﴾</div>
+        <div class="ref">${t('sampleRef')}</div>
+        <div class="verified">${CHECK_CIRCLE}<span>${t('sampleOk')}</span></div>
+      </div>
+    </section>
+    <ol class="steps">
+      <li><b>1</b><h3>${t('step1Title')}</h3><p>${t('step1Text')}</p></li>
+      <li><b>2</b><h3>${t('step2Title')}</h3><p>${t('step2Text')}</p></li>
+      <li><b>3</b><h3>${t('step3Title')}</h3><p>${t('step3Text')}</p></li>
+    </ol>`;
+}
+
+function viewHome() {
+  const app = $('#app');
+  app.innerHTML = `
+    ${homeHero()}
+    <div class="sectionhead"><h2>${t('allSurahs')}</h2></div>
+    <input id="q" type="search" placeholder="${esc(t('search'))}">
+    <div class="grid" id="grid"></div>`;
+  const draw = (q) => {
+    q = (q || '').trim().toLowerCase();
+    const list = surahs.filter((s) => !q || String(s.number) === q ||
+      s.englishName.toLowerCase().includes(q) || s.name.includes(q) ||
+      s.englishNameTranslation.toLowerCase().includes(q));
+    $('#grid').innerHTML = list.map((s) => {
+      const got = covered[s.number] ? covered[s.number].size : 0;
+      const done = got >= s.numberOfAyahs;
+      const pct = Math.round((got / s.numberOfAyahs) * 100);
+      const mark = done ? `<span class="check" title="${esc(t('completed'))}">✓</span>`
+        : got ? `<span class="progress">${got}/${s.numberOfAyahs}</span>` : '';
+      const bar = got && !done ? `<span class="bar"><i style="width:${pct}%"></i></span>` : '';
+      return `<a class="surah ${done ? 'done' : ''}" href="#/surah/${s.number}">
+        <span class="num">${s.number}</span>
+        <span class="names"><div class="ar">${esc(s.name)}</div>
+          <div class="en"><bdi>${esc(s.englishName)}</bdi>, ${s.numberOfAyahs} ${t('ayahs')}</div>${bar}</span>${mark}</a>`;
+    }).join('');
+  };
+  draw('');
+  $('#q').oninput = (e) => draw(e.target.value);
+}
+
+async function viewSurah(n) {
+  const app = $('#app');
+  if (!n || n < 1 || n > 114) { location.hash = '#/'; return; }
+  const s = surahs[n - 1];
+  const txt = await loadSurah(n);
+  const cov = covered[n] || new Set();
+  const total = s.numberOfAyahs;
+
+  const ayahsHtml = txt.ar.map((a, i) => {
+    const num = i + 1;
+    return `<div class="ayah ${cov.has(num) ? 'ok' : ''}" id="ayah-${num}">
+      <div class="tools"><span class="n">${num}</span>
+        <button data-play="${num}" aria-label="play">${t('play')}</button></div>
+      <div class="body"><div class="quran">${esc(a)}</div>
+        ${lang === 'en' ? `<div class="trans">${esc(txt.en[i])}</div>` : ''}</div></div>`;
+  }).join('');
+
+  const recPanel = session ? `
+    <div class="card recpanel" id="recpanel">
+      <h3>🎙 ${t('recordTitle')}</h3>
+      <p class="muted">${t('recordHelp')}</p>
+      <div class="row">
+        <div class="grow"><label>${t('fromAyah')}</label>
+          <input type="number" id="from" min="1" max="${total}" value="1"></div>
+        <div class="grow"><label>${t('toAyah')}</label>
+          <input type="number" id="to" min="1" max="${total}" value="${Math.min(total, 5)}"></div>
+      </div>
+      <div class="row" style="margin-top:1rem">
+        <button class="primary" id="recbtn">${t('record')}</button>
+        <span id="rectimer" class="muted"></span>
+      </div>
+      <div id="recresult"></div>
+    </div>` : `<div class="card center"><p>${t('loginToRecord')}</p>
+      <a class="btn primary" href="#/login">${t('login')}</a></div>`;
+
+  app.innerHTML = `
+    <p><a class="backlink" href="#/">${t('back')}</a></p>
+    <div class="surahhead">
+      <h1>${esc(s.name)}</h1>
+      <div class="meta"><bdi>${esc(s.englishName)} — ${esc(s.englishNameTranslation)}</bdi> · ${total} ${t('ayahs')}</div>
+      <p><button class="primary" id="playall">${t('playAll')}</button></p>
+    </div>
+    ${recPanel}
+    ${n !== 1 && n !== 9 ? '<div class="basmala">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>' : ''}
+    <div class="card">${ayahsHtml}</div>`;
+
+  $$('[data-play]').forEach((b) => {
+    b.onclick = () => playAyah(n, parseInt(b.dataset.play, 10));
+  });
+  $('#playall').onclick = () => {
+    if (player.audio) stopPlayback(); else playFrom(n, 1, total);
+  };
+  if (session) setupRecorder(n, total);
+}
+
+/* ---- recorder ---- */
+function setupRecorder(n, total) {
+  let mr = null, stream = null, chunks = [], blob = null, mime = '', timer = null, secs = 0;
+  const btn = $('#recbtn'), result = $('#recresult'), timerEl = $('#rectimer');
+
+  const fmt = (x) => `${Math.floor(x / 60)}:${String(x % 60).padStart(2, '0')}`;
+
+  btn.onclick = async () => {
+    if (mr && mr.state === 'recording') { mr.stop(); return; }
+    result.innerHTML = '';
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    } catch (e) {
+      result.innerHTML = `<div class="msg err">${t('micDenied')}</div>`;
+      return;
+    }
+    stopPlayback();
+    mime = MediaRecorder.isTypeSupported('audio/webm') ? 'audio/webm'
+      : MediaRecorder.isTypeSupported('audio/mp4') ? 'audio/mp4' : '';
+    mr = new MediaRecorder(stream, mime ? { mimeType: mime } : undefined);
+    chunks = [];
+    mr.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
+    mr.onstop = () => {
+      clearInterval(timer);
+      btn.classList.remove('recording');
+      stream.getTracks().forEach((tr) => tr.stop());
+      blob = new Blob(chunks, { type: mr.mimeType || mime || 'audio/webm' });
+      btn.textContent = t('rerecord');
+      timerEl.innerHTML = '';
+      const url = URL.createObjectURL(blob);
+      result.innerHTML = `<audio controls src="${url}" style="width:100%;margin:1rem 0"></audio>
+        <button class="primary" id="sendbtn">${t('submit')}</button><div id="sendmsg"></div>`;
+      $('#sendbtn').onclick = send;
+    };
+    mr.start();
+    btn.classList.add('recording');
+    secs = 0;
+    btn.textContent = t('stopRec');
+    timerEl.innerHTML = `<span class="recdot"></span>0:00`;
+    timer = setInterval(() => { secs++; timerEl.innerHTML = `<span class="recdot"></span>${fmt(secs)}`; }, 1000);
+  };
+
+  async function send() {
+    const from = parseInt($('#from').value, 10), to = parseInt($('#to').value, 10);
+    const msg = $('#sendmsg'), sb = $('#sendbtn');
+    if (!(from >= 1 && to >= from && to <= total)) { msg.innerHTML = `<div class="msg err">${t('fromAyah')} / ${t('toAyah')}</div>`; return; }
+    sb.disabled = true; sb.textContent = t('sending');
+    try {
+      const ext = (blob.type || '').includes('mp4') ? 'm4a' : 'webm';
+      const path = `${session.user.id}/${Date.now()}.${ext}`;
+      const up = await db.storage.from('recordings').upload(path, blob, { contentType: blob.type || 'audio/webm' });
+      if (up.error) throw up.error;
+      const ins = await db.from('recordings').insert({
+        student_id: session.user.id, surah_number: n, from_ayah: from, to_ayah: to, audio_path: path,
+      });
+      if (ins.error) throw ins.error;
+      result.innerHTML = `<div class="msg ok">${t('submitted')} <a href="#/mine">${t('mine')}</a></div>`;
+      btn.textContent = t('record');
+      blob = null;
+    } catch (e) {
+      console.error(e);
+      sb.disabled = false; sb.textContent = t('submit');
+      msg.innerHTML = `<div class="msg err">${t('errGeneric')}</div>`;
+    }
+  }
+}
+
+/* ---- password eye (show / hide) ---- */
+const EYE = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
+const EYE_OFF = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
+
+function pwInput(id, autocomplete) {
+  return `<div style="position:relative">
+    <input id="${id}" type="password" required minlength="6" autocomplete="${autocomplete}" style="padding-inline-end:2.8rem">
+    <button type="button" class="pwtoggle" data-for="${id}" aria-label="${t('showPass')}" title="${t('showPass')}"
+      style="position:absolute;inset-inline-end:.3rem;top:50%;transform:translateY(-50%);background:none;border:0;padding:.35rem .5rem;line-height:0;color:var(--muted)">${EYE}</button>
+  </div>`;
+}
+
+function wirePwToggles() {
+  $$('.pwtoggle').forEach((b) => {
+    b.onclick = () => {
+      const inp = document.getElementById(b.dataset.for);
+      const show = inp.type === 'password';
+      inp.type = show ? 'text' : 'password';
+      b.innerHTML = show ? EYE_OFF : EYE;
+      const label = show ? t('hidePass') : t('showPass');
+      b.setAttribute('aria-label', label);
+      b.title = label;
+    };
+  });
+}
+
+/* ---- login / signup ---- */
+function viewAuth(mode) {
+  const app = $('#app');
+  const signup = mode === 'signup';
+  app.innerHTML = `
+    <div class="card authbox">
+      <h2>${signup ? t('signup') : t('login')}</h2>
+      <form id="authform">
+        ${signup ? `<label>${t('fullName')}</label><input id="fn" required autocomplete="name">` : ''}
+        <label>${t('email')}</label><input id="em" type="email" required autocomplete="email">
+        <label>${t('password')}</label>${pwInput('pw', signup ? 'new-password' : 'current-password')}
+        ${signup ? '' : `<p class="small" style="margin:.4rem 0 0"><a href="#/forgot">${t('forgot')}</a></p>`}
+        <div id="authmsg"></div>
+        <p><button class="primary" style="width:100%" id="authbtn">${signup ? t('signup') : t('login')}</button></p>
+        ${signup ? `<p class="center muted small">${t('agreePre')} <a href="#/privacy">${t('privacy')}</a></p>` : ''}
+      </form>
+      <p class="center muted">${signup ? t('haveAccount') : t('noAccount')}
+        <a href="#/${signup ? 'login' : 'signup'}">${signup ? t('login') : t('signup')}</a></p>
+    </div>`;
+  wirePwToggles();
+  $('#authform').onsubmit = async (e) => {
+    e.preventDefault();
+    const email = $('#em').value.trim(), password = $('#pw').value;
+    const msg = $('#authmsg'), btn = $('#authbtn');
+    if (password.length < 6) { msg.innerHTML = `<div class="msg err">${t('passMin')}</div>`; return; }
+    btn.disabled = true;
+    let res;
+    if (signup) {
+      res = await db.auth.signUp({ email, password, options: { data: { full_name: $('#fn').value.trim() } } });
+    } else {
+      res = await db.auth.signInWithPassword({ email, password });
+    }
+    btn.disabled = false;
+    if (res.error) { msg.innerHTML = `<div class="msg err">${esc(res.error.message)}</div>`; return; }
+    if (signup && !res.data.session) { msg.innerHTML = `<div class="msg ok">${t('checkEmail')}</div>`; return; }
+    location.hash = '#/';
+  };
+}
+
+/* ---- privacy policy ---- */
+const PRIVACY = {
+  en: {
+    title: 'Privacy Policy',
+    updated: 'Last updated: December 2026',
+    sections: [
+      { h: 'What HifzReview is', p: 'HifzReview is a platform where students read the Quran, listen to recitation, record their memorization, and have it reviewed by a teacher.' },
+      { h: 'What we collect', list: [
+        'Your full name and email address.',
+        'Your password. It is stored in scrambled (hashed) form by our login provider, and we cannot read it.',
+        'The audio recordings you choose to send, together with the surah and ayah range, the date, and the teacher\'s review (status and note).',
+        'Technical data kept in your browser so that you stay logged in and keep your language choice.',
+      ] },
+      { h: 'Who can hear your recordings', p: 'Only you and the teachers and administrators of HifzReview. Recordings are private: they are not public and are not shown to other students. The links used to play them expire after about an hour.' },
+      { h: 'How we use your data', p: 'Only to run the service: so teachers can review your recordings, so you can see your progress, and to send account emails (email confirmation and password reset). We do not sell your data, show ads, or use it for marketing.' },
+      { h: 'Services we use', p: 'Supabase (accounts, database and audio storage), Vercel (hosting) and Resend (account emails). Your browser also loads the Quran text from alquran.cloud, the recitation audio from everyayah.com and fonts from Google Fonts, so those services can see your IP address, as with any website.' },
+      { h: 'Cookies and tracking', p: 'We do not use advertising or analytics trackers. The site stores in your browser only what is needed for logging in and for your language choice.' },
+      { h: 'How long we keep it', p: 'For as long as your account exists.' },
+      { h: 'Your choices', p: 'You can ask us at any time to show you, correct or delete your account and recordings by writing to {email}.' },
+      { h: 'Children', p: 'If you are under 18, please use HifzReview with the knowledge of a parent or guardian.' },
+      { h: 'Changes', p: 'We may update this page. The date at the top shows the latest version.' },
+    ],
+  },
+  ar: {
+    title: 'سياسة الخصوصية',
+    updated: 'آخر تحديث: ديسمبر 2026',
+    sections: [
+      { h: 'ما هو HifzReview', p: 'HifzReview منصة يقرأ فيها الطلاب القرآن الكريم، ويستمعون إلى التلاوة، ويسجّلون حفظهم، ثم يراجعه معلم.' },
+      { h: 'البيانات التي نجمعها', list: [
+        'اسمك الكامل وبريدك الإلكتروني.',
+        'كلمة المرور. تُحفظ بصيغة مشفّرة لدى مزوّد تسجيل الدخول، ولا نستطيع قراءتها.',
+        'التسجيلات الصوتية التي تختار إرسالها، مع السورة ونطاق الآيات والتاريخ ومراجعة المعلم (الحالة والملاحظة).',
+        'بيانات تقنية تُحفظ في متصفحك لإبقائك مسجّلًا للدخول ولحفظ اختيار اللغة.',
+      ] },
+      { h: 'من يستطيع سماع تسجيلاتك', p: 'أنت فقط ومعلمو HifzReview ومسؤولوه. التسجيلات خاصة: ليست عامة ولا تُعرض على الطلاب الآخرين. وروابط الاستماع إليها تنتهي صلاحيتها بعد نحو ساعة.' },
+      { h: 'كيف نستخدم بياناتك', p: 'فقط لتشغيل الخدمة: ليراجع المعلمون تسجيلاتك، وليظهر لك تقدّمك، ولإرسال رسائل الحساب (تأكيد البريد واستعادة كلمة المرور). لا نبيع بياناتك، ولا نعرض إعلانات، ولا نستخدمها للتسويق.' },
+      { h: 'الخدمات التي نستعين بها', p: 'Supabase (الحسابات وقاعدة البيانات وتخزين الصوت)، وVercel (الاستضافة)، وResend (رسائل الحساب). كما يحمّل متصفحك نص القرآن من alquran.cloud والتلاوة من everyayah.com والخطوط من Google Fonts، لذلك قد ترى هذه الخدمات عنوان IP الخاص بك، كما يحدث في أي موقع.' },
+      { h: 'ملفات تعريف الارتباط والتتبّع', p: 'لا نستخدم أدوات تتبّع إعلانية أو تحليلية. يحفظ الموقع في متصفحك فقط ما يلزم لتسجيل الدخول واختيار اللغة.' },
+      { h: 'مدة الاحتفاظ بالبيانات', p: 'ما دام حسابك قائمًا.' },
+      { h: 'خياراتك', p: 'يمكنك في أي وقت أن تطلب الاطّلاع على حسابك وتسجيلاتك أو تصحيحها أو حذفها بمراسلتنا على {email}.' },
+      { h: 'الأطفال', p: 'إن كان عمرك أقل من 18 عامًا فنرجو استخدام HifzReview بعلم أحد والديك أو وليّ أمرك.' },
+      { h: 'التغييرات', p: 'قد نحدّث هذه الصفحة، والتاريخ في أعلاها يوضح آخر نسخة.' },
+    ],
+  },
+};
+
+function viewPrivacy() {
+  const P = PRIVACY[lang] || PRIVACY.en;
+  const mail = `<a href="mailto:${esc(CONFIG.CONTACT_EMAIL)}">${esc(CONFIG.CONTACT_EMAIL)}</a>`;
+  const body = P.sections.map((s) =>
+    `<h3>${esc(s.h)}</h3>` +
+    (s.p ? `<p>${esc(s.p).replace('{email}', mail)}</p>` : '') +
+    (s.list ? `<ul>${s.list.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>` : '')
+  ).join('');
+  $('#app').innerHTML = `<div class="card"><h2>${esc(P.title)}</h2>
+    <p class="muted small">${esc(P.updated)}</p>${body}</div>`;
+}
+
+/* ---- forgot / reset password ---- */
+function viewForgot() {
+  $('#app').innerHTML = `
+    <div class="card authbox">
+      <h2>${t('forgotTitle')}</h2>
+      <p class="muted">${t('forgotHelp')}</p>
+      <form id="forgotform">
+        <label>${t('email')}</label><input id="em" type="email" required autocomplete="email">
+        <div id="fmsg"></div>
+        <p><button class="primary" style="width:100%" id="fbtn">${t('sendLink')}</button></p>
+      </form>
+      <p class="center"><a href="#/login">${t('backToLogin')}</a></p>
+    </div>`;
+  $('#forgotform').onsubmit = async (e) => {
+    e.preventDefault();
+    const btn = $('#fbtn'), msg = $('#fmsg');
+    btn.disabled = true;
+    const { error } = await db.auth.resetPasswordForEmail($('#em').value.trim(), {
+      redirectTo: location.origin + '/',
+    });
+    btn.disabled = false;
+    if (error) { msg.innerHTML = `<div class="msg err">${esc(error.message)}</div>`; return; }
+    msg.innerHTML = `<div class="msg ok">${t('resetSent')}</div>`;
+  };
+}
+
+function viewReset() {
+  if (!session) {
+    $('#app').innerHTML = `<div class="card authbox"><div class="msg err">${t('resetInvalid')}</div>
+      <p class="center"><a href="#/forgot">${t('forgot')}</a></p></div>`;
+    return;
+  }
+  $('#app').innerHTML = `
+    <div class="card authbox">
+      <h2>${t('resetTitle')}</h2>
+      <form id="resetform">
+        <label>${t('newPassword')}</label>
+        ${pwInput('np', 'new-password')}
+        <div id="rmsg"></div>
+        <p><button class="primary" style="width:100%" id="rbtn">${t('savePassword')}</button></p>
+      </form>
+    </div>`;
+  wirePwToggles();
+  $('#resetform').onsubmit = async (e) => {
+    e.preventDefault();
+    const pw = $('#np').value, btn = $('#rbtn'), msg = $('#rmsg');
+    if (pw.length < 6) { msg.innerHTML = `<div class="msg err">${t('passMin')}</div>`; return; }
+    btn.disabled = true;
+    const { error } = await db.auth.updateUser({ password: pw });
+    btn.disabled = false;
+    if (error) { msg.innerHTML = `<div class="msg err">${esc(error.message)}</div>`; return; }
+    msg.innerHTML = `<div class="msg ok">${t('passUpdated')}</div>`;
+    setTimeout(() => { location.hash = '#/'; }, 1500);
+  };
+}
+
+/* ---- student: my recordings ---- */
+async function signedUrl(path) {
+  const { data } = await db.storage.from('recordings').createSignedUrl(path, 3600);
+  return data ? data.signedUrl : '';
+}
+
+function statusBadge(st) {
+  const label = st === 'approved' ? t('approved') : st === 'retry' ? t('retry') : t('pending');
+  return `<span class="badge ${st}">${label}</span>`;
+}
+
+async function viewMine() {
+  const app = $('#app');
+  if (!session) { location.hash = '#/login'; return; }
+  const { data, error } = await db.from('recordings').select('*')
+    .eq('student_id', session.user.id).order('created_at', { ascending: false });
+  if (error) throw error;
+  if (!data.length) { app.innerHTML = `<div class="card center muted">${t('noRecordings')}</div>`; return; }
+  app.innerHTML = data.map((r) => `
+    <div class="card rec">
+      <div class="row"><h3 class="grow">${esc(surahName(r.surah_number))} · ${t('ayahRange')} ${r.from_ayah}–${r.to_ayah}</h3>
+        ${statusBadge(r.status)}</div>
+      <div class="muted small">${fmtDate(r.created_at)}</div>
+      <audio controls preload="none" data-path="${esc(r.audio_path)}"></audio>
+      ${r.teacher_note ? `<div class="note"><b>${t('teacherNote')}:</b> ${esc(r.teacher_note)}</div>` : ''}
+      ${r.status !== 'approved' ? `<button class="danger" data-del="${r.id}" data-path="${esc(r.audio_path)}">${t('deleteRec')}</button>` : ''}
+    </div>`).join('');
+  $$('audio[data-path]').forEach(async (a) => { a.src = await signedUrl(a.dataset.path); });
+  $$('[data-del]').forEach((b) => {
+    b.onclick = async () => {
+      if (!confirm(t('confirmDelete'))) return;
+      b.disabled = true;
+      const { error: e1 } = await db.from('recordings').delete().eq('id', b.dataset.del).eq('student_id', session.user.id);
+      if (e1) { console.error(e1); b.disabled = false; alert(t('errGeneric')); return; }
+      await db.storage.from('recordings').remove([b.dataset.path]);
+      viewMine();
+    };
+  });
+}
+
+/* ---- teacher: review queue + students dashboard ---- */
+let reviewTab = 'pending';
+let reviewStudent = null;   // student id when looking at one student
+
+function recCard(r, showStudent) {
+  return `
+    <div class="card rec" data-id="${r.id}">
+      <div class="row"><h3 class="grow">${esc(surahName(r.surah_number))} · ${t('ayahRange')} ${r.from_ayah}–${r.to_ayah}</h3>
+        ${statusBadge(r.status)}</div>
+      <div class="muted small">${showStudent ? `${t('student')}: <b>${esc((r.student && r.student.full_name) || '—')}</b> · ` : ''}${fmtDate(r.created_at)}</div>
+      <div class="quran-snip" data-snip="${r.surah_number}:${r.from_ayah}:${r.to_ayah}">…</div>
+      <audio controls preload="none" data-path="${esc(r.audio_path)}"></audio>
+      ${r.status === 'pending' ? `
+        <textarea rows="2" placeholder="${esc(t('note'))}"></textarea>
+        <div class="row" style="margin-top:.6rem">
+          <button class="primary" data-act="approved">${t('approve')}</button>
+          <button class="warn" data-act="retry">${t('tryAgain')}</button>
+        </div>` : (r.teacher_note ? `<div class="note"><b>${t('teacherNote')}:</b> ${esc(r.teacher_note)}</div>` : '')}
+    </div>`;
+}
+
+function wireRecCards() {
+  $$('audio[data-path]').forEach(async (a) => { a.src = await signedUrl(a.dataset.path); });
+  $$('[data-snip]').forEach(async (el) => {
+    const [s, f, to] = el.dataset.snip.split(':').map(Number);
+    const txt = await loadSurah(s);
+    el.textContent = txt.ar.slice(f - 1, to).map((a, i) => `${a} ﴿${f + i}﴾`).join(' ');
+  });
+  $$('[data-act]').forEach((b) => {
+    b.onclick = async () => {
+      const card = b.closest('.card');
+      const note = $('textarea', card).value.trim();
+      $$('button', card).forEach((x) => (x.disabled = true));
+      const { error: err } = await db.from('recordings').update({
+        status: b.dataset.act, teacher_note: note || null,
+        teacher_id: session.user.id, reviewed_at: new Date().toISOString(),
+      }).eq('id', card.dataset.id);
+      if (err) { console.error(err); $$('button', card).forEach((x) => (x.disabled = false)); alert(t('errGeneric')); return; }
+      viewReview();
+    };
+  });
+}
+
+async function viewReview() {
+  const app = $('#app');
+  if (!session) { location.hash = '#/login'; return; }
+  if (!isTeacher()) { app.innerHTML = `<div class="msg err">${t('notTeacher')}</div>`; return; }
+
+  const tabs = `
+    <div class="tabs">
+      <button class="${reviewTab === 'pending' ? 'active' : ''}" data-tab="pending">${t('pendingTab')}</button>
+      <button class="${reviewTab === 'done' ? 'active' : ''}" data-tab="done">${t('doneTab')}</button>
+      <button class="${reviewTab === 'students' ? 'active' : ''}" data-tab="students">${t('studentsTab')}</button>
+    </div>`;
+  const wireTabs = () => $$('[data-tab]').forEach((b) => {
+    b.onclick = () => { reviewTab = b.dataset.tab; reviewStudent = null; viewReview(); };
+  });
+
+  /* ---- students dashboard ---- */
+  if (reviewTab === 'students') {
+    const getStudents = async () => {
+      let r = await db.from('profiles').select('id,full_name,email,role,created_at').eq('role', 'student').order('full_name');
+      if (r.error) r = await db.from('profiles').select('id,full_name,role,created_at').eq('role', 'student').order('full_name');
+      return r;
+    };
+    const [pr, rc] = await Promise.all([
+      getStudents(),
+      db.from('recordings').select('id,student_id,surah_number,from_ayah,to_ayah,status,created_at'),
+    ]);
+    if (pr.error) throw pr.error;
+    if (rc.error) throw rc.error;
+    const stats = {};
+    (pr.data || []).forEach((p) => { stats[p.id] = { p, ayahs: new Set(), pending: 0, last: null }; });
+    (rc.data || []).forEach((r) => {
+      const st = stats[r.student_id]; if (!st) return;
+      if (r.status === 'approved') for (let a = r.from_ayah; a <= r.to_ayah; a++) st.ayahs.add(r.surah_number * 1000 + a);
+      if (r.status === 'pending') st.pending++;
+      if (!st.last || r.created_at > st.last) st.last = r.created_at;
+    });
+
+    /* one student */
+    if (reviewStudent && stats[reviewStudent]) {
+      const st = stats[reviewStudent];
+      const { data, error } = await db.from('recordings').select('*, student:profiles!student_id(full_name)')
+        .eq('student_id', reviewStudent).order('created_at', { ascending: false });
+      if (error) throw error;
+      app.innerHTML = `${tabs}
+        <a href="#" class="backlink" id="backstu">${t('allStudents')}</a>
+        <div class="card">
+          <h2 style="margin:0 0 .3rem">${esc(st.p.full_name || '—')}</h2>
+          ${st.p.email ? `<div class="muted small"><bdi>${esc(st.p.email)}</bdi></div>` : ''}
+          <div class="muted small"><b>${st.ayahs.size.toLocaleString('en')}</b> ${t('stApproved')} · <b>${st.pending}</b> ${t('stPending')}</div>
+        </div>
+        ${data.length ? data.map((r) => recCard(r, false)).join('') : `<div class="card center muted">${t('stNone')}</div>`}`;
+      wireTabs();
+      $('#backstu').onclick = (e) => { e.preventDefault(); reviewStudent = null; viewReview(); };
+      wireRecCards();
+      return;
+    }
+
+    /* the list */
+    const rows = Object.values(stats).sort((a, b) => (b.pending - a.pending) || String(b.last || '').localeCompare(String(a.last || '')));
+    app.innerHTML = `${tabs}
+      ${rows.length ? `<div class="stulist">${rows.map((st) => `
+        <button class="card stu" data-stu="${st.p.id}">
+          <div class="grow">
+            <div class="stuname">${esc(st.p.full_name || '—')}</div>
+            ${st.p.email ? `<div class="muted small"><bdi>${esc(st.p.email)}</bdi></div>` : ''}
+            <div class="muted small">${st.last ? `${t('stLast')}: ${fmtDate(st.last)}` : t('stNone')}</div>
+          </div>
+          <div class="stunum"><b>${st.ayahs.size.toLocaleString('en')}</b><span>${t('stApproved')}</span></div>
+          <div class="stunum ${st.pending ? 'hot' : ''}"><b>${st.pending}</b><span>${t('stPending')}</span></div>
+        </button>`).join('')}</div>` : `<div class="card center muted">${t('noStudents')}</div>`}`;
+    wireTabs();
+    $$('[data-stu]').forEach((b) => { b.onclick = () => { reviewStudent = b.dataset.stu; viewReview(); }; });
+    return;
+  }
+
+  /* ---- review queue ---- */
+  let q = db.from('recordings').select('*, student:profiles!student_id(full_name)');
+  q = reviewTab === 'pending' ? q.eq('status', 'pending').order('created_at', { ascending: true })
+    : q.neq('status', 'pending').order('reviewed_at', { ascending: false }).limit(50);
+  const { data, error } = await q;
+  if (error) throw error;
+
+  app.innerHTML = `${tabs}
+    ${data.length ? data.map((r) => recCard(r, true)).join('') : `<div class="card center muted">${t('noPending')}</div>`}`;
+  wireTabs();
+  wireRecCards();
+}
+
+/* ---------------- start ---------------- */
+async function refreshAuth(s) {
+  session = s;
+  await loadProfile();
+  await loadCovered();
+  renderHeader();
+}
+
+db.auth.onAuthStateChange((event, s) => {
+  if (event === 'PASSWORD_RECOVERY') {
+    // The person clicked the reset link in their email: show the "new password" page.
+    setTimeout(async () => {
+      await refreshAuth(s);
+      if (location.hash === '#/reset') route(); else location.hash = '#/reset';
+    }, 0);
+    return;
+  }
+  if (event === 'SIGNED_IN' || event === 'SIGNED_OUT') {
+    // Supabase also fires SIGNED_IN every time the tab regains focus.
+    // Only redraw the page when the person really changed (log in / log out).
+    const before = session && session.user ? session.user.id : null;
+    const after = s && s.user ? s.user.id : null;
+    if (before === after) { session = s; return; }
+    setTimeout(async () => { await refreshAuth(s); route(); }, 0);
+  }
+});
+
+(async function init() {
+  applyLang();
+  const { data } = await db.auth.getSession();
+  await refreshAuth(data.session);
+  window.addEventListener('hashchange', route);
+  route();
+})();
