@@ -388,19 +388,40 @@ function renderHeader() {
     Object.keys(preloaded).forEach((k) => delete preloaded[k]);
     stopPlayback();
     await loadCovered();
-    renderHeader(); route();
+    renderHeader(); route(true);
   };
   $('#langbtn').onclick = () => {
     lang = lang === 'ar' ? 'en' : 'ar';
     store.set('lang', lang);
-    applyLang(); renderHeader(); route();
+    applyLang(); renderHeader(); route(true);
   };
   const lo = $('#logout');
   if (lo) lo.onclick = async () => { await db.auth.signOut(); location.hash = '#/'; };
   markNav();
 }
 
-async function route() {
+/* page-change feel: thin loading bar, jump to the top, and a soft fade-in of the new page */
+function startProgress() {
+  let bar = $('#progress');
+  if (!bar) { bar = document.createElement('div'); bar.id = 'progress'; document.body.prepend(bar); }
+  bar.className = ''; void bar.offsetWidth; bar.className = 'run';
+}
+async function endProgress(started) {
+  const wait = Math.max(0, 350 - (Date.now() - started));
+  if (wait) await new Promise((r) => setTimeout(r, wait));
+  const bar = $('#progress'); if (bar) bar.className = 'done';
+}
+async function route(keepScroll) {
+  const started = Date.now();
+  startProgress();
+  if (keepScroll !== true && !pendingScroll) window.scrollTo(0, 0);
+  try { await routeInner(); } finally {
+    const app = $('#app'); app.classList.remove('enter'); void app.offsetWidth; app.classList.add('enter');
+    endProgress(started);
+  }
+}
+
+async function routeInner() {
   stopPlayback();
   const app = $('#app');
   const h = location.hash || '#/';
@@ -1146,6 +1167,6 @@ db.auth.onAuthStateChange((event, s) => {
   applyLang();
   const { data } = await db.auth.getSession();
   await refreshAuth(data.session);
-  window.addEventListener('hashchange', route);
+  window.addEventListener('hashchange', () => route());
   route();
 })();
