@@ -829,6 +829,11 @@ db.auth.onAuthStateChange((event, s) => {
     return;
   }
   if (event === 'SIGNED_IN' || event === 'SIGNED_OUT') {
+    // Supabase also fires SIGNED_IN every time the tab regains focus.
+    // Only redraw the page when the person really changed (log in / log out).
+    const before = session && session.user ? session.user.id : null;
+    const after = s && s.user ? s.user.id : null;
+    if (before === after) { session = s; return; }
     setTimeout(async () => { await refreshAuth(s); route(); }, 0);
   }
 });
