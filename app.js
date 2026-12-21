@@ -381,9 +381,9 @@ async function viewSurah(n) {
       <div class="meta"><bdi>${esc(s.englishName)} — ${esc(s.englishNameTranslation)}</bdi> · ${total} ${t('ayahs')}</div>
       <p><button class="primary" id="playall">${t('playAll')}</button></p>
     </div>
+    ${recPanel}
     ${n !== 1 && n !== 9 ? '<div class="basmala">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>' : ''}
-    <div class="card">${ayahsHtml}</div>
-    ${recPanel}`;
+    <div class="card">${ayahsHtml}</div>`;
 
   $$('[data-play]').forEach((b) => {
     b.onclick = () => playAyah(n, parseInt(b.dataset.play, 10));
@@ -729,8 +729,13 @@ async function viewReview() {
 
   /* ---- students dashboard ---- */
   if (reviewTab === 'students') {
+    const getStudents = async () => {
+      let r = await db.from('profiles').select('id,full_name,email,role,created_at').eq('role', 'student').order('full_name');
+      if (r.error) r = await db.from('profiles').select('id,full_name,role,created_at').eq('role', 'student').order('full_name');
+      return r;
+    };
     const [pr, rc] = await Promise.all([
-      db.from('profiles').select('id,full_name,role,created_at').eq('role', 'student').order('full_name'),
+      getStudents(),
       db.from('recordings').select('id,student_id,surah_number,from_ayah,to_ayah,status,created_at'),
     ]);
     if (pr.error) throw pr.error;
@@ -754,6 +759,7 @@ async function viewReview() {
         <a href="#" class="backlink" id="backstu">${t('allStudents')}</a>
         <div class="card">
           <h2 style="margin:0 0 .3rem">${esc(st.p.full_name || '—')}</h2>
+          ${st.p.email ? `<div class="muted small"><bdi>${esc(st.p.email)}</bdi></div>` : ''}
           <div class="muted small"><b>${st.ayahs.size.toLocaleString('en')}</b> ${t('stApproved')} · <b>${st.pending}</b> ${t('stPending')}</div>
         </div>
         ${data.length ? data.map((r) => recCard(r, false)).join('') : `<div class="card center muted">${t('stNone')}</div>`}`;
@@ -770,6 +776,7 @@ async function viewReview() {
         <button class="card stu" data-stu="${st.p.id}">
           <div class="grow">
             <div class="stuname">${esc(st.p.full_name || '—')}</div>
+            ${st.p.email ? `<div class="muted small"><bdi>${esc(st.p.email)}</bdi></div>` : ''}
             <div class="muted small">${st.last ? `${t('stLast')}: ${fmtDate(st.last)}` : t('stNone')}</div>
           </div>
           <div class="stunum"><b>${st.ayahs.size.toLocaleString('en')}</b><span>${t('stApproved')}</span></div>
