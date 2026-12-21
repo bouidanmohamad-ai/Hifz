@@ -662,3 +662,6 @@ details.goal > summary .goalbar { margin-bottom: .5rem; }
 details.goal[open] .goalopen b { transform: rotate(180deg); }
 details.goal[open] > summary { margin-bottom: .8rem; }
 details.goal > summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; border-radius: 8px; }
+
+.ring.plain { border: 11px solid rgba(255,255,255,.14); border-radius: 50%; border-top-color: var(--hero-gold); }
+.linkbtn { background: none; border: 0; padding: 0; color: var(--primary); text-decoration: underline; font: inherit; cursor: pointer; }
