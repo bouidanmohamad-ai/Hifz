@@ -32,7 +32,7 @@ const I18N = {
     micDenied: 'Could not access the microphone. Please allow microphone access in your browser.',
     back: '← All surahs', completed: 'Completed', loginToRecord: 'Log in to record and send your memorization to a teacher.',
     checkEmail: 'Account created. Please check your email to confirm it, then log in.',
-    pendingTab: 'To review', doneTab: 'Reviewed', openSurah: 'Open surah', ayahRange: 'Ayahs',
+    pendingTab: 'To review', doneTab: 'Reviewed', studentsTab: 'Students', noStudents: 'No students yet.', allStudents: 'All students', stApproved: 'Ayahs approved', stPending: 'To review', stLast: 'Last recording', stNone: 'No recordings yet', stRecordings: 'All recordings', openSurah: 'Open surah', ayahRange: 'Ayahs',
     notTeacher: 'This page is for teachers only.', passMin: 'Password must be at least 6 characters.',
     footer: 'Quran text and translation: alquran.cloud · Recitation: Mishary Alafasy via everyayah.com',
     verified: 'Teacher-verified',
@@ -72,7 +72,7 @@ const I18N = {
     micDenied: 'تعذّر الوصول إلى الميكروفون. يرجى السماح بالوصول إليه من المتصفح.',
     back: '→ كل السور', completed: 'مكتملة', loginToRecord: 'سجّل الدخول لتسجيل حفظك وإرساله إلى المعلم.',
     checkEmail: 'تم إنشاء الحساب. تفقّد بريدك لتأكيده ثم سجّل الدخول.',
-    pendingTab: 'للمراجعة', doneTab: 'تمت مراجعتها', openSurah: 'فتح السورة', ayahRange: 'الآيات',
+    pendingTab: 'للمراجعة', doneTab: 'تمت مراجعتها', studentsTab: 'الطلاب', noStudents: 'لا يوجد طلاب بعد.', allStudents: 'كل الطلاب', stApproved: 'آيات معتمدة', stPending: 'للمراجعة', stLast: 'آخر تسجيل', stNone: 'لا توجد تسجيلات بعد', stRecordings: 'كل التسجيلات', openSurah: 'فتح السورة', ayahRange: 'الآيات',
     notTeacher: 'هذه الصفحة للمعلمين فقط.', passMin: 'يجب ألا تقل كلمة المرور عن ٦ أحرف.',
     footer: 'نص القرآن والترجمة: alquran.cloud · التلاوة: مشاري العفاسي عبر everyayah.com',
     verified: 'معتمد من المعلم',
@@ -669,41 +669,28 @@ async function viewMine() {
   $$('audio[data-path]').forEach(async (a) => { a.src = await signedUrl(a.dataset.path); });
 }
 
-/* ---- teacher: review queue ---- */
+/* ---- teacher: review queue + students dashboard ---- */
 let reviewTab = 'pending';
+let reviewStudent = null;   // student id when looking at one student
 
-async function viewReview() {
-  const app = $('#app');
-  if (!session) { location.hash = '#/login'; return; }
-  if (!isTeacher()) { app.innerHTML = `<div class="msg err">${t('notTeacher')}</div>`; return; }
+function recCard(r, showStudent) {
+  return `
+    <div class="card rec" data-id="${r.id}">
+      <div class="row"><h3 class="grow">${esc(surahName(r.surah_number))} · ${t('ayahRange')} ${r.from_ayah}–${r.to_ayah}</h3>
+        ${statusBadge(r.status)}</div>
+      <div class="muted small">${showStudent ? `${t('student')}: <b>${esc((r.student && r.student.full_name) || '—')}</b> · ` : ''}${fmtDate(r.created_at)}</div>
+      <div class="quran-snip" data-snip="${r.surah_number}:${r.from_ayah}:${r.to_ayah}">…</div>
+      <audio controls preload="none" data-path="${esc(r.audio_path)}"></audio>
+      ${r.status === 'pending' ? `
+        <textarea rows="2" placeholder="${esc(t('note'))}"></textarea>
+        <div class="row" style="margin-top:.6rem">
+          <button class="primary" data-act="approved">${t('approve')}</button>
+          <button class="warn" data-act="retry">${t('tryAgain')}</button>
+        </div>` : (r.teacher_note ? `<div class="note"><b>${t('teacherNote')}:</b> ${esc(r.teacher_note)}</div>` : '')}
+    </div>`;
+}
 
-  let q = db.from('recordings').select('*, student:profiles!student_id(full_name)');
-  q = reviewTab === 'pending' ? q.eq('status', 'pending').order('created_at', { ascending: true })
-    : q.neq('status', 'pending').order('reviewed_at', { ascending: false }).limit(50);
-  const { data, error } = await q;
-  if (error) throw error;
-
-  app.innerHTML = `
-    <div class="tabs">
-      <button class="${reviewTab === 'pending' ? 'active' : ''}" data-tab="pending">${t('pendingTab')}</button>
-      <button class="${reviewTab === 'done' ? 'active' : ''}" data-tab="done">${t('doneTab')}</button>
-    </div>
-    ${data.length ? data.map((r) => `
-      <div class="card rec" data-id="${r.id}">
-        <div class="row"><h3 class="grow">${esc(surahName(r.surah_number))} · ${t('ayahRange')} ${r.from_ayah}–${r.to_ayah}</h3>
-          ${statusBadge(r.status)}</div>
-        <div class="muted small">${t('student')}: <b>${esc((r.student && r.student.full_name) || '—')}</b> · ${fmtDate(r.created_at)}</div>
-        <div class="quran-snip" data-snip="${r.surah_number}:${r.from_ayah}:${r.to_ayah}">…</div>
-        <audio controls preload="none" data-path="${esc(r.audio_path)}"></audio>
-        ${r.status === 'pending' ? `
-          <textarea rows="2" placeholder="${esc(t('note'))}"></textarea>
-          <div class="row" style="margin-top:.6rem">
-            <button class="primary" data-act="approved">${t('approve')}</button>
-            <button class="warn" data-act="retry">${t('tryAgain')}</button>
-          </div>` : (r.teacher_note ? `<div class="note"><b>${t('teacherNote')}:</b> ${esc(r.teacher_note)}</div>` : '')}
-      </div>`).join('') : `<div class="card center muted">${t('noPending')}</div>`}`;
-
-  $$('[data-tab]').forEach((b) => { b.onclick = () => { reviewTab = b.dataset.tab; viewReview(); }; });
+function wireRecCards() {
   $$('audio[data-path]').forEach(async (a) => { a.src = await signedUrl(a.dataset.path); });
   $$('[data-snip]').forEach(async (el) => {
     const [s, f, to] = el.dataset.snip.split(':').map(Number);
@@ -723,6 +710,87 @@ async function viewReview() {
       viewReview();
     };
   });
+}
+
+async function viewReview() {
+  const app = $('#app');
+  if (!session) { location.hash = '#/login'; return; }
+  if (!isTeacher()) { app.innerHTML = `<div class="msg err">${t('notTeacher')}</div>`; return; }
+
+  const tabs = `
+    <div class="tabs">
+      <button class="${reviewTab === 'pending' ? 'active' : ''}" data-tab="pending">${t('pendingTab')}</button>
+      <button class="${reviewTab === 'done' ? 'active' : ''}" data-tab="done">${t('doneTab')}</button>
+      <button class="${reviewTab === 'students' ? 'active' : ''}" data-tab="students">${t('studentsTab')}</button>
+    </div>`;
+  const wireTabs = () => $$('[data-tab]').forEach((b) => {
+    b.onclick = () => { reviewTab = b.dataset.tab; reviewStudent = null; viewReview(); };
+  });
+
+  /* ---- students dashboard ---- */
+  if (reviewTab === 'students') {
+    const [pr, rc] = await Promise.all([
+      db.from('profiles').select('id,full_name,role,created_at').eq('role', 'student').order('full_name'),
+      db.from('recordings').select('id,student_id,surah_number,from_ayah,to_ayah,status,created_at'),
+    ]);
+    if (pr.error) throw pr.error;
+    if (rc.error) throw rc.error;
+    const stats = {};
+    (pr.data || []).forEach((p) => { stats[p.id] = { p, ayahs: new Set(), pending: 0, last: null }; });
+    (rc.data || []).forEach((r) => {
+      const st = stats[r.student_id]; if (!st) return;
+      if (r.status === 'approved') for (let a = r.from_ayah; a <= r.to_ayah; a++) st.ayahs.add(r.surah_number * 1000 + a);
+      if (r.status === 'pending') st.pending++;
+      if (!st.last || r.created_at > st.last) st.last = r.created_at;
+    });
+
+    /* one student */
+    if (reviewStudent && stats[reviewStudent]) {
+      const st = stats[reviewStudent];
+      const { data, error } = await db.from('recordings').select('*, student:profiles!student_id(full_name)')
+        .eq('student_id', reviewStudent).order('created_at', { ascending: false });
+      if (error) throw error;
+      app.innerHTML = `${tabs}
+        <a href="#" class="backlink" id="backstu">${t('allStudents')}</a>
+        <div class="card">
+          <h2 style="margin:0 0 .3rem">${esc(st.p.full_name || '—')}</h2>
+          <div class="muted small"><b>${st.ayahs.size.toLocaleString('en')}</b> ${t('stApproved')} · <b>${st.pending}</b> ${t('stPending')}</div>
+        </div>
+        ${data.length ? data.map((r) => recCard(r, false)).join('') : `<div class="card center muted">${t('stNone')}</div>`}`;
+      wireTabs();
+      $('#backstu').onclick = (e) => { e.preventDefault(); reviewStudent = null; viewReview(); };
+      wireRecCards();
+      return;
+    }
+
+    /* the list */
+    const rows = Object.values(stats).sort((a, b) => (b.pending - a.pending) || String(b.last || '').localeCompare(String(a.last || '')));
+    app.innerHTML = `${tabs}
+      ${rows.length ? `<div class="stulist">${rows.map((st) => `
+        <button class="card stu" data-stu="${st.p.id}">
+          <div class="grow">
+            <div class="stuname">${esc(st.p.full_name || '—')}</div>
+            <div class="muted small">${st.last ? `${t('stLast')}: ${fmtDate(st.last)}` : t('stNone')}</div>
+          </div>
+          <div class="stunum"><b>${st.ayahs.size.toLocaleString('en')}</b><span>${t('stApproved')}</span></div>
+          <div class="stunum ${st.pending ? 'hot' : ''}"><b>${st.pending}</b><span>${t('stPending')}</span></div>
+        </button>`).join('')}</div>` : `<div class="card center muted">${t('noStudents')}</div>`}`;
+    wireTabs();
+    $$('[data-stu]').forEach((b) => { b.onclick = () => { reviewStudent = b.dataset.stu; viewReview(); }; });
+    return;
+  }
+
+  /* ---- review queue ---- */
+  let q = db.from('recordings').select('*, student:profiles!student_id(full_name)');
+  q = reviewTab === 'pending' ? q.eq('status', 'pending').order('created_at', { ascending: true })
+    : q.neq('status', 'pending').order('reviewed_at', { ascending: false }).limit(50);
+  const { data, error } = await q;
+  if (error) throw error;
+
+  app.innerHTML = `${tabs}
+    ${data.length ? data.map((r) => recCard(r, true)).join('') : `<div class="card center muted">${t('noPending')}</div>`}`;
+  wireTabs();
+  wireRecCards();
 }
 
 /* ---------------- start ---------------- */
