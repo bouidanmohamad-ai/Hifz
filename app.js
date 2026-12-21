@@ -168,6 +168,8 @@ async function loadCovered() {
 
 /* freshness: how long ago was the OLDEST approved ayah of this surah last approved? */
 const DAY = 86400000;
+// Display order: Al-Fatiha first, then An-Nas back to Al-Baqara (easiest to hardest for memorizing)
+const orderedSurahs = () => [surahs[0], ...surahs.slice(1).reverse()];
 function freshness(n) {
   const m = coveredAt[n];
   if (!m) return { state: 'none', days: 0, due: [] };
@@ -368,7 +370,7 @@ function viewMap() {
   if (!session) { location.hash = '#/login'; return; }
   const total = Object.keys(covered).length;
   const due = dueSurahs().length;
-  const tiles = surahs.map((s) => {
+  const tiles = orderedSurahs().map((s) => {
     const f = freshness(s.number);
     const got = covered[s.number] ? covered[s.number].size : 0;
     const pct = Math.round((got / s.numberOfAyahs) * 100);
@@ -410,7 +412,7 @@ function viewHome() {
   const POPULAR = [1, 18, 32, 36, 55, 56, 67, 112, 113, 114];
   const draw = (q) => {
     q = (q || '').trim().toLowerCase();
-    const list = surahs.filter((s) => (chip === 'all' || (chip === 'short' ? s.number >= 78 : POPULAR.includes(s.number))) &&
+    const list = orderedSurahs().filter((s) => (chip === 'all' || (chip === 'short' ? s.number >= 78 : POPULAR.includes(s.number))) &&
       (!q || String(s.number) === q ||
       s.englishName.toLowerCase().includes(q) || s.name.includes(q) ||
       s.englishNameTranslation.toLowerCase().includes(q)));
