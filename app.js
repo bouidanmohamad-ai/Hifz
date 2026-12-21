@@ -665,7 +665,7 @@ async function viewMine() {
       <div class="muted small">${fmtDate(r.created_at)}</div>
       <audio controls preload="none" data-path="${esc(r.audio_path)}"></audio>
       ${r.teacher_note ? `<div class="note"><b>${t('teacherNote')}:</b> ${esc(r.teacher_note)}</div>` : ''}
-      ${r.status !== 'approved' ? `<button class="ghost danger" data-del="${r.id}" data-path="${esc(r.audio_path)}">${t('deleteRec')}</button>` : ''}
+      ${r.status !== 'approved' ? `<button class="danger" data-del="${r.id}" data-path="${esc(r.audio_path)}">${t('deleteRec')}</button>` : ''}
     </div>`).join('');
   $$('audio[data-path]').forEach(async (a) => { a.src = await signedUrl(a.dataset.path); });
   $$('[data-del]').forEach((b) => {
