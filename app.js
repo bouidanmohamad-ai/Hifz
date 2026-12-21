@@ -32,7 +32,7 @@ const I18N = {
     micDenied: 'Could not access the microphone. Please allow microphone access in your browser.',
     back: '← All surahs', completed: 'Completed', loginToRecord: 'Log in to record and send your memorization to a teacher.',
     checkEmail: 'Account created. Please check your email to confirm it, then log in.',
-    deleteRec: 'Delete', confirmDelete: 'Delete this recording? This cannot be undone.', pendingTab: 'To review', doneTab: 'Reviewed', studentsTab: 'Students', noStudents: 'No students yet.', allStudents: 'All students', stApproved: 'Ayahs approved', stPending: 'To review', stLast: 'Last recording', stNone: 'No recordings yet', stRecordings: 'All recordings', openSurah: 'Open surah', ayahRange: 'Ayahs',
+    heroTrust: 'For every age and level · Every recording is heard by a real teacher', sampleNote: 'Masha\u2019Allah, clear and steady. Keep going.', whyTitle: 'Reviewed by a real person', whyText: 'Apps can count mistakes, but a teacher hears how you recite. Every recording you send is listened to by a teacher, who approves it with a green check or tells you what to fix, so you always know where you stand.', faqTitle: 'Questions', faq1q: 'Who can join?', faq1a: 'Anyone, at any age and any level. Start with a short surah or a few ayahs.', faq2q: 'What do I need?', faq2a: 'A phone or computer with a microphone and an internet connection.', faq3q: 'Who can hear my recordings?', faq3a: 'Only you and your teacher. You can delete a recording before it is approved.', faq4q: 'What if I make a mistake?', faq4a: 'Your teacher marks it \u201cTry again\u201d with a note. Listen, then record it again.', chipAll: 'All', chipShort: 'Juz\u2019 Amma', chipPopular: 'Popular', deleteRec: 'Delete', confirmDelete: 'Delete this recording? This cannot be undone.', pendingTab: 'To review', doneTab: 'Reviewed', studentsTab: 'Students', noStudents: 'No students yet.', allStudents: 'All students', stApproved: 'Ayahs approved', stPending: 'To review', stLast: 'Last recording', stNone: 'No recordings yet', stRecordings: 'All recordings', openSurah: 'Open surah', ayahRange: 'Ayahs',
     notTeacher: 'This page is for teachers only.', passMin: 'Password must be at least 6 characters.',
     footer: 'Quran text and translation: alquran.cloud · Recitation: Mishary Alafasy via everyayah.com',
     verified: 'Teacher-verified',
@@ -72,7 +72,7 @@ const I18N = {
     micDenied: 'تعذّر الوصول إلى الميكروفون. يرجى السماح بالوصول إليه من المتصفح.',
     back: '→ كل السور', completed: 'مكتملة', loginToRecord: 'سجّل الدخول لتسجيل حفظك وإرساله إلى المعلم.',
     checkEmail: 'تم إنشاء الحساب. تفقّد بريدك لتأكيده ثم سجّل الدخول.',
-    deleteRec: 'حذف', confirmDelete: 'هل تريد حذف هذا التسجيل؟ لا يمكن التراجع عن ذلك.', pendingTab: 'للمراجعة', doneTab: 'تمت مراجعتها', studentsTab: 'الطلاب', noStudents: 'لا يوجد طلاب بعد.', allStudents: 'كل الطلاب', stApproved: 'آيات معتمدة', stPending: 'للمراجعة', stLast: 'آخر تسجيل', stNone: 'لا توجد تسجيلات بعد', stRecordings: 'كل التسجيلات', openSurah: 'فتح السورة', ayahRange: 'الآيات',
+    heroTrust: 'لكل الأعمار والمستويات · كل تسجيل يستمع إليه معلم حقيقي', sampleNote: 'ما شاء الله، تلاوة واضحة ومتقنة. واصل.', whyTitle: 'يراجعك إنسان حقيقي', whyText: 'التطبيقات تحصي الأخطاء، أما المعلم فيسمع كيف تتلو. كل تسجيل ترسله يستمع إليه معلم، فيعتمده بعلامة صح خضراء أو يخبرك بما يحتاج إلى تصحيح، فتعرف دائمًا أين وصلت.', faqTitle: 'أسئلة شائعة', faq1q: 'من يستطيع الانضمام؟', faq1a: 'الجميع، من كل الأعمار والمستويات. ابدأ بسورة قصيرة أو بضع آيات.', faq2q: 'ماذا أحتاج؟', faq2a: 'هاتف أو حاسوب به ميكروفون واتصال بالإنترنت.', faq3q: 'من يستطيع سماع تسجيلاتي؟', faq3a: 'أنت ومعلمك فقط. ويمكنك حذف التسجيل قبل اعتماده.', faq4q: 'ماذا لو أخطأت؟', faq4a: 'يضع المعلم علامة «أعد المحاولة» مع ملاحظة. استمع ثم سجّل من جديد.', chipAll: 'الكل', chipShort: 'جزء عمّ', chipPopular: 'الأكثر قراءة', deleteRec: 'حذف', confirmDelete: 'هل تريد حذف هذا التسجيل؟ لا يمكن التراجع عن ذلك.', pendingTab: 'للمراجعة', doneTab: 'تمت مراجعتها', studentsTab: 'الطلاب', noStudents: 'لا يوجد طلاب بعد.', allStudents: 'كل الطلاب', stApproved: 'آيات معتمدة', stPending: 'للمراجعة', stLast: 'آخر تسجيل', stNone: 'لا توجد تسجيلات بعد', stRecordings: 'كل التسجيلات', openSurah: 'فتح السورة', ayahRange: 'الآيات',
     notTeacher: 'هذه الصفحة للمعلمين فقط.', passMin: 'يجب ألا تقل كلمة المرور عن ٦ أحرف.',
     footer: 'نص القرآن والترجمة: alquran.cloud · التلاوة: مشاري العفاسي عبر everyayah.com',
     verified: 'معتمد من المعلم',
@@ -270,6 +270,28 @@ async function route() {
 }
 
 /* ---------------- views ---------------- */
+const WAVE = (() => {
+  const h = [6, 12, 20, 10, 26, 16, 30, 14, 22, 34, 18, 28, 12, 24, 32, 16, 22, 10, 18, 8, 14, 6];
+  return `<svg viewBox="0 0 ${h.length * 8} 40" width="100%" height="40" fill="currentColor">${
+    h.map((v, i) => `<rect x="${i * 8 + 1}" y="${(40 - v) / 2}" width="4" height="${v}" rx="2"/>`).join('')}</svg>`;
+})();
+
+function homeWhy() {
+  if (session) return '';
+  return `<section class="why">
+      <h2>${t('whyTitle')}</h2>
+      <p>${t('whyText')}</p>
+    </section>`;
+}
+
+function homeFaq() {
+  if (session) return '';
+  return `<section class="faq">
+      <div class="sectionhead"><h2>${t('faqTitle')}</h2></div>
+      ${[1, 2, 3, 4].map((i) => `<details><summary>${t('faq' + i + 'q')}</summary><p>${t('faq' + i + 'a')}</p></details>`).join('')}
+    </section>`;
+}
+
 function homeHero() {
   const TOTAL_AYAHS = 6236;
   if (session) {
@@ -296,10 +318,13 @@ function homeHero() {
           <a class="btn gold" href="#/signup">${t('signup')}</a>
           <a class="btn ghost" href="#/login">${t('login')}</a>
         </div>
+        <div class="trust">${t('heroTrust')}</div>
       </div>
       <div class="sample" aria-hidden="true">
         <div class="quran">قُلْ هُوَ ٱللَّهُ أَحَدٌ ﴿١﴾</div>
         <div class="ref">${t('sampleRef')}</div>
+        <div class="wave">${WAVE}</div>
+        <div class="tnote">${t('sampleNote')}</div>
         <div class="verified">${CHECK_CIRCLE}<span>${t('sampleOk')}</span></div>
       </div>
     </section>
@@ -314,14 +339,24 @@ function viewHome() {
   const app = $('#app');
   app.innerHTML = `
     ${homeHero()}
+    ${homeWhy()}
     <div class="sectionhead"><h2>${t('allSurahs')}</h2></div>
     <input id="q" type="search" placeholder="${esc(t('search'))}">
-    <div class="grid" id="grid"></div>`;
+    <div class="chips" id="chips">
+      <button class="chip active" data-chip="all">${t('chipAll')}</button>
+      <button class="chip" data-chip="short">${t('chipShort')}</button>
+      <button class="chip" data-chip="popular">${t('chipPopular')}</button>
+    </div>
+    <div class="grid" id="grid"></div>
+    ${homeFaq()}`;
+  let chip = 'all';
+  const POPULAR = [1, 18, 32, 36, 55, 56, 67, 112, 113, 114];
   const draw = (q) => {
     q = (q || '').trim().toLowerCase();
-    const list = surahs.filter((s) => !q || String(s.number) === q ||
+    const list = surahs.filter((s) => (chip === 'all' || (chip === 'short' ? s.number >= 78 : POPULAR.includes(s.number))) &&
+      (!q || String(s.number) === q ||
       s.englishName.toLowerCase().includes(q) || s.name.includes(q) ||
-      s.englishNameTranslation.toLowerCase().includes(q));
+      s.englishNameTranslation.toLowerCase().includes(q)));
     $('#grid').innerHTML = list.map((s) => {
       const got = covered[s.number] ? covered[s.number].size : 0;
       const done = got >= s.numberOfAyahs;
@@ -337,6 +372,13 @@ function viewHome() {
   };
   draw('');
   $('#q').oninput = (e) => draw(e.target.value);
+  $$('[data-chip]').forEach((b) => {
+    b.onclick = () => {
+      chip = b.dataset.chip;
+      $$('[data-chip]').forEach((x) => x.classList.toggle('active', x === b));
+      draw($('#q').value);
+    };
+  });
 }
 
 async function viewSurah(n) {
