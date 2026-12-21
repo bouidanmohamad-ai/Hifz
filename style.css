@@ -311,3 +311,16 @@ label { display: block; margin: .85rem 0 .25rem; font-weight: 600; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* teacher: students dashboard */
+.stulist { display: grid; gap: .6rem; margin-top: .5rem; }
+.card.stu { display: flex; align-items: center; gap: 1rem; width: 100%; margin: 0; text-align: start; cursor: pointer; font: inherit; color: inherit; }
+.card.stu:hover { border-color: var(--primary); }
+.card.stu:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.stuname { font-weight: 600; font-size: 1.05rem; }
+.stunum { display: flex; flex-direction: column; align-items: center; min-width: 4.5rem; text-align: center; }
+.stunum b { font-size: 1.25rem; color: var(--primary); }
+.stunum span { font-size: .75rem; color: var(--muted); }
+.stunum.hot b { color: #b8741a; }
+@media (max-width: 520px) { .card.stu { flex-wrap: wrap; } .card.stu .grow { flex-basis: 100%; } .stunum { align-items: flex-start; text-align: start; } }
+.card.stu .grow { flex: 1 1 auto; min-width: 0; }
