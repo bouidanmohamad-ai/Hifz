@@ -325,5 +325,5 @@ label { display: block; margin: .85rem 0 .25rem; font-weight: 600; }
 @media (max-width: 520px) { .card.stu { flex-wrap: wrap; } .card.stu .grow { flex-basis: 100%; } .stunum { align-items: flex-start; text-align: start; } }
 .card.stu .grow { flex: 1 1 auto; min-width: 0; }
 
-.rec .danger { margin-top: .4rem; color: #b3261e; border-color: currentColor; }
-[data-theme='dark'] .rec .danger { color: #f2a49e; }
+.rec button.danger { margin-top: .4rem; background: transparent; color: var(--red); border-color: var(--red); }
+.rec button.danger:hover { background: var(--red); color: var(--on-red); }
