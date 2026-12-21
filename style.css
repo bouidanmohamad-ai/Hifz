@@ -390,3 +390,13 @@ body::before {
 .reciterbox label { display: block; font-size: .9rem; color: var(--muted); margin-bottom: .25rem; }
 .reciterbox select { width: 100%; }
 .reciterbox .small { margin-top: .4rem; min-height: 1.2em; }
+
+/* ---------- Warsh text ---------- */
+@font-face {
+  font-family: 'warsh10';
+  src: url('https://cdn.jsdelivr.net/gh/thetruetruth/quran-data-kfgqpc@281dbbe8eed1370daa5a023b6cd81655cbfd6473/warsh/font/warsh.10.woff2') format('woff2');
+  font-display: swap;
+}
+.quran.warsh, .quran-snip.warsh, .basmala.warsh { font-family: 'warsh10', var(--font-quran); }
+.badge.rw { background: var(--gold-soft); color: var(--gold-ink); }
+@media (max-width: 520px) { .hdrtools { flex-wrap: wrap; } }
