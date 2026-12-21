@@ -25,10 +25,17 @@
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <header id="top"></header>
-  <main id="app"><p class="muted center">…</p>
-    <noscript><p class="center">HifzReview — memorize the Quran with a teacher who listens. Please turn on JavaScript to use this site. | مراجعة الحفظ — يرجى تفعيل جافاسكربت لاستخدام الموقع.</p></noscript></main>
-  <footer id="foot"></footer>
+  <div class="shell">
+    <aside id="side" aria-label="Menu"></aside>
+    <div class="backdrop" id="backdrop"></div>
+    <div class="content">
+      <header id="top"></header>
+      <main id="app"><p class="muted center">…</p>
+        <noscript><p class="center">HifzReview — memorize the Quran with a teacher who listens. Please turn on JavaScript to use this site. | مراجعة الحفظ — يرجى تفعيل جافاسكربت لاستخدام الموقع.</p></noscript></main>
+      <footer id="foot"></footer>
+    </div>
+  </div>
+  <nav id="tabbar" class="tabbar" aria-label="Quick menu"></nav>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="/app.js"></script>
