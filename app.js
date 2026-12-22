@@ -94,7 +94,7 @@ const I18N = {
     step1Title: 'Listen and read', step1Text: 'Follow the text while the reciter recites each ayah.',
     step2Title: 'Record yourself', step2Text: 'Say the ayahs you memorized and send the recording.',
     step3Title: 'Get the green check', step3Text: 'A teacher reviews it and approves each ayah, or tells you what to fix.',
-    previewTitle: 'A quick look inside', navGoals: 'My goals', goalLabel: 'Goal {n} of {m}', goalLocked: 'Opens after goal {n}', goalDone: 'Goal complete', goalAllDone: 'You finished every goal, Masha\u2019Allah! New goals are coming soon.', goalStepsN: '{n} steps', goalsIntro: 'Work through your goals one at a time. Tap a goal to see its surahs.', goalNext: 'Next step', darkLabel: 'Dark mode', shareSite: 'Share the site', shareCopied: 'Link copied', pauseAll: '\u23f8 Pause', resumeAll: '\u25b6 Resume', authWait: 'Please wait one minute before trying again. If you already signed up, check your email (and spam folder) for the confirmation link, then log in.', authBad: 'Wrong email or password. If you just signed up, confirm your email first.', authUnconf: 'Please confirm your email first. Check your inbox and spam folder for the link.', remitlyNote: 'Send the money to the bank account above, in dirhams.', copy: 'Copy', copied: 'Copied',
+    previewTitle: 'A quick look inside', navGoals: 'My goals', goalLabel: 'Goal {n} of {m}', goalLocked: 'Opens after goal {n}', goalDone: 'Goal complete', goalAllDone: 'You finished every goal, Masha\u2019Allah! New goals are coming soon.', goalStepsN: '{n} steps', goalsIntro: 'Work through your goals one at a time. Tap a goal to see its surahs.', goalNext: 'Next step', menuTop: 'Menu', menuBilling: 'Plan & billing', menuPlans: 'Plans & prices', contactLbl: 'Contact us', darkLabel: 'Dark mode', shareSite: 'Share the site', shareCopied: 'Link copied', pauseAll: '\u23f8 Pause', resumeAll: '\u25b6 Resume', authWait: 'Please wait one minute before trying again. If you already signed up, check your email (and spam folder) for the confirmation link, then log in.', authBad: 'Wrong email or password. If you just signed up, confirm your email first.', authUnconf: 'Please confirm your email first. Check your inbox and spam folder for the link.', remitlyNote: 'Send the money to the bank account above, in dirhams.', copy: 'Copy', copied: 'Copied',
     priceTitle: 'Simple monthly plans', priceSub: 'Every recording is heard by a real teacher. Cancel any time.', navPlans: 'Plans', pf1: 'Listen to every surah, Hafs and Warsh', pf2: 'Record yourself and get your teacher\u2019s review', pf3: 'Goals and progress tracking', pf4: 'A 30-minute call with your teacher every week', popular: 'Includes weekly call', choosePlan: 'Get started',
     navPay: 'Subscription', payTitle: 'Your subscription', payActive: 'Active until {d}', payNone: 'Your subscription is not active. Choose a plan and pay to start learning.', payPlan: 'Plan',
     silver: 'Silver', gold: 'Gold', silverText: 'Full access: listen, record, and get your teacher\u2019s review.', goldText: 'Everything in Silver, plus a 30-minute call with your teacher every week.', perMonth: 'per month',
@@ -156,7 +156,7 @@ const I18N = {
     step1Title: 'اقرأ واستمع', step1Text: 'تابع الآيات وأنت تسمع القارئ آية بعد آية.',
     step2Title: 'سجّل تلاوتك', step2Text: 'اقرأ ما حفظته من الآيات ثم أرسل التسجيل.',
     step3Title: 'نل العلامة الخضراء', step3Text: 'يستمع إليه معلمك فيعتمد الآيات المتقنة، أو يدلّك على ما تصلحه.',
-    previewTitle: 'نظرة سريعة على الموقع', navGoals: 'أهدافي', goalLabel: 'الهدف {n} من {m}', goalLocked: 'يُفتح بعد إتمام الهدف {n}', goalDone: 'أتممت هذا الهدف', goalAllDone: 'أتممت كل الأهداف، ما شاء الله! ستُضاف أهداف جديدة قريبًا.', goalStepsN: '{n} خطوات', goalsIntro: 'امضِ في أهدافك هدفًا بعد هدف. اضغط على الهدف لترى سوره.', goalNext: 'الخطوة التالية', darkLabel: 'الوضع الداكن', shareSite: 'شارك الموقع', shareCopied: 'تم نسخ الرابط', pauseAll: '\u23f8 إيقاف مؤقت', resumeAll: '\u25b6 استئناف', authWait: 'انتظر دقيقة ثم حاول مرة أخرى. وإن كنت قد سجّلت من قبل، فابحث في بريدك (وفي البريد المزعج) عن رابط التأكيد ثم سجّل الدخول.', authBad: 'البريد الإلكتروني أو كلمة المرور غير صحيحة. وإن كنت قد سجّلت للتو فأكّد بريدك أولًا.', authUnconf: 'أكّد بريدك الإلكتروني أولًا. ابحث عن الرابط في بريدك الوارد وفي البريد المزعج.', remitlyNote: 'أرسل المبلغ إلى الحساب البنكي أعلاه بالدرهم.', copy: 'نسخ', copied: 'تم النسخ',
+    previewTitle: 'نظرة سريعة على الموقع', navGoals: 'أهدافي', goalLabel: 'الهدف {n} من {m}', goalLocked: 'يُفتح بعد إتمام الهدف {n}', goalDone: 'أتممت هذا الهدف', goalAllDone: 'أتممت كل الأهداف، ما شاء الله! ستُضاف أهداف جديدة قريبًا.', goalStepsN: '{n} خطوات', goalsIntro: 'امضِ في أهدافك هدفًا بعد هدف. اضغط على الهدف لترى سوره.', goalNext: 'الخطوة التالية', menuTop: 'القائمة', menuBilling: 'الاشتراك والدفع', menuPlans: 'الباقات والأسعار', contactLbl: 'تواصل معنا', darkLabel: 'الوضع الداكن', shareSite: 'شارك الموقع', shareCopied: 'تم نسخ الرابط', pauseAll: '\u23f8 إيقاف مؤقت', resumeAll: '\u25b6 استئناف', authWait: 'انتظر دقيقة ثم حاول مرة أخرى. وإن كنت قد سجّلت من قبل، فابحث في بريدك (وفي البريد المزعج) عن رابط التأكيد ثم سجّل الدخول.', authBad: 'البريد الإلكتروني أو كلمة المرور غير صحيحة. وإن كنت قد سجّلت للتو فأكّد بريدك أولًا.', authUnconf: 'أكّد بريدك الإلكتروني أولًا. ابحث عن الرابط في بريدك الوارد وفي البريد المزعج.', remitlyNote: 'أرسل المبلغ إلى الحساب البنكي أعلاه بالدرهم.', copy: 'نسخ', copied: 'تم النسخ',
     priceTitle: 'باقات شهرية بسيطة', priceSub: 'يستمع إلى كل تسجيل معلّم حقيقي. ويمكنك التوقف متى شئت.', navPlans: 'الباقات', pf1: 'استمع إلى كل سورة بروايتي حفص وورش', pf2: 'سجّل تلاوتك واحصل على مراجعة معلمك', pf3: 'أهداف وتتبّع للتقدّم', pf4: 'مكالمة مدتها 30 دقيقة كل أسبوع مع معلمك', popular: 'تشمل مكالمة أسبوعية', choosePlan: 'ابدأ الآن',
     navPay: 'الاشتراك', payTitle: 'اشتراكك', payActive: 'نشط حتى {d}', payNone: 'اشتراكك غير نشط. اختر باقة وادفع لتبدأ التعلّم.', payPlan: 'الباقة',
     silver: 'الفضية', gold: 'الذهبية', silverText: 'وصول كامل: استمع وسجّل واحصل على مراجعة معلمك.', goldText: 'كل ما في الفضية، مع مكالمة مدتها 30 دقيقة كل أسبوع مع معلمك.', perMonth: 'في الشهر',
@@ -570,6 +570,11 @@ const path = () => (location.pathname.replace(/\/+$/, '') || '/');   // the page
 const scrollToId = (id) => { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
 const svgi = (d) => `<svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const ICONS = {
+  money: svgi('<circle cx="12" cy="12" r="9"/><path d="M14.8 9.3c-.4-1-1.5-1.7-2.8-1.7-1.6 0-2.8.9-2.8 2.1 0 3 5.8 1.4 5.8 4.4 0 1.2-1.2 2.1-2.9 2.1-1.4 0-2.5-.7-2.9-1.7M12 5.8v1.8M12 16.4v1.8"/>'),
+  shield: svgi('<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>'),
+  mail: svgi('<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/>'),
+  headset: svgi('<path d="M4 14v-2a8 8 0 0116 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/>'),
+  apps: svgi('<circle cx="6" cy="6" r="1.4"/><circle cx="12" cy="6" r="1.4"/><circle cx="18" cy="6" r="1.4"/><circle cx="6" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="18" cy="12" r="1.4"/><circle cx="6" cy="18" r="1.4"/><circle cx="12" cy="18" r="1.4"/><circle cx="18" cy="18" r="1.4"/>'),
   flag: svgi('<path d="M5 21V4"/><path d="M5 4h12l-2 4 2 4H5"/>'),
   home: svgi('<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>'),
   book: svgi('<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 21.5V5.5"/><path d="M9 8h7M9 12h5"/>'),
@@ -614,32 +619,23 @@ function renderHeader() {
   const items = session && isTeacher()
     ? [['/', 'home', t('navHome')], ['/review', 'check', t('review')], ['/surahs', 'book', t('surahs')], ['/guide', 'help', t('navGuide')]]
     : session && !hasAccess()
-    ? [['/pay', 'lock', t('navPay')]]
+    ? [['/pay', 'money', t('navPay')]]
     : session
     ? [['/', 'home', t('navHome')], ['/goals', 'flag', t('navGoals')], ['/surahs', 'book', t('surahs')], ['/map', 'grid', t('navMap')], ['/mine', 'wave', t('mine')]]
-    : [['/', 'home', t('navHome')], ['/#how', 'list', t('navHow'), 'how'], ['/surahs', 'book', t('surahs')], ['/#pricing', 'check', t('navPlans'), 'pricing'], ['/#faq', 'help', t('faqTitle'), 'faq']];
+    : [['/', 'home', t('navHome')], ['/#how', 'list', t('navHow'), 'how'], ['/surahs', 'book', t('surahs')], ['/#pricing', 'money', t('navPlans'), 'pricing'], ['/#faq', 'help', t('faqTitle'), 'faq']];
   const link = (it, cls = '') => `<a class="${cls}" href="${it[0]}"${it[3] ? ` data-scroll="${it[3]}"` : ''}>${ICONS[it[1]]}<span>${esc(it[2])}</span></a>`;
-  const slink = (it, i) => `<a style="--i:${i}" href="${it[0]}"${it[3] ? ` data-scroll="${it[3]}"` : ''}><i class="ico">${ICONS[it[1]]}</i><span>${esc(it[2])}</span></a>`;
+  const slink = (it, i) => `<a style="--i:${i}" href="${it[0]}"${it[3] ? ` data-scroll="${it[3]}"` : ''}><i class="ico ic-${it[1]}">${ICONS[it[1]]}</i><span>${esc(it[2])}</span></a>`;
   const who = (profile && profile.full_name) || (session && session.user && session.user.email) || '';
   const bottom = session
     ? `<div class="who"><span class="avatar">${esc(who.trim().charAt(0).toUpperCase())}</span><span class="whoname">${esc(who)}</span></div>
        <button class="sidebtn" id="logout">${t('logout')}</button>`
     : `<a class="sidebtn only-s" href="/login">${t('login')}</a>`;
-  const darkNow = currentTheme() === 'dark';
-  const tools = `<div class="side-tools">
-      <button class="toolrow ${darkNow ? 'on' : ''}" id="sidetheme" role="switch" aria-checked="${darkNow}"><i class="ico">${darkNow ? ICON_MOON : ICON_SUN}</i><span>${t('darkLabel')}</span><b class="sw"><u></u></b></button>
-      <button class="toolrow" id="sideshare"><i class="ico">${ICON_SHARE}</i><span>${t('shareSite')}</span></button>
-      ${session ? '' : `<div class="seglabel">${esc(t('riwayaMenu'))}</div>
-      <div class="seg ${riwaya}" role="group" aria-label="${esc(t('riwayaTitle'))}"><b class="thumb"></b>
-        <button data-rw="hafs">${t('riwayaHafs')}</button><button data-rw="warsh">${t('riwayaWarsh')}</button></div>`}
-    </div>`;
   $('#side').innerHTML = `
     <div class="side-top">
       <a class="brand" href="/">${LOGO}<span>${esc(CONFIG.APP_NAME[lang])}</span></a>
       <button class="iconbtn sideclose" id="sideclose" aria-label="${esc(t('closeLabel'))}">${ICONS.close}</button>
     </div>
     <nav><span class="navpill" aria-hidden="true"></span>${items.map((it, i) => slink(it, i)).join('')}</nav>
-    ${tools}
     <div class="side-bottom">${bottom}</div>`;
 
   const dark = currentTheme() === 'dark';
@@ -648,10 +644,23 @@ function renderHeader() {
     <button class="iconbtn menubtn" id="menubtn" aria-label="${esc(t('menuLabel'))}">${ICONS.menu}</button>
     <form class="gsearch" id="gsearch" role="search">${ICONS.search}<input id="gq" type="search" placeholder="${esc(t('search'))}" aria-label="${esc(t('search'))}"></form>
     <div class="hdrtools">
-      <button class="iconbtn" id="themebtn" aria-label="${esc(themeLabel)}" title="${esc(themeLabel)}">${dark ? ICON_SUN : ICON_MOON}</button>
-      ${session ? `<button class="langbtn riwbtn" title="${esc(t('riwayaTitle'))}">${esc(t('riwayaBtn').replace('{r}', riwaya === 'warsh' ? t('riwayaWarsh') : t('riwayaHafs')))}</button>` : ''}
       <button class="langbtn" id="langbtn">${lang === 'ar' ? 'English' : 'العربية'}</button>
       ${session ? '' : `<a class="loginlink hide-s" href="/login">${t('login')}</a><a class="btn gold small" href="/signup">${t('signup')}</a>`}
+      <div class="ddwrap" id="ddwrap">
+        <button class="menutop" id="topmenu" aria-haspopup="true" aria-expanded="false">${ICONS.apps}<span class="mt-label">${t('menuTop')}</span></button>
+        <div class="dd" id="dd" role="menu">
+          ${!session ? `<a class="ddi" style="--i:0" href="/#pricing" data-scroll="pricing"><i class="ico ic-money">${ICONS.money}</i><span>${t('menuPlans')}</span></a>`
+            : isTeacher() ? '' : `<a class="ddi" style="--i:0" href="/pay"><i class="ico ic-money">${ICONS.money}</i><span>${t('menuBilling')}</span></a>`}
+          <div class="ddsep"></div>
+          <div class="ddi ddrow" style="--i:1"><i class="ico ic-headset">${ICONS.headset}</i><span>${esc(t('riwayaMenu'))}</span>
+            <div class="seg ${riwaya}" role="group" aria-label="${esc(t('riwayaTitle'))}"><b class="thumb"></b><button data-rw="hafs">${t('riwayaHafs')}</button><button data-rw="warsh">${t('riwayaWarsh')}</button></div></div>
+          <button class="ddi ${dark ? 'on' : ''}" style="--i:2" id="ddtheme" role="switch" aria-checked="${dark}"><i class="ico ic-moon">${dark ? ICON_MOON : ICON_SUN}</i><span>${t('darkLabel')}</span><b class="sw"><u></u></b></button>
+          <button class="ddi" style="--i:3" id="ddshare"><i class="ico ic-share">${ICON_SHARE}</i><span>${t('shareSite')}</span></button>
+          <div class="ddsep"></div>
+          <a class="ddi" style="--i:4" href="/privacy"><i class="ico ic-shield">${ICONS.shield}</i><span>${t('privacy')}</span></a>
+          <a class="ddi" style="--i:5" href="mailto:${CONFIG.CONTACT_EMAIL}"><i class="ico ic-mail">${ICONS.mail}</i><span>${t('contactLbl')}</span></a>
+        </div>
+      </div>
     </div>`;
 
   const tabs = !session ? [] : isTeacher() || !hasAccess() ? items : [items[0], items[1], items[3], [items[4][0], items[4][1], t('tabRec')]];
@@ -661,7 +670,7 @@ function renderHeader() {
   $('#menubtn').onclick = () => document.body.classList.add('navopen');
   $('#sideclose').onclick = closeNav;
   $('#backdrop').onclick = closeNav;
-  $$('#side nav a, #tabbar a, #side .side-bottom a').forEach((a) => {
+  $$('#side nav a, #tabbar a, #side .side-bottom a, #dd a').forEach((a) => {
     a.addEventListener('click', (e) => {
       closeNav();
       if (a.dataset.scroll && path() === '/') { e.preventDefault(); scrollToId(a.dataset.scroll); }
@@ -673,11 +682,16 @@ function renderHeader() {
     if (path() === '/surahs' && $('#q')) { $('#q').value = q; $('#q').dispatchEvent(new Event('input')); }
     else location.assign('/surahs?q=' + encodeURIComponent(q));
   };
-  $('#themebtn').onclick = toggleTheme;
-  $('#sidetheme').onclick = () => { $('#sidetheme').classList.toggle('on'); setTimeout(toggleTheme, 220); };
-  $('#sideshare').onclick = async () => {
+  const ddwrap = $('#ddwrap');
+  const setDD = (open) => { ddwrap.classList.toggle('open', open); $('#topmenu').setAttribute('aria-expanded', String(open)); };
+  $('#topmenu').onclick = (e) => { e.stopPropagation(); setDD(!ddwrap.classList.contains('open')); };
+  ddwrap.onclick = (e) => { if (e.target.closest('a')) setDD(false); };
+  document.onclick = (e) => { if (!e.target.closest('#ddwrap')) setDD(false); };
+  document.onkeydown = (e) => { if (e.key === 'Escape') setDD(false); };
+  $('#ddtheme').onclick = () => { $('#ddtheme').classList.toggle('on'); setTimeout(toggleTheme, 240); };
+  $('#ddshare').onclick = async () => {
     const data = { title: CONFIG.APP_NAME[lang], url: location.origin };
-    const span = $('#sideshare span'), old = span.textContent;
+    const span = $('#ddshare span'), old = span.textContent;
     try {
       if (navigator.share) await navigator.share(data);
       else { await navigator.clipboard.writeText(data.url); span.textContent = t('shareCopied'); setTimeout(() => { span.textContent = old; }, 1800); }
@@ -693,7 +707,7 @@ function renderHeader() {
     renderHeader(); route(true);
   };
   $$('.riwbtn').forEach((b) => { b.onclick = switchRiwaya; });
-  $$('#side .seg button').forEach((b) => { b.onclick = () => { if (b.dataset.rw !== riwaya) switchRiwaya(); }; });
+  $$('#dd .seg button').forEach((b) => { b.onclick = () => { if (b.dataset.rw !== riwaya) switchRiwaya(); }; });
   $('#langbtn').onclick = () => {
     lang = lang === 'ar' ? 'en' : 'ar';
     store.set('lang', lang);
