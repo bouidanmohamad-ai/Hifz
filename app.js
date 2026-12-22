@@ -94,7 +94,7 @@ const I18N = {
     step1Title: 'Listen and read', step1Text: 'Follow the text while the reciter recites each ayah.',
     step2Title: 'Record yourself', step2Text: 'Say the ayahs you memorized and send the recording.',
     step3Title: 'Get the green check', step3Text: 'A teacher reviews it and approves each ayah, or tells you what to fix.',
-    previewTitle: 'A quick look inside', navGoals: 'My goals', goalLabel: 'Goal {n} of {m}', goalLocked: 'Opens after goal {n}', goalDone: 'Goal complete', goalAllDone: 'You finished every goal, Masha\u2019Allah! New goals are coming soon.', goalStepsN: '{n} steps', goalsIntro: 'Work through your goals one at a time. Tap a goal to see its surahs.', goalNext: 'Next step', pauseAll: '\u23f8 Pause', resumeAll: '\u25b6 Resume', authWait: 'Please wait one minute before trying again. If you already signed up, check your email (and spam folder) for the confirmation link, then log in.', authBad: 'Wrong email or password. If you just signed up, confirm your email first.', authUnconf: 'Please confirm your email first. Check your inbox and spam folder for the link.', remitlyNote: 'Send the money to the bank account above, in dirhams.', copy: 'Copy', copied: 'Copied',
+    previewTitle: 'A quick look inside', navGoals: 'My goals', goalLabel: 'Goal {n} of {m}', goalLocked: 'Opens after goal {n}', goalDone: 'Goal complete', goalAllDone: 'You finished every goal, Masha\u2019Allah! New goals are coming soon.', goalStepsN: '{n} steps', goalsIntro: 'Work through your goals one at a time. Tap a goal to see its surahs.', goalNext: 'Next step', darkLabel: 'Dark mode', shareSite: 'Share the site', shareCopied: 'Link copied', pauseAll: '\u23f8 Pause', resumeAll: '\u25b6 Resume', authWait: 'Please wait one minute before trying again. If you already signed up, check your email (and spam folder) for the confirmation link, then log in.', authBad: 'Wrong email or password. If you just signed up, confirm your email first.', authUnconf: 'Please confirm your email first. Check your inbox and spam folder for the link.', remitlyNote: 'Send the money to the bank account above, in dirhams.', copy: 'Copy', copied: 'Copied',
     priceTitle: 'Simple monthly plans', priceSub: 'Every recording is heard by a real teacher. Cancel any time.', navPlans: 'Plans', pf1: 'Listen to every surah, Hafs and Warsh', pf2: 'Record yourself and get your teacher\u2019s review', pf3: 'Goals and progress tracking', pf4: 'A 30-minute call with your teacher every week', popular: 'Includes weekly call', choosePlan: 'Get started',
     navPay: 'Subscription', payTitle: 'Your subscription', payActive: 'Active until {d}', payNone: 'Your subscription is not active. Choose a plan and pay to start learning.', payPlan: 'Plan',
     silver: 'Silver', gold: 'Gold', silverText: 'Full access: listen, record, and get your teacher\u2019s review.', goldText: 'Everything in Silver, plus a 30-minute call with your teacher every week.', perMonth: 'per month',
@@ -156,7 +156,7 @@ const I18N = {
     step1Title: 'اقرأ واستمع', step1Text: 'تابع الآيات وأنت تسمع القارئ آية بعد آية.',
     step2Title: 'سجّل تلاوتك', step2Text: 'اقرأ ما حفظته من الآيات ثم أرسل التسجيل.',
     step3Title: 'نل العلامة الخضراء', step3Text: 'يستمع إليه معلمك فيعتمد الآيات المتقنة، أو يدلّك على ما تصلحه.',
-    previewTitle: 'نظرة سريعة على الموقع', navGoals: 'أهدافي', goalLabel: 'الهدف {n} من {m}', goalLocked: 'يُفتح بعد إتمام الهدف {n}', goalDone: 'أتممت هذا الهدف', goalAllDone: 'أتممت كل الأهداف، ما شاء الله! ستُضاف أهداف جديدة قريبًا.', goalStepsN: '{n} خطوات', goalsIntro: 'امضِ في أهدافك هدفًا بعد هدف. اضغط على الهدف لترى سوره.', goalNext: 'الخطوة التالية', pauseAll: '\u23f8 إيقاف مؤقت', resumeAll: '\u25b6 استئناف', authWait: 'انتظر دقيقة ثم حاول مرة أخرى. وإن كنت قد سجّلت من قبل، فابحث في بريدك (وفي البريد المزعج) عن رابط التأكيد ثم سجّل الدخول.', authBad: 'البريد الإلكتروني أو كلمة المرور غير صحيحة. وإن كنت قد سجّلت للتو فأكّد بريدك أولًا.', authUnconf: 'أكّد بريدك الإلكتروني أولًا. ابحث عن الرابط في بريدك الوارد وفي البريد المزعج.', remitlyNote: 'أرسل المبلغ إلى الحساب البنكي أعلاه بالدرهم.', copy: 'نسخ', copied: 'تم النسخ',
+    previewTitle: 'نظرة سريعة على الموقع', navGoals: 'أهدافي', goalLabel: 'الهدف {n} من {m}', goalLocked: 'يُفتح بعد إتمام الهدف {n}', goalDone: 'أتممت هذا الهدف', goalAllDone: 'أتممت كل الأهداف، ما شاء الله! ستُضاف أهداف جديدة قريبًا.', goalStepsN: '{n} خطوات', goalsIntro: 'امضِ في أهدافك هدفًا بعد هدف. اضغط على الهدف لترى سوره.', goalNext: 'الخطوة التالية', darkLabel: 'الوضع الداكن', shareSite: 'شارك الموقع', shareCopied: 'تم نسخ الرابط', pauseAll: '\u23f8 إيقاف مؤقت', resumeAll: '\u25b6 استئناف', authWait: 'انتظر دقيقة ثم حاول مرة أخرى. وإن كنت قد سجّلت من قبل، فابحث في بريدك (وفي البريد المزعج) عن رابط التأكيد ثم سجّل الدخول.', authBad: 'البريد الإلكتروني أو كلمة المرور غير صحيحة. وإن كنت قد سجّلت للتو فأكّد بريدك أولًا.', authUnconf: 'أكّد بريدك الإلكتروني أولًا. ابحث عن الرابط في بريدك الوارد وفي البريد المزعج.', remitlyNote: 'أرسل المبلغ إلى الحساب البنكي أعلاه بالدرهم.', copy: 'نسخ', copied: 'تم النسخ',
     priceTitle: 'باقات شهرية بسيطة', priceSub: 'يستمع إلى كل تسجيل معلّم حقيقي. ويمكنك التوقف متى شئت.', navPlans: 'الباقات', pf1: 'استمع إلى كل سورة بروايتي حفص وورش', pf2: 'سجّل تلاوتك واحصل على مراجعة معلمك', pf3: 'أهداف وتتبّع للتقدّم', pf4: 'مكالمة مدتها 30 دقيقة كل أسبوع مع معلمك', popular: 'تشمل مكالمة أسبوعية', choosePlan: 'ابدأ الآن',
     navPay: 'الاشتراك', payTitle: 'اشتراكك', payActive: 'نشط حتى {d}', payNone: 'اشتراكك غير نشط. اختر باقة وادفع لتبدأ التعلّم.', payPlan: 'الباقة',
     silver: 'الفضية', gold: 'الذهبية', silverText: 'وصول كامل: استمع وسجّل واحصل على مراجعة معلمك.', goldText: 'كل ما في الفضية، مع مكالمة مدتها 30 دقيقة كل أسبوع مع معلمك.', perMonth: 'في الشهر',
@@ -586,9 +586,23 @@ const ICONS = {
   lock: svgi('<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/>'),
 };
 
+const ICON_SHARE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.7l7.4-4.3M8.3 13.3l7.4 4.3"/></svg>';
+let pillTop = null;
+function movePill() {   // the gold highlight slides from the old menu item to the new one
+  const pill = $('#side .navpill'), a = $('#side nav a.active');
+  if (!pill) return;
+  if (!a) { pill.style.opacity = 0; return; }
+  pill.style.height = a.offsetHeight + 'px';
+  if (pillTop !== null) { pill.style.transition = 'none'; pill.style.transform = `translateY(${pillTop}px)`; void pill.offsetWidth; pill.style.transition = ''; }
+  pill.style.opacity = 1;
+  pill.style.transform = `translateY(${a.offsetTop}px)`;
+  pillTop = a.offsetTop;
+}
+
 function markNav() {   // highlight the menu link of the page you are on
   const here = path().startsWith('/surah/') ? '/' : path();
   $$('#side nav a, #tabbar a').forEach((a) => a.classList.toggle('active', !a.dataset.scroll && a.getAttribute('href') === here));
+  movePill();
 }
 
 const closeNav = () => document.body.classList.remove('navopen');
@@ -605,18 +619,27 @@ function renderHeader() {
     ? [['/', 'home', t('navHome')], ['/goals', 'flag', t('navGoals')], ['/surahs', 'book', t('surahs')], ['/map', 'grid', t('navMap')], ['/mine', 'wave', t('mine')]]
     : [['/', 'home', t('navHome')], ['/#how', 'list', t('navHow'), 'how'], ['/surahs', 'book', t('surahs')], ['/#pricing', 'check', t('navPlans'), 'pricing'], ['/#faq', 'help', t('faqTitle'), 'faq']];
   const link = (it, cls = '') => `<a class="${cls}" href="${it[0]}"${it[3] ? ` data-scroll="${it[3]}"` : ''}>${ICONS[it[1]]}<span>${esc(it[2])}</span></a>`;
+  const slink = (it, i) => `<a style="--i:${i}" href="${it[0]}"${it[3] ? ` data-scroll="${it[3]}"` : ''}><i class="ico">${ICONS[it[1]]}</i><span>${esc(it[2])}</span></a>`;
   const who = (profile && profile.full_name) || (session && session.user && session.user.email) || '';
   const bottom = session
     ? `<div class="who"><span class="avatar">${esc(who.trim().charAt(0).toUpperCase())}</span><span class="whoname">${esc(who)}</span></div>
        <button class="sidebtn" id="logout">${t('logout')}</button>`
-    : `<button class="sidebtn riwbtn" title="${esc(t('riwayaTitle'))}">${esc(t('riwayaMenu'))}: ${esc(riwaya === 'warsh' ? t('riwayaWarsh') : t('riwayaHafs'))} \u21c4</button>
-       <a class="sidebtn only-s" href="/login">${t('login')}</a>`;
+    : `<a class="sidebtn only-s" href="/login">${t('login')}</a>`;
+  const darkNow = currentTheme() === 'dark';
+  const tools = `<div class="side-tools">
+      <button class="toolrow ${darkNow ? 'on' : ''}" id="sidetheme" role="switch" aria-checked="${darkNow}"><i class="ico">${darkNow ? ICON_MOON : ICON_SUN}</i><span>${t('darkLabel')}</span><b class="sw"><u></u></b></button>
+      <button class="toolrow" id="sideshare"><i class="ico">${ICON_SHARE}</i><span>${t('shareSite')}</span></button>
+      ${session ? '' : `<div class="seglabel">${esc(t('riwayaMenu'))}</div>
+      <div class="seg ${riwaya}" role="group" aria-label="${esc(t('riwayaTitle'))}"><b class="thumb"></b>
+        <button data-rw="hafs">${t('riwayaHafs')}</button><button data-rw="warsh">${t('riwayaWarsh')}</button></div>`}
+    </div>`;
   $('#side').innerHTML = `
     <div class="side-top">
       <a class="brand" href="/">${LOGO}<span>${esc(CONFIG.APP_NAME[lang])}</span></a>
       <button class="iconbtn sideclose" id="sideclose" aria-label="${esc(t('closeLabel'))}">${ICONS.close}</button>
     </div>
-    <nav>${items.map((it) => link(it)).join('')}</nav>
+    <nav><span class="navpill" aria-hidden="true"></span>${items.map((it, i) => slink(it, i)).join('')}</nav>
+    ${tools}
     <div class="side-bottom">${bottom}</div>`;
 
   const dark = currentTheme() === 'dark';
@@ -638,7 +661,7 @@ function renderHeader() {
   $('#menubtn').onclick = () => document.body.classList.add('navopen');
   $('#sideclose').onclick = closeNav;
   $('#backdrop').onclick = closeNav;
-  $$('#side nav a, #tabbar a, #side .side-bottom a, #side .riwbtn').forEach((a) => {
+  $$('#side nav a, #tabbar a, #side .side-bottom a').forEach((a) => {
     a.addEventListener('click', (e) => {
       closeNav();
       if (a.dataset.scroll && path() === '/') { e.preventDefault(); scrollToId(a.dataset.scroll); }
@@ -651,6 +674,15 @@ function renderHeader() {
     else location.assign('/surahs?q=' + encodeURIComponent(q));
   };
   $('#themebtn').onclick = toggleTheme;
+  $('#sidetheme').onclick = () => { $('#sidetheme').classList.toggle('on'); setTimeout(toggleTheme, 220); };
+  $('#sideshare').onclick = async () => {
+    const data = { title: CONFIG.APP_NAME[lang], url: location.origin };
+    const span = $('#sideshare span'), old = span.textContent;
+    try {
+      if (navigator.share) await navigator.share(data);
+      else { await navigator.clipboard.writeText(data.url); span.textContent = t('shareCopied'); setTimeout(() => { span.textContent = old; }, 1800); }
+    } catch (e) { /* the person closed the share sheet */ }
+  };
   const switchRiwaya = async () => {
     riwaya = riwaya === 'warsh' ? 'hafs' : 'warsh';
     store.set('riwaya', riwaya);
@@ -661,6 +693,7 @@ function renderHeader() {
     renderHeader(); route(true);
   };
   $$('.riwbtn').forEach((b) => { b.onclick = switchRiwaya; });
+  $$('#side .seg button').forEach((b) => { b.onclick = () => { if (b.dataset.rw !== riwaya) switchRiwaya(); }; });
   $('#langbtn').onclick = () => {
     lang = lang === 'ar' ? 'en' : 'ar';
     store.set('lang', lang);
