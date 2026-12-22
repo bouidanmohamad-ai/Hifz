@@ -488,7 +488,7 @@ body::before {
 [dir="rtl"] .ayah.ok { box-shadow: inset -3px 0 0 var(--green); }
 
 /* ---------- recording box ---------- */
-.recpanel { background: linear-gradient(180deg, var(--green-soft), var(--surface) 60%); border-color: var(--gold); border-radius: 18px; padding: 1.3rem 1.5rem; }
+.recpanel { background: linear-gradient(180deg, var(--gold-soft), var(--surface) 60%); border-color: var(--gold); border-radius: 18px; padding: 1.3rem 1.5rem; }
 .recpanel h3 { font-size: 1.35rem; }
 .recsteps { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; margin: .3rem 0 .9rem; padding: 0; counter-reset: rs; }
 .recsteps li { counter-increment: rs; display: inline-flex; align-items: center; gap: .45rem; font-size: .9rem; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: .2rem .8rem .2rem .3rem; }
