@@ -38,12 +38,13 @@ const CONFIG = {
   PLANS: { silver: { mad: 200, eur: 20, usd: 20 }, gold: { mad: 400, eur: 40, usd: 40 } },
   // where students send money; leave a line empty to hide it
   PAY: {
-    bankHolder: '', bankName: '', bankRib: '',
-    paypal: '',                 // e.g. 'https://paypal.me/yourname'
-    wuName: '', wuCity: '',     // Western Union / MoneyGram receiver
-    remitlyNote: '',            // e.g. 'Send to the same bank account'
-    whatsapp: '',               // e.g. '+212600000000'
+    bankHolder: 'BOUIDAN MOHAMED', bankName: 'Attijariwafa bank', bankRib: '007720000533430040035997',
+    paypal: 'https://paypal.me/Mohamedbouidan',
+    wuName: 'Mohamed Bouidan', wuCity: 'Tetouan',
+    remitly: true,              // shows a note: send to the bank account above
+    whatsapp: '+212670900955',
   },
+
   // Warsh text (King Fahd Glorious Quran Printing Complex data, pinned to one version so it never changes under us)
   WARSH_DATA_URL: 'https://cdn.jsdelivr.net/gh/thetruetruth/quran-data-kfgqpc@281dbbe8eed1370daa5a023b6cd81655cbfd6473/warsh/data/warshData_v10.json',   // shown on the privacy page: where people ask to delete their data
 };
@@ -93,7 +94,7 @@ const I18N = {
     step1Title: 'Listen and read', step1Text: 'Follow the text while the reciter recites each ayah.',
     step2Title: 'Record yourself', step2Text: 'Say the ayahs you memorized and send the recording.',
     step3Title: 'Get the green check', step3Text: 'A teacher reviews it and approves each ayah, or tells you what to fix.',
-    previewTitle: 'A quick look inside', navGoals: 'My goals', goalLabel: 'Goal {n} of {m}', goalLocked: 'Opens after goal {n}', goalDone: 'Goal complete', goalAllDone: 'You finished every goal, Masha\u2019Allah! New goals are coming soon.', goalStepsN: '{n} steps', goalsIntro: 'Work through your goals one at a time. Tap a goal to see its surahs.', goalNext: 'Next step',
+    previewTitle: 'A quick look inside', navGoals: 'My goals', goalLabel: 'Goal {n} of {m}', goalLocked: 'Opens after goal {n}', goalDone: 'Goal complete', goalAllDone: 'You finished every goal, Masha\u2019Allah! New goals are coming soon.', goalStepsN: '{n} steps', goalsIntro: 'Work through your goals one at a time. Tap a goal to see its surahs.', goalNext: 'Next step', remitlyNote: 'Send the money to the bank account above, in dirhams.', copy: 'Copy', copied: 'Copied',
     priceTitle: 'Simple monthly plans', priceSub: 'Every recording is heard by a real teacher. Cancel any time.', navPlans: 'Plans', pf1: 'Listen to every surah, Hafs and Warsh', pf2: 'Record yourself and get your teacher\u2019s review', pf3: 'Goals and progress tracking', pf4: 'A 30-minute call with your teacher every week', popular: 'Includes weekly call', choosePlan: 'Get started',
     navPay: 'Subscription', payTitle: 'Your subscription', payActive: 'Active until {d}', payNone: 'Your subscription is not active. Choose a plan and pay to start learning.', payPlan: 'Plan',
     silver: 'Silver', gold: 'Gold', silverText: 'Full access: listen, record, and get your teacher\u2019s review.', goldText: 'Everything in Silver, plus a 30-minute call with your teacher every week.', perMonth: 'per month',
@@ -155,7 +156,7 @@ const I18N = {
     step1Title: 'اقرأ واستمع', step1Text: 'تابع الآيات وأنت تسمع القارئ آية بعد آية.',
     step2Title: 'سجّل تلاوتك', step2Text: 'اقرأ ما حفظته من الآيات ثم أرسل التسجيل.',
     step3Title: 'نل العلامة الخضراء', step3Text: 'يستمع إليه معلمك فيعتمد الآيات المتقنة، أو يدلّك على ما تصلحه.',
-    previewTitle: 'نظرة سريعة على الموقع', navGoals: 'أهدافي', goalLabel: 'الهدف {n} من {m}', goalLocked: 'يُفتح بعد إتمام الهدف {n}', goalDone: 'أتممت هذا الهدف', goalAllDone: 'أتممت كل الأهداف، ما شاء الله! ستُضاف أهداف جديدة قريبًا.', goalStepsN: '{n} خطوات', goalsIntro: 'امضِ في أهدافك هدفًا بعد هدف. اضغط على الهدف لترى سوره.', goalNext: 'الخطوة التالية',
+    previewTitle: 'نظرة سريعة على الموقع', navGoals: 'أهدافي', goalLabel: 'الهدف {n} من {m}', goalLocked: 'يُفتح بعد إتمام الهدف {n}', goalDone: 'أتممت هذا الهدف', goalAllDone: 'أتممت كل الأهداف، ما شاء الله! ستُضاف أهداف جديدة قريبًا.', goalStepsN: '{n} خطوات', goalsIntro: 'امضِ في أهدافك هدفًا بعد هدف. اضغط على الهدف لترى سوره.', goalNext: 'الخطوة التالية', remitlyNote: 'أرسل المبلغ إلى الحساب البنكي أعلاه بالدرهم.', copy: 'نسخ', copied: 'تم النسخ',
     priceTitle: 'باقات شهرية بسيطة', priceSub: 'يستمع إلى كل تسجيل معلّم حقيقي. ويمكنك التوقف متى شئت.', navPlans: 'الباقات', pf1: 'استمع إلى كل سورة بروايتي حفص وورش', pf2: 'سجّل تلاوتك واحصل على مراجعة معلمك', pf3: 'أهداف وتتبّع للتقدّم', pf4: 'مكالمة مدتها 30 دقيقة كل أسبوع مع معلمك', popular: 'تشمل مكالمة أسبوعية', choosePlan: 'ابدأ الآن',
     navPay: 'الاشتراك', payTitle: 'اشتراكك', payActive: 'نشط حتى {d}', payNone: 'اشتراكك غير نشط. اختر باقة وادفع لتبدأ التعلّم.', payPlan: 'الباقة',
     silver: 'الفضية', gold: 'الذهبية', silverText: 'وصول كامل: استمع وسجّل واحصل على مراجعة معلمك.', goldText: 'كل ما في الفضية، مع مكالمة مدتها 30 دقيقة كل أسبوع مع معلمك.', perMonth: 'في الشهر',
@@ -993,6 +994,14 @@ async function extendSub(sid, plan, reqId) {
   if (reqId) await db.from('payment_requests').update({ status: 'confirmed' }).eq('id', reqId);
 }
 
+const PAYICON = {
+  bank: ['#1f5f8b', '<path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8"/><path d="M3 20h18"/>'],
+  paypal: ['#2a4f9e', '<rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M3 10.5h18"/><path d="M7 15h3"/>'],
+  wu: ['#b58a1b', '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5c3 3.2 3 13.8 0 17M12 3.5c-3 3.2-3 13.8 0 17"/>'],
+  remitly: ['#16856b', '<path d="M21 4L3 11l7 2.5L12.5 21z"/><path d="M10 13.5L21 4"/>'],
+};
+const payBadge = (k) => `<span class="paybadge" style="background:${PAYICON[k][0]}"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PAYICON[k][1]}</svg></span>`;
+
 const priceLine = (p) => `${p.mad} MAD \u00b7 \u20ac${p.eur} \u00b7 $${p.usd}`;
 
 async function viewPay() {
@@ -1005,10 +1014,10 @@ async function viewPay() {
   const P = CONFIG.PAY, active = hasAccess() && subKnown && sub;
   const line = (k, v) => (v ? `<div class="pline"><span>${t(k)}</span><b><bdi>${esc(v)}</bdi></b></div>` : '');
   const methods = [
-    ['bank', 'mBank', line('bankHolder', P.bankHolder) + line('bankName', P.bankName) + line('bankRib', P.bankRib)],
+    ['bank', 'mBank', line('bankHolder', P.bankHolder) + line('bankName', P.bankName) + line('bankRib', P.bankRib) + (P.bankRib ? `<button type="button" class="chipbtn" id="ribcopy" style="margin-top:.6rem">${t('copy')}</button>` : '')],
     ['paypal', 'mPaypal', P.paypal ? `<a class="btn small" href="${esc(P.paypal)}" target="_blank" rel="noopener">PayPal</a>` : ''],
     ['wu', 'mWu', line('wuName', P.wuName) + line('wuCity', P.wuCity)],
-    ['remitly', 'mRemitly', P.remitlyNote ? `<div class="pline"><span></span><b>${esc(P.remitlyNote)}</b></div>` : ''],
+    ['remitly', 'mRemitly', P.remitly ? `<p class="small" style="margin:0">${t('remitlyNote')}</p>` : ''],
   ];
   const planCard = (k, i) => `<label class="card plan"><input type="radio" name="plan" value="${k}" ${i === 0 ? 'checked' : ''}>
       <h3>${t(k)}</h3><div class="price">${priceLine(CONFIG.PLANS[k])}</div><div class="muted small">${t('perMonth')}</div><p>${t(k + 'Text')}</p></label>`;
@@ -1018,7 +1027,7 @@ async function viewPay() {
     <div class="card paystatus ${active ? 'on' : 'off'}">${active ? `${t(sub.plan)} \u00b7 ${esc(t('payActive').replace('{d}', fmtDate(sub.paid_until)))}` : t('payNone')}</div>
     <div class="plans">${['silver', 'gold'].map(planCard).join('')}</div>
     <h2>${t('payHow')}</h2>
-    <div class="paymethods">${methods.map((m) => `<div class="card pm"><h3>${t(m[1])}</h3>${m[2] || `<p class="muted small">${P.whatsapp ? '' : '\u2014'}</p>`}</div>`).join('')}</div>
+    <div class="paymethods">${methods.map((m) => `<div class="card pm"><h3>${payBadge(m[0])}${t(m[1])}</h3>${m[2] || `<p class="muted small">${P.whatsapp ? '' : '\u2014'}</p>`}</div>`).join('')}</div>
     ${P.whatsapp ? `<p><a href="https://wa.me/${esc(P.whatsapp.replace(/[^0-9]/g, ''))}" target="_blank" rel="noopener">${t('payContact')}</a></p>` : ''}
     <div class="card"><h3>${t('payAfterT')}</h3><p class="muted">${t('payAfter')}</p>
       ${waiting ? `<div class="msg ok">${t('payOnlyOne')}</div>` : `
@@ -1028,6 +1037,9 @@ async function viewPay() {
       <p><button class="primary" id="paydone">${t('payDone')}</button></p><div id="paymsg"></div>`}
     </div>
     ${(reqs || []).length ? `<h3>${t('payHistory')}</h3>${reqs.map((r) => `<div class="card row"><b class="grow">${t(r.plan)} \u00b7 ${fmtDate(r.created_at)}</b><span class="badge ${r.status}">${stText[r.status]}</span></div>`).join('')}` : ''}`;
+  if ($('#ribcopy')) $('#ribcopy').onclick = async () => {
+    try { await navigator.clipboard.writeText(P.bankRib); $('#ribcopy').textContent = t('copied'); } catch (e) { /* ignore */ }
+  };
   if ($('#paydone')) $('#paydone').onclick = async () => {
     $('#paydone').disabled = true;
     const { error } = await db.from('payment_requests').insert({
