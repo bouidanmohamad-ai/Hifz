@@ -94,6 +94,7 @@ const I18N = {
     step2Title: 'Record yourself', step2Text: 'Say the ayahs you memorized and send the recording.',
     step3Title: 'Get the green check', step3Text: 'A teacher reviews it and approves each ayah, or tells you what to fix.',
     previewTitle: 'A quick look inside', navGoals: 'My goals', goalLabel: 'Goal {n} of {m}', goalLocked: 'Opens after goal {n}', goalDone: 'Goal complete', goalAllDone: 'You finished every goal, Masha\u2019Allah! New goals are coming soon.', goalStepsN: '{n} steps', goalsIntro: 'Work through your goals one at a time. Tap a goal to see its surahs.', goalNext: 'Next step',
+    priceTitle: 'Simple monthly plans', priceSub: 'Every recording is heard by a real teacher. Cancel any time.', navPlans: 'Plans', pf1: 'Listen to every surah, Hafs and Warsh', pf2: 'Record yourself and get your teacher\u2019s review', pf3: 'Goals and progress tracking', pf4: 'A 30-minute call with your teacher every week', popular: 'Includes weekly call', choosePlan: 'Get started',
     navPay: 'Subscription', payTitle: 'Your subscription', payActive: 'Active until {d}', payNone: 'Your subscription is not active. Choose a plan and pay to start learning.', payPlan: 'Plan',
     silver: 'Silver', gold: 'Gold', silverText: 'Full access: listen, record, and get your teacher\u2019s review.', goldText: 'Everything in Silver, plus a 30-minute call with your teacher every week.', perMonth: 'per month',
     payHow: 'How to pay', mBank: 'Bank transfer', mPaypal: 'PayPal (cards accepted)', mWu: 'Western Union / MoneyGram', mRemitly: 'Remitly', bankHolder: 'Account holder', bankName: 'Bank', bankRib: 'RIB', wuName: 'Receiver name', wuCity: 'City',
@@ -155,6 +156,7 @@ const I18N = {
     step2Title: 'سجّل تلاوتك', step2Text: 'اقرأ ما حفظته من الآيات ثم أرسل التسجيل.',
     step3Title: 'نل العلامة الخضراء', step3Text: 'يستمع إليه معلمك فيعتمد الآيات المتقنة، أو يدلّك على ما تصلحه.',
     previewTitle: 'نظرة سريعة على الموقع', navGoals: 'أهدافي', goalLabel: 'الهدف {n} من {m}', goalLocked: 'يُفتح بعد إتمام الهدف {n}', goalDone: 'أتممت هذا الهدف', goalAllDone: 'أتممت كل الأهداف، ما شاء الله! ستُضاف أهداف جديدة قريبًا.', goalStepsN: '{n} خطوات', goalsIntro: 'امضِ في أهدافك هدفًا بعد هدف. اضغط على الهدف لترى سوره.', goalNext: 'الخطوة التالية',
+    priceTitle: 'باقات شهرية بسيطة', priceSub: 'يستمع إلى كل تسجيل معلّم حقيقي. ويمكنك التوقف متى شئت.', navPlans: 'الباقات', pf1: 'استمع إلى كل سورة بروايتي حفص وورش', pf2: 'سجّل تلاوتك واحصل على مراجعة معلمك', pf3: 'أهداف وتتبّع للتقدّم', pf4: 'مكالمة مدتها 30 دقيقة كل أسبوع مع معلمك', popular: 'تشمل مكالمة أسبوعية', choosePlan: 'ابدأ الآن',
     navPay: 'الاشتراك', payTitle: 'اشتراكك', payActive: 'نشط حتى {d}', payNone: 'اشتراكك غير نشط. اختر باقة وادفع لتبدأ التعلّم.', payPlan: 'الباقة',
     silver: 'الفضية', gold: 'الذهبية', silverText: 'وصول كامل: استمع وسجّل واحصل على مراجعة معلمك.', goldText: 'كل ما في الفضية، مع مكالمة مدتها 30 دقيقة كل أسبوع مع معلمك.', perMonth: 'في الشهر',
     payHow: 'طريقة الدفع', mBank: 'تحويل بنكي', mPaypal: 'باي بال (تُقبل البطاقات)', mWu: 'ويسترن يونيون / موني غرام', mRemitly: 'ريميتلي', bankHolder: 'صاحب الحساب', bankName: 'البنك', bankRib: 'رقم الحساب (RIB)', wuName: 'اسم المستلم', wuCity: 'المدينة',
@@ -499,6 +501,7 @@ function applyLang() {
       <div><h4>${t('footExplore')}</h4>
         <a href="/#how" data-scroll="how">${t('navHow')}</a>
         <a href="/surahs">${t('surahs')}</a>
+        <a href="/#pricing" data-scroll="pricing">${t('navPlans')}</a>
         <a href="/#faq" data-scroll="faq">${t('faqTitle')}</a></div>
       <div><h4>${t('footAbout')}</h4>
         <a href="/privacy">${t('privacy')}</a>
@@ -562,7 +565,7 @@ function renderHeader() {
     ? [['/pay', 'lock', t('navPay')]]
     : session
     ? [['/', 'home', t('navHome')], ['/goals', 'flag', t('navGoals')], ['/surahs', 'book', t('surahs')], ['/map', 'grid', t('navMap')], ['/mine', 'wave', t('mine')]]
-    : [['/', 'home', t('navHome')], ['/#how', 'list', t('navHow'), 'how'], ['/surahs', 'book', t('surahs')], ['/#faq', 'help', t('faqTitle'), 'faq']];
+    : [['/', 'home', t('navHome')], ['/#how', 'list', t('navHow'), 'how'], ['/surahs', 'book', t('surahs')], ['/#pricing', 'check', t('navPlans'), 'pricing'], ['/#faq', 'help', t('faqTitle'), 'faq']];
   const link = (it, cls = '') => `<a class="${cls}" href="${it[0]}"${it[3] ? ` data-scroll="${it[3]}"` : ''}>${ICONS[it[1]]}<span>${esc(it[2])}</span></a>`;
   const who = (profile && profile.full_name) || (session && session.user && session.user.email) || '';
   const bottom = session
@@ -771,6 +774,19 @@ function homeCta() {
         <p>${t('ctaText')}</p>
       </div>
       <a class="btn gold" href="/signup">${t('signup')}</a>
+    </section>`;
+}
+
+function homePricing() {
+  if (session) return '';
+  const card = (k, feats, tag) => `<div class="card pcard ${k}">${tag ? `<span class="ptag">${t('popular')}</span>` : ''}
+      <h3>${t(k)}</h3><div class="price"><bdi>${CONFIG.PLANS[k].mad} MAD</bdi></div>
+      <div class="muted small"><bdi>\u20ac${CONFIG.PLANS[k].eur} \u00b7 $${CONFIG.PLANS[k].usd}</bdi> \u00b7 ${t('perMonth')}</div>
+      <ul class="pfeat">${feats.map((f) => `<li>${ICONS.check}<span>${t(f)}</span></li>`).join('')}</ul>
+      <a class="btn ${tag ? 'primary' : ''}" href="/signup">${t('choosePlan')}</a></div>`;
+  return `<section class="pricing" id="pricing">
+      <div class="sectionhead"><h2>${t('priceTitle')}</h2><p class="muted">${t('priceSub')}</p></div>
+      <div class="plans">${card('silver', ['pf1', 'pf2', 'pf3'], false)}${card('gold', ['pf1', 'pf2', 'pf3', 'pf4'], true)}</div>
     </section>`;
 }
 
@@ -1051,6 +1067,7 @@ async function viewHome() {
     ${homeHero(dash, pending)}
     ${homeWhy()}
     ${homeFeatures()}
+    ${homePricing()}
     ${homeFaq()}
     ${homeCta()}`;
   if ($('#welcomeok')) $('#welcomeok').onclick = () => {
