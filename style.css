@@ -1049,3 +1049,5 @@ a.ddi:hover, button.ddi:hover { background: var(--surface-2); }
 [dir="rtl"] .contcard .arr { transform: scaleX(-1); }
 .grouph { grid-column: 1 / -1; margin: .8rem 0 0; font-size: 1rem; color: var(--muted); }
 .tabb,.tabb:hover,.tabb.active{background:none;box-shadow:none}
+.drillhead { grid-column: 1 / -1; display: flex; align-items: center; gap: .9rem; margin-top: .2rem; }
+.drillhead h3 { margin: 0; font-size: 1.3rem; }
