@@ -83,7 +83,7 @@ const I18N = {
     step1Title: 'Listen and read', step1Text: 'Follow the text while the reciter recites each ayah.',
     step2Title: 'Record yourself', step2Text: 'Say the ayahs you memorized and send the recording.',
     step3Title: 'Get the green check', step3Text: 'A teacher reviews it and approves each ayah, or tells you what to fix.',
-    previewTitle: 'A quick look inside', navGoals: 'My goals', goalLabel: 'Goal {n} of {m}', goalLocked: 'Opens after goal {n}', goalDone: 'Goal complete', goalAllDone: 'You finished every goal, Masha\u2019Allah! New goals are coming soon.', goalStepsN: '{n} steps', goalsIntro: 'Work through your goals one at a time. Tap a goal to see its surahs.', goalNext: 'Next step', tajOn: 'Tajweed colors', tajGuide: 'Color guide', tajNote: 'Tajweed colors are shown for the Hafs text only.',
+    previewTitle: 'A quick look inside', navGoals: 'My goals', goalLabel: 'Goal {n} of {m}', goalLocked: 'Opens after goal {n}', goalDone: 'Goal complete', goalAllDone: 'You finished every goal, Masha\u2019Allah! New goals are coming soon.', goalStepsN: '{n} steps', goalsIntro: 'Work through your goals one at a time. Tap a goal to see its surahs.', goalNext: 'Next step', celebTitle: 'Masha\u2019Allah!', celebOne: 'You memorized {name}.', celebMany: 'You memorized {n} new steps.', celebClose: 'Continue', tajOn: 'Tajweed colors', tajGuide: 'Color guide', tajNote: 'Tajweed colors are shown for the Hafs text only.',
     tj_g: 'Ghunnah', tj_f: 'Ikhfa', tj_c: 'Ikhfa shafawi', tj_i: 'Iqlab', tj_w: 'Idgham shafawi', tj_a: 'Idgham with ghunnah', tj_u: 'Idgham without ghunnah', tj_d: 'Idgham of similar or close letters',
     tj_q: 'Qalqalah', tj_n: 'Madd, normal (2 counts)', tj_p: 'Madd, permissible (2, 4 or 6)', tj_m: 'Madd, necessary (6 counts)', tj_o: 'Madd, obligatory (4 or 5)', tj_h: 'Letters that are not pronounced',
     myGoalsTitle: 'My own goals', myGoalsHelp: 'Want to memorize a surah that is not in your teacher\u2019s goals? Add it here and track it the same way.',
@@ -128,7 +128,7 @@ const I18N = {
     step1Title: 'اقرأ واستمع', step1Text: 'تابع الآيات وأنت تسمع القارئ آية بعد آية.',
     step2Title: 'سجّل تلاوتك', step2Text: 'اقرأ ما حفظته من الآيات ثم أرسل التسجيل.',
     step3Title: 'نل العلامة الخضراء', step3Text: 'يستمع إليه معلمك فيعتمد الآيات المتقنة، أو يدلّك على ما تصلحه.',
-    previewTitle: 'نظرة سريعة على الموقع', navGoals: 'أهدافي', goalLabel: 'الهدف {n} من {m}', goalLocked: 'يُفتح بعد إتمام الهدف {n}', goalDone: 'أتممت هذا الهدف', goalAllDone: 'أتممت كل الأهداف، ما شاء الله! ستُضاف أهداف جديدة قريبًا.', goalStepsN: '{n} خطوات', goalsIntro: 'امضِ في أهدافك هدفًا بعد هدف. اضغط على الهدف لترى سوره.', goalNext: 'الخطوة التالية', tajOn: 'ألوان التجويد', tajGuide: 'دليل الألوان', tajNote: 'ألوان التجويد تظهر في نص حفص فقط.',
+    previewTitle: 'نظرة سريعة على الموقع', navGoals: 'أهدافي', goalLabel: 'الهدف {n} من {m}', goalLocked: 'يُفتح بعد إتمام الهدف {n}', goalDone: 'أتممت هذا الهدف', goalAllDone: 'أتممت كل الأهداف، ما شاء الله! ستُضاف أهداف جديدة قريبًا.', goalStepsN: '{n} خطوات', goalsIntro: 'امضِ في أهدافك هدفًا بعد هدف. اضغط على الهدف لترى سوره.', goalNext: 'الخطوة التالية', celebTitle: 'ما شاء الله!', celebOne: 'أتممت حفظ {name}.', celebMany: 'أتممت حفظ {n} خطوات جديدة.', celebClose: 'متابعة', tajOn: 'ألوان التجويد', tajGuide: 'دليل الألوان', tajNote: 'ألوان التجويد تظهر في نص حفص فقط.',
     tj_g: 'غُنّة', tj_f: 'إخفاء', tj_c: 'إخفاء شفوي', tj_i: 'إقلاب', tj_w: 'إدغام شفوي', tj_a: 'إدغام بغُنّة', tj_u: 'إدغام بغير غُنّة', tj_d: 'إدغام المتماثلين أو المتجانسين أو المتقاربين',
     tj_q: 'قلقلة', tj_n: 'مدّ طبيعي (حركتان)', tj_p: 'مدّ جائز (٢ أو ٤ أو ٦)', tj_m: 'مدّ لازم (٦ حركات)', tj_o: 'مدّ واجب (٤ أو ٥)', tj_h: 'حروف لا تُنطق',
     myGoalsTitle: 'أهدافي الخاصة', myGoalsHelp: 'تريد حفظ سورة ليست في أهداف معلمك؟ أضفها هنا وتابع تقدّمك فيها بالطريقة نفسها.',
@@ -247,6 +247,79 @@ function freshness(n) {
 function dueSurahs() {
   return Object.keys(covered).map(Number).filter((n) => freshness(n).state === 'due');
 }
+
+/* ---------------- small motion helpers ---------------- */
+// 1. celebration when a step turns green
+function checkCelebrate() {
+  if (!session || isTeacher()) return;
+  const all = CONFIG.GOALS.flatMap((g) => goalSteps(g)).concat(goalSteps({ steps: myGoals.map((g) => g.it) }));
+  const key = 'done_' + session.user.id;
+  let seen = null;
+  try { seen = JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) { seen = null; }
+  const id = (x) => `${x.s}:${x.a}-${x.b}`;
+  const done = all.filter((x) => x.state === 'done');
+  const fresh = seen ? done.filter((x) => !seen.includes(id(x))) : done;
+  try { localStorage.setItem(key, JSON.stringify(done.map(id))); } catch (e) { /* ignore */ }
+  if (!fresh.length) return;
+  const msg = fresh.length === 1 ? t('celebOne').replace('{name}', stepName(fresh[0])) : t('celebMany').replace('{n}', fresh.length);
+  const stars = Array.from({ length: 26 }, (_, i) => `<i style="left:${(i * 37) % 100}%;animation-delay:${((i * 53) % 90) / 100}s;animation-duration:${2.2 + (i % 5) * .35}s">\u2726</i>`).join('');
+  const el = document.createElement('div');
+  el.className = 'celeb';
+  el.setAttribute('role', 'dialog');
+  el.innerHTML = `<div class="stars" aria-hidden="true">${stars}</div><div class="celeb-card"><div class="celeb-badge">${ICONS.check}</div><h2>${t('celebTitle')}</h2><p>${esc(msg)}</p><button class="primary">${t('celebClose')}</button></div>`;
+  const close = () => { el.classList.add('out'); setTimeout(() => el.remove(), 300); };
+  el.onclick = (e) => { if (e.target === el || e.target.closest('button')) close(); };
+  document.body.appendChild(el);
+  setTimeout(close, 7000);
+}
+
+// 2. live bars while recording
+let lvCtx = null, lvRaf = 0;
+function startLevels(stream) {
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    const box = $('#levels');
+    if (!AC || !box) return;
+    lvCtx = new AC();
+    const an = lvCtx.createAnalyser();
+    an.fftSize = 128;
+    lvCtx.createMediaStreamSource(stream).connect(an);
+    const data = new Uint8Array(an.frequencyBinCount);
+    const bars = $$('#levels i');
+    box.classList.add('on');
+    const tick = () => {
+      an.getByteFrequencyData(data);
+      bars.forEach((b, i) => { b.style.transform = `scaleY(${(0.12 + (data[Math.min(data.length - 1, 2 + i)] / 255) * 0.95).toFixed(2)})`; });
+      lvRaf = requestAnimationFrame(tick);
+    };
+    tick();
+  } catch (e) { /* the bars are only a nicety */ }
+}
+function stopLevels() {
+  cancelAnimationFrame(lvRaf);
+  if (lvCtx) { try { lvCtx.close(); } catch (e) { /* ignore */ } lvCtx = null; }
+  const box = $('#levels');
+  if (box) { box.classList.remove('on'); $$('#levels i').forEach((b) => { b.style.transform = ''; }); }
+}
+
+// 5. numbers count up
+function runCounts() {
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  $$('[data-count]').forEach((el) => {
+    const to = parseFloat(el.dataset.count), dec = parseInt(el.dataset.dec || '0', 10), suf = el.dataset.suf || '';
+    const t0 = performance.now(), dur = 1000;
+    const step = (now) => {
+      const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = (to * e).toFixed(dec) + suf;
+      if (k < 1) requestAnimationFrame(step);
+    };
+    el.textContent = (0).toFixed(dec) + suf;
+    requestAnimationFrame(step);
+  });
+}
+
+// 6. placeholder shapes while a page loads
+const SKELETON = '<div class="skel" aria-hidden="true"><i class="sk sk-h"></i><i class="sk sk-l"></i><i class="sk sk-l short"></i><div class="skgrid"><i class="sk sk-c"></i><i class="sk sk-c"></i><i class="sk sk-c"></i></div></div>';
 
 /* ---------------- personal goals (a student's own surahs) ---------------- */
 let myGoals = [];   // [{ id, it: [surah, fromAyah, toAyah] }]; saved in the database, or in this browser when the table is missing
@@ -518,9 +591,12 @@ async function route(keepScroll) {
   const started = Date.now();
   startProgress();
   if (keepScroll !== true && !location.hash) window.scrollTo(0, 0);
+  const sk = setTimeout(() => { const a = $('#app'); if (a) a.innerHTML = SKELETON; }, 220);   // only if the page is slow
   try { await routeInner(); } finally {
+    clearTimeout(sk);
     const app = $('#app'); app.classList.remove('enter'); void app.offsetWidth; app.classList.add('enter');
     endProgress(started);
+    runCounts();
   }
 }
 
@@ -717,12 +793,13 @@ function homeHero(dash, pending) {
     const ring = `<div class="ring" role="img" aria-label="${esc(line)}">
         <svg viewBox="0 0 140 140" width="150" height="150"><circle cx="70" cy="70" r="${R}" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="11"/>
           <circle cx="70" cy="70" r="${R}" fill="none" stroke="var(--hero-gold)" stroke-width="11" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" style="--c:${C.toFixed(1)}" transform="rotate(-90 70 70)"/></svg>
-        <div class="ringtxt"><b>${(approved / TOTAL_AYAHS * 100).toFixed(approved / TOTAL_AYAHS < 0.1 ? 1 : 0)}%</b><span>${t('ringLabel')}</span></div></div>`;
+        <div class="ringtxt"><b data-count="${(approved / TOTAL_AYAHS * 100).toFixed(approved / TOTAL_AYAHS < 0.1 ? 1 : 0)}" data-dec="${approved / TOTAL_AYAHS < 0.1 ? 1 : 0}" data-suf="%">${(approved / TOTAL_AYAHS * 100).toFixed(approved / TOTAL_AYAHS < 0.1 ? 1 : 0)}%</b><span>${t('ringLabel')}</span></div></div>`;
     let goalHtml;
     if (curGoal) {
       const idx = curGoal.steps.findIndex((x) => x.state !== 'done');
       const from = Math.max(0, Math.min(idx - 1, curGoal.steps.length - 5));
-      const strip = curGoal.steps.slice(from, from + 5).map((x) => {
+      const shown = curGoal.steps.slice(from, from + 5);
+      const strip = shown.map((x) => {
         const label = x.state === 'done' ? t('stMemorized') : x.state === 'prog' ? t('stAlmost') : t('legNone');
         return `<a class="jtile ${x.state}" href="${stepLink(x)}">
             <span class="jicon">${x.state === 'done' ? ICONS.check : x.state === 'prog' ? ICONS.wave : ICONS.book}</span>
@@ -732,8 +809,9 @@ function homeHero(dash, pending) {
       const gp = Math.round(curGoal.got / curGoal.total * 100);
       goalHtml = `<section class="journey">
         <div class="sectionhead"><div><small class="goalno">${esc(t('goalLabel').replace('{n}', gs.cur + 1).replace('{m}', gs.list.length))}</small><h2>${esc(curGoal.g[lang])}</h2></div><a class="more" href="/goals">${t('seeGoal')}</a></div>
-        <div class="goalbar" role="img" aria-label="${gp}%"><i style="width:${gp}%"></i><span>${gp}%</span></div>
+        <div class="goalbar" role="img" aria-label="${gp}%"><i style="width:${gp}%"></i><span data-count="${gp}" data-suf="%">${gp}%</span></div>
         <div class="jstrip">${strip}</div>
+        <div class="jpath" aria-hidden="true" style="--fill:${Math.max(0, (idx - from)) / 4 * 80}%">${shown.map((x, i) => `<span class="pnode ${x.state}" style="--i:${i}"></span>`).join('')}</div>
       </section>`;
     } else {
       goalHtml = `<section class="journey"><div class="card center">${t('goalAllDone')}</div></section>`;
@@ -835,6 +913,7 @@ async function homeFeedback() {
 async function viewHome() {
   const app = $('#app');
   const student = session && !isTeacher();
+  if (student) await loadMyGoals();
   const dash = student ? await homeFeedback() : '';
   let pending = 0;
   if (session && isTeacher()) {
@@ -846,6 +925,7 @@ async function viewHome() {
     ${homeFeatures()}
     ${homeFaq()}
     ${homeCta()}`;
+  if (student) checkCelebrate();
   if (location.hash.length > 1) setTimeout(() => scrollToId(location.hash.slice(1)), 60);   // e.g. /#faq
 }
 
@@ -858,7 +938,7 @@ async function viewGoals() {
     const gp = Math.round(x.got / x.total * 100);
     const head = `<div class="ghead"><div><small class="goalno">${esc(t('goalLabel').replace('{n}', i + 1).replace('{m}', gs.list.length))}</small>
         <h2>${esc(x.g[lang])}</h2></div>
-        <span class="gstat">${complete ? `<b class="ok">${ICONS.check}${t('goalDone')}</b>` : locked ? `<b class="lock">${ICONS.lock}${esc(t('goalLocked').replace('{n}', i))}</b>` : `<b>${gp}%</b>`}</span></div>`;
+        <span class="gstat">${complete ? `<b class="ok">${ICONS.check}${t('goalDone')}</b>` : locked ? `<b class="lock">${ICONS.lock}${esc(t('goalLocked').replace('{n}', i))}</b>` : `<b data-count="${gp}" data-suf="%">${gp}%</b>`}</span></div>`;
     const rows = x.steps.map((st) => {
       return `<a class="step ${st.state}" href="${stepLink(st)}">
           <span class="sdot">${st.state === 'done' ? ICONS.check : ''}</span>
@@ -888,6 +968,7 @@ async function viewGoals() {
   $('#app').innerHTML = `<div class="sectionhead"><h2>${t('navGoals')}</h2></div><p class="muted">${t('goalsIntro')}</p>
     <div class="legend"><span><i class="dot fresh"></i>${t('stMemorized')}</span><span><i class="dot aging"></i>${t('stAlmost')}</span><span><i class="dot none"></i>${t('legNone')}</span></div>${html}
     ${gs.cur < 0 ? `<div class="card center">${t('goalAllDone')}</div>` : ''}${mine}`;
+  checkCelebrate();
   $$('[data-rm]').forEach((b) => { b.onclick = async () => { await removeMyGoal(b.dataset.rm); viewGoals(); }; });
   $('#mgform').onsubmit = async (e) => {
     e.preventDefault();
@@ -991,6 +1072,7 @@ async function viewSurah(n) {
         <button class="primary" id="recbtn">${t('record')}</button>
         <span id="rectimer" class="muted"></span>
       </div>
+      <div class="levels" id="levels" aria-hidden="true">${'<i></i>'.repeat(28)}</div>
       <div id="recresult"></div>
     </div>` : `<div class="card center"><p>${t('loginToRecord')}</p>
       <a class="btn primary" href="/login">${t('login')}</a></div>`;
@@ -1049,6 +1131,7 @@ function setupRecorder(n, total) {
       return;
     }
     stopPlayback();
+    startLevels(stream);
     mime = MediaRecorder.isTypeSupported('audio/webm') ? 'audio/webm'
       : MediaRecorder.isTypeSupported('audio/mp4') ? 'audio/mp4' : '';
     mr = new MediaRecorder(stream, mime ? { mimeType: mime } : undefined);
@@ -1056,6 +1139,7 @@ function setupRecorder(n, total) {
     mr.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
     mr.onstop = () => {
       clearInterval(timer);
+      stopLevels();
       btn.classList.remove('recording');
       stream.getTracks().forEach((tr) => tr.stop());
       blob = new Blob(chunks, { type: mr.mimeType || mime || 'audio/webm' });
@@ -1380,7 +1464,9 @@ function wireRecCards() {
         ...(b.dataset.from ? { from_ayah: +b.dataset.from, to_ayah: +b.dataset.to } : {}),
       }).eq('id', card.dataset.id);
       if (err) { console.error(err); $$('button', card).forEach((x) => (x.disabled = false)); alert(t('errGeneric')); return; }
-      viewReview();
+      card.dataset.out = b.dataset.act;
+      card.classList.add('leaving');
+      setTimeout(viewReview, 420);
     };
   });
 }
