@@ -94,7 +94,7 @@ const I18N = {
     step1Title: 'Listen and read', step1Text: 'Follow the text while the reciter recites each ayah.',
     step2Title: 'Record yourself', step2Text: 'Say the ayahs you memorized and send the recording.',
     step3Title: 'Get the green check', step3Text: 'A teacher reviews it and approves each ayah, or tells you what to fix.',
-    previewTitle: 'A quick look inside', navGoals: 'My goals', goalLabel: 'Goal {n} of {m}', goalLocked: 'Opens after goal {n}', goalDone: 'Goal complete', goalAllDone: 'You finished every goal, Masha\u2019Allah! New goals are coming soon.', goalStepsN: '{n} steps', goalsIntro: 'Work through your goals one at a time. Tap a goal to see its surahs.', goalNext: 'Next step', authWait: 'Please wait one minute before trying again. If you already signed up, check your email (and spam folder) for the confirmation link, then log in.', authBad: 'Wrong email or password. If you just signed up, confirm your email first.', authUnconf: 'Please confirm your email first. Check your inbox and spam folder for the link.', remitlyNote: 'Send the money to the bank account above, in dirhams.', copy: 'Copy', copied: 'Copied',
+    previewTitle: 'A quick look inside', navGoals: 'My goals', goalLabel: 'Goal {n} of {m}', goalLocked: 'Opens after goal {n}', goalDone: 'Goal complete', goalAllDone: 'You finished every goal, Masha\u2019Allah! New goals are coming soon.', goalStepsN: '{n} steps', goalsIntro: 'Work through your goals one at a time. Tap a goal to see its surahs.', goalNext: 'Next step', pauseAll: '\u23f8 Pause', resumeAll: '\u25b6 Resume', authWait: 'Please wait one minute before trying again. If you already signed up, check your email (and spam folder) for the confirmation link, then log in.', authBad: 'Wrong email or password. If you just signed up, confirm your email first.', authUnconf: 'Please confirm your email first. Check your inbox and spam folder for the link.', remitlyNote: 'Send the money to the bank account above, in dirhams.', copy: 'Copy', copied: 'Copied',
     priceTitle: 'Simple monthly plans', priceSub: 'Every recording is heard by a real teacher. Cancel any time.', navPlans: 'Plans', pf1: 'Listen to every surah, Hafs and Warsh', pf2: 'Record yourself and get your teacher\u2019s review', pf3: 'Goals and progress tracking', pf4: 'A 30-minute call with your teacher every week', popular: 'Includes weekly call', choosePlan: 'Get started',
     navPay: 'Subscription', payTitle: 'Your subscription', payActive: 'Active until {d}', payNone: 'Your subscription is not active. Choose a plan and pay to start learning.', payPlan: 'Plan',
     silver: 'Silver', gold: 'Gold', silverText: 'Full access: listen, record, and get your teacher\u2019s review.', goldText: 'Everything in Silver, plus a 30-minute call with your teacher every week.', perMonth: 'per month',
@@ -156,7 +156,7 @@ const I18N = {
     step1Title: 'اقرأ واستمع', step1Text: 'تابع الآيات وأنت تسمع القارئ آية بعد آية.',
     step2Title: 'سجّل تلاوتك', step2Text: 'اقرأ ما حفظته من الآيات ثم أرسل التسجيل.',
     step3Title: 'نل العلامة الخضراء', step3Text: 'يستمع إليه معلمك فيعتمد الآيات المتقنة، أو يدلّك على ما تصلحه.',
-    previewTitle: 'نظرة سريعة على الموقع', navGoals: 'أهدافي', goalLabel: 'الهدف {n} من {m}', goalLocked: 'يُفتح بعد إتمام الهدف {n}', goalDone: 'أتممت هذا الهدف', goalAllDone: 'أتممت كل الأهداف، ما شاء الله! ستُضاف أهداف جديدة قريبًا.', goalStepsN: '{n} خطوات', goalsIntro: 'امضِ في أهدافك هدفًا بعد هدف. اضغط على الهدف لترى سوره.', goalNext: 'الخطوة التالية', authWait: 'انتظر دقيقة ثم حاول مرة أخرى. وإن كنت قد سجّلت من قبل، فابحث في بريدك (وفي البريد المزعج) عن رابط التأكيد ثم سجّل الدخول.', authBad: 'البريد الإلكتروني أو كلمة المرور غير صحيحة. وإن كنت قد سجّلت للتو فأكّد بريدك أولًا.', authUnconf: 'أكّد بريدك الإلكتروني أولًا. ابحث عن الرابط في بريدك الوارد وفي البريد المزعج.', remitlyNote: 'أرسل المبلغ إلى الحساب البنكي أعلاه بالدرهم.', copy: 'نسخ', copied: 'تم النسخ',
+    previewTitle: 'نظرة سريعة على الموقع', navGoals: 'أهدافي', goalLabel: 'الهدف {n} من {m}', goalLocked: 'يُفتح بعد إتمام الهدف {n}', goalDone: 'أتممت هذا الهدف', goalAllDone: 'أتممت كل الأهداف، ما شاء الله! ستُضاف أهداف جديدة قريبًا.', goalStepsN: '{n} خطوات', goalsIntro: 'امضِ في أهدافك هدفًا بعد هدف. اضغط على الهدف لترى سوره.', goalNext: 'الخطوة التالية', pauseAll: '\u23f8 إيقاف مؤقت', resumeAll: '\u25b6 استئناف', authWait: 'انتظر دقيقة ثم حاول مرة أخرى. وإن كنت قد سجّلت من قبل، فابحث في بريدك (وفي البريد المزعج) عن رابط التأكيد ثم سجّل الدخول.', authBad: 'البريد الإلكتروني أو كلمة المرور غير صحيحة. وإن كنت قد سجّلت للتو فأكّد بريدك أولًا.', authUnconf: 'أكّد بريدك الإلكتروني أولًا. ابحث عن الرابط في بريدك الوارد وفي البريد المزعج.', remitlyNote: 'أرسل المبلغ إلى الحساب البنكي أعلاه بالدرهم.', copy: 'نسخ', copied: 'تم النسخ',
     priceTitle: 'باقات شهرية بسيطة', priceSub: 'يستمع إلى كل تسجيل معلّم حقيقي. ويمكنك التوقف متى شئت.', navPlans: 'الباقات', pf1: 'استمع إلى كل سورة بروايتي حفص وورش', pf2: 'سجّل تلاوتك واحصل على مراجعة معلمك', pf3: 'أهداف وتتبّع للتقدّم', pf4: 'مكالمة مدتها 30 دقيقة كل أسبوع مع معلمك', popular: 'تشمل مكالمة أسبوعية', choosePlan: 'ابدأ الآن',
     navPay: 'الاشتراك', payTitle: 'اشتراكك', payActive: 'نشط حتى {d}', payNone: 'اشتراكك غير نشط. اختر باقة وادفع لتبدأ التعلّم.', payPlan: 'الباقة',
     silver: 'الفضية', gold: 'الذهبية', silverText: 'وصول كامل: استمع وسجّل واحصل على مراجعة معلمك.', goldText: 'كل ما في الفضية، مع مكالمة مدتها 30 دقيقة كل أسبوع مع معلمك.', perMonth: 'في الشهر',
@@ -432,7 +432,21 @@ const stepName = (st) => {
 const stepLink = (st) => `/surah/${st.s}${st.whole && st.state === 'new' ? '' : `?from=${st.missing}&to=${st.b}`}`;
 
 /* ---------------- audio playback (recitation) ---------------- */
-const player = { audio: null, token: 0 };
+const player = { audio: null, token: 0, cur: null };
+
+// keeps every play button in step with what is happening: playing, paused or stopped
+function syncPlayUI() {
+  const au = player.audio;
+  $$('[data-play]').forEach((b) => { b.textContent = au && !au.paused && +b.dataset.play === player.cur ? '\u23f8' : t('play'); });
+  const pa = $('#playall');
+  if (pa) pa.textContent = !au ? t('playAll') : au.paused ? t('resumeAll') : t('pauseAll');
+}
+function togglePause() {
+  const au = player.audio;
+  if (!au) return;
+  if (au.paused) au.play().catch(() => {}); else au.pause();
+  syncPlayUI();
+}
 const recitersFor = () => CONFIG.RECITERS.filter((r) => !!r.warsh === (riwaya === 'warsh'));
 const currentReciter = () => {
   const list = recitersFor();
@@ -445,7 +459,8 @@ function stopPlayback() {
   player.token++;
   if (player.audio) { player.audio.pause(); player.audio = null; }
   $$('.ayah.playing, .basmala.playing').forEach((e) => e.classList.remove('playing'));
-  const pa = $('#playall'); if (pa) pa.textContent = t('playAll');
+  player.cur = null;
+  syncPlayUI();
 }
 
 const preloaded = {};   // url -> Audio that is already downloading, so the next ayah starts with no gap
@@ -479,6 +494,7 @@ function playAyah(s, a, onEnd, total) {
   const au = preloaded[url] || new Audio(url);
   delete preloaded[url];
   au.currentTime = 0;
+  player.cur = a;
   if (fw && a === 7) {              // jump to where ayah 7 begins inside the shared recording
     const seek = () => { if (au.duration) au.currentTime = au.duration * (document.getElementById('ayah-6').textContent.length / (document.getElementById('ayah-6').textContent.length + row.textContent.length)); };
     if (au.readyState >= 1) seek(); else au.addEventListener('loadedmetadata', seek, { once: true });
@@ -488,22 +504,22 @@ function playAyah(s, a, onEnd, total) {
     if (next && !moved && au.duration && au.currentTime / au.duration >= share) { moved = true; row.classList.remove('playing'); mark(next); }
   };
   player.audio = au;
-  au.onended = () => { if (player.token !== my) return; $$('.ayah.playing, .basmala.playing').forEach((e) => e.classList.remove('playing')); if (onEnd) onEnd(); };
+  au.onended = () => { if (player.token !== my) return; $$('.ayah.playing, .basmala.playing').forEach((e) => e.classList.remove('playing')); if (onEnd) onEnd(); else stopPlayback(); };
   au.onerror = () => {
     $$('.ayah.playing, .basmala.playing').forEach((e) => e.classList.remove('playing'));
     if (player.token === my) { const m = $('#playmsg'); if (m) m.textContent = t('reciterError'); }
   };
   au.play().catch(() => {});
+  syncPlayUI();
   if (total) { preload(s, a + 1, total); preload(s, a + 2, total); }   // get the next two ayahs ready while this one plays
 }
 
 function playFrom(s, a, total) {
-  const pa = $('#playall'); if (pa) pa.textContent = t('stop');
   const fw = fatihaWarsh(s);
   const go = (cur) => playAyah(s, cur, () => {
     const nx = cur === 0 ? 1 : (fw && cur === 6 ? 8 : cur + 1);      // after ayah 6 the shared recording has already covered ayah 7
     if (nx <= total) go(nx);
-    else { const b = $('#playall'); if (b) b.textContent = t('playAll'); }
+    else stopPlayback();
   }, total);
   go(fw && a === 1 ? 0 : a);
 }
@@ -1274,7 +1290,10 @@ async function viewSurah(n) {
 
   if ($('#goalbtn')) $('#goalbtn').onclick = async () => { $('#goalbtn').disabled = true; await addMyGoal(n); $('#goalbtn').textContent = t('inMyGoals'); };
   $$('[data-play]').forEach((b) => {
-    b.onclick = () => playAyah(n, parseInt(b.dataset.play, 10));
+    b.onclick = () => {
+      const a = parseInt(b.dataset.play, 10);
+      if (player.audio && player.cur === a) togglePause(); else playAyah(n, a);
+    };
   });
   $('#reciter').onchange = (e) => {
     store.set('reciter_' + riwaya, e.target.value);
@@ -1283,7 +1302,7 @@ async function viewSurah(n) {
     $('#playmsg').textContent = '';
   };
   $('#playall').onclick = () => {
-    if (player.audio) stopPlayback(); else playFrom(n, 1, total);
+    if (player.audio) togglePause(); else playFrom(n, 1, total);
   };
   if (session) setupRecorder(n, total);
 }
