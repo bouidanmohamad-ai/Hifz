@@ -172,26 +172,13 @@ async function loadSurahList() {
 
 async function loadSurah(n) {
   if (surahCache[n]) return surahCache[n];
-  const [r, rt] = await Promise.all([
-    fetch(`https://api.alquran.cloud/v1/surah/${n}/editions/quran-uthmani,en.sahih`),
-    fetch(`https://api.alquran.cloud/v1/surah/${n}/quran-tajweed`).catch(() => null),   // colors are optional: the page works without them
-  ]);
+  const r = await fetch(`https://api.alquran.cloud/v1/surah/${n}/editions/quran-uthmani,en.sahih`);
   const j = await r.json();
-  let tjArr = null;
-  try { tjArr = rt && rt.ok ? (await rt.json()).data.ayahs.map((a) => a.text) : null; } catch (e) { tjArr = null; }
   const ar = j.data[0].ayahs.map((a) => a.text);
   const en = j.data[1].ayahs.map((a) => a.text);
   // The API puts the Basmala at the start of ayah 1 for most surahs; show it separately instead.
   if (n !== 1 && n !== 9 && ar[0]) ar[0] = ar[0].split(' ').slice(4).join(' ');
-  let tj = null;
-  if (tjArr && tjArr.length === ar.length) {
-    if (n !== 1 && n !== 9 && tjArr[0]) tjArr[0] = tjArr[0].split(' ').slice(4).join(' ');
-    // use the colored text of an ayah only when its letters are exactly the plain text's letters
-    const base = (x) => x.replace(/[^\u0621-\u064A\u0671]/g, '');
-    const strip = (x) => x.replace(/\[[a-z](?::\d+)?\[([^\]]*)\]/g, '$1');
-    tj = tjArr.map((x, i) => (base(strip(x)) === base(ar[i]) ? x : null));
-  }
-  surahCache[n] = { ar, en, tj };
+  surahCache[n] = { ar, en };
   return surahCache[n];
 }
 
@@ -209,17 +196,6 @@ async function ensureWarsh() {
   Object.keys(texts).forEach((k) => { counts[k] = texts[k].length; });
   warshData = { texts, counts };
   return warshData;
-}
-
-const TAJ_LEGEND = [['g', 'g'], ['f', 'f'], ['c', 'c'], ['i', 'i'], ['w', 'w'], ['a', 'a'], ['u', 'u'], ['d', 'd'], ['q', 'q'], ['n', 'n'], ['p', 'p'], ['m', 'm'], ['o', 'o'], ['h', 'h']];
-function tajHtml(str) {
-  let out = '', last = 0;
-  str.replace(/\[([a-z])(?::\d+)?\[([^\]]*)\]/g, (m, c, x, off) => {
-    out += esc(str.slice(last, off)) + `<span class="tj tj-${c}">${esc(x)}</span>`;
-    last = off + m.length;
-    return m;
-  });
-  return out + esc(str.slice(last));
 }
 
 // text of one surah in the chosen riwaya: { ar: [...], en: [...] }
@@ -976,8 +952,6 @@ async function viewSurah(n) {
   const txt = await loadAyahs(n, riwaya);
   const cov = covered[n] || new Set();
   const total = ayahCount(s.number);
-  const canTj = riwaya === 'hafs' && !!txt.tj;
-  const useTj = canTj && store.get('tajweed') !== '0';
   if (session && !isTeacher()) await loadMyGoals();
   const mine = myGoals.some((g) => g.it[0] === n && !g.it[1]);
 
@@ -986,7 +960,7 @@ async function viewSurah(n) {
     return `<div class="ayah ${cov.has(num) ? 'ok' : ''}" id="ayah-${num}">
       <div class="tools"><span class="n">${num}</span>
         <button data-play="${num}" aria-label="play">${t('play')}</button></div>
-      <div class="body"><div class="quran ${riwaya === 'warsh' ? 'warsh' : ''}">${useTj && txt.tj[i] ? tajHtml(txt.tj[i]) : esc(a)}</div>
+      <div class="body"><div class="quran ${riwaya === 'warsh' ? 'warsh' : ''}">${esc(a)}</div>
         ${lang === 'en' && riwaya === 'hafs' ? `<div class="trans">${esc(txt.en[i])}</div>` : ''}</div></div>`;
   }).join('');
 
@@ -1027,9 +1001,7 @@ async function viewSurah(n) {
       <h1>${esc(s.name)}</h1>
       <div class="meta"><bdi>${esc(s.englishName)} — ${esc(s.englishNameTranslation)}</bdi> · ${total} ${t('ayahs')}</div>
       <p class="actions2"><button class="primary" id="playall">${t('playAll')}</button>
-        ${session && !isTeacher() ? `<button class="chipbtn" id="goalbtn" ${mine ? 'disabled' : ''}>${mine ? t('inMyGoals') : t('addToGoals')}</button>` : ''}
-        ${canTj ? `<button class="chipbtn ${useTj ? 'on' : ''}" id="tajbtn" aria-pressed="${useTj}">\ud83c\udfa8 ${t('tajOn')}</button>` : ''}</p>
-      ${useTj ? `<details class="tajguide"><summary>${t('tajGuide')}</summary><ul>${TAJ_LEGEND.map(([c]) => `<li><span class="tj tj-${c}">\u25cf</span> ${esc(t('tj_' + c))}</li>`).join('')}</ul></details>` : ''}
+        ${session && !isTeacher() ? `<button class="chipbtn" id="goalbtn" ${mine ? 'disabled' : ''}>${mine ? t('inMyGoals') : t('addToGoals')}</button>` : ''}</p>
       <div class="reciterbox">
         <label for="reciter">${t('reciterLabel')}</label>
         <select id="reciter">${recitersFor().map((r) => `<option value="${r.id}" ${r.id === currentReciter().id ? 'selected' : ''}>${esc(r[lang])}</option>`).join('')}</select>
@@ -1042,7 +1014,6 @@ async function viewSurah(n) {
       : (n !== 1 && n !== 9 ? '<div class="basmala">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>' : '')}
     <div class="card">${ayahsHtml}</div>`;
 
-  if ($('#tajbtn')) $('#tajbtn').onclick = () => { store.set('tajweed', useTj ? '0' : '1'); route(true); };
   if ($('#goalbtn')) $('#goalbtn').onclick = async () => { $('#goalbtn').disabled = true; await addMyGoal(n); $('#goalbtn').textContent = t('inMyGoals'); };
   if ($('#stepbtn')) $('#stepbtn').onclick = () => { $('#from').value = gStep.a; $('#to').value = gStep.b; };
   $$('[data-play]').forEach((b) => {
