@@ -922,3 +922,48 @@ details.goal > summary:focus-visible { outline: 2px solid var(--gold); outline-o
 }
 [dir="rtl"] #side nav a { animation-name: slidein-rtl; }
 @media (prefers-reduced-motion: no-preference) { @keyframes slidein-rtl { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } } }
+
+/* ---------- colorful icon chips + the top-right menu ---------- */
+.ico[class*="ic-"] { color: #fff; background-image: var(--g) !important; box-shadow: 0 2px 6px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.35); }
+.ico[class*="ic-"] svg { color: #fff !important; filter: drop-shadow(0 1px 1px rgba(0,0,0,.25)); }
+.ic-home { --g: linear-gradient(135deg, #ffd166, #f08a24); }
+.ic-list { --g: linear-gradient(135deg, #6cb2ff, #3a64e0); }
+.ic-book { --g: linear-gradient(135deg, #3ee0a6, #0f9d6c); }
+.ic-money { --g: linear-gradient(135deg, #7df29a, #14a04d); }
+.ic-help { --g: linear-gradient(135deg, #cf9bff, #8452ee); }
+.ic-flag { --g: linear-gradient(135deg, #ff8fa3, #e0204f); }
+.ic-grid { --g: linear-gradient(135deg, #5ce6f5, #0b8aa8); }
+.ic-wave { --g: linear-gradient(135deg, #ffb066, #e8590c); }
+.ic-check { --g: linear-gradient(135deg, #78b8ff, #2563eb); }
+.ic-headset { --g: linear-gradient(135deg, #b5a1ff, #6d3fe0); }
+.ic-moon { --g: linear-gradient(135deg, #9aa7ff, #4a45e0); }
+.ic-share { --g: linear-gradient(135deg, #62d0ff, #0279c4); }
+.ic-shield { --g: linear-gradient(135deg, #52e3cf, #0b8f85); }
+.ic-mail { --g: linear-gradient(135deg, #ffd45e, #d9780a); }
+#side nav a.active .ico[class*="ic-"] { transform: scale(1.08); box-shadow: 0 0 0 2px rgba(255,255,255,.55), 0 4px 12px rgba(0,0,0,.35); }
+#side nav a:hover .ico[class*="ic-"] { filter: brightness(1.12); }
+
+.ddwrap { position: relative; }
+.menutop { display: inline-flex; align-items: center; gap: .45rem; padding: .35rem .95rem .35rem .75rem; border-radius: 999px; border: 1.5px solid var(--gold); background: var(--surface); color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; transition: background .2s, transform .2s; }
+.menutop svg { width: 20px; height: 20px; fill: var(--gold-ink, var(--gold)); stroke: none; transition: transform .35s cubic-bezier(.3,.9,.3,1.2); }
+.menutop:hover, .ddwrap.open .menutop { background: var(--gold-soft); }
+.ddwrap.open .menutop svg { transform: rotate(90deg) scale(1.1); }
+.dd { position: absolute; z-index: 80; top: calc(100% + 10px); inset-inline-end: 0; width: min(330px, 92vw); padding: .5rem; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 20px 55px rgba(0,0,0,.25); opacity: 0; visibility: hidden; transform: translateY(-8px) scale(.96); transform-origin: top; transition: opacity .2s, transform .28s cubic-bezier(.3,.9,.3,1.1), visibility 0s .28s; }
+.ddwrap.open .dd { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.ddi { display: flex; align-items: center; gap: .75rem; width: 100%; padding: .45rem .55rem; border-radius: 14px; border: 0; background: transparent; color: var(--ink); font: inherit; font-weight: 500; text-decoration: none; text-align: start; cursor: pointer; }
+a.ddi:hover, button.ddi:hover { background: var(--surface-2); }
+.ddi span { flex: 1; }
+.ddsep { height: 1px; background: var(--line); margin: .35rem .4rem; }
+.dd .ico { width: 36px; height: 36px; }
+.dd .seg { margin: 0; width: 148px; background: var(--surface-2); border-color: var(--line); }
+.dd .seg button { color: var(--muted); }
+.dd .seg.hafs button[data-rw="hafs"], .dd .seg.warsh button[data-rw="warsh"] { color: #1d2a24; }
+.dd .sw { background: var(--line); }
+.ddi.on .sw { background: var(--gold); }
+.ddi.on .sw u { transform: translateX(18px); }
+[dir="rtl"] .ddi.on .sw u { transform: translateX(-18px); }
+@media (max-width: 560px) { .mt-label { display: none; } .menutop { padding: .35rem .6rem; } }
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes ddin { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+  .ddwrap.open .ddi { animation: ddin .35s calc(var(--i) * 50ms + .05s) both; }
+}
