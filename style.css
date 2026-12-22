@@ -6,17 +6,17 @@
   --fresh-bg: #d6efe2; --fresh-bd: #3e9b73; --fresh-ink: #0d4636;
   --aging-bg: #f6ecc9; --aging-bd: #d4aa3f; --aging-ink: #6b4d0a;
   --due-bg: #f8dcc0; --due-bd: #d98a3b; --due-ink: #7a3f08;
-  --bg: #f6f1e4;
+  --bg: #f8f1ea;
   --surface: #fffcf5;
-  --surface-2: #efe8d4;
-  --ink: #14261f;
-  --muted: #54665d;
-  --line: #e3d9bd;
-  --link: #0d4636;
+  --surface-2: #f0e4d8;
+  --ink: #26151a;
+  --muted: #6b565b;
+  --line: #e6d6c4;
+  --link: #6b1a2d;
 
-  --primary: #0f4c3a;
+  --primary: #6b1a2d;
   --primary-ink: #ffffff;
-  --primary-hover: #0a3629;
+  --primary-hover: #4e1222;
 
   --green: #166a49;
   --green-soft: #e0f2e9;
@@ -34,9 +34,9 @@
   --on-red: #ffffff;
   --playing: #fbf5d9;
 
-  --hero: linear-gradient(135deg, #0d4636 0%, #0a3529 100%);
-  --hero-ink: #f3f7f4;
-  --hero-muted: #c3d8cd;
+  --hero: linear-gradient(135deg, #6b1a2d 0%, #45101e 100%);
+  --hero-ink: #fff7f8;
+  --hero-muted: #ecd3d9;
   --hero-gold: #e5c46b;
 
   --font-ui: "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", Roboto, Tahoma, sans-serif;
@@ -49,17 +49,17 @@
   --fresh-bg: #12392c; --fresh-bd: #52c795; --fresh-ink: #bff0d8;
   --aging-bg: #3a3216; --aging-bd: #d9b45a; --aging-ink: #f0dca0;
   --due-bg: #43260f; --due-bd: #e0924a; --due-ink: #f6c79a;
-  --bg: #0b1512;
-  --surface: #111f1a;
-  --surface-2: #182a23;
-  --ink: #e6eee9;
-  --muted: #9bada3;
-  --line: #223730;
-  --link: #7ad4ab;
+  --bg: #150b0e;
+  --surface: #211318;
+  --surface-2: #2c1a21;
+  --ink: #f3e8ea;
+  --muted: #b9a2a8;
+  --line: #3a252c;
+  --link: #f0a3b4;
 
-  --primary: #52c795;
-  --primary-ink: #06241a;
-  --primary-hover: #6fd5a9;
+  --primary: #e58aa0;
+  --primary-ink: #2b0610;
+  --primary-hover: #f0a3b4;
 
   --green: #52c795;
   --green-soft: #12302a;
@@ -100,7 +100,7 @@ a { color: var(--link); }
 
 
 /* ---------- shell: sidebar + top bar + content ---------- */
-:root { --side-w: 264px; --side-bg: #0c3f31; --side-ink: #e8f1ec; --side-muted: #a9c6b9; --side-line: rgba(217,180,90,.28); }
+:root { --side-w: 264px; --side-bg: #4e1222; --side-ink: #fbeef1; --side-muted: #dcbcc4; --side-line: rgba(217,180,90,.28); }
 .shell { display: flex; min-height: 100vh; }
 .content { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .content main { width: 100%; max-width: 1080px; margin: 0 auto; padding: .4rem 1.4rem 3rem; flex: 1; }
@@ -518,7 +518,7 @@ body::before {
   padding: 2.4rem 2.6rem; border-radius: 22px; color: var(--hero-ink); overflow: hidden;
   background:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72' fill='none' stroke='%23d9b45a' stroke-width='1' opacity='.16'%3E%3Crect x='20' y='20' width='32' height='32'/%3E%3Crect x='20' y='20' width='32' height='32' transform='rotate(45 36 36)'/%3E%3C/svg%3E"),
-    linear-gradient(135deg, #0f4c3a 0%, #0a3529 100%);
+    linear-gradient(135deg, #6b1a2d 0%, #45101e 100%);
   border: 1px solid rgba(217,180,90,.5);
 }
 .hero2.dash { grid-template-columns: 1fr auto; padding-block: 2rem; }
@@ -530,7 +530,7 @@ body::before {
 .heroart { width: min(100%, 300px); margin-inline-end: 2.5rem; height: auto; display: block; }
 .floatcard {
   position: absolute; inset-inline-end: -.6rem; bottom: .4rem; width: 215px; padding: .9rem 1rem; border-radius: 16px; text-align: center;
-  background: rgba(10,53,41,.92); border: 1px solid rgba(217,180,90,.55); box-shadow: 0 14px 30px rgba(0,0,0,.35);
+  background: rgba(69,16,30,.92); border: 1px solid rgba(217,180,90,.55); box-shadow: 0 14px 30px rgba(0,0,0,.35);
 }
 .floatcard .quran { font-size: 1.35rem; line-height: 1.9; }
 .floatcard .wave { max-width: 150px; margin-block: .4rem 0; }
@@ -602,7 +602,7 @@ body::before {
 #side .side-bottom .sidebtn { text-align: center; text-decoration: none; display: block; }
 .preview { margin: 1.6rem 0; text-align: center; }
 .preview h2 { font-size: 1.7rem; margin-bottom: .9rem; }
-.vframe { position: relative; max-width: 760px; margin: 0 auto; aspect-ratio: 16 / 9; border-radius: 20px; overflow: hidden; border: 1px solid rgba(217,180,90,.6); background: linear-gradient(135deg, #0f4c3a, #0a3529); }
+.vframe { position: relative; max-width: 760px; margin: 0 auto; aspect-ratio: 16 / 9; border-radius: 20px; overflow: hidden; border: 1px solid rgba(217,180,90,.6); background: linear-gradient(135deg, #6b1a2d, #45101e); }
 .vframe iframe, .vframe video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #000; }
 .vsoon { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: .6rem; color: var(--hero-ink); padding: 1rem;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72' fill='none' stroke='%23d9b45a' stroke-width='1' opacity='.16'%3E%3Crect x='20' y='20' width='32' height='32'/%3E%3Crect x='20' y='20' width='32' height='32' transform='rotate(45 36 36)'/%3E%3C/svg%3E"); }
@@ -665,3 +665,82 @@ details.goal > summary:focus-visible { outline: 2px solid var(--gold); outline-o
 
 .ring.plain { border: 11px solid rgba(255,255,255,.14); border-radius: 50%; border-top-color: var(--hero-gold); }
 .linkbtn { background: none; border: 0; padding: 0; color: var(--primary); text-decoration: underline; font: inherit; cursor: pointer; }
+
+/* ---------- round 4: name, logo, tajweed, own goals, motion ---------- */
+.logo .lstar { fill: none; stroke: var(--gold); }
+.logo .tick { stroke: var(--primary); fill: none; }
+#side .logo .lstar { fill: none; stroke: var(--hero-gold); }
+#side .logo .tick { stroke: #fff; }
+.brand { gap: .5rem; }
+[dir="rtl"] .brand span, [dir="rtl"] .brand { font-family: "Scheherazade New", "Amiri", serif; font-size: 1.95rem; font-weight: 700; line-height: 1.5; }
+[dir="rtl"] #side .brand { font-size: 1.95rem; }
+
+/* tajweed colors */
+.tj-h, .tj-s, .tj-l { color: #9a9a9a; }
+.tj-n { color: #537fff; } .tj-p { color: #4050ff; } .tj-m { color: #000ebc; } .tj-o { color: #2144c1; }
+.tj-q { color: #dd0008; } .tj-c { color: #d500b7; } .tj-f { color: #9400a8; }
+.tj-w { color: #58b800; } .tj-i { color: #26bffd; } .tj-a { color: #169777; } .tj-u { color: #169200; }
+.tj-d, .tj-b { color: #a1a1a1; } .tj-g { color: #ff7e1e; }
+:root[data-theme="dark"] .tj-n { color: #8fb0ff; } :root[data-theme="dark"] .tj-p { color: #8a94ff; }
+:root[data-theme="dark"] .tj-m { color: #7c88ff; } :root[data-theme="dark"] .tj-o { color: #7a9bff; }
+:root[data-theme="dark"] .tj-q { color: #ff6b70; } :root[data-theme="dark"] .tj-f { color: #c968dc; }
+:root[data-theme="dark"] .tj-w { color: #7fd62a; }
+.actions2 { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.chipbtn { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: .5rem 1rem; font: inherit; font-weight: 500; cursor: pointer; }
+.chipbtn.on { border-color: var(--gold); background: var(--gold-soft); }
+.chipbtn:disabled { opacity: .7; cursor: default; }
+.tajguide { margin: .4rem 0 .2rem; }
+.tajguide summary { cursor: pointer; color: var(--primary); font-weight: 600; }
+.tajguide ul { list-style: none; margin: .5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: .3rem 1rem; font-size: .92rem; }
+.tajguide .tj { font-size: 1.1rem; }
+
+/* own goals */
+.mygoals { margin: 1.4rem 0; padding: 1.2rem 1.3rem; }
+.mygoals h2 { margin: 0 0 .2rem; font-size: 1.4rem; }
+.mgform { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-top: 1rem; }
+.mgform select { flex: 2 1 200px; } .mgform input { flex: 1 1 90px; max-width: 130px; }
+.mgform small { flex-basis: 100%; }
+.step .stepmain { flex: 1; display: flex; align-items: center; gap: .8rem; color: inherit; text-decoration: none; min-width: 0; }
+.xbtn { border: 0; background: transparent; color: var(--muted); font-size: 1.4rem; line-height: 1; cursor: pointer; padding: .1rem .5rem; border-radius: 8px; }
+.xbtn:hover { color: var(--red); background: var(--red-soft); }
+
+/* motion: small, purposeful, and off for people who ask for less */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @keyframes growx { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes ringdraw { from { stroke-dashoffset: var(--c); } }
+  @keyframes sway { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+  @keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+  @keyframes glow { 0%, 100% { opacity: .75; } 50% { opacity: 1; } }
+  @keyframes pop { 0% { transform: scale(.6); opacity: 0; } 70% { transform: scale(1.08); } 100% { transform: none; opacity: 1; } }
+
+  #app.enter .hero2-text > * { animation: rise .6s cubic-bezier(.2,.7,.2,1) both; }
+  #app.enter .hero2-text > :nth-child(2) { animation-delay: .08s; } #app.enter .hero2-text > :nth-child(3) { animation-delay: .16s; } #app.enter .hero2-text > :nth-child(4) { animation-delay: .24s; }
+  #app.enter .hero2-art, #app.enter .hero2 .ring { animation: rise .7s .15s cubic-bezier(.2,.7,.2,1) both; }
+  #app.enter .steps2 > li, #app.enter .jtile, #app.enter .feat, #app.enter .surah, #app.enter .tile, #app.enter .step, #app.enter .goal { animation: rise .5s cubic-bezier(.2,.7,.2,1) both; }
+  #app.enter .steps2 > li:nth-child(2), #app.enter .jtile:nth-child(2), #app.enter .step:nth-child(2) { animation-delay: .05s; }
+  #app.enter .steps2 > li:nth-child(3), #app.enter .jtile:nth-child(3), #app.enter .step:nth-child(3) { animation-delay: .1s; }
+  #app.enter .steps2 > li:nth-child(4), #app.enter .jtile:nth-child(4), #app.enter .step:nth-child(4) { animation-delay: .15s; }
+  #app.enter .steps2 > li:nth-child(5), #app.enter .jtile:nth-child(5), #app.enter .step:nth-child(5) { animation-delay: .2s; }
+  #app.enter .goalbar i, #app.enter .sline { transform-origin: left center; animation: growx .9s .2s cubic-bezier(.2,.7,.2,1) both; }
+  [dir="rtl"] #app.enter .goalbar i, [dir="rtl"] #app.enter .sline { transform-origin: right center; }
+  #app.enter .ring circle:nth-child(2) { animation: ringdraw 1.3s .25s cubic-bezier(.2,.7,.2,1) both; }
+  #app.enter .sdot svg { animation: pop .4s .5s both; }
+
+  .heroart .lantern { transform-origin: 180px 62px; transform-box: view-box; animation: sway 5s ease-in-out infinite; }
+  .heroart polygon[fill^="url(#beam"] { animation: glow 6s ease-in-out infinite; }
+  .floatcard { animation: floaty 6s ease-in-out infinite; }
+
+  .btn, button.primary, .chipbtn, .jtile, .step, .surah, .feat, .tile, .card { transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease, background-color .18s ease; }
+  .btn:hover, button.primary:hover, .chipbtn:hover { transform: translateY(-2px); }
+  .btn:active, button.primary:active, .chipbtn:active { transform: translateY(0) scale(.98); }
+  .jtile:hover, .surah:hover, .feat:hover, .tile:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(60,40,10,.12); }
+  .step:hover { transform: translateX(3px); } [dir="rtl"] .step:hover { transform: translateX(-3px); }
+  .goalopen b { transition: transform .25s; }
+  details.goal[open] .steps3 { animation: rise .3s both; }
+  #side nav a { transition: background-color .2s, color .2s, padding-inline-start .2s; }
+  #side nav a:hover { padding-inline-start: 1.1rem; }
+}
+.actions2 { justify-content: center; }
+.tajguide { text-align: start; }
+.tajguide summary { text-align: center; }
