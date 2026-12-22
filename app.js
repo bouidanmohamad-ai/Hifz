@@ -444,15 +444,20 @@ const ayahUrl = (s, a) => `https://everyayah.com/data/${currentReciter().folder}
 function stopPlayback() {
   player.token++;
   if (player.audio) { player.audio.pause(); player.audio = null; }
-  $$('.ayah.playing').forEach((e) => e.classList.remove('playing'));
+  $$('.ayah.playing, .basmala.playing').forEach((e) => e.classList.remove('playing'));
   const pa = $('#playall'); if (pa) pa.textContent = t('playAll');
 }
 
 const preloaded = {};   // url -> Audio that is already downloading, so the next ayah starts with no gap
 
+// everyayah's Warsh Fatiha counts the basmalah as its own file (1), so every ayah is one file later,
+// and the last two ayahs on screen (6 and 7) are recited together in the final file (7).
+const fatihaWarsh = (s) => s === 1 && riwaya === 'warsh';
+const audioFile = (s, a) => (fatihaWarsh(s) ? Math.min(a + 1, 7) : a);
+
 function preload(s, a, total) {
   if (a > total) return;
-  const url = ayahUrl(s, a);
+  const url = ayahUrl(s, audioFile(s, a));
   if (preloaded[url]) return;
   const au = new Audio(url);
   au.preload = 'auto';
@@ -460,19 +465,32 @@ function preload(s, a, total) {
   preloaded[url] = au;
 }
 
+// a = 0 means the basmalah (only in the Warsh Fatiha, where it is a separate recording)
 function playAyah(s, a, onEnd, total) {
   stopPlayback();
   const my = player.token;
-  const row = document.getElementById('ayah-' + a);
-  if (row) { row.classList.add('playing'); row.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
-  const url = ayahUrl(s, a);
+  const fw = fatihaWarsh(s);
+  const row = a === 0 ? document.querySelector('.basmala') : document.getElementById('ayah-' + a);
+  const next = fw && a === 6 ? document.getElementById('ayah-7') : null;      // ayahs 6 and 7 share one recording
+  const share = next && row ? row.textContent.length / (row.textContent.length + next.textContent.length) : 0;
+  const mark = (el) => { if (el) { el.classList.add('playing'); el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } };
+  mark(row);
+  const url = ayahUrl(s, a === 0 ? 1 : audioFile(s, a));
   const au = preloaded[url] || new Audio(url);
   delete preloaded[url];
   au.currentTime = 0;
+  if (fw && a === 7) {              // jump to where ayah 7 begins inside the shared recording
+    const seek = () => { if (au.duration) au.currentTime = au.duration * (document.getElementById('ayah-6').textContent.length / (document.getElementById('ayah-6').textContent.length + row.textContent.length)); };
+    if (au.readyState >= 1) seek(); else au.addEventListener('loadedmetadata', seek, { once: true });
+  }
+  let moved = false;
+  au.ontimeupdate = () => {
+    if (next && !moved && au.duration && au.currentTime / au.duration >= share) { moved = true; row.classList.remove('playing'); mark(next); }
+  };
   player.audio = au;
-  au.onended = () => { if (player.token !== my) return; if (row) row.classList.remove('playing'); if (onEnd) onEnd(); };
+  au.onended = () => { if (player.token !== my) return; $$('.ayah.playing, .basmala.playing').forEach((e) => e.classList.remove('playing')); if (onEnd) onEnd(); };
   au.onerror = () => {
-    if (row) row.classList.remove('playing');
+    $$('.ayah.playing, .basmala.playing').forEach((e) => e.classList.remove('playing'));
     if (player.token === my) { const m = $('#playmsg'); if (m) m.textContent = t('reciterError'); }
   };
   au.play().catch(() => {});
@@ -481,10 +499,13 @@ function playAyah(s, a, onEnd, total) {
 
 function playFrom(s, a, total) {
   const pa = $('#playall'); if (pa) pa.textContent = t('stop');
-  playAyah(s, a, () => {
-    if (a < total) playFrom(s, a + 1, total);
+  const fw = fatihaWarsh(s);
+  const go = (cur) => playAyah(s, cur, () => {
+    const nx = cur === 0 ? 1 : (fw && cur === 6 ? 8 : cur + 1);      // after ayah 6 the shared recording has already covered ayah 7
+    if (nx <= total) go(nx);
     else { const b = $('#playall'); if (b) b.textContent = t('playAll'); }
   }, total);
+  go(fw && a === 1 ? 0 : a);
 }
 
 /* ---------------- header / routing ---------------- */
