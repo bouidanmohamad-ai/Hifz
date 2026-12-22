@@ -29,7 +29,7 @@ const CONFIG = {
       [88, 1, 16], [88, 17], [87, 1, 7], [87, 8],
     ] },
   ],
-  APP_NAME: { en: 'HifzReview', ar: 'مراجعة الحفظ' },
+  APP_NAME: { en: 'HifzReview', ar: 'حُفَّاظ' },
   CONTACT_EMAIL: 'contact@hifzreview.com',
   // Preview video on the home page. When your video is ready, paste its link here between the quotes:
   //   a YouTube embed link like 'https://www.youtube.com/embed/XXXXXXXXXXX'  or a file like '/preview.mp4'
@@ -83,7 +83,11 @@ const I18N = {
     step1Title: 'Listen and read', step1Text: 'Follow the text while the reciter recites each ayah.',
     step2Title: 'Record yourself', step2Text: 'Say the ayahs you memorized and send the recording.',
     step3Title: 'Get the green check', step3Text: 'A teacher reviews it and approves each ayah, or tells you what to fix.',
-    previewTitle: 'A quick look inside', navGoals: 'My goals', goalLabel: 'Goal {n} of {m}', goalLocked: 'Opens after goal {n}', goalDone: 'Goal complete', goalAllDone: 'You finished every goal, Masha\u2019Allah! New goals are coming soon.', goalStepsN: '{n} steps', goalsIntro: 'Work through your goals one at a time. Tap a goal to see its surahs.', goalNext: 'Next step', approveWhole: '\u2713 Approve whole step', approveWholeHelp: 'Approve and mark the whole step of the goal as memorized, even though the recording covers only part of it', wholeSurah: 'Whole range of this step', teachHeroNone: 'No recordings are waiting. You are all caught up.', teachHeroN: '{n} recording(s) are waiting for your review.', reviewBtn: 'Review recordings', goalShow: 'Show surahs', stMemorized: 'Memorized', stAlmost: 'Almost there', seeGoal: 'See all steps', partAyahs: 'Ayahs {a}\u2013{b}', previewSoon: 'A short video showing each step is coming soon.', browse: 'Browse surahs', riwayaMenu: 'Recitation', loginShort: 'Log in',
+    previewTitle: 'A quick look inside', navGoals: 'My goals', goalLabel: 'Goal {n} of {m}', goalLocked: 'Opens after goal {n}', goalDone: 'Goal complete', goalAllDone: 'You finished every goal, Masha\u2019Allah! New goals are coming soon.', goalStepsN: '{n} steps', goalsIntro: 'Work through your goals one at a time. Tap a goal to see its surahs.', goalNext: 'Next step', tajOn: 'Tajweed colors', tajGuide: 'Color guide', tajNote: 'Tajweed colors are shown for the Hafs text only.',
+    tj_g: 'Ghunnah', tj_f: 'Ikhfa', tj_c: 'Ikhfa shafawi', tj_i: 'Iqlab', tj_w: 'Idgham shafawi', tj_a: 'Idgham with ghunnah', tj_u: 'Idgham without ghunnah', tj_d: 'Idgham of similar or close letters',
+    tj_q: 'Qalqalah', tj_n: 'Madd, normal (2 counts)', tj_p: 'Madd, permissible (2, 4 or 6)', tj_m: 'Madd, necessary (6 counts)', tj_o: 'Madd, obligatory (4 or 5)', tj_h: 'Letters that are not pronounced',
+    myGoalsTitle: 'My own goals', myGoalsHelp: 'Want to memorize a surah that is not in your teacher\u2019s goals? Add it here and track it the same way.',
+    myGoalsNone: 'Nothing here yet.', addGoal: 'Add goal', removeGoal: 'Remove', addToGoals: '+ Add to my goals', inMyGoals: 'In my goals \u2713', wholeOrRange: 'Leave empty for the whole surah', approveWhole: '\u2713 Approve whole step', approveWholeHelp: 'Approve and mark the whole step of the goal as memorized, even though the recording covers only part of it', wholeSurah: 'Whole range of this step', teachHeroNone: 'No recordings are waiting. You are all caught up.', teachHeroN: '{n} recording(s) are waiting for your review.', reviewBtn: 'Review recordings', goalShow: 'Show surahs', stMemorized: 'Memorized', stAlmost: 'Almost there', seeGoal: 'See all steps', partAyahs: 'Ayahs {a}\u2013{b}', previewSoon: 'A short video showing each step is coming soon.', browse: 'Browse surahs', riwayaMenu: 'Recitation', loginShort: 'Log in',
   },
   ar: {
     surahs: 'السور', mine: 'تسجيلاتي', review: 'المراجعة', login: 'تسجيل الدخول', signup: 'إنشاء حساب',
@@ -124,7 +128,11 @@ const I18N = {
     step1Title: 'اقرأ واستمع', step1Text: 'تابع الآيات وأنت تسمع القارئ آية بعد آية.',
     step2Title: 'سجّل تلاوتك', step2Text: 'اقرأ ما حفظته من الآيات ثم أرسل التسجيل.',
     step3Title: 'نل العلامة الخضراء', step3Text: 'يستمع إليه معلمك فيعتمد الآيات المتقنة، أو يدلّك على ما تصلحه.',
-    previewTitle: 'نظرة سريعة على الموقع', navGoals: 'أهدافي', goalLabel: 'الهدف {n} من {m}', goalLocked: 'يُفتح بعد إتمام الهدف {n}', goalDone: 'أتممت هذا الهدف', goalAllDone: 'أتممت كل الأهداف، ما شاء الله! ستُضاف أهداف جديدة قريبًا.', goalStepsN: '{n} خطوات', goalsIntro: 'امضِ في أهدافك هدفًا بعد هدف. اضغط على الهدف لترى سوره.', goalNext: 'الخطوة التالية', approveWhole: '\u2713 اعتماد الخطوة كاملة', approveWholeHelp: 'اعتماد التسجيل وتعليم الخطوة كاملة من الهدف على أنها محفوظة، وإن كان التسجيل يغطي جزءًا منها فقط', wholeSurah: 'كل آيات هذه الخطوة', teachHeroNone: 'لا توجد تسجيلات تنتظر المراجعة. أنهيت كل شيء.', teachHeroN: 'تسجيلات تنتظر مراجعتك: {n}', reviewBtn: 'مراجعة التسجيلات', goalShow: 'عرض السور', stMemorized: 'محفوظة', stAlmost: 'قيد الإتقان', seeGoal: 'كل الخطوات', partAyahs: 'الآيات {a}–{b}', previewSoon: 'فيديو قصير يشرح لك الخطوات سيظهر هنا قريبًا.', browse: 'تصفّح السور', riwayaMenu: 'الرواية', loginShort: 'دخول',
+    previewTitle: 'نظرة سريعة على الموقع', navGoals: 'أهدافي', goalLabel: 'الهدف {n} من {m}', goalLocked: 'يُفتح بعد إتمام الهدف {n}', goalDone: 'أتممت هذا الهدف', goalAllDone: 'أتممت كل الأهداف، ما شاء الله! ستُضاف أهداف جديدة قريبًا.', goalStepsN: '{n} خطوات', goalsIntro: 'امضِ في أهدافك هدفًا بعد هدف. اضغط على الهدف لترى سوره.', goalNext: 'الخطوة التالية', tajOn: 'ألوان التجويد', tajGuide: 'دليل الألوان', tajNote: 'ألوان التجويد تظهر في نص حفص فقط.',
+    tj_g: 'غُنّة', tj_f: 'إخفاء', tj_c: 'إخفاء شفوي', tj_i: 'إقلاب', tj_w: 'إدغام شفوي', tj_a: 'إدغام بغُنّة', tj_u: 'إدغام بغير غُنّة', tj_d: 'إدغام المتماثلين أو المتجانسين أو المتقاربين',
+    tj_q: 'قلقلة', tj_n: 'مدّ طبيعي (حركتان)', tj_p: 'مدّ جائز (٢ أو ٤ أو ٦)', tj_m: 'مدّ لازم (٦ حركات)', tj_o: 'مدّ واجب (٤ أو ٥)', tj_h: 'حروف لا تُنطق',
+    myGoalsTitle: 'أهدافي الخاصة', myGoalsHelp: 'تريد حفظ سورة ليست في أهداف معلمك؟ أضفها هنا وتابع تقدّمك فيها بالطريقة نفسها.',
+    myGoalsNone: 'لا شيء هنا بعد.', addGoal: 'أضف الهدف', removeGoal: 'إزالة', addToGoals: '+ أضفها إلى أهدافي', inMyGoals: 'في أهدافي ✓', wholeOrRange: 'اتركه فارغًا للسورة كاملة', approveWhole: '\u2713 اعتماد الخطوة كاملة', approveWholeHelp: 'اعتماد التسجيل وتعليم الخطوة كاملة من الهدف على أنها محفوظة، وإن كان التسجيل يغطي جزءًا منها فقط', wholeSurah: 'كل آيات هذه الخطوة', teachHeroNone: 'لا توجد تسجيلات تنتظر المراجعة. أنهيت كل شيء.', teachHeroN: 'تسجيلات تنتظر مراجعتك: {n}', reviewBtn: 'مراجعة التسجيلات', goalShow: 'عرض السور', stMemorized: 'محفوظة', stAlmost: 'قيد الإتقان', seeGoal: 'كل الخطوات', partAyahs: 'الآيات {a}–{b}', previewSoon: 'فيديو قصير يشرح لك الخطوات سيظهر هنا قريبًا.', browse: 'تصفّح السور', riwayaMenu: 'الرواية', loginShort: 'دخول',
   },
 };
 
@@ -164,13 +172,26 @@ async function loadSurahList() {
 
 async function loadSurah(n) {
   if (surahCache[n]) return surahCache[n];
-  const r = await fetch(`https://api.alquran.cloud/v1/surah/${n}/editions/quran-uthmani,en.sahih`);
+  const [r, rt] = await Promise.all([
+    fetch(`https://api.alquran.cloud/v1/surah/${n}/editions/quran-uthmani,en.sahih`),
+    fetch(`https://api.alquran.cloud/v1/surah/${n}/quran-tajweed`).catch(() => null),   // colors are optional: the page works without them
+  ]);
   const j = await r.json();
+  let tjArr = null;
+  try { tjArr = rt && rt.ok ? (await rt.json()).data.ayahs.map((a) => a.text) : null; } catch (e) { tjArr = null; }
   const ar = j.data[0].ayahs.map((a) => a.text);
   const en = j.data[1].ayahs.map((a) => a.text);
   // The API puts the Basmala at the start of ayah 1 for most surahs; show it separately instead.
   if (n !== 1 && n !== 9 && ar[0]) ar[0] = ar[0].split(' ').slice(4).join(' ');
-  surahCache[n] = { ar, en };
+  let tj = null;
+  if (tjArr && tjArr.length === ar.length) {
+    if (n !== 1 && n !== 9 && tjArr[0]) tjArr[0] = tjArr[0].split(' ').slice(4).join(' ');
+    // use the colored text of an ayah only when its letters are exactly the plain text's letters
+    const base = (x) => x.replace(/[^\u0621-\u064A\u0671]/g, '');
+    const strip = (x) => x.replace(/\[[a-z](?::\d+)?\[([^\]]*)\]/g, '$1');
+    tj = tjArr.map((x, i) => (base(strip(x)) === base(ar[i]) ? x : null));
+  }
+  surahCache[n] = { ar, en, tj };
   return surahCache[n];
 }
 
@@ -188,6 +209,17 @@ async function ensureWarsh() {
   Object.keys(texts).forEach((k) => { counts[k] = texts[k].length; });
   warshData = { texts, counts };
   return warshData;
+}
+
+const TAJ_LEGEND = [['g', 'g'], ['f', 'f'], ['c', 'c'], ['i', 'i'], ['w', 'w'], ['a', 'a'], ['u', 'u'], ['d', 'd'], ['q', 'q'], ['n', 'n'], ['p', 'p'], ['m', 'm'], ['o', 'o'], ['h', 'h']];
+function tajHtml(str) {
+  let out = '', last = 0;
+  str.replace(/\[([a-z])(?::\d+)?\[([^\]]*)\]/g, (m, c, x, off) => {
+    out += esc(str.slice(last, off)) + `<span class="tj tj-${c}">${esc(x)}</span>`;
+    last = off + m.length;
+    return m;
+  });
+  return out + esc(str.slice(last));
 }
 
 // text of one surah in the chosen riwaya: { ar: [...], en: [...] }
@@ -238,6 +270,34 @@ function freshness(n) {
 }
 function dueSurahs() {
   return Object.keys(covered).map(Number).filter((n) => freshness(n).state === 'due');
+}
+
+/* ---------------- personal goals (a student's own surahs) ---------------- */
+let myGoals = [];   // [{ id, it: [surah, fromAyah, toAyah] }]; saved in the database, or in this browser when the table is missing
+const myGoalsKey = () => 'mygoals_' + (session ? session.user.id : '');
+async function loadMyGoals() {
+  myGoals = [];
+  if (!session || isTeacher()) return;
+  try {
+    const { data, error } = await db.from('my_goals').select('id,surah_number,from_ayah,to_ayah').order('created_at');
+    if (error) throw error;
+    myGoals = (data || []).map((x) => ({ id: x.id, it: [x.surah_number, x.from_ayah || 1, x.to_ayah || undefined] }));
+  } catch (e) {
+    try { myGoals = JSON.parse(localStorage.getItem(myGoalsKey()) || '[]'); } catch (e2) { myGoals = []; }
+  }
+}
+const saveLocalGoals = () => { try { localStorage.setItem(myGoalsKey(), JSON.stringify(myGoals.filter((g) => String(g.id).startsWith('l')))); } catch (e) { /* ignore */ } };
+async function addMyGoal(surah, a, b) {
+  const { data, error } = await db.from('my_goals').insert({ student_id: session.user.id, surah_number: surah, from_ayah: a || null, to_ayah: b || null }).select('id').single();
+  if (error || !data) {
+    myGoals.push({ id: 'l' + Date.now(), it: [surah, a || 1, b || undefined] });
+    saveLocalGoals();
+  } else myGoals.push({ id: data.id, it: [surah, a || 1, b || undefined] });
+}
+async function removeMyGoal(id) {
+  if (!String(id).startsWith('l')) await db.from('my_goals').delete().eq('id', id);
+  myGoals = myGoals.filter((g) => g.id !== id);
+  saveLocalGoals();
 }
 
 /* ---------------- goals ---------------- */
@@ -327,7 +387,7 @@ function playFrom(s, a, total) {
 function applyLang() {
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-  document.title = CONFIG.APP_NAME[lang];
+  document.title = CONFIG.APP_NAME[lang].replace(/[\u064B-\u065F\u0670]/g, '');
   const credits = esc(t('footer')).replace(/(alquran\.cloud|everyayah\.com)/g, '<bdi>$1</bdi>');   // keep site names in order inside Arabic text
   $('#foot').innerHTML = `
     <div class="foot">
@@ -350,10 +410,9 @@ function applyLang() {
 }
 
 /* logo: two overlapping squares (an eight-pointed star) around a check mark */
-const LOGO = '<svg class="logo" width="36" height="36" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect class="ring" x="8" y="8" width="24" height="24" rx="2.5" stroke-width="2"/><rect class="ring" x="8" y="8" width="24" height="24" rx="2.5" stroke-width="2" transform="rotate(45 20 20)"/><path class="tick" d="M14.5 20.5l4 4 7.5-8.5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const ICON_MOON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
 const ICON_SUN = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
-const CHECK_CIRCLE = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M7 12.5l3.2 3.2L17 8.8" stroke="#0a3529" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const CHECK_CIRCLE = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M7 12.5l3.2 3.2L17 8.8" stroke="#45101e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 const currentTheme = () => (document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
 
@@ -391,6 +450,9 @@ function markNav() {   // highlight the menu link of the page you are on
 }
 
 const closeNav = () => document.body.classList.remove('navopen');
+
+/* logo: an eight-pointed star (the hizb marker of the mushaf) around a brain */
+const LOGO = '<svg class="logo" width="40" height="40" viewBox="0 0 100 100" fill="none" aria-hidden="true"><rect class="lstar" x="20" y="20" width="60" height="60" stroke-width="5"/><rect class="lstar" x="20" y="20" width="60" height="60" stroke-width="5" transform="rotate(45 50 50)"/><g class="tick" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" fill="none" transform="translate(50 51) scale(.56) translate(-50 -50)"><path d="M50 24C42 15 26 18 24 31C14 34 13 49 21 54C17 65 27 75 38 71C42 78 50 77 50 71Z"/><path d="M50 24C58 15 74 18 76 31C86 34 87 49 79 54C83 65 73 75 62 71C58 78 50 77 50 71Z"/><path d="M24 31C31 31 35 35 35 41M76 31C69 31 65 35 65 41M21 54C28 53 33 49 33 44M79 54C72 53 67 49 67 44"/></g></svg>';
 
 function renderHeader() {
   const items = session && isTeacher()
@@ -506,7 +568,7 @@ function setMeta(title, desc, index) {
 }
 
 function seoFor(h) {
-  const app = CONFIG.APP_NAME[lang];
+  const app = CONFIG.APP_NAME[lang].replace(/[\u064B-\u065F\u0670]/g, '');
   if (h === '/') return setMeta(`${app} | ${t('heroTitle')}`, t('heroText'), true);
   if (h.startsWith('/surah/')) {
     const s = surahs[parseInt(h.split('/')[2], 10) - 1];
@@ -617,7 +679,7 @@ const HERO_ART = `<svg class="heroart" viewBox="0 0 360 400" role="img" aria-lab
     <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8f0da"/><stop offset="1" stop-color="#e9d8ae"/></linearGradient>
     <linearGradient id="beam" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c4" stop-opacity=".75"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/></linearGradient>
     <pattern id="zl" width="26" height="26" patternUnits="userSpaceOnUse">
-      <rect width="26" height="26" fill="#0f4c3a"/>
+      <rect width="26" height="26" fill="#6b1a2d"/>
       <g fill="none" stroke="#d9b45a" stroke-width="1.2"><rect x="6" y="6" width="14" height="14"/><rect x="6" y="6" width="14" height="14" transform="rotate(45 13 13)"/></g>
     </pattern>
     <clipPath id="archclip"><path d="M60 400V232A130 130 0 1 1 300 232V400Z"/></clipPath>
@@ -630,14 +692,14 @@ const HERO_ART = `<svg class="heroart" viewBox="0 0 360 400" role="img" aria-lab
     <rect x="40" y="324" width="280" height="6" fill="#d9b45a"/>
     <ellipse cx="180" cy="334" rx="86" ry="9" fill="#000" opacity=".16"/>
   </g>
-  <line x1="180" y1="62" x2="180" y2="96" stroke="#b8913a" stroke-width="2"/>
+  <g class="lantern"><line x1="180" y1="62" x2="180" y2="96" stroke="#b8913a" stroke-width="2"/>
   <path d="M169 96h22l6 14-6 24h-22l-6-24z" fill="#d9b45a" stroke="#a37d22" stroke-width="1.5"/>
-  <path d="M174 106h12M172 118h16" stroke="#a37d22" stroke-width="1.2"/>
+  <path d="M174 106h12M172 118h16" stroke="#a37d22" stroke-width="1.2"/></g>
   <g transform="rotate(28 180 312)"><rect x="112" y="306" width="136" height="11" rx="5.5" fill="#8a5a32"/></g>
   <g transform="rotate(-28 180 312)"><rect x="112" y="306" width="136" height="11" rx="5.5" fill="#6f4627"/></g>
   <polygon points="108,232 178,246 178,304 104,288" fill="#fbf6e6" stroke="#8a5a32" stroke-width="3" stroke-linejoin="round"/>
   <polygon points="252,232 182,246 182,304 256,288" fill="#f6efd8" stroke="#8a5a32" stroke-width="3" stroke-linejoin="round"/>
-  <g stroke="#0f4c3a" stroke-width="1.6" stroke-linecap="round" opacity=".7">
+  <g stroke="#6b1a2d" stroke-width="1.6" stroke-linecap="round" opacity=".7">
     <path d="M118 247l50 10M118 257l50 10M118 267l50 10M118 277l50 10"/>
     <path d="M242 247l-50 10M242 257l-50 10M242 267l-50 10M242 277l-50 10"/>
   </g>
@@ -678,7 +740,7 @@ function homeHero(dash, pending) {
     const R = 54, C = 2 * Math.PI * R, off = C * (1 - Math.min(1, approved / TOTAL_AYAHS));
     const ring = `<div class="ring" role="img" aria-label="${esc(line)}">
         <svg viewBox="0 0 140 140" width="150" height="150"><circle cx="70" cy="70" r="${R}" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="11"/>
-          <circle cx="70" cy="70" r="${R}" fill="none" stroke="var(--hero-gold)" stroke-width="11" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" transform="rotate(-90 70 70)"/></svg>
+          <circle cx="70" cy="70" r="${R}" fill="none" stroke="var(--hero-gold)" stroke-width="11" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" style="--c:${C.toFixed(1)}" transform="rotate(-90 70 70)"/></svg>
         <div class="ringtxt"><b>${(approved / TOTAL_AYAHS * 100).toFixed(approved / TOTAL_AYAHS < 0.1 ? 1 : 0)}%</b><span>${t('ringLabel')}</span></div></div>`;
     let goalHtml;
     if (curGoal) {
@@ -811,8 +873,9 @@ async function viewHome() {
   if (location.hash.length > 1) setTimeout(() => scrollToId(location.hash.slice(1)), 60);   // e.g. /#faq
 }
 
-function viewGoals() {
+async function viewGoals() {
   if (!session) { location.assign('/login'); return; }
+  await loadMyGoals();
   const gs = goalsState();
   const html = gs.list.map((x, i) => {
     const locked = gs.cur >= 0 && i > gs.cur, complete = x.done === x.steps.length;
@@ -832,9 +895,35 @@ function viewGoals() {
         <span class="goalopen">${esc(t('goalShow'))}<b aria-hidden="true">\u2304</b></span></summary>
       <div class="steps3">${rows}</div></details>`;
   }).join('');
+  const mgSteps = goalSteps({ steps: myGoals.map((g) => g.it) });
+  const mgRows = mgSteps.map((st, i) => `<div class="step ${st.state}"><a class="stepmain" href="${stepLink(st)}">
+        <span class="sdot">${st.state === 'done' ? ICONS.check : ''}</span>
+        <span class="sname"><b>${esc(surahName(st.s))}</b>${st.whole ? '' : `<small>${esc(t('partAyahs').replace('{a}', st.a).replace('{b}', st.b))}</small>`}</span>
+        <span class="slabel">${esc(st.state === 'done' ? t('stMemorized') : st.state === 'prog' ? t('stAlmost') : '')}</span></a>
+        <button class="xbtn" data-rm="${myGoals[i].id}" aria-label="${esc(t('removeGoal'))}" title="${esc(t('removeGoal'))}">\u00d7</button><i class="sline"></i></div>`).join('');
+  const mine = `<section class="card mygoals"><h2>${t('myGoalsTitle')}</h2><p class="muted">${t('myGoalsHelp')}</p>
+      <div class="steps3">${mgRows || `<p class="muted">${t('myGoalsNone')}</p>`}</div>
+      <form id="mgform" class="mgform">
+        <select id="mgs" aria-label="${esc(t('surahs'))}">${orderedSurahs().map((x) => `<option value="${x.number}">${x.number}. ${esc(lang === 'ar' ? x.name : x.englishName)}</option>`).join('')}</select>
+        <input id="mga" type="number" min="1" placeholder="${esc(t('fromAyah'))}" aria-label="${esc(t('fromAyah'))}">
+        <input id="mgb" type="number" min="1" placeholder="${esc(t('toAyah'))}" aria-label="${esc(t('toAyah'))}">
+        <button class="primary">${t('addGoal')}</button>
+        <small class="muted">${t('wholeOrRange')}</small></form></section>`;
   $('#app').innerHTML = `<div class="sectionhead"><h2>${t('navGoals')}</h2></div><p class="muted">${t('goalsIntro')}</p>
     <div class="legend"><span><i class="dot fresh"></i>${t('stMemorized')}</span><span><i class="dot aging"></i>${t('stAlmost')}</span><span><i class="dot none"></i>${t('legNone')}</span></div>${html}
-    ${gs.cur < 0 ? `<div class="card center">${t('goalAllDone')}</div>` : ''}`;
+    ${gs.cur < 0 ? `<div class="card center">${t('goalAllDone')}</div>` : ''}${mine}`;
+  $$('[data-rm]').forEach((b) => { b.onclick = async () => { await removeMyGoal(b.dataset.rm); viewGoals(); }; });
+  $('#mgform').onsubmit = async (e) => {
+    e.preventDefault();
+    const sn = +$('#mgs').value, cnt = ayahCount(sn);
+    let a = parseInt($('#mga').value, 10), b = parseInt($('#mgb').value, 10);
+    if (!(a >= 1 && a <= cnt)) a = null;
+    if (!(b >= (a || 1) && b <= cnt)) b = null;
+    if (a && !b) b = cnt;
+    if (a === 1 && b === cnt) { a = null; b = null; }
+    await addMyGoal(sn, a, b);
+    viewGoals();
+  };
 }
 
 function viewSurahs() {
@@ -887,13 +976,17 @@ async function viewSurah(n) {
   const txt = await loadAyahs(n, riwaya);
   const cov = covered[n] || new Set();
   const total = ayahCount(s.number);
+  const canTj = riwaya === 'hafs' && !!txt.tj;
+  const useTj = canTj && store.get('tajweed') !== '0';
+  if (session && !isTeacher()) await loadMyGoals();
+  const mine = myGoals.some((g) => g.it[0] === n && !g.it[1]);
 
   const ayahsHtml = txt.ar.map((a, i) => {
     const num = i + 1;
     return `<div class="ayah ${cov.has(num) ? 'ok' : ''}" id="ayah-${num}">
       <div class="tools"><span class="n">${num}</span>
         <button data-play="${num}" aria-label="play">${t('play')}</button></div>
-      <div class="body"><div class="quran ${riwaya === 'warsh' ? 'warsh' : ''}">${esc(a)}</div>
+      <div class="body"><div class="quran ${riwaya === 'warsh' ? 'warsh' : ''}">${useTj && txt.tj[i] ? tajHtml(txt.tj[i]) : esc(a)}</div>
         ${lang === 'en' && riwaya === 'hafs' ? `<div class="trans">${esc(txt.en[i])}</div>` : ''}</div></div>`;
   }).join('');
 
@@ -933,7 +1026,10 @@ async function viewSurah(n) {
     <div class="surahhead">
       <h1>${esc(s.name)}</h1>
       <div class="meta"><bdi>${esc(s.englishName)} — ${esc(s.englishNameTranslation)}</bdi> · ${total} ${t('ayahs')}</div>
-      <p><button class="primary" id="playall">${t('playAll')}</button></p>
+      <p class="actions2"><button class="primary" id="playall">${t('playAll')}</button>
+        ${session && !isTeacher() ? `<button class="chipbtn" id="goalbtn" ${mine ? 'disabled' : ''}>${mine ? t('inMyGoals') : t('addToGoals')}</button>` : ''}
+        ${canTj ? `<button class="chipbtn ${useTj ? 'on' : ''}" id="tajbtn" aria-pressed="${useTj}">\ud83c\udfa8 ${t('tajOn')}</button>` : ''}</p>
+      ${useTj ? `<details class="tajguide"><summary>${t('tajGuide')}</summary><ul>${TAJ_LEGEND.map(([c]) => `<li><span class="tj tj-${c}">\u25cf</span> ${esc(t('tj_' + c))}</li>`).join('')}</ul></details>` : ''}
       <div class="reciterbox">
         <label for="reciter">${t('reciterLabel')}</label>
         <select id="reciter">${recitersFor().map((r) => `<option value="${r.id}" ${r.id === currentReciter().id ? 'selected' : ''}>${esc(r[lang])}</option>`).join('')}</select>
@@ -946,6 +1042,8 @@ async function viewSurah(n) {
       : (n !== 1 && n !== 9 ? '<div class="basmala">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>' : '')}
     <div class="card">${ayahsHtml}</div>`;
 
+  if ($('#tajbtn')) $('#tajbtn').onclick = () => { store.set('tajweed', useTj ? '0' : '1'); route(true); };
+  if ($('#goalbtn')) $('#goalbtn').onclick = async () => { $('#goalbtn').disabled = true; await addMyGoal(n); $('#goalbtn').textContent = t('inMyGoals'); };
   if ($('#stepbtn')) $('#stepbtn').onclick = () => { $('#from').value = gStep.a; $('#to').value = gStep.b; };
   $$('[data-play]').forEach((b) => {
     b.onclick = () => playAyah(n, parseInt(b.dataset.play, 10));
