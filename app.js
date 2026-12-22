@@ -34,6 +34,16 @@ const CONFIG = {
   // Preview video on the home page. When your video is ready, paste its link here between the quotes:
   //   a YouTube embed link like 'https://www.youtube.com/embed/XXXXXXXXXXX'  or a file like '/preview.mp4'
   PREVIEW_VIDEO: '',
+  // monthly plans (the prices students see)
+  PLANS: { silver: { mad: 200, eur: 20, usd: 20 }, gold: { mad: 400, eur: 40, usd: 40 } },
+  // where students send money; leave a line empty to hide it
+  PAY: {
+    bankHolder: '', bankName: '', bankRib: '',
+    paypal: '',                 // e.g. 'https://paypal.me/yourname'
+    wuName: '', wuCity: '',     // Western Union / MoneyGram receiver
+    remitlyNote: '',            // e.g. 'Send to the same bank account'
+    whatsapp: '',               // e.g. '+212600000000'
+  },
   // Warsh text (King Fahd Glorious Quran Printing Complex data, pinned to one version so it never changes under us)
   WARSH_DATA_URL: 'https://cdn.jsdelivr.net/gh/thetruetruth/quran-data-kfgqpc@281dbbe8eed1370daa5a023b6cd81655cbfd6473/warsh/data/warshData_v10.json',   // shown on the privacy page: where people ask to delete their data
 };
@@ -84,6 +94,13 @@ const I18N = {
     step2Title: 'Record yourself', step2Text: 'Say the ayahs you memorized and send the recording.',
     step3Title: 'Get the green check', step3Text: 'A teacher reviews it and approves each ayah, or tells you what to fix.',
     previewTitle: 'A quick look inside', navGoals: 'My goals', goalLabel: 'Goal {n} of {m}', goalLocked: 'Opens after goal {n}', goalDone: 'Goal complete', goalAllDone: 'You finished every goal, Masha\u2019Allah! New goals are coming soon.', goalStepsN: '{n} steps', goalsIntro: 'Work through your goals one at a time. Tap a goal to see its surahs.', goalNext: 'Next step',
+    navPay: 'Subscription', payTitle: 'Your subscription', payActive: 'Active until {d}', payNone: 'Your subscription is not active. Choose a plan and pay to start learning.', payPlan: 'Plan',
+    silver: 'Silver', gold: 'Gold', silverText: 'Full access: listen, record, and get your teacher\u2019s review.', goldText: 'Everything in Silver, plus a 30-minute call with your teacher every week.', perMonth: 'per month',
+    payHow: 'How to pay', mBank: 'Bank transfer', mPaypal: 'PayPal (cards accepted)', mWu: 'Western Union / MoneyGram', mRemitly: 'Remitly', bankHolder: 'Account holder', bankName: 'Bank', bankRib: 'RIB', wuName: 'Receiver name', wuCity: 'City',
+    payAfterT: 'After you pay', payAfter: 'Tell us here so your teacher can activate your plan.', payMethod: 'How did you pay?', payRef: 'Reference or sender name (optional)', payDone: 'I have paid', paySent: 'Thank you! Your teacher will activate your plan soon.', payHistory: 'Your payments',
+    payWait: 'Waiting for confirmation', payOk: 'Confirmed', payNo: 'Not found', payContact: 'Questions? Contact us on WhatsApp', payOnlyOne: 'You already have a payment waiting for confirmation.',
+    tabPay: 'Payments', payReqs: 'Waiting for confirmation', payNoReqs: 'No payments waiting.', payAll: 'All students', payConfirm: 'Confirm +1 month', payReject: 'Reject', payExpired: 'Expired', payNoPlan: 'No plan', payPlus: '+1 month', payUntil: 'until',
+    gh9: 'Payments', gp9: 'When a student says they paid, open Review, then Payments. Check your account, then press Confirm +1 month. You can also add a month to any student yourself. When a month ends, the student is locked out until you confirm the next payment.',
     welcomeTitle: 'Welcome! Here is how it works', w1: 'Open a surah and listen to the recitation.', w2: 'Recite from memory and record yourself.', w3: 'Your teacher listens and marks it green when it is memorized.', welcomeClose: 'Got it', navGuide: 'Teacher guide', guideTitle: 'Teacher guide', guideIntro: 'A short guide to reviewing your students.',
     gh1: 'Reviewing a recording', gp1: 'Open Review. Under \u201cWaiting for review\u201d you will see each new recording. Listen to it, then choose one button.',
     gh2: 'Approve', gp2: 'The ayahs the student recorded turn green for them. Use it when the recitation was correct.',
@@ -138,6 +155,13 @@ const I18N = {
     step2Title: 'سجّل تلاوتك', step2Text: 'اقرأ ما حفظته من الآيات ثم أرسل التسجيل.',
     step3Title: 'نل العلامة الخضراء', step3Text: 'يستمع إليه معلمك فيعتمد الآيات المتقنة، أو يدلّك على ما تصلحه.',
     previewTitle: 'نظرة سريعة على الموقع', navGoals: 'أهدافي', goalLabel: 'الهدف {n} من {m}', goalLocked: 'يُفتح بعد إتمام الهدف {n}', goalDone: 'أتممت هذا الهدف', goalAllDone: 'أتممت كل الأهداف، ما شاء الله! ستُضاف أهداف جديدة قريبًا.', goalStepsN: '{n} خطوات', goalsIntro: 'امضِ في أهدافك هدفًا بعد هدف. اضغط على الهدف لترى سوره.', goalNext: 'الخطوة التالية',
+    navPay: 'الاشتراك', payTitle: 'اشتراكك', payActive: 'نشط حتى {d}', payNone: 'اشتراكك غير نشط. اختر باقة وادفع لتبدأ التعلّم.', payPlan: 'الباقة',
+    silver: 'الفضية', gold: 'الذهبية', silverText: 'وصول كامل: استمع وسجّل واحصل على مراجعة معلمك.', goldText: 'كل ما في الفضية، مع مكالمة مدتها 30 دقيقة كل أسبوع مع معلمك.', perMonth: 'في الشهر',
+    payHow: 'طريقة الدفع', mBank: 'تحويل بنكي', mPaypal: 'باي بال (تُقبل البطاقات)', mWu: 'ويسترن يونيون / موني غرام', mRemitly: 'ريميتلي', bankHolder: 'صاحب الحساب', bankName: 'البنك', bankRib: 'رقم الحساب (RIB)', wuName: 'اسم المستلم', wuCity: 'المدينة',
+    payAfterT: 'بعد الدفع', payAfter: 'أخبرنا هنا ليفعّل معلمك باقتك.', payMethod: 'كيف دفعت؟', payRef: 'المرجع أو اسم المرسل (اختياري)', payDone: 'لقد دفعت', paySent: 'شكرًا! سيفعّل معلمك باقتك قريبًا.', payHistory: 'مدفوعاتك',
+    payWait: 'بانتظار التأكيد', payOk: 'تم التأكيد', payNo: 'لم نجد الدفعة', payContact: 'أسئلة؟ تواصل معنا على واتساب', payOnlyOne: 'لديك دفعة بانتظار التأكيد بالفعل.',
+    tabPay: 'المدفوعات', payReqs: 'بانتظار التأكيد', payNoReqs: 'لا توجد مدفوعات بانتظار التأكيد.', payAll: 'كل الطلاب', payConfirm: 'تأكيد +شهر', payReject: 'رفض', payExpired: 'منتهي', payNoPlan: 'بدون باقة', payPlus: '+شهر', payUntil: 'حتى',
+    gh9: 'المدفوعات', gp9: 'حين يخبرك طالب أنه دفع، افتح «المراجعة» ثم «المدفوعات». تحقق من حسابك ثم اضغط «تأكيد +شهر». ويمكنك أيضًا إضافة شهر لأي طالب بنفسك. عند انتهاء الشهر يُغلق الموقع على الطالب حتى تؤكد الدفعة التالية.',
     welcomeTitle: 'أهلاً بك! هكذا يعمل الموقع', w1: 'افتح سورة واستمع إلى التلاوة.', w2: 'اقرأ من حفظك وسجّل تلاوتك.', w3: 'يستمع معلمك إلى تسجيلك ويضعه باللون الأخضر عند إتقان الحفظ.', welcomeClose: 'فهمت', navGuide: 'دليل المعلم', guideTitle: 'دليل المعلم', guideIntro: 'دليل مختصر لمراجعة تسجيلات طلابك.',
     gh1: 'مراجعة تسجيل', gp1: 'افتح «المراجعة». تحت «بانتظار المراجعة» ستجد كل تسجيل جديد. استمع إليه ثم اختر زرًا واحدًا.',
     gh2: 'اعتماد', gp2: 'تتحول الآيات التي سجّلها الطالب إلى اللون الأخضر عنده. استخدمه إذا كانت التلاوة صحيحة.',
@@ -220,6 +244,16 @@ async function ensureWarsh() {
 async function loadAyahs(n, rw) {
   if (rw === 'warsh') { const w = await ensureWarsh(); return { ar: w.texts[n] || [], en: [] }; }
   return loadSurah(n);
+}
+
+let sub = null, subKnown = false;
+const hasAccess = () => !session || isTeacher() || !subKnown || !!(sub && sub.paid_until >= new Date().toISOString().slice(0, 10));
+async function loadSub() {
+  sub = null; subKnown = false;
+  if (!session || isTeacher()) return;
+  const { data, error } = await db.from('subscriptions').select('*').eq('student_id', session.user.id).maybeSingle();
+  if (error) return;          // table not created yet: do not lock anyone
+  subKnown = true; sub = data;
 }
 
 async function loadProfile() {
@@ -524,6 +558,8 @@ const LOGO = '<svg class="logo" width="40" height="40" viewBox="0 0 100 100" fil
 function renderHeader() {
   const items = session && isTeacher()
     ? [['/', 'home', t('navHome')], ['/review', 'check', t('review')], ['/surahs', 'book', t('surahs')], ['/guide', 'help', t('navGuide')]]
+    : session && !hasAccess()
+    ? [['/pay', 'lock', t('navPay')]]
     : session
     ? [['/', 'home', t('navHome')], ['/goals', 'flag', t('navGoals')], ['/surahs', 'book', t('surahs')], ['/map', 'grid', t('navMap')], ['/mine', 'wave', t('mine')]]
     : [['/', 'home', t('navHome')], ['/#how', 'list', t('navHow'), 'how'], ['/surahs', 'book', t('surahs')], ['/#faq', 'help', t('faqTitle'), 'faq']];
@@ -554,7 +590,7 @@ function renderHeader() {
       ${session ? '' : `<a class="loginlink hide-s" href="/login">${t('login')}</a><a class="btn gold small" href="/signup">${t('signup')}</a>`}
     </div>`;
 
-  const tabs = !session ? [] : isTeacher() ? items : [items[0], items[1], items[3], [items[4][0], items[4][1], t('tabRec')]];
+  const tabs = !session ? [] : isTeacher() || !hasAccess() ? items : [items[0], items[1], items[3], [items[4][0], items[4][1], t('tabRec')]];
   $('#tabbar').innerHTML = tabs.map((it) => link(it)).join('');
   document.body.classList.toggle('hastab', !!session);
 
@@ -669,6 +705,7 @@ async function routeInner() {
     await loadSurahList();
     if (riwaya === 'warsh') await ensureWarsh();
     seoFor(h);
+    if (session && !isTeacher() && !hasAccess() && !['/pay', '/privacy', '/login', '/signup', '/forgot', '/reset'].includes(h)) { location.replace('/pay'); return; }
     if (h.startsWith('/surah/')) return await viewSurah(parseInt(h.split('/')[2], 10));
     if (h === '/login') return viewAuth('login');
     if (h === '/signup') return viewAuth('signup');
@@ -682,6 +719,7 @@ async function routeInner() {
     if (h === '/mine') return await viewMine();
     if (h === '/review') return await viewReview();
     if (h === '/guide') return viewGuide();
+    if (h === '/pay') return await viewPay();
     if (h === '/') return await viewHome();
     return viewNotFound();
   } catch (e) {
@@ -929,9 +967,63 @@ async function homeFeedback() {
   return `<section class="card orn feedcard"><h3>${t('feedTitle')}</h3>${body}<a class="more" href="/mine">${t('feedAll')}</a></section>`;
 }
 
+async function extendSub(sid, plan, reqId) {
+  const { data: cur } = await db.from('subscriptions').select('paid_until').eq('student_id', sid).maybeSingle();
+  const today = new Date(new Date().toISOString().slice(0, 10)).getTime();
+  const from = cur && new Date(cur.paid_until).getTime() > today ? new Date(cur.paid_until).getTime() : today;
+  const until = new Date(from + 30 * DAY).toISOString().slice(0, 10);
+  const { error } = await db.from('subscriptions').upsert({ student_id: sid, plan, paid_until: until, updated_at: new Date().toISOString() });
+  if (error) throw error;
+  if (reqId) await db.from('payment_requests').update({ status: 'confirmed' }).eq('id', reqId);
+}
+
+const priceLine = (p) => `${p.mad} MAD \u00b7 \u20ac${p.eur} \u00b7 $${p.usd}`;
+
+async function viewPay() {
+  if (!session) { location.assign('/login'); return; }
+  if (isTeacher()) { location.replace('/review'); return; }
+  const app = $('#app');
+  await loadSub();
+  const { data: reqs } = await db.from('payment_requests').select('*').eq('student_id', session.user.id).order('created_at', { ascending: false }).limit(10);
+  const waiting = (reqs || []).some((r) => r.status === 'pending');
+  const P = CONFIG.PAY, active = hasAccess() && subKnown && sub;
+  const line = (k, v) => (v ? `<div class="pline"><span>${t(k)}</span><b><bdi>${esc(v)}</bdi></b></div>` : '');
+  const methods = [
+    ['bank', 'mBank', line('bankHolder', P.bankHolder) + line('bankName', P.bankName) + line('bankRib', P.bankRib)],
+    ['paypal', 'mPaypal', P.paypal ? `<a class="btn small" href="${esc(P.paypal)}" target="_blank" rel="noopener">PayPal</a>` : ''],
+    ['wu', 'mWu', line('wuName', P.wuName) + line('wuCity', P.wuCity)],
+    ['remitly', 'mRemitly', P.remitlyNote ? `<div class="pline"><span></span><b>${esc(P.remitlyNote)}</b></div>` : ''],
+  ];
+  const planCard = (k, i) => `<label class="card plan"><input type="radio" name="plan" value="${k}" ${i === 0 ? 'checked' : ''}>
+      <h3>${t(k)}</h3><div class="price">${priceLine(CONFIG.PLANS[k])}</div><div class="muted small">${t('perMonth')}</div><p>${t(k + 'Text')}</p></label>`;
+  const stText = { pending: t('payWait'), confirmed: t('payOk'), rejected: t('payNo') };
+  app.innerHTML = `
+    <h1>${t('payTitle')}</h1>
+    <div class="card paystatus ${active ? 'on' : 'off'}">${active ? `${t(sub.plan)} \u00b7 ${esc(t('payActive').replace('{d}', fmtDate(sub.paid_until)))}` : t('payNone')}</div>
+    <div class="plans">${['silver', 'gold'].map(planCard).join('')}</div>
+    <h2>${t('payHow')}</h2>
+    <div class="paymethods">${methods.map((m) => `<div class="card pm"><h3>${t(m[1])}</h3>${m[2] || `<p class="muted small">${P.whatsapp ? '' : '\u2014'}</p>`}</div>`).join('')}</div>
+    ${P.whatsapp ? `<p><a href="https://wa.me/${esc(P.whatsapp.replace(/[^0-9]/g, ''))}" target="_blank" rel="noopener">${t('payContact')}</a></p>` : ''}
+    <div class="card"><h3>${t('payAfterT')}</h3><p class="muted">${t('payAfter')}</p>
+      ${waiting ? `<div class="msg ok">${t('payOnlyOne')}</div>` : `
+      <label for="pmethod">${t('payMethod')}</label>
+      <select id="pmethod">${methods.map((m) => `<option value="${m[0]}">${t(m[1])}</option>`).join('')}</select>
+      <label for="pref">${t('payRef')}</label><input id="pref" maxlength="80">
+      <p><button class="primary" id="paydone">${t('payDone')}</button></p><div id="paymsg"></div>`}
+    </div>
+    ${(reqs || []).length ? `<h3>${t('payHistory')}</h3>${reqs.map((r) => `<div class="card row"><b class="grow">${t(r.plan)} \u00b7 ${fmtDate(r.created_at)}</b><span class="badge ${r.status}">${stText[r.status]}</span></div>`).join('')}` : ''}`;
+  if ($('#paydone')) $('#paydone').onclick = async () => {
+    $('#paydone').disabled = true;
+    const { error } = await db.from('payment_requests').insert({
+      plan: ($('input[name=plan]:checked') || {}).value || 'silver', method: $('#pmethod').value, reference: $('#pref').value.trim() || null });
+    if (error) { console.error(error); $('#paydone').disabled = false; $('#paymsg').innerHTML = `<div class="msg err">${t('errGeneric')}</div>`; return; }
+    viewPay();
+  };
+}
+
 function viewGuide() {
   if (!session || !isTeacher()) { location.replace('/'); return; }
-  const secs = [1, 2, 3, 4, 5, 6, 7, 8].map((i) => `<section class="card guidecard"><h3><span class="gnum">${i}</span>${t('gh' + i)}</h3><p>${t('gp' + i)}</p></section>`).join('');
+  const secs = [1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => `<section class="card guidecard"><h3><span class="gnum">${i}</span>${t('gh' + i)}</h3><p>${t('gp' + i)}</p></section>`).join('');
   $('#app').innerHTML = `<h1>${t('guideTitle')}</h1><p class="muted">${t('guideIntro')}</p>${secs}`;
 }
 
@@ -1515,10 +1607,44 @@ async function viewReview() {
       <button class="${reviewTab === 'pending' ? 'active' : ''}" data-tab="pending">${t('pendingTab')}</button>
       <button class="${reviewTab === 'done' ? 'active' : ''}" data-tab="done">${t('doneTab')}</button>
       <button class="${reviewTab === 'students' ? 'active' : ''}" data-tab="students">${t('studentsTab')}</button>
+      <button class="${reviewTab === 'payments' ? 'active' : ''}" data-tab="payments">${t('tabPay')}</button>
     </div>`;
   const wireTabs = () => $$('[data-tab]').forEach((b) => {
     b.onclick = () => { reviewTab = b.dataset.tab; reviewStudent = null; viewReview(); };
   });
+
+  /* ---- payments ---- */
+  if (reviewTab === 'payments') {
+    const [pr, rq, sb] = await Promise.all([
+      db.from('profiles').select('id,full_name,email').eq('role', 'student').order('full_name'),
+      db.from('payment_requests').select('*').order('created_at', { ascending: false }).limit(100),
+      db.from('subscriptions').select('*'),
+    ]);
+    if (pr.error || rq.error || sb.error) throw (pr.error || rq.error || sb.error);
+    const names = {}; (pr.data || []).forEach((p) => { names[p.id] = p; });
+    const subs = {}; (sb.data || []).forEach((x) => { subs[x.student_id] = x; });
+    const today = new Date().toISOString().slice(0, 10);
+    const pend = (rq.data || []).filter((r) => r.status === 'pending');
+    const nm = (id) => esc((names[id] && names[id].full_name) || '\u2014');
+    app.innerHTML = `${tabs}
+      <h3>${t('payReqs')}</h3>
+      ${pend.length ? pend.map((r) => `<div class="card payreq"><div class="grow"><b>${nm(r.student_id)}</b>
+          <div class="muted small">${t(r.plan)} \u00b7 ${t(({ bank: 'mBank', paypal: 'mPaypal', wu: 'mWu', remitly: 'mRemitly' })[r.method] || 'mBank')} \u00b7 ${fmtDate(r.created_at)}${r.reference ? ` \u00b7 <bdi>${esc(r.reference)}</bdi>` : ''}</div></div>
+          <button class="primary small" data-ok="${r.id}" data-sid="${r.student_id}" data-plan="${r.plan}">${t('payConfirm')}</button>
+          <button class="danger small" data-no="${r.id}">${t('payReject')}</button></div>`).join('') : `<div class="card center muted">${t('payNoReqs')}</div>`}
+      <h3>${t('payAll')}</h3>
+      ${Object.values(names).map((p) => { const x = subs[p.id]; const on = x && x.paid_until >= today;
+        return `<div class="card payreq"><div class="grow"><b>${esc(p.full_name || '\u2014')}</b>
+          <div class="muted small">${x ? `${t(x.plan)} \u00b7 ${on ? t('payUntil') + ' ' + fmtDate(x.paid_until) : t('payExpired')}` : t('payNoPlan')}</div></div>
+          <button class="chipbtn" data-add="${p.id}" data-plan="silver">${t('silver')} ${t('payPlus')}</button>
+          <button class="chipbtn" data-add="${p.id}" data-plan="gold">${t('gold')} ${t('payPlus')}</button></div>`; }).join('')}`;
+    wireTabs();
+    const done = async (fn, b) => { $$('button', app).forEach((x) => (x.disabled = true)); try { await fn(); } catch (e) { console.error(e); alert(t('errGeneric')); } viewReview(); };
+    $$('[data-ok]').forEach((b) => { b.onclick = () => done(() => extendSub(b.dataset.sid, b.dataset.plan, b.dataset.ok), b); });
+    $$('[data-no]').forEach((b) => { b.onclick = () => done(async () => { const { error } = await db.from('payment_requests').update({ status: 'rejected' }).eq('id', b.dataset.no); if (error) throw error; }, b); });
+    $$('[data-add]').forEach((b) => { b.onclick = () => done(() => extendSub(b.dataset.add, b.dataset.plan, null), b); });
+    return;
+  }
 
   /* ---- students dashboard ---- */
   if (reviewTab === 'students') {
@@ -1614,6 +1740,7 @@ async function viewReview() {
 async function refreshAuth(s) {
   session = s;
   await loadProfile();
+  await loadSub();
   await loadCovered();
   renderHeader();
 }
