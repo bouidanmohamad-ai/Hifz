@@ -94,7 +94,7 @@ const I18N = {
     step1Title: 'Listen and read', step1Text: 'Follow the text while the reciter recites each ayah.',
     step2Title: 'Record yourself', step2Text: 'Say the ayahs you memorized and send the recording.',
     step3Title: 'Get the green check', step3Text: 'A teacher reviews it and approves each ayah, or tells you what to fix.',
-    previewTitle: 'A quick look inside', navGoals: 'My goals', goalLabel: 'Goal {n} of {m}', goalLocked: 'Opens after goal {n}', goalDone: 'Goal complete', goalAllDone: 'You finished every goal, Masha\u2019Allah! New goals are coming soon.', goalStepsN: '{n} steps', goalsIntro: 'Work through your goals one at a time. Tap a goal to see its surahs.', goalNext: 'Next step', remitlyNote: 'Send the money to the bank account above, in dirhams.', copy: 'Copy', copied: 'Copied',
+    previewTitle: 'A quick look inside', navGoals: 'My goals', goalLabel: 'Goal {n} of {m}', goalLocked: 'Opens after goal {n}', goalDone: 'Goal complete', goalAllDone: 'You finished every goal, Masha\u2019Allah! New goals are coming soon.', goalStepsN: '{n} steps', goalsIntro: 'Work through your goals one at a time. Tap a goal to see its surahs.', goalNext: 'Next step', authWait: 'Please wait one minute before trying again. If you already signed up, check your email (and spam folder) for the confirmation link, then log in.', authBad: 'Wrong email or password. If you just signed up, confirm your email first.', authUnconf: 'Please confirm your email first. Check your inbox and spam folder for the link.', remitlyNote: 'Send the money to the bank account above, in dirhams.', copy: 'Copy', copied: 'Copied',
     priceTitle: 'Simple monthly plans', priceSub: 'Every recording is heard by a real teacher. Cancel any time.', navPlans: 'Plans', pf1: 'Listen to every surah, Hafs and Warsh', pf2: 'Record yourself and get your teacher\u2019s review', pf3: 'Goals and progress tracking', pf4: 'A 30-minute call with your teacher every week', popular: 'Includes weekly call', choosePlan: 'Get started',
     navPay: 'Subscription', payTitle: 'Your subscription', payActive: 'Active until {d}', payNone: 'Your subscription is not active. Choose a plan and pay to start learning.', payPlan: 'Plan',
     silver: 'Silver', gold: 'Gold', silverText: 'Full access: listen, record, and get your teacher\u2019s review.', goldText: 'Everything in Silver, plus a 30-minute call with your teacher every week.', perMonth: 'per month',
@@ -156,7 +156,7 @@ const I18N = {
     step1Title: 'اقرأ واستمع', step1Text: 'تابع الآيات وأنت تسمع القارئ آية بعد آية.',
     step2Title: 'سجّل تلاوتك', step2Text: 'اقرأ ما حفظته من الآيات ثم أرسل التسجيل.',
     step3Title: 'نل العلامة الخضراء', step3Text: 'يستمع إليه معلمك فيعتمد الآيات المتقنة، أو يدلّك على ما تصلحه.',
-    previewTitle: 'نظرة سريعة على الموقع', navGoals: 'أهدافي', goalLabel: 'الهدف {n} من {m}', goalLocked: 'يُفتح بعد إتمام الهدف {n}', goalDone: 'أتممت هذا الهدف', goalAllDone: 'أتممت كل الأهداف، ما شاء الله! ستُضاف أهداف جديدة قريبًا.', goalStepsN: '{n} خطوات', goalsIntro: 'امضِ في أهدافك هدفًا بعد هدف. اضغط على الهدف لترى سوره.', goalNext: 'الخطوة التالية', remitlyNote: 'أرسل المبلغ إلى الحساب البنكي أعلاه بالدرهم.', copy: 'نسخ', copied: 'تم النسخ',
+    previewTitle: 'نظرة سريعة على الموقع', navGoals: 'أهدافي', goalLabel: 'الهدف {n} من {m}', goalLocked: 'يُفتح بعد إتمام الهدف {n}', goalDone: 'أتممت هذا الهدف', goalAllDone: 'أتممت كل الأهداف، ما شاء الله! ستُضاف أهداف جديدة قريبًا.', goalStepsN: '{n} خطوات', goalsIntro: 'امضِ في أهدافك هدفًا بعد هدف. اضغط على الهدف لترى سوره.', goalNext: 'الخطوة التالية', authWait: 'انتظر دقيقة ثم حاول مرة أخرى. وإن كنت قد سجّلت من قبل، فابحث في بريدك (وفي البريد المزعج) عن رابط التأكيد ثم سجّل الدخول.', authBad: 'البريد الإلكتروني أو كلمة المرور غير صحيحة. وإن كنت قد سجّلت للتو فأكّد بريدك أولًا.', authUnconf: 'أكّد بريدك الإلكتروني أولًا. ابحث عن الرابط في بريدك الوارد وفي البريد المزعج.', remitlyNote: 'أرسل المبلغ إلى الحساب البنكي أعلاه بالدرهم.', copy: 'نسخ', copied: 'تم النسخ',
     priceTitle: 'باقات شهرية بسيطة', priceSub: 'يستمع إلى كل تسجيل معلّم حقيقي. ويمكنك التوقف متى شئت.', navPlans: 'الباقات', pf1: 'استمع إلى كل سورة بروايتي حفص وورش', pf2: 'سجّل تلاوتك واحصل على مراجعة معلمك', pf3: 'أهداف وتتبّع للتقدّم', pf4: 'مكالمة مدتها 30 دقيقة كل أسبوع مع معلمك', popular: 'تشمل مكالمة أسبوعية', choosePlan: 'ابدأ الآن',
     navPay: 'الاشتراك', payTitle: 'اشتراكك', payActive: 'نشط حتى {d}', payNone: 'اشتراكك غير نشط. اختر باقة وادفع لتبدأ التعلّم.', payPlan: 'الباقة',
     silver: 'الفضية', gold: 'الذهبية', silverText: 'وصول كامل: استمع وسجّل واحصل على مراجعة معلمك.', goldText: 'كل ما في الفضية، مع مكالمة مدتها 30 دقيقة كل أسبوع مع معلمك.', perMonth: 'في الشهر',
@@ -1398,7 +1398,13 @@ function viewAuth(mode) {
       res = await db.auth.signInWithPassword({ email, password });
     }
     btn.disabled = false;
-    if (res.error) { msg.innerHTML = `<div class="msg err">${esc(res.error.message)}</div>`; return; }
+    if (res.error) {
+      const m = res.error.message || '';
+      const friendly = /seconds|rate limit|too many/i.test(m) ? t('authWait') : /invalid login/i.test(m) ? t('authBad') : /not confirmed/i.test(m) ? t('authUnconf') : m;
+      msg.innerHTML = `<div class="msg err">${esc(friendly)}</div>`;
+      if (/seconds|rate limit|too many/i.test(m)) { btn.disabled = true; setTimeout(() => { btn.disabled = false; }, 60000); }
+      return;
+    }
     if (signup && !res.data.session) { msg.innerHTML = `<div class="msg ok">${t('checkEmail')}</div>`; return; }
     location.assign('/');
   };
