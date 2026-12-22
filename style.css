@@ -854,3 +854,19 @@ details.goal > summary:focus-visible { outline: 2px solid var(--gold); outline-o
 .pline span { color: var(--muted); }
 .payreq { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; margin-bottom: .6rem; }
 .badge.confirmed { background: var(--green-soft); color: var(--green); } .badge.rejected { background: var(--red-soft); color: var(--red); }
+
+/* pricing on the home page */
+.pricing { margin: 2.5rem 0; text-align: center; }
+.pricing .plans { max-width: 760px; margin-inline: auto; text-align: start; }
+.pcard { position: relative; padding-top: 1.6rem; }
+.pcard.gold { border: 2px solid var(--gold); }
+.ptag { position: absolute; inset-block-start: -.8rem; inset-inline-start: 1.2rem; background: var(--gold); color: #fff; padding: .15rem .8rem; border-radius: 999px; font-size: .8rem; font-weight: 600; }
+.pfeat { list-style: none; padding: 0; margin: 1rem 0 1.2rem; display: grid; gap: .55rem; }
+.pfeat li { display: flex; gap: .5rem; align-items: flex-start; }
+.pfeat svg { flex: none; width: 20px; height: 20px; color: var(--fresh-bd); margin-top: .15rem; }
+.pcard .btn { display: block; text-align: center; }
+
+.pricing .sectionhead { display: block; margin-bottom: 1.5rem; }
+.pricing .sectionhead p { margin: .4rem 0 0; }
+.pcard .pfeat { margin: 1rem 0 0; }
+.pcard .btn { margin-top: 1.4rem; }
