@@ -1036,3 +1036,16 @@ a.ddi:hover, button.ddi:hover { background: var(--surface-2); }
 @keyframes ayflash { 0%,60% { background: var(--gold-soft, #f6ecc8); } 100% { background: transparent; } }
 @media (prefers-reduced-motion: reduce) { .grid .surah, .ayah.flash { animation: none; } }
 .gsearch-gap{flex:1}
+
+/* ---- Surahs tabs + "next for you" card ---- */
+.tabsline { display: flex; gap: 1.4rem; border-bottom: 1px solid var(--line, #d9d4c4); margin-top: 1rem; overflow-x: auto; }
+.tabsline:empty { display: none; }
+.tabb { background: none; border: 0; border-bottom: 3px solid transparent; border-radius: 0; padding: .55rem .1rem; font-weight: 600; color: var(--muted); cursor: pointer; white-space: nowrap; margin-bottom: -1px; }
+.tabb.active { color: var(--text, inherit); border-bottom-color: var(--gold); }
+.contcard { display: flex; align-items: center; gap: .9rem; padding: .8rem 1rem; margin: .6rem 0 1rem; border: 1px solid var(--gold); border-radius: 16px; background: var(--surface, #fff); text-decoration: none; color: inherit; }
+.contcard:hover { background: var(--green-soft); }
+.contcard span { flex: 1; } .contcard small { display: block; color: var(--muted); font-size: .8rem; } .contcard b { font-size: 1.05rem; }
+.contcard .arr { flex: 0; font-size: 1.8rem; color: var(--gold); line-height: 1; }
+[dir="rtl"] .contcard .arr { transform: scaleX(-1); }
+.grouph { grid-column: 1 / -1; margin: .8rem 0 0; font-size: 1rem; color: var(--muted); }
+.tabb,.tabb:hover,.tabb.active{background:none;box-shadow:none}
