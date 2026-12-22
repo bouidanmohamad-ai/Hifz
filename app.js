@@ -517,7 +517,7 @@ function applyLang() {
 /* logo: two overlapping squares (an eight-pointed star) around a check mark */
 const ICON_MOON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
 const ICON_SUN = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
-const CHECK_CIRCLE = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M7 12.5l3.2 3.2L17 8.8" stroke="#45101e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const CHECK_CIRCLE = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M7 12.5l3.2 3.2L17 8.8" stroke="#0a3529" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 const currentTheme = () => (document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
 
@@ -805,7 +805,7 @@ const HERO_ART = `<svg class="heroart" viewBox="0 0 360 400" role="img" aria-lab
     <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8f0da"/><stop offset="1" stop-color="#e9d8ae"/></linearGradient>
     <linearGradient id="beam" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c4" stop-opacity=".75"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/></linearGradient>
     <pattern id="zl" width="26" height="26" patternUnits="userSpaceOnUse">
-      <rect width="26" height="26" fill="#6b1a2d"/>
+      <rect width="26" height="26" fill="#0f4c3a"/>
       <g fill="none" stroke="#d9b45a" stroke-width="1.2"><rect x="6" y="6" width="14" height="14"/><rect x="6" y="6" width="14" height="14" transform="rotate(45 13 13)"/></g>
     </pattern>
     <clipPath id="archclip"><path d="M60 400V232A130 130 0 1 1 300 232V400Z"/></clipPath>
@@ -825,7 +825,7 @@ const HERO_ART = `<svg class="heroart" viewBox="0 0 360 400" role="img" aria-lab
   <g transform="rotate(-28 180 312)"><rect x="112" y="306" width="136" height="11" rx="5.5" fill="#6f4627"/></g>
   <polygon points="108,232 178,246 178,304 104,288" fill="#fbf6e6" stroke="#8a5a32" stroke-width="3" stroke-linejoin="round"/>
   <polygon points="252,232 182,246 182,304 256,288" fill="#f6efd8" stroke="#8a5a32" stroke-width="3" stroke-linejoin="round"/>
-  <g stroke="#6b1a2d" stroke-width="1.6" stroke-linecap="round" opacity=".7">
+  <g stroke="#0f4c3a" stroke-width="1.6" stroke-linecap="round" opacity=".7">
     <path d="M118 247l50 10M118 257l50 10M118 267l50 10M118 277l50 10"/>
     <path d="M242 247l-50 10M242 257l-50 10M242 267l-50 10M242 277l-50 10"/>
   </g>
