@@ -94,7 +94,7 @@ const I18N = {
     step1Title: 'Listen and read', step1Text: 'Follow the text while the reciter recites each ayah.',
     step2Title: 'Record yourself', step2Text: 'Say the ayahs you memorized and send the recording.',
     step3Title: 'Get the green check', step3Text: 'A teacher reviews it and approves each ayah, or tells you what to fix.',
-    previewTitle: 'A quick look inside', navGoals: 'My goals', goalLabel: 'Goal {n} of {m}', goalLocked: 'Opens after goal {n}', goalDone: 'Goal complete', goalAllDone: 'You finished every goal, Masha\u2019Allah! New goals are coming soon.', goalStepsN: '{n} steps', goalsIntro: 'Work through your goals one at a time. Tap a goal to see its surahs.', goalNext: 'Next step', menuTop: 'Menu', menuBilling: 'Plan & billing', menuPlans: 'Plans & prices', contactLbl: 'Contact us', darkLabel: 'Dark mode', shareSite: 'Share the site', shareCopied: 'Link copied', pauseAll: '\u23f8 Pause', resumeAll: '\u25b6 Resume', authWait: 'Please wait one minute before trying again. If you already signed up, check your email (and spam folder) for the confirmation link, then log in.', authBad: 'Wrong email or password. If you just signed up, confirm your email first.', authUnconf: 'Please confirm your email first. Check your inbox and spam folder for the link.', remitlyNote: 'Send the money to the bank account above, in dirhams.', copy: 'Copy', copied: 'Copied',
+    previewTitle: 'A quick look inside', navGoals: 'My goals', goalLabel: 'Goal {n} of {m}', goalLocked: 'Opens after goal {n}', goalDone: 'Goal complete', goalAllDone: 'You finished every goal, Masha\u2019Allah! New goals are coming soon.', goalStepsN: '{n} steps', goalsIntro: 'Work through your goals one at a time. Tap a goal to see its surahs.', goalNext: 'Next step', howTitle2: 'How it works', howSub: 'From your first surah to a green check, step by step.', howMore: 'See the full guide', hw1t: 'Choose your path', hw1p: 'Decide how you want to learn: follow the website’s goals, follow your teacher’s guidance, or pick your own surah as a personal goal.', hw2t: 'Listen and read', hw2p: 'Open a surah, read the text and listen to a reciter. Choose Hafs or Warsh and the voice you like, then play one ayah at a time or the whole surah.', hw3t: 'Memorize', hw3p: 'Memorize on the website with the text and the audio, or with your own mushaf. Repeat each ayah until it feels easy.', hw4t: 'Record yourself from memory', hw4p: 'Press record and recite by heart. Don’t worry if you make mistakes: your teacher listens to everything, and that is exactly how you improve.', hw5t: 'Your teacher reviews', hw5p: 'Your teacher listens to your recording. You get either a note about what to fix so you can try again, or a green check.', hw6t: 'What the colors mean', hw6p: 'Your progress is shown with three colors, on every surah and every goal.', hwGreen: 'Memorized', hwGreenP: 'Your teacher approved it.', hwYellow: 'Almost there', hwYellowP: 'You started, and it needs a little more work.', hwWhite: 'Not started', hwWhiteP: 'Nothing recorded yet.', hw7t: 'A weekly call with your teacher', hw7p: 'With the Gold plan, you get a 30-minute call every week. You and your teacher revise what you have memorized together and plan your next steps.', hwGoldTag: 'Gold plan', hwGoodT: 'Good to know', hwg1t: 'Email updates', hwg1p: 'You get an email whenever your teacher reviews a recording.', hwg2t: 'Private recordings', hwg2p: 'Only you and your teacher can hear your recordings.', hwg3t: 'Revision', hwg3p: 'After about two weeks, a memorized surah asks for a quick revision so it stays strong.', hwg4t: 'Recording tips', hwg4p: 'Use a quiet room, keep the phone close, and recite at your normal pace.', hwStart: 'Get started', hwGoals: 'Go to my goals', menuTop: 'Menu', menuBilling: 'Plan & billing', menuPlans: 'Plans & prices', contactLbl: 'Contact us', darkLabel: 'Dark mode', shareSite: 'Share the site', shareCopied: 'Link copied', pauseAll: '\u23f8 Pause', resumeAll: '\u25b6 Resume', authWait: 'Please wait one minute before trying again. If you already signed up, check your email (and spam folder) for the confirmation link, then log in.', authBad: 'Wrong email or password. If you just signed up, confirm your email first.', authUnconf: 'Please confirm your email first. Check your inbox and spam folder for the link.', remitlyNote: 'Send the money to the bank account above, in dirhams.', copy: 'Copy', copied: 'Copied',
     priceTitle: 'Simple monthly plans', priceSub: 'Every recording is heard by a real teacher. Cancel any time.', navPlans: 'Plans', pf1: 'Listen to every surah, Hafs and Warsh', pf2: 'Record yourself and get your teacher\u2019s review', pf3: 'Goals and progress tracking', pf4: 'A 30-minute call with your teacher every week', popular: 'Includes weekly call', choosePlan: 'Get started',
     navPay: 'Subscription', payTitle: 'Your subscription', payActive: 'Active until {d}', payNone: 'Your subscription is not active. Choose a plan and pay to start learning.', payPlan: 'Plan',
     silver: 'Silver', gold: 'Gold', silverText: 'Full access: listen, record, and get your teacher\u2019s review.', goldText: 'Everything in Silver, plus a 30-minute call with your teacher every week.', perMonth: 'per month',
@@ -156,7 +156,7 @@ const I18N = {
     step1Title: 'اقرأ واستمع', step1Text: 'تابع الآيات وأنت تسمع القارئ آية بعد آية.',
     step2Title: 'سجّل تلاوتك', step2Text: 'اقرأ ما حفظته من الآيات ثم أرسل التسجيل.',
     step3Title: 'نل العلامة الخضراء', step3Text: 'يستمع إليه معلمك فيعتمد الآيات المتقنة، أو يدلّك على ما تصلحه.',
-    previewTitle: 'نظرة سريعة على الموقع', navGoals: 'أهدافي', goalLabel: 'الهدف {n} من {m}', goalLocked: 'يُفتح بعد إتمام الهدف {n}', goalDone: 'أتممت هذا الهدف', goalAllDone: 'أتممت كل الأهداف، ما شاء الله! ستُضاف أهداف جديدة قريبًا.', goalStepsN: '{n} خطوات', goalsIntro: 'امضِ في أهدافك هدفًا بعد هدف. اضغط على الهدف لترى سوره.', goalNext: 'الخطوة التالية', menuTop: 'القائمة', menuBilling: 'الاشتراك والدفع', menuPlans: 'الباقات والأسعار', contactLbl: 'تواصل معنا', darkLabel: 'الوضع الداكن', shareSite: 'شارك الموقع', shareCopied: 'تم نسخ الرابط', pauseAll: '\u23f8 إيقاف مؤقت', resumeAll: '\u25b6 استئناف', authWait: 'انتظر دقيقة ثم حاول مرة أخرى. وإن كنت قد سجّلت من قبل، فابحث في بريدك (وفي البريد المزعج) عن رابط التأكيد ثم سجّل الدخول.', authBad: 'البريد الإلكتروني أو كلمة المرور غير صحيحة. وإن كنت قد سجّلت للتو فأكّد بريدك أولًا.', authUnconf: 'أكّد بريدك الإلكتروني أولًا. ابحث عن الرابط في بريدك الوارد وفي البريد المزعج.', remitlyNote: 'أرسل المبلغ إلى الحساب البنكي أعلاه بالدرهم.', copy: 'نسخ', copied: 'تم النسخ',
+    previewTitle: 'نظرة سريعة على الموقع', navGoals: 'أهدافي', goalLabel: 'الهدف {n} من {m}', goalLocked: 'يُفتح بعد إتمام الهدف {n}', goalDone: 'أتممت هذا الهدف', goalAllDone: 'أتممت كل الأهداف، ما شاء الله! ستُضاف أهداف جديدة قريبًا.', goalStepsN: '{n} خطوات', goalsIntro: 'امضِ في أهدافك هدفًا بعد هدف. اضغط على الهدف لترى سوره.', goalNext: 'الخطوة التالية', howTitle2: 'كيف يعمل الموقع', howSub: 'من أول سورة إلى العلامة الخضراء، خطوة بخطوة.', howMore: 'اقرأ الدليل الكامل', hw1t: 'اختر طريقك', hw1p: 'قرّر كيف تريد أن تتعلم: اتبع أهداف الموقع، أو اتبع توجيهات معلمك، أو اختر سورة بنفسك كهدف شخصي.', hw2t: 'استمع واقرأ', hw2p: 'افتح سورة، واقرأ النص واستمع إلى قارئ. اختر رواية حفص أو ورش والصوت الذي تحبه، ثم شغّل آية آية أو السورة كاملة.', hw3t: 'احفظ', hw3p: 'احفظ على الموقع بالنص والصوت، أو من مصحفك الخاص. كرّر كل آية حتى تصبح سهلة.', hw4t: 'سجّل تلاوتك من حفظك', hw4p: 'اضغط تسجيل واقرأ عن ظهر قلب. لا تقلق إن أخطأت، فمعلمك يستمع إلى كل شيء، وبهذا تتحسن.', hw5t: 'معلمك يراجع تسجيلك', hw5p: 'يستمع معلمك إلى تسجيلك. فإما تصلك ملاحظة بما يجب تصحيحه لتعيد المحاولة، وإما تحصل على علامة خضراء.', hw6t: 'معنى الألوان', hw6p: 'يظهر تقدمك بثلاثة ألوان، في كل سورة وفي كل هدف.', hwGreen: 'محفوظ', hwGreenP: 'اعتمده معلمك.', hwYellow: 'قريب من الإتقان', hwYellowP: 'بدأت، ويحتاج إلى مزيد من الجهد.', hwWhite: 'لم يبدأ', hwWhiteP: 'لم يُسجَّل شيء بعد.', hw7t: 'مكالمة أسبوعية مع معلمك', hw7p: 'مع الباقة الذهبية تحصل على مكالمة مدتها 30 دقيقة كل أسبوع. تراجع أنت ومعلمك ما حفظته معًا، وتخططان للخطوات القادمة.', hwGoldTag: 'الباقة الذهبية', hwGoodT: 'مهم أن تعرف', hwg1t: 'رسائل بالبريد', hwg1p: 'تصلك رسالة بريدية كلما راجع معلمك تسجيلًا لك.', hwg2t: 'تسجيلاتك خاصة', hwg2p: 'لا يسمع تسجيلاتك إلا أنت ومعلمك.', hwg3t: 'المراجعة', hwg3p: 'بعد نحو أسبوعين تطلب السورة المحفوظة مراجعة سريعة حتى يبقى حفظها قويًا.', hwg4t: 'نصائح للتسجيل', hwg4p: 'اختر مكانًا هادئًا، وقرّب الهاتف منك، واقرأ بسرعتك المعتادة.', hwStart: 'ابدأ الآن', hwGoals: 'اذهب إلى أهدافي', menuTop: 'القائمة', menuBilling: 'الاشتراك والدفع', menuPlans: 'الباقات والأسعار', contactLbl: 'تواصل معنا', darkLabel: 'الوضع الداكن', shareSite: 'شارك الموقع', shareCopied: 'تم نسخ الرابط', pauseAll: '\u23f8 إيقاف مؤقت', resumeAll: '\u25b6 استئناف', authWait: 'انتظر دقيقة ثم حاول مرة أخرى. وإن كنت قد سجّلت من قبل، فابحث في بريدك (وفي البريد المزعج) عن رابط التأكيد ثم سجّل الدخول.', authBad: 'البريد الإلكتروني أو كلمة المرور غير صحيحة. وإن كنت قد سجّلت للتو فأكّد بريدك أولًا.', authUnconf: 'أكّد بريدك الإلكتروني أولًا. ابحث عن الرابط في بريدك الوارد وفي البريد المزعج.', remitlyNote: 'أرسل المبلغ إلى الحساب البنكي أعلاه بالدرهم.', copy: 'نسخ', copied: 'تم النسخ',
     priceTitle: 'باقات شهرية بسيطة', priceSub: 'يستمع إلى كل تسجيل معلّم حقيقي. ويمكنك التوقف متى شئت.', navPlans: 'الباقات', pf1: 'استمع إلى كل سورة بروايتي حفص وورش', pf2: 'سجّل تلاوتك واحصل على مراجعة معلمك', pf3: 'أهداف وتتبّع للتقدّم', pf4: 'مكالمة مدتها 30 دقيقة كل أسبوع مع معلمك', popular: 'تشمل مكالمة أسبوعية', choosePlan: 'ابدأ الآن',
     navPay: 'الاشتراك', payTitle: 'اشتراكك', payActive: 'نشط حتى {d}', payNone: 'اشتراكك غير نشط. اختر باقة وادفع لتبدأ التعلّم.', payPlan: 'الباقة',
     silver: 'الفضية', gold: 'الذهبية', silverText: 'وصول كامل: استمع وسجّل واحصل على مراجعة معلمك.', goldText: 'كل ما في الفضية، مع مكالمة مدتها 30 دقيقة كل أسبوع مع معلمك.', perMonth: 'في الشهر',
@@ -537,7 +537,7 @@ function applyLang() {
         <p>${t('footTagline')}</p>
       </div>
       <div><h4>${t('footExplore')}</h4>
-        <a href="/#how" data-scroll="how">${t('navHow')}</a>
+        <a href="/how-it-works">${t('navHow')}</a>
         <a href="/surahs">${t('surahs')}</a>
         <a href="/#pricing" data-scroll="pricing">${t('navPlans')}</a>
         <a href="/#faq" data-scroll="faq">${t('faqTitle')}</a></div>
@@ -570,6 +570,7 @@ const path = () => (location.pathname.replace(/\/+$/, '') || '/');   // the page
 const scrollToId = (id) => { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
 const svgi = (d) => `<svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const ICONS = {
+  star: svgi('<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>'),
   money: svgi('<circle cx="12" cy="12" r="9"/><path d="M14.8 9.3c-.4-1-1.5-1.7-2.8-1.7-1.6 0-2.8.9-2.8 2.1 0 3 5.8 1.4 5.8 4.4 0 1.2-1.2 2.1-2.9 2.1-1.4 0-2.5-.7-2.9-1.7M12 5.8v1.8M12 16.4v1.8"/>'),
   shield: svgi('<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>'),
   mail: svgi('<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/>'),
@@ -622,7 +623,7 @@ function renderHeader() {
     ? [['/pay', 'money', t('navPay')]]
     : session
     ? [['/', 'home', t('navHome')], ['/goals', 'flag', t('navGoals')], ['/surahs', 'book', t('surahs')], ['/map', 'grid', t('navMap')], ['/mine', 'wave', t('mine')]]
-    : [['/', 'home', t('navHome')], ['/#how', 'list', t('navHow'), 'how'], ['/surahs', 'book', t('surahs')], ['/#pricing', 'money', t('navPlans'), 'pricing'], ['/#faq', 'help', t('faqTitle'), 'faq']];
+    : [['/', 'home', t('navHome')], ['/how-it-works', 'list', t('navHow')], ['/surahs', 'book', t('surahs')], ['/#pricing', 'money', t('navPlans'), 'pricing'], ['/#faq', 'help', t('faqTitle'), 'faq']];
   const link = (it, cls = '') => `<a class="${cls}" href="${it[0]}"${it[3] ? ` data-scroll="${it[3]}"` : ''}>${ICONS[it[1]]}<span>${esc(it[2])}</span></a>`;
   const slink = (it, i) => `<a style="--i:${i}" href="${it[0]}"${it[3] ? ` data-scroll="${it[3]}"` : ''}><i class="ico ic-${it[1]}">${ICONS[it[1]]}</i><span>${esc(it[2])}</span></a>`;
   const who = (profile && profile.full_name) || (session && session.user && session.user.email) || '';
@@ -773,6 +774,7 @@ function seoFor(h) {
     }
   }
   if (h === '/surahs') return setMeta(`${t('allSurahs')} | ${app}`, t('heroText'), true);
+  if (h === '/how-it-works') return setMeta(`${t('howTitle2')} | ${app}`, t('howSub'), true);
   if (h === '/privacy') return setMeta(`${t('privacy')} | ${app}`, `${t('privacy')} | ${app}`, true);
   return setMeta(app, t('heroText'), false);
 }
@@ -801,6 +803,7 @@ async function routeInner() {
     if (h === '/privacy') return viewPrivacy();
     if (h === '/reset') return viewReset();
     if (h === '/surahs') return viewSurahs();
+    if (h === '/how-it-works') return viewHow();
     if (session && isTeacher() && ['/goals', '/map', '/mine'].includes(h)) { location.replace('/review'); return; }
     if (h === '/goals') return viewGoals();
     if (h === '/map') return viewMap();
@@ -1012,9 +1015,36 @@ function homeHero(dash, pending) {
       <ol class="steps2">
         ${[1, 2, 3].map((n) => `<li><span class="sicon">${ICONS[STEP_ICONS[n - 1]]}</span><h3>${n}. ${t('step' + n + 'Title')}</h3><p>${t('step' + n + 'Text')}</p></li>`).join('<li class="arrow" aria-hidden="true">›</li>')}
       </ol>
+      <p class="center"><a class="btn" href="/how-it-works">${t('howMore')}</a></p>
     </section>
     ${homePreview()}`;
 }
+
+function viewHow() {
+  const steps = [['flag', 'ic-flag'], ['headset', 'ic-headset'], ['book', 'ic-book'], ['wave', 'ic-wave'], ['check', 'ic-check']];
+  const li = (n, ic, cls, body) => `<li class="tstep"><span class="tnum">${n}</span><div class="card tcard"><i class="ico ${cls}">${ICONS[ic]}</i><div>${body}</div></div></li>`;
+  const main = steps.map((x, i) => li(i + 1, x[0], x[1], `<h3>${t('hw' + (i + 1) + 't')}</h3><p>${t('hw' + (i + 1) + 'p')}</p>`)).join('');
+  const colors = li(6, 'grid', 'ic-grid', `<h3>${t('hw6t')}</h3><p>${t('hw6p')}</p>
+      <div class="legend3"><div class="lg green"><b></b><span><strong>${t('hwGreen')}</strong>${t('hwGreenP')}</span></div>
+      <div class="lg yellow"><b></b><span><strong>${t('hwYellow')}</strong>${t('hwYellowP')}</span></div>
+      <div class="lg white"><b></b><span><strong>${t('hwWhite')}</strong>${t('hwWhiteP')}</span></div></div>`);
+  const gold = `<li class="tstep"><span class="tnum gold">7</span><div class="card tcard goldcard"><i class="ico ic-star">${ICONS.star}</i><div><span class="ptag static">${t('hwGoldTag')}</span><h3>${t('hw7t')}</h3><p>${t('hw7p')}</p></div></div></li>`;
+  const good = [['mail', 'ic-mail'], ['shield', 'ic-shield'], ['list', 'ic-list'], ['help', 'ic-help']].map((x, i) =>
+    `<div class="card goodcard"><i class="ico ${x[1]}">${ICONS[x[0]]}</i><h3>${t('hwg' + (i + 1) + 't')}</h3><p>${t('hwg' + (i + 1) + 'p')}</p></div>`).join('');
+  const cta = !session ? `<a class="btn primary" href="/signup">${t('hwStart')}</a>` : isTeacher() ? '' : `<a class="btn primary" href="/goals">${t('hwGoals')}</a>`;
+  $('#app').innerHTML = `<section class="howpage">
+      <header class="howhead"><h1>${t('howTitle2')}</h1><p class="muted">${t('howSub')}</p></header>
+      <ol class="timeline">${main}${colors}${gold}</ol>
+      <h2 class="goodtitle">${t('hwGoodT')}</h2><div class="goodgrid">${good}</div>
+      ${cta ? `<p class="center howcta">${cta}</p>` : ''}
+    </section>`;
+  const items = $$('.tstep');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.15 });
+    items.forEach((x) => io.observe(x));
+  } else items.forEach((x) => x.classList.add('in'));
+}
+
 
 function homePreview() {
   const v = CONFIG.PREVIEW_VIDEO;
