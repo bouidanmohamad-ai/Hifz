@@ -829,3 +829,11 @@ details.goal > summary:focus-visible { outline: 2px solid var(--gold); outline-o
   ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .22s; }
 }
 @media (prefers-reduced-motion: reduce) { .celeb-card, .stars i { animation: none; } .stars { display: none; } }
+
+/* welcome card + teacher guide */
+.welcome { margin-bottom: 1.2rem; background: var(--gold-soft); border-color: var(--gold); }
+.welcome h3 { margin-top: 0; }
+.guidecard { margin-bottom: .9rem; }
+.guidecard h3 { display: flex; align-items: center; gap: .6rem; margin: 0 0 .4rem; }
+.guidecard p { margin: 0; color: var(--muted); }
+.gnum { display: inline-grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: var(--primary); color: #fff; font-size: .95rem; flex: none; }
