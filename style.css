@@ -759,3 +759,73 @@ details.goal > summary:focus-visible { outline: 2px solid var(--gold); outline-o
   .loginlink { font-size: .88rem; padding: .3rem .25rem; }
   #langbtn { padding: .35rem .6rem; font-size: .82rem; }
 }
+
+/* ---------- round 5: more motion ---------- */
+/* ayah being played */
+.ayah.playing { box-shadow: inset 4px 0 0 var(--gold); }
+[dir="rtl"] .ayah.playing { box-shadow: inset -4px 0 0 var(--gold); }
+.ayah.playing .tools .n { background: var(--gold); color: #fff; border-color: var(--gold); }
+
+/* goal path under the five step cards */
+.jpath { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; margin: .5rem 0 .2rem; height: 22px; }
+.jpath::before, .jpath::after { content: ""; position: absolute; top: 50%; inset-inline-start: 10%; height: 4px; margin-top: -2px; border-radius: 3px; }
+.jpath::before { width: 80%; background: var(--line); }
+.jpath::after { width: var(--fill); background: var(--gold); }
+.pnode { position: relative; z-index: 1; justify-self: center; width: 16px; height: 16px; border-radius: 50%; background: var(--surface); border: 3px solid var(--line); }
+.pnode.done { background: var(--fresh-bd); border-color: var(--fresh-bd); }
+.pnode.prog { background: var(--gold); border-color: var(--gold); }
+@media (max-width: 760px) { .jpath { display: none; } }
+
+/* skeleton */
+.skel { padding-top: 1rem; }
+.sk { display: block; border-radius: 12px; background: var(--surface-2); }
+.sk-h { height: 2rem; width: 45%; margin-bottom: 1rem; } .sk-l { height: 1rem; margin-bottom: .7rem; } .sk-l.short { width: 60%; }
+.skgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; margin-top: 1.4rem; }
+.sk-c { height: 130px; border-radius: 18px; }
+
+/* recording bars */
+.levels { display: none; align-items: center; justify-content: center; gap: 3px; height: 54px; margin-top: .8rem; }
+.levels.on { display: flex; }
+.levels i { width: 5px; height: 100%; border-radius: 3px; background: var(--gold); transform: scaleY(.12); transition: transform .08s linear; }
+
+/* celebration */
+.celeb { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; background: rgba(40,8,16,.55); cursor: pointer; }
+.celeb.out { opacity: 0; transition: opacity .3s; }
+.celeb-card { position: relative; text-align: center; max-width: 340px; padding: 2rem 1.8rem 1.6rem; border-radius: 22px; background: var(--surface); border: 2px solid var(--gold); cursor: default; }
+.celeb-badge { display: grid; place-items: center; width: 74px; height: 74px; margin: -3.4rem auto .8rem; border-radius: 50%; background: var(--fresh-bd); color: #fff; border: 5px solid var(--surface); }
+.celeb-badge svg { width: 36px; height: 36px; }
+.celeb-card h2 { font-size: 1.9rem; margin: 0 0 .3rem; } .celeb-card p { margin: 0 0 1.2rem; color: var(--muted); }
+.stars { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.stars i { position: absolute; top: -8%; font-style: normal; color: var(--hero-gold); font-size: 1.4rem; opacity: 0; }
+
+/* teacher: a reviewed card slides away */
+.card.rec.leaving { overflow: hidden; border-color: var(--fresh-bd); }
+.card.rec.leaving[data-out="retry"] { border-color: var(--aging-bd); }
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes shimmer { from { opacity: .55; } to { opacity: 1; } }
+  .sk { animation: shimmer .9s ease-in-out infinite alternate; }
+  @keyframes pulsen { 0%, 100% { box-shadow: 0 0 0 0 rgba(180,138,44,.5); } 50% { box-shadow: 0 0 0 7px rgba(180,138,44,0); } }
+  .ayah.playing .tools .n { animation: pulsen 1.3s infinite; }
+  .ayah.playing { animation: glow 2s ease-in-out infinite; }
+  .jpath::after { transform-origin: left center; animation: growx 1s .4s cubic-bezier(.2,.7,.2,1) both; }
+  [dir="rtl"] .jpath::after { transform-origin: right center; }
+  .pnode { animation: pop .4s calc(.2s + var(--i) * .12s) both; }
+  .pnode.prog { animation: pop .4s calc(.2s + var(--i) * .12s) both, pulsen 1.6s 1s infinite; }
+  .celeb { animation: fadein .25s both; }
+  .celeb-card { animation: pop .5s .1s both; }
+  .stars i { animation-name: fall; animation-timing-function: linear; animation-iteration-count: 2; }
+  @keyframes fall { 0% { transform: translateY(0) rotate(0); opacity: 0; } 10% { opacity: 1; } 100% { transform: translateY(115vh) rotate(260deg); opacity: .9; } }
+  @keyframes fadein { from { opacity: 0; } }
+  .card.rec { transition: transform .4s ease, opacity .4s ease, max-height .4s ease, margin .4s ease, padding .4s ease; max-height: 1400px; }
+  .card.rec.leaving { transform: translateX(60px); opacity: 0; max-height: 0; margin-block: 0; padding-block: 0; }
+  [dir="rtl"] .card.rec.leaving { transform: translateX(-60px); }
+
+  /* cross-page fade; the menu and top bar stay in place */
+  @view-transition { navigation: auto; }
+  #side { view-transition-name: side; }
+  header#top { view-transition-name: topbar; }
+  #tabbar { view-transition-name: tabbar; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .22s; }
+}
+@media (prefers-reduced-motion: reduce) { .celeb-card, .stars i { animation: none; } .stars { display: none; } }
