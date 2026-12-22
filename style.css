@@ -870,3 +870,8 @@ details.goal > summary:focus-visible { outline: 2px solid var(--gold); outline-o
 .pricing .sectionhead p { margin: .4rem 0 0; }
 .pcard .pfeat { margin: 1rem 0 0; }
 .pcard .btn { margin-top: 1.4rem; }
+
+.pm h3 { display: flex; align-items: center; gap: .6rem; }
+.paybadge { display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; flex: none; }
+.paybadge svg { width: 22px; height: 22px; }
+.pline b { overflow-wrap: anywhere; text-align: end; }
