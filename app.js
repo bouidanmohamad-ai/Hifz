@@ -83,7 +83,16 @@ const I18N = {
     step1Title: 'Listen and read', step1Text: 'Follow the text while the reciter recites each ayah.',
     step2Title: 'Record yourself', step2Text: 'Say the ayahs you memorized and send the recording.',
     step3Title: 'Get the green check', step3Text: 'A teacher reviews it and approves each ayah, or tells you what to fix.',
-    previewTitle: 'A quick look inside', navGoals: 'My goals', goalLabel: 'Goal {n} of {m}', goalLocked: 'Opens after goal {n}', goalDone: 'Goal complete', goalAllDone: 'You finished every goal, Masha\u2019Allah! New goals are coming soon.', goalStepsN: '{n} steps', goalsIntro: 'Work through your goals one at a time. Tap a goal to see its surahs.', goalNext: 'Next step', celebTitle: 'Masha\u2019Allah!', celebOne: 'You memorized {name}.', celebMany: 'You memorized {n} new steps.', celebClose: 'Continue', tajOn: 'Tajweed colors', tajGuide: 'Color guide', tajNote: 'Tajweed colors are shown for the Hafs text only.',
+    previewTitle: 'A quick look inside', navGoals: 'My goals', goalLabel: 'Goal {n} of {m}', goalLocked: 'Opens after goal {n}', goalDone: 'Goal complete', goalAllDone: 'You finished every goal, Masha\u2019Allah! New goals are coming soon.', goalStepsN: '{n} steps', goalsIntro: 'Work through your goals one at a time. Tap a goal to see its surahs.', goalNext: 'Next step',
+    welcomeTitle: 'Welcome! Here is how it works', w1: 'Open a surah and listen to the recitation.', w2: 'Recite from memory and record yourself.', w3: 'Your teacher listens and marks it green when it is memorized.', welcomeClose: 'Got it', navGuide: 'Teacher guide', guideTitle: 'Teacher guide', guideIntro: 'A short guide to reviewing your students.',
+    gh1: 'Reviewing a recording', gp1: 'Open Review. Under \u201cWaiting for review\u201d you will see each new recording. Listen to it, then choose one button.',
+    gh2: 'Approve', gp2: 'The ayahs the student recorded turn green for them. Use it when the recitation was correct.',
+    gh3: 'Approve whole step', gp3: 'This button appears when the recording is only part of a goal step. One click marks the whole step as memorized, which is useful when a student already knows the surah and only records it.',
+    gh4: 'Ask to retry', gp4: 'Write a short note, then press the button. The student sees your note on their home page and in My recordings, and records again.',
+    gh5: 'Notes', gp5: 'A note is optional. Students see the latest one in \u201cLatest from your teacher\u201d.',
+    gh6: 'Your students', gp6: 'The Students tab lists everyone with their email and progress, so you can see who needs attention.',
+    gh7: 'Goals and colors', gp7: 'Goals are the same for every student and open one after the other. Green means memorized, yellow means almost there, and white means not started. Students can also add their own surahs.',
+    gh8: 'Revision', gp8: 'A memorized surah slowly turns to \u201cneeds revision\u201d after two weeks. The student then records it again and you approve it again.', celebTitle: 'Masha\u2019Allah!', celebOne: 'You memorized {name}.', celebMany: 'You memorized {n} new steps.', celebClose: 'Continue', tajOn: 'Tajweed colors', tajGuide: 'Color guide', tajNote: 'Tajweed colors are shown for the Hafs text only.',
     tj_g: 'Ghunnah', tj_f: 'Ikhfa', tj_c: 'Ikhfa shafawi', tj_i: 'Iqlab', tj_w: 'Idgham shafawi', tj_a: 'Idgham with ghunnah', tj_u: 'Idgham without ghunnah', tj_d: 'Idgham of similar or close letters',
     tj_q: 'Qalqalah', tj_n: 'Madd, normal (2 counts)', tj_p: 'Madd, permissible (2, 4 or 6)', tj_m: 'Madd, necessary (6 counts)', tj_o: 'Madd, obligatory (4 or 5)', tj_h: 'Letters that are not pronounced',
     myGoalsTitle: 'My own goals', myGoalsHelp: 'Want to memorize a surah that is not in your teacher\u2019s goals? Add it here and track it the same way.',
@@ -128,7 +137,16 @@ const I18N = {
     step1Title: 'اقرأ واستمع', step1Text: 'تابع الآيات وأنت تسمع القارئ آية بعد آية.',
     step2Title: 'سجّل تلاوتك', step2Text: 'اقرأ ما حفظته من الآيات ثم أرسل التسجيل.',
     step3Title: 'نل العلامة الخضراء', step3Text: 'يستمع إليه معلمك فيعتمد الآيات المتقنة، أو يدلّك على ما تصلحه.',
-    previewTitle: 'نظرة سريعة على الموقع', navGoals: 'أهدافي', goalLabel: 'الهدف {n} من {m}', goalLocked: 'يُفتح بعد إتمام الهدف {n}', goalDone: 'أتممت هذا الهدف', goalAllDone: 'أتممت كل الأهداف، ما شاء الله! ستُضاف أهداف جديدة قريبًا.', goalStepsN: '{n} خطوات', goalsIntro: 'امضِ في أهدافك هدفًا بعد هدف. اضغط على الهدف لترى سوره.', goalNext: 'الخطوة التالية', celebTitle: 'ما شاء الله!', celebOne: 'أتممت حفظ {name}.', celebMany: 'أتممت حفظ {n} خطوات جديدة.', celebClose: 'متابعة', tajOn: 'ألوان التجويد', tajGuide: 'دليل الألوان', tajNote: 'ألوان التجويد تظهر في نص حفص فقط.',
+    previewTitle: 'نظرة سريعة على الموقع', navGoals: 'أهدافي', goalLabel: 'الهدف {n} من {m}', goalLocked: 'يُفتح بعد إتمام الهدف {n}', goalDone: 'أتممت هذا الهدف', goalAllDone: 'أتممت كل الأهداف، ما شاء الله! ستُضاف أهداف جديدة قريبًا.', goalStepsN: '{n} خطوات', goalsIntro: 'امضِ في أهدافك هدفًا بعد هدف. اضغط على الهدف لترى سوره.', goalNext: 'الخطوة التالية',
+    welcomeTitle: 'أهلاً بك! هكذا يعمل الموقع', w1: 'افتح سورة واستمع إلى التلاوة.', w2: 'اقرأ من حفظك وسجّل تلاوتك.', w3: 'يستمع معلمك إلى تسجيلك ويضعه باللون الأخضر عند إتقان الحفظ.', welcomeClose: 'فهمت', navGuide: 'دليل المعلم', guideTitle: 'دليل المعلم', guideIntro: 'دليل مختصر لمراجعة تسجيلات طلابك.',
+    gh1: 'مراجعة تسجيل', gp1: 'افتح «المراجعة». تحت «بانتظار المراجعة» ستجد كل تسجيل جديد. استمع إليه ثم اختر زرًا واحدًا.',
+    gh2: 'اعتماد', gp2: 'تتحول الآيات التي سجّلها الطالب إلى اللون الأخضر عنده. استخدمه إذا كانت التلاوة صحيحة.',
+    gh3: 'اعتماد الخطوة كاملة', gp3: 'يظهر هذا الزر حين يكون التسجيل جزءًا فقط من خطوة في الهدف. بنقرة واحدة تُعتمد الخطوة كلها، وهو مفيد إذا كان الطالب يحفظ السورة أصلًا ويكتفي بتسجيلها.',
+    gh4: 'طلب الإعادة', gp4: 'اكتب ملاحظة قصيرة ثم اضغط الزر. يرى الطالب ملاحظتك في صفحته الرئيسية وفي «تسجيلاتي»، ثم يعيد التسجيل.',
+    gh5: 'الملاحظات', gp5: 'الملاحظة اختيارية. يرى الطالب آخر ملاحظة في «آخر ما كتبه معلمك».',
+    gh6: 'طلابك', gp6: 'يعرض تبويب الطلاب كل طالب مع بريده وتقدمه، لتعرف من يحتاج إلى متابعة.',
+    gh7: 'الأهداف والألوان', gp7: 'الأهداف واحدة لجميع الطلاب وتُفتح واحدًا بعد الآخر. الأخضر يعني محفوظ، والأصفر يعني قريب من الإتقان، والأبيض يعني لم يبدأ. ويمكن للطالب أن يضيف سوره الخاصة.',
+    gh8: 'المراجعة', gp8: 'السورة المحفوظة تتحول بعد أسبوعين إلى «تحتاج إلى مراجعة». يسجلها الطالب من جديد وتعتمدها مرة أخرى.', celebTitle: 'ما شاء الله!', celebOne: 'أتممت حفظ {name}.', celebMany: 'أتممت حفظ {n} خطوات جديدة.', celebClose: 'متابعة', tajOn: 'ألوان التجويد', tajGuide: 'دليل الألوان', tajNote: 'ألوان التجويد تظهر في نص حفص فقط.',
     tj_g: 'غُنّة', tj_f: 'إخفاء', tj_c: 'إخفاء شفوي', tj_i: 'إقلاب', tj_w: 'إدغام شفوي', tj_a: 'إدغام بغُنّة', tj_u: 'إدغام بغير غُنّة', tj_d: 'إدغام المتماثلين أو المتجانسين أو المتقاربين',
     tj_q: 'قلقلة', tj_n: 'مدّ طبيعي (حركتان)', tj_p: 'مدّ جائز (٢ أو ٤ أو ٦)', tj_m: 'مدّ لازم (٦ حركات)', tj_o: 'مدّ واجب (٤ أو ٥)', tj_h: 'حروف لا تُنطق',
     myGoalsTitle: 'أهدافي الخاصة', myGoalsHelp: 'تريد حفظ سورة ليست في أهداف معلمك؟ أضفها هنا وتابع تقدّمك فيها بالطريقة نفسها.',
@@ -505,7 +523,7 @@ const LOGO = '<svg class="logo" width="40" height="40" viewBox="0 0 100 100" fil
 
 function renderHeader() {
   const items = session && isTeacher()
-    ? [['/', 'home', t('navHome')], ['/review', 'check', t('review')], ['/surahs', 'book', t('surahs')]]
+    ? [['/', 'home', t('navHome')], ['/review', 'check', t('review')], ['/surahs', 'book', t('surahs')], ['/guide', 'help', t('navGuide')]]
     : session
     ? [['/', 'home', t('navHome')], ['/goals', 'flag', t('navGoals')], ['/surahs', 'book', t('surahs')], ['/map', 'grid', t('navMap')], ['/mine', 'wave', t('mine')]]
     : [['/', 'home', t('navHome')], ['/#how', 'list', t('navHow'), 'how'], ['/surahs', 'book', t('surahs')], ['/#faq', 'help', t('faqTitle'), 'faq']];
@@ -663,6 +681,7 @@ async function routeInner() {
     if (h === '/map') return viewMap();
     if (h === '/mine') return await viewMine();
     if (h === '/review') return await viewReview();
+    if (h === '/guide') return viewGuide();
     if (h === '/') return await viewHome();
     return viewNotFound();
   } catch (e) {
@@ -910,6 +929,22 @@ async function homeFeedback() {
   return `<section class="card orn feedcard"><h3>${t('feedTitle')}</h3>${body}<a class="more" href="/mine">${t('feedAll')}</a></section>`;
 }
 
+function viewGuide() {
+  if (!session || !isTeacher()) { location.replace('/'); return; }
+  const secs = [1, 2, 3, 4, 5, 6, 7, 8].map((i) => `<section class="card guidecard"><h3><span class="gnum">${i}</span>${t('gh' + i)}</h3><p>${t('gp' + i)}</p></section>`).join('');
+  $('#app').innerHTML = `<h1>${t('guideTitle')}</h1><p class="muted">${t('guideIntro')}</p>${secs}`;
+}
+
+function welcomeCard() {
+  if (!session || isTeacher()) return '';
+  let seen = false;
+  try { seen = !!localStorage.getItem('welcome_' + session.user.id); } catch (e) { /* ignore */ }
+  if (seen) return '';
+  return `<section class="card orn welcome" id="welcome"><h3>${t('welcomeTitle')}</h3>
+    <ol class="recsteps"><li>${t('w1')}</li><li>${t('w2')}</li><li>${t('w3')}</li></ol>
+    <button class="primary" id="welcomeok">${t('welcomeClose')}</button></section>`;
+}
+
 async function viewHome() {
   const app = $('#app');
   const student = session && !isTeacher();
@@ -920,11 +955,16 @@ async function viewHome() {
     try { const { data } = await db.from('recordings').select('id').eq('status', 'pending'); pending = (data || []).length; } catch (e) { /* ignore */ }
   }
   app.innerHTML = `
+    ${welcomeCard()}
     ${homeHero(dash, pending)}
     ${homeWhy()}
     ${homeFeatures()}
     ${homeFaq()}
     ${homeCta()}`;
+  if ($('#welcomeok')) $('#welcomeok').onclick = () => {
+    try { localStorage.setItem('welcome_' + session.user.id, '1'); } catch (e) { /* ignore */ }
+    $('#welcome').remove();
+  };
   if (student) checkCelebrate();
   if (location.hash.length > 1) setTimeout(() => scrollToId(location.hash.slice(1)), 60);   // e.g. /#faq
 }
