@@ -106,7 +106,7 @@ const I18N = {
     priceTitle: 'Simple monthly plans', priceSub: 'Every recording is heard by a real teacher. Cancel any time.', navPlans: 'Plans', pf1: 'Listen to every surah, Hafs and Warsh', pf2: 'Record yourself and get your teacher\u2019s review', pf3: 'Goals and progress tracking', pf4: 'A 30-minute call with your teacher every week', popular: 'Includes weekly call', choosePlan: 'Get started',
     navPay: 'Subscription', payTitle: 'Your subscription', payActive: 'Active until {d}', payNone: 'Your subscription is not active. Choose a plan and pay to start learning.', payPlan: 'Plan',
     silver: 'Silver', gold: 'Gold', silverText: 'Full access: listen, record, and get your teacher\u2019s review.', goldText: 'Everything in Silver, plus a 30-minute call with your teacher every week.', perMonth: 'per month',
-    payHow: 'How to pay', mBank: 'Bank transfer', mPaypal: 'PayPal (cards accepted)', mWu: 'Western Union / MoneyGram', wuPhone: 'Phone', mRemitly: 'Remitly (Cash Plus)', bankHolder: 'Account holder', bankName: 'Bank', bankRib: 'RIB', wuName: 'Receiver name', wuCity: 'City',
+    payHow: 'How to pay', payStep1: 'Choose your plan', payStep2: 'Pay', payStep3: 'Tell us you paid', tabBank: 'Bank', tabPaypal: 'PayPal', tabWu: 'Western Union', tabRemitly: 'Remitly', payToSend: 'Amount to send', payNameTip: 'Write your full name in the transfer so we can find it.', payOpenPaypal: 'Open PayPal', payMethodIs: 'Payment method', daysLeft: '{n} days left', payRenewNote: 'Pay again before the end date to keep your access.', mBank: 'Bank transfer', mPaypal: 'PayPal (cards accepted)', mWu: 'Western Union / MoneyGram', wuPhone: 'Phone', mRemitly: 'Remitly (Cash Plus)', bankHolder: 'Account holder', bankName: 'Bank', bankRib: 'RIB', wuName: 'Receiver name', wuCity: 'City',
     payAfterT: 'After you pay', payAfter: 'Tell us here so your teacher can activate your plan.', payMethod: 'How did you pay?', payRef: 'Reference or sender name (optional)', payDone: 'I have paid', paySent: 'Thank you! Your teacher will activate your plan soon.', payHistory: 'Your payments',
     payWait: 'Waiting for confirmation', payOk: 'Confirmed', payNo: 'Not found', payContact: 'Questions? Contact us on WhatsApp', payOnlyOne: 'You already have a payment waiting for confirmation.',
     tabPay: 'Payments', payReqs: 'Waiting for confirmation', payNoReqs: 'No payments waiting.', payAll: 'All students', payConfirm: 'Confirm +1 month', payReject: 'Reject', payExpired: 'Expired', payNoPlan: 'No plan', payPlus: '+1 month', payUntil: 'until',
@@ -168,7 +168,7 @@ const I18N = {
     priceTitle: 'باقات شهرية بسيطة', priceSub: 'يستمع إلى كل تسجيل معلّم حقيقي. ويمكنك التوقف متى شئت.', navPlans: 'الباقات', pf1: 'استمع إلى كل سورة بروايتي حفص وورش', pf2: 'سجّل تلاوتك واحصل على مراجعة معلمك', pf3: 'أهداف وتتبّع للتقدّم', pf4: 'مكالمة مدتها 30 دقيقة كل أسبوع مع معلمك', popular: 'تشمل مكالمة أسبوعية', choosePlan: 'ابدأ الآن',
     navPay: 'الاشتراك', payTitle: 'اشتراكك', payActive: 'نشط حتى {d}', payNone: 'اشتراكك غير نشط. اختر باقة وادفع لتبدأ التعلّم.', payPlan: 'الباقة',
     silver: 'الفضية', gold: 'الذهبية', silverText: 'وصول كامل: استمع وسجّل واحصل على مراجعة معلمك.', goldText: 'كل ما في الفضية، مع مكالمة مدتها 30 دقيقة كل أسبوع مع معلمك.', perMonth: 'في الشهر',
-    payHow: 'طريقة الدفع', mBank: 'تحويل بنكي', mPaypal: 'باي بال (تُقبل البطاقات)', mWu: 'ويسترن يونيون / موني غرام', wuPhone: 'الهاتف', mRemitly: 'ريميتلي (كاش بلوس)', bankHolder: 'صاحب الحساب', bankName: 'البنك', bankRib: 'رقم الحساب (RIB)', wuName: 'اسم المستلم', wuCity: 'المدينة',
+    payHow: 'طريقة الدفع', payStep1: 'اختر باقتك', payStep2: 'ادفع', payStep3: 'أخبرنا أنك دفعت', tabBank: 'بنك', tabPaypal: 'باي بال', tabWu: 'ويسترن يونيون', tabRemitly: 'ريميتلي', payToSend: 'المبلغ المطلوب', payNameTip: 'اكتب اسمك الكامل في التحويل حتى نجده.', payOpenPaypal: 'افتح باي بال', payMethodIs: 'طريقة الدفع', daysLeft: 'بقي {n} يوم', payRenewNote: 'ادفع من جديد قبل تاريخ الانتهاء لتحافظ على وصولك.', mBank: 'تحويل بنكي', mPaypal: 'باي بال (تُقبل البطاقات)', mWu: 'ويسترن يونيون / موني غرام', wuPhone: 'الهاتف', mRemitly: 'ريميتلي (كاش بلوس)', bankHolder: 'صاحب الحساب', bankName: 'البنك', bankRib: 'رقم الحساب (RIB)', wuName: 'اسم المستلم', wuCity: 'المدينة',
     payAfterT: 'بعد الدفع', payAfter: 'أخبرنا هنا ليفعّل معلمك باقتك.', payMethod: 'كيف دفعت؟', payRef: 'المرجع أو اسم المرسل (اختياري)', payDone: 'لقد دفعت', paySent: 'شكرًا! سيفعّل معلمك باقتك قريبًا.', payHistory: 'مدفوعاتك',
     payWait: 'بانتظار التأكيد', payOk: 'تم التأكيد', payNo: 'لم نجد الدفعة', payContact: 'أسئلة؟ تواصل معنا على واتساب', payOnlyOne: 'لديك دفعة بانتظار التأكيد بالفعل.',
     tabPay: 'المدفوعات', payReqs: 'بانتظار التأكيد', payNoReqs: 'لا توجد مدفوعات بانتظار التأكيد.', payAll: 'كل الطلاب', payConfirm: 'تأكيد +شهر', payReject: 'رفض', payExpired: 'منتهي', payNoPlan: 'بدون باقة', payPlus: '+شهر', payUntil: 'حتى',
@@ -1287,49 +1287,72 @@ async function viewPay() {
   const { data: reqs } = await db.from('payment_requests').select('*').eq('student_id', session.user.id).order('created_at', { ascending: false }).limit(10);
   const waiting = (reqs || []).some((r) => r.status === 'pending');
   const P = CONFIG.PAY, active = hasAccess() && subKnown && sub;
-  const line = (k, v) => (v ? `<div class="pline"><span>${t(k)}</span><b><bdi>${esc(v)}</bdi></b></div>` : '');
+  const yearly = !!(CONFIG.YEARLY_MONTHS && CONFIG.YEARLY_MONTHS < 12);
+  const line = (k, v) => (v ? `<div class="pline"><span>${t(k)}</span><b><bdi>${esc(v)}</bdi></b><button type="button" class="cpy" data-copy="${esc(v)}">${t('copy')}</button></div>` : '');
   const methods = [
-    ['bank', 'mBank', line('bankHolder', P.bankHolder) + line('bankName', P.bankName) + line('bankRib', P.bankRib) + (P.bankRib ? `<button type="button" class="chipbtn" id="ribcopy" style="margin-top:.6rem">${t('copy')}</button>` : '')],
-    ['paypal', 'mPaypal', P.paypal ? `<a class="btn small" href="${esc(P.paypal)}" target="_blank" rel="noopener">PayPal</a>` : ''],
-    ['wu', 'mWu', line('wuName', P.wuName) + line('wuCity', P.wuCity)],
-    ['remitly', 'mRemitly', P.remitly ? `<p class="small" style="margin:0 0 .5rem">${t('remitlyNote')}</p>` + line('wuName', P.wuName) + line('wuCity', P.wuCity) + line('wuPhone', P.phone) : ''],
+    ['bank', 'mBank', 'tabBank', line('bankHolder', P.bankHolder) + line('bankName', P.bankName) + line('bankRib', P.bankRib)],
+    ['paypal', 'mPaypal', 'tabPaypal', P.paypal ? `<a class="btn small" href="${esc(P.paypal)}" target="_blank" rel="noopener">${t('payOpenPaypal')}</a>` : ''],
+    ['wu', 'mWu', 'tabWu', line('wuName', P.wuName) + line('wuCity', P.wuCity)],
+    ['remitly', 'mRemitly', 'tabRemitly', P.remitly ? `<p class="small" style="margin:0 0 .5rem">${t('remitlyNote')}</p>` + line('wuName', P.wuName) + line('wuCity', P.wuCity) + line('wuPhone', P.phone) : ''],
   ];
   const qpay = new URLSearchParams(location.search);
-  const wantPlan = qpay.get('plan') === 'gold' ? 'gold' : 'silver', wantYear = qpay.get('term') === 'year' && CONFIG.YEARLY_MONTHS && CONFIG.YEARLY_MONTHS < 12;
+  const wantPlan = qpay.get('plan') === 'gold' ? 'gold' : 'silver', wantYear = qpay.get('term') === 'year' && yearly;
   const planCard = (k) => `<label class="card plan"><input type="radio" name="plan" value="${k}" ${k === wantPlan ? 'checked' : ''}>
-      <h3>${t(k)}</h3><div class="price">${priceLine(CONFIG.PLANS[k])}</div><div class="muted small">${t('perMonth')}</div><p>${t(k + 'Text')}</p></label>`;
+      <h3>${t(k)}</h3><div class="price"><bdi>$${CONFIG.PLANS[k].usd}</bdi></div><div class="muted small">${t('perMonth')}</div><p>${t(k + 'Text')}</p></label>`;
   const stText = { pending: t('payWait'), confirmed: t('payOk'), rejected: t('payNo') };
+  let days = 0;
+  if (active) { days = Math.max(0, Math.ceil((new Date(sub.paid_until + 'T23:59:59') - new Date()) / 86400000)); }
+  const statusCard = active
+    ? `<div class="card paystatus on"><div class="stline"><b>${t(sub.plan)}</b><span>${esc(t('payActive').replace('{d}', fmtDate(sub.paid_until)))}</span></div>
+        <div class="daybar"><i style="width:${Math.min(100, Math.round(days / 30 * 100))}%"></i></div>
+        <div class="small">${esc(t('daysLeft').replace('{n}', days))} \u00b7 ${t('payRenewNote')}</div></div>`
+    : `<div class="card paystatus off">${t('payNone')}</div>`;
+  const step = (n, key) => `<h2 class="stephead"><span class="gnum">${n}</span>${t(key)}</h2>`;
+  let curM = 'bank';
   app.innerHTML = `
     <h1>${t('payTitle')}</h1>
-    <div class="card paystatus ${active ? 'on' : 'off'}">${active ? `${t(sub.plan)} \u00b7 ${esc(t('payActive').replace('{d}', fmtDate(sub.paid_until)))}` : t('payNone')}</div>
+    ${statusCard}
+    ${step(1, 'payStep1')}
     <div class="plans">${['silver', 'gold'].map(planCard).join('')}</div>
-    ${CONFIG.YEARLY_MONTHS && CONFIG.YEARLY_MONTHS < 12 ? `<div class="card payterm"><label for="pterm">${t('payTerm')}</label>
-      <select id="pterm"><option value="month">${t('billMonthly')}</option><option value="year" ${wantYear ? 'selected' : ''}>${t('billYearly')} (${esc(t('yearSave').replace('{n}', 12 - CONFIG.YEARLY_MONTHS))})</option></select>
-      <p class="payamt"><span class="muted">${t('payAmount')}:</span> <b id="payamt"></b></p></div>` : ''}
-    <h2>${t('payHow')}</h2>
-    <div class="paymethods">${methods.map((m) => `<div class="card pm"><h3>${payBadge(m[0])}${t(m[1])}</h3>${m[2] || `<p class="muted small">${P.whatsapp ? '' : '\u2014'}</p>`}</div>`).join('')}</div>
+    ${yearly ? `<div class="card payterm"><label for="pterm">${t('payTerm')}</label>
+      <select id="pterm"><option value="month">${t('billMonthly')}</option><option value="year" ${wantYear ? 'selected' : ''}>${t('billYearly')} (${esc(t('yearSave').replace('{n}', 12 - CONFIG.YEARLY_MONTHS))})</option></select></div>` : ''}
+    ${step(2, 'payStep2')}
+    <div class="mtabs" role="tablist">${methods.map((m) => `<button type="button" class="mtab" role="tab" data-m="${m[0]}"><span class="mbg">${payBadge(m[0])}</span><span>${t(m[2])}</span></button>`).join('')}</div>
+    <div class="card mpanel" id="mpanel"></div>
     ${P.whatsapp ? `<p><a href="https://wa.me/${esc(P.whatsapp.replace(/[^0-9]/g, ''))}" target="_blank" rel="noopener">${t('payContact')}</a></p>` : ''}
-    <div class="card"><h3>${t('payAfterT')}</h3><p class="muted">${t('payAfter')}</p>
+    ${step(3, 'payStep3')}
+    <div class="card"><p class="muted" style="margin-top:0">${t('payAfter')}</p>
       ${waiting ? `<div class="msg ok">${t('payOnlyOne')}</div>` : `
-      <label for="pmethod">${t('payMethod')}</label>
-      <select id="pmethod">${methods.map((m) => `<option value="${m[0]}">${t(m[1])}</option>`).join('')}</select>
+      <p class="small" style="margin:.2rem 0 .6rem">${t('payMethodIs')}: <b id="pmname"></b></p>
       <label for="pref">${t('payRef')}</label><input id="pref" maxlength="80">
       <p><button class="primary" id="paydone">${t('payDone')}</button></p><div id="paymsg"></div>`}
     </div>
     ${(reqs || []).length ? `<h3>${t('payHistory')}</h3>${reqs.map((r) => `<div class="card row"><b class="grow">${t(r.plan)} \u00b7 ${fmtDate(r.created_at)}</b><span class="badge ${r.status}">${stText[r.status]}</span></div>`).join('')}` : ''}`;
-  const showAmt = () => {
-    if (!$('#payamt')) return;
-    const k = ($('input[name=plan]:checked') || {}).value || 'silver', m = $('#pterm').value === 'year' ? CONFIG.YEARLY_MONTHS : 1, p = CONFIG.PLANS[k];
-    $('#payamt').innerHTML = `<bdi>${p.mad * m} MAD \u00b7 \u20ac${p.eur * m} \u00b7 $${p.usd * m}</bdi>`;
+  const amount = () => {
+    const k = ($('input[name=plan]:checked') || {}).value || 'silver', m = $('#pterm') && $('#pterm').value === 'year' ? CONFIG.YEARLY_MONTHS : 1, p = CONFIG.PLANS[k];
+    return curM === 'bank' ? `${p.mad * m} MAD` : `$${p.usd * m}`;
   };
-  if ($('#pterm')) { $('#pterm').onchange = showAmt; $$('input[name=plan]').forEach((r) => { r.onchange = showAmt; }); showAmt(); }
-  if ($('#ribcopy')) $('#ribcopy').onclick = async () => {
-    try { await navigator.clipboard.writeText(P.bankRib); $('#ribcopy').textContent = t('copied'); } catch (e) { /* ignore */ }
+  const drawPanel = () => {
+    const m = methods.find((x) => x[0] === curM);
+    $$('.mtab').forEach((b) => { const on = b.dataset.m === curM; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+    $('#mpanel').innerHTML = `<div class="sendamt"><span>${t('payToSend')}</span><b><bdi>${esc(amount())}</bdi></b></div>
+      <h3 style="margin:.2rem 0 .6rem">${t(m[1])}</h3>${m[3] || `<p class="muted small">\u2014</p>`}
+      <p class="small muted" style="margin:.8rem 0 0">${t('payNameTip')}</p>`;
+    if ($('#pmname')) $('#pmname').textContent = t(m[1]);
+    $$('.cpy').forEach((b) => {
+      b.onclick = async () => {
+        try { await navigator.clipboard.writeText(b.dataset.copy); const o = b.textContent; b.textContent = t('copied'); b.classList.add('done'); setTimeout(() => { b.textContent = o; b.classList.remove('done'); }, 1400); } catch (e) { /* ignore */ }
+      };
+    });
   };
+  $$('.mtab').forEach((b) => { b.onclick = () => { curM = b.dataset.m; drawPanel(); }; });
+  $$('input[name=plan]').forEach((r) => { r.onchange = drawPanel; });
+  if ($('#pterm')) $('#pterm').onchange = drawPanel;
+  drawPanel();
   if ($('#paydone')) $('#paydone').onclick = async () => {
     $('#paydone').disabled = true;
     const { error } = await db.from('payment_requests').insert({
-      plan: ($('input[name=plan]:checked') || {}).value || 'silver', method: $('#pmethod').value, reference: (($('#pterm') && $('#pterm').value === 'year' ? '[yearly] ' : '') + $('#pref').value.trim()).trim() || null });
+      plan: ($('input[name=plan]:checked') || {}).value || 'silver', method: curM, reference: (($('#pterm') && $('#pterm').value === 'year' ? '[yearly] ' : '') + $('#pref').value.trim()).trim() || null });
     if (error) { console.error(error); $('#paydone').disabled = false; $('#paymsg').innerHTML = `<div class="msg err">${t('errGeneric')}</div>`; return; }
     viewPay();
   };
