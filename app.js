@@ -2013,7 +2013,7 @@ function viewForgot() {
     const btn = $('#fbtn'), msg = $('#fmsg');
     btn.disabled = true;
     const { error } = await db.auth.resetPasswordForEmail($('#em').value.trim(), {
-      redirectTo: location.origin + '/',
+      redirectTo: location.origin + '/reset',
     });
     btn.disabled = false;
     if (error) { msg.innerHTML = `<div class="msg err">${esc(error.message)}</div>`; return; }
