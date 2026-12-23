@@ -693,7 +693,6 @@ function renderHeader() {
       <div class="ddwrap" id="ddwrap">
         <button class="menutop" id="topmenu" aria-haspopup="true" aria-expanded="false">${ICONS.apps}<span class="mt-label">${t('menuTop')}</span></button>
         <div class="dd" id="dd" role="menu">
-          ${session ? `<a class="ddi" style="--i:0" href="/profile"><i class="ico ic-user">${ICONS.user}</i><span>${t('profTitle')}</span></a>` : ''}
           ${!session ? `<a class="ddi" style="--i:0" href="/plans"><i class="ico ic-money">${ICONS.money}</i><span>${t('menuPlans')}</span></a>`
             : isTeacher() ? '' : `<a class="ddi" style="--i:0" href="/pay"><i class="ico ic-money">${ICONS.money}</i><span>${t('menuBilling')}</span></a>`}
           <div class="ddsep"></div>
