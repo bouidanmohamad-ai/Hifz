@@ -1267,3 +1267,16 @@ body.onauth #app { min-height: 0; }
   .authwrap .authbox form p { margin-top: .25rem; margin-bottom: .25rem; }
   .authwrap .ferr:empty { display: none; }
 }
+@media (min-width: 900px) and (max-height: 700px) {
+  .authwrap { margin: .4rem auto; min-height: 0; }
+  .authwrap .authbox { padding: .7rem 1.6rem; }
+  .authwrap .authh { font-size: 1.15rem; margin-bottom: .3rem; }
+  .authwrap .authbox input { height: 32px; }
+  .authwrap .googlebtn { height: 32px; }
+  .authwrap .authbox label { margin-top: .2rem; font-size: .8rem; }
+  .authwrap .author { margin: .3rem 0 0; }
+  .authwrap .authbox form p, .authwrap .authbox > p { margin-top: .2rem; margin-bottom: .2rem; font-size: .85rem; }
+  .authwrap .authbox form #authbtn { padding-top: .4rem; padding-bottom: .4rem; }
+  .authpts { display: none; }
+}
+@media (min-width: 900px) and (max-height: 700px) { .authverse { margin: auto 0; } }
