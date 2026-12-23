@@ -1857,9 +1857,9 @@ function viewAuth(mode) {
         <form id="authform" novalidate>
           ${signup ? `<label for="fn">${t('fullName')}</label><input id="fn" required autocomplete="name"><div class="ferr" id="e_fn"></div>` : ''}
           <label for="em">${t('email')}</label><input id="em" type="email" required autocomplete="email" ${signup ? '' : 'autofocus'}><div class="ferr" id="e_em"></div>
-          <label for="pw">${t('password')}</label>${pwInput('pw', signup ? 'new-password' : 'current-password')}<div class="ferr" id="e_pw"></div>
-          ${signup ? `<p class="small muted passhint" style="margin:.2rem 0 0">${t('passHint')}</p>` : ''}
-          ${signup ? `<label for="pw2">${t('passConfirm')}</label>${pwInput('pw2', 'new-password')}<div class="ferr" id="e_pw2"></div>` : ''}
+          <div class="${signup ? 'pwrow' : ''}"><div><label for="pw">${t('password')}</label>${pwInput('pw', signup ? 'new-password' : 'current-password')}<div class="ferr" id="e_pw"></div>
+          ${signup ? `<p class="small muted passhint" style="margin:.2rem 0 0">${t('passHint')}</p>` : ''}</div>
+          ${signup ? `<div><label for="pw2">${t('passConfirm')}</label>${pwInput('pw2', 'new-password')}<div class="ferr" id="e_pw2"></div></div>` : ''}</div>
           ${signup ? '' : `<p class="small" style="margin:.4rem 0 0"><a href="/forgot">${t('forgot')}</a></p>`}
           <div id="authmsg"></div>
           <p><button class="primary" style="width:100%" id="authbtn"><span class="spin" aria-hidden="true"></span><span class="btxt">${signup ? t('signup') : t('login')}</span></button></p>
