@@ -642,6 +642,7 @@ function movePill() {   // the gold highlight slides from the old menu item to t
 
 function markNav() {   // highlight the menu link of the page you are on
   const here = path().startsWith('/surah/') ? '/surahs' : path();
+  document.body.classList.toggle('onauth', here === '/login' || here === '/signup');   // the page already has its own form, so the header buttons are hidden
   document.body.classList.toggle('nosearch', !(here === '/' || here === '/surahs'));   // the search bar belongs to the home page and the surahs only
   $$('#side nav a, #tabbar a').forEach((a) => a.classList.toggle('active', !a.dataset.scroll && a.getAttribute('href') === here));
   movePill();
