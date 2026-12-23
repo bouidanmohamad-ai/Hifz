@@ -1344,3 +1344,10 @@ a.who:hover .whoname { text-decoration: underline; }
 .profile .card.danger { border-color: #c0392b55; }
 .dangerbtn { background: #b3261e; color: #fff; border-color: #b3261e; }
 .dangerbtn:disabled { opacity: .45; }
+
+/* ---- pen-to-edit fields ---- */
+.fldview { display: flex; align-items: center; justify-content: space-between; gap: .8rem; }
+.fldview > span { overflow-wrap: anywhere; }
+.penbtn { flex: none; width: 2.2rem; height: 2.2rem; padding: 0; display: grid; place-items: center; border-radius: 50%; }
+.fldedit input { width: 100%; }
+.fldbtns { display: flex; gap: .6rem; margin-top: .6rem; }
