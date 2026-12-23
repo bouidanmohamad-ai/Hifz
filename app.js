@@ -32,7 +32,7 @@ const CONFIG = {
   APP_NAME: { en: 'Huffaz', ar: 'حُفَّاظ' },
   CONTACT_EMAIL: 'contact@hifzreview.com',
   // Official logo files (optional). Upload each file to your GitHub repo, then write its path here, for example
-  //   whatsapp: '/logos/whatsapp.png'. Empty = the site shows a simple icon instead. A list [a, b] shows several logos.
+  //   whatsapp: '/whatsapp.png'. Empty = the site shows a simple icon instead. A list [a, b] shows several logos.
   LOGOS: { whatsapp: '/logos/whatsapp.png', paypal: '/logos/paypal.jpg', wu: ['/logos/western-union-dark.png', '/logos/moneygram.png'], remitly: '/logos/remitly.jpg', bank: '/logos/attijariwafa.jpg' },
   INSTAGRAM: '',          // your Instagram link, for example 'https://instagram.com/yourname' (empty = hidden)
   // Preview video on the home page. When your video is ready, paste its link here between the quotes:
