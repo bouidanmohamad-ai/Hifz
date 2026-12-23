@@ -106,7 +106,7 @@ const I18N = {
     priceTitle: 'Simple monthly plans', priceSub: 'Every recording is heard by a real teacher. Cancel any time.', navPlans: 'Plans', pf1: 'Listen to every surah, Hafs and Warsh', pf2: 'Record yourself and get your teacher\u2019s review', pf3: 'Goals and progress tracking', pf4: 'A 30-minute call with your teacher every week', popular: 'Includes weekly call', choosePlan: 'Get started',
     navPay: 'Subscription', payTitle: 'Your subscription', payActive: 'Active until {d}', payNone: 'Your subscription is not active. Choose a plan and pay to start learning.', payPlan: 'Plan',
     silver: 'Silver', gold: 'Gold', silverText: 'Full access: listen, record, and get your teacher\u2019s review.', goldText: 'Everything in Silver, plus a 30-minute call with your teacher every week.', perMonth: 'per month',
-    payHow: 'How to pay', crIntro: 'The Quran and the tools behind Huffaz come from the work of others. Thank you to everyone who made them available.', crTextT: 'Quran text (Hafs)', crTextD: 'The text and its translation.', crWarshT: 'Warsh text', crWarshD: 'The Warsh text comes from the King Fahd Glorious Quran Printing Complex.', crAudioT: 'Recitations', crAudioD: 'The audio recitations.', crFontsT: 'Fonts', crFontsD: 'Amiri, Scheherazade New and IBM Plex Sans Arabic, through Google Fonts, under open licences.', crAccT: 'Found a mistake?', crAcc: 'We show the text as these sources publish it. If you notice a wrong letter, word or sound, tell us and we will check it.', crReport: 'Report a mistake', crNoteT: 'A word from your teacher', crNote: 'Huffaz started in my own class. I wanted every student to be heard, not only to read. I listen to every recording myself. Thank you for trusting me with your recitation.', crSign: 'Mohamed Bouidan, teacher', proofLabel: 'Screenshot of your payment (optional)', proofChoose: 'Choose a photo', proofNone: 'No photo chosen', proofHint: 'A photo or screenshot of the receipt helps us confirm faster.', proofErr: 'We could not upload the image. Try a smaller one, or send without it.', proofView: 'View proof', payStep1: 'Choose your plan', payStep2: 'Pay', payStep3: 'Tell us you paid', tabBank: 'Bank', tabPaypal: 'PayPal', tabWu: 'Western Union', tabRemitly: 'Remitly', payToSend: 'Amount to send', payNameTip: 'Write your full name in the transfer so we can find it.', payOpenPaypal: 'Open PayPal', payMethodIs: 'Payment method', daysLeft: '{n} days left', payRenewNote: 'Pay again before the end date to keep your access.', mBank: 'Bank transfer', mPaypal: 'PayPal (cards accepted)', mWu: 'Western Union / MoneyGram', wuPhone: 'Phone', mRemitly: 'Remitly (Cash Plus)', bankHolder: 'Account holder', bankName: 'Bank', bankRib: 'RIB', wuName: 'Receiver name', wuCity: 'City',
+    payHow: 'How to pay', teachPayN: '{n} payment(s) waiting for confirmation', teachPayBtn: 'Open payments', crIntro: 'The Quran and the tools behind Huffaz come from the work of others. Thank you to everyone who made them available.', crTextT: 'Quran text (Hafs)', crTextD: 'The text and its translation.', crWarshT: 'Warsh text', crWarshD: 'The Warsh text comes from the King Fahd Glorious Quran Printing Complex.', crAudioT: 'Recitations', crAudioD: 'The audio recitations.', crFontsT: 'Fonts', crFontsD: 'Amiri, Scheherazade New and IBM Plex Sans Arabic, through Google Fonts, under open licences.', crAccT: 'Found a mistake?', crAcc: 'We show the text as these sources publish it. If you notice a wrong letter, word or sound, tell us and we will check it.', crReport: 'Report a mistake', crNoteT: 'A word from your teacher', crNote: 'Huffaz started in my own class. I wanted every student to be heard, not only to read. I listen to every recording myself. Thank you for trusting me with your recitation.', crSign: 'Mohamed Bouidan, teacher', proofLabel: 'Screenshot of your payment (optional)', proofChoose: 'Choose a photo', proofNone: 'No photo chosen', proofHint: 'A photo or screenshot of the receipt helps us confirm faster.', proofErr: 'We could not upload the image. Try a smaller one, or send without it.', proofView: 'View proof', payStep1: 'Choose your plan', payStep2: 'Pay', payStep3: 'Tell us you paid', tabBank: 'Bank', tabPaypal: 'PayPal', tabWu: 'Western Union', tabRemitly: 'Remitly', payToSend: 'Amount to send', payNameTip: 'Write your full name in the transfer so we can find it.', payOpenPaypal: 'Open PayPal', payMethodIs: 'Payment method', daysLeft: '{n} days left', payRenewNote: 'Pay again before the end date to keep your access.', mBank: 'Bank transfer', mPaypal: 'PayPal (cards accepted)', mWu: 'Western Union / MoneyGram', wuPhone: 'Phone', mRemitly: 'Remitly (Cash Plus)', bankHolder: 'Account holder', bankName: 'Bank', bankRib: 'RIB', wuName: 'Receiver name', wuCity: 'City',
     payAfterT: 'After you pay', payAfter: 'Tell us here so your teacher can activate your plan.', payMethod: 'How did you pay?', payRef: 'Reference or sender name (optional)', payDone: 'I have paid', paySent: 'Thank you! Your teacher will activate your plan soon.', payHistory: 'Your payments',
     payWait: 'Waiting for confirmation', payOk: 'Confirmed', payNo: 'Not found', payContact: 'Questions? Contact us on WhatsApp', payOnlyOne: 'You already have a payment waiting for confirmation.',
     tabPay: 'Payments', payReqs: 'Waiting for confirmation', payNoReqs: 'No payments waiting.', payAll: 'All students', payConfirm: 'Confirm +1 month', payReject: 'Reject', payExpired: 'Expired', payNoPlan: 'No plan', payPlus: '+1 month', payUntil: 'until',
@@ -168,7 +168,7 @@ const I18N = {
     priceTitle: 'باقات شهرية بسيطة', priceSub: 'يستمع إلى كل تسجيل معلّم حقيقي. ويمكنك التوقف متى شئت.', navPlans: 'الباقات', pf1: 'استمع إلى كل سورة بروايتي حفص وورش', pf2: 'سجّل تلاوتك واحصل على مراجعة معلمك', pf3: 'أهداف وتتبّع للتقدّم', pf4: 'مكالمة مدتها 30 دقيقة كل أسبوع مع معلمك', popular: 'تشمل مكالمة أسبوعية', choosePlan: 'ابدأ الآن',
     navPay: 'الاشتراك', payTitle: 'اشتراكك', payActive: 'نشط حتى {d}', payNone: 'اشتراكك غير نشط. اختر باقة وادفع لتبدأ التعلّم.', payPlan: 'الباقة',
     silver: 'الفضية', gold: 'الذهبية', silverText: 'وصول كامل: استمع وسجّل واحصل على مراجعة معلمك.', goldText: 'كل ما في الفضية، مع مكالمة مدتها 30 دقيقة كل أسبوع مع معلمك.', perMonth: 'في الشهر',
-    payHow: 'طريقة الدفع', crIntro: 'القرآن والأدوات التي يقوم عليها حُفَّاظ هي ثمرة جهد غيرنا. شكراً لكل من أتاحها.', crTextT: 'نص القرآن (حفص)', crTextD: 'النص وترجمته.', crWarshT: 'نص ورش', crWarshD: 'نص ورش من مجمع الملك فهد لطباعة المصحف الشريف.', crAudioT: 'التلاوات', crAudioD: 'التلاوات الصوتية.', crFontsT: 'الخطوط', crFontsD: 'أميري وشهرزاد الجديد وآي بي إم بلكس عربي، عبر خطوط جوجل، برخص مفتوحة.', crAccT: 'وجدت خطأً؟', crAcc: 'نعرض النص كما تنشره هذه المصادر. إن لاحظت حرفاً أو كلمة أو صوتاً خاطئاً فأخبرنا وسنراجعه.', crReport: 'أبلغ عن خطأ', crNoteT: 'كلمة من معلّمك', crNote: 'بدأ حُفَّاظ من حلقتي أنا. أردت أن يُسمَع كل طالب لا أن يقرأ فقط. أستمع بنفسي إلى كل تسجيل. شكراً لثقتك بي في تلاوتك.', crSign: 'محمد بويدان، المعلّم', proofLabel: 'صورة أو لقطة شاشة للدفع (اختياري)', proofChoose: 'اختر صورة', proofNone: 'لم تُختر صورة', proofHint: 'صورة الإيصال تساعدنا على التأكيد أسرع.', proofErr: 'تعذّر رفع الصورة. جرّب صورة أصغر أو أرسل بدونها.', proofView: 'عرض الإثبات', payStep1: 'اختر باقتك', payStep2: 'ادفع', payStep3: 'أخبرنا أنك دفعت', tabBank: 'بنك', tabPaypal: 'باي بال', tabWu: 'ويسترن يونيون', tabRemitly: 'ريميتلي', payToSend: 'المبلغ المطلوب', payNameTip: 'اكتب اسمك الكامل في التحويل حتى نجده.', payOpenPaypal: 'افتح باي بال', payMethodIs: 'طريقة الدفع', daysLeft: 'بقي {n} يوم', payRenewNote: 'ادفع من جديد قبل تاريخ الانتهاء لتحافظ على وصولك.', mBank: 'تحويل بنكي', mPaypal: 'باي بال (تُقبل البطاقات)', mWu: 'ويسترن يونيون / موني غرام', wuPhone: 'الهاتف', mRemitly: 'ريميتلي (كاش بلوس)', bankHolder: 'صاحب الحساب', bankName: 'البنك', bankRib: 'رقم الحساب (RIB)', wuName: 'اسم المستلم', wuCity: 'المدينة',
+    payHow: 'طريقة الدفع', teachPayN: '{n} دفعة بانتظار التأكيد', teachPayBtn: 'افتح المدفوعات', crIntro: 'القرآن والأدوات التي يقوم عليها حُفَّاظ هي ثمرة جهد غيرنا. شكراً لكل من أتاحها.', crTextT: 'نص القرآن (حفص)', crTextD: 'النص وترجمته.', crWarshT: 'نص ورش', crWarshD: 'نص ورش من مجمع الملك فهد لطباعة المصحف الشريف.', crAudioT: 'التلاوات', crAudioD: 'التلاوات الصوتية.', crFontsT: 'الخطوط', crFontsD: 'أميري وشهرزاد الجديد وآي بي إم بلكس عربي، عبر خطوط جوجل، برخص مفتوحة.', crAccT: 'وجدت خطأً؟', crAcc: 'نعرض النص كما تنشره هذه المصادر. إن لاحظت حرفاً أو كلمة أو صوتاً خاطئاً فأخبرنا وسنراجعه.', crReport: 'أبلغ عن خطأ', crNoteT: 'كلمة من معلّمك', crNote: 'بدأ حُفَّاظ من حلقتي أنا. أردت أن يُسمَع كل طالب لا أن يقرأ فقط. أستمع بنفسي إلى كل تسجيل. شكراً لثقتك بي في تلاوتك.', crSign: 'محمد بويدان، المعلّم', proofLabel: 'صورة أو لقطة شاشة للدفع (اختياري)', proofChoose: 'اختر صورة', proofNone: 'لم تُختر صورة', proofHint: 'صورة الإيصال تساعدنا على التأكيد أسرع.', proofErr: 'تعذّر رفع الصورة. جرّب صورة أصغر أو أرسل بدونها.', proofView: 'عرض الإثبات', payStep1: 'اختر باقتك', payStep2: 'ادفع', payStep3: 'أخبرنا أنك دفعت', tabBank: 'بنك', tabPaypal: 'باي بال', tabWu: 'ويسترن يونيون', tabRemitly: 'ريميتلي', payToSend: 'المبلغ المطلوب', payNameTip: 'اكتب اسمك الكامل في التحويل حتى نجده.', payOpenPaypal: 'افتح باي بال', payMethodIs: 'طريقة الدفع', daysLeft: 'بقي {n} يوم', payRenewNote: 'ادفع من جديد قبل تاريخ الانتهاء لتحافظ على وصولك.', mBank: 'تحويل بنكي', mPaypal: 'باي بال (تُقبل البطاقات)', mWu: 'ويسترن يونيون / موني غرام', wuPhone: 'الهاتف', mRemitly: 'ريميتلي (كاش بلوس)', bankHolder: 'صاحب الحساب', bankName: 'البنك', bankRib: 'رقم الحساب (RIB)', wuName: 'اسم المستلم', wuCity: 'المدينة',
     payAfterT: 'بعد الدفع', payAfter: 'أخبرنا هنا ليفعّل معلمك باقتك.', payMethod: 'كيف دفعت؟', payRef: 'المرجع أو اسم المرسل (اختياري)', payDone: 'لقد دفعت', paySent: 'شكرًا! سيفعّل معلمك باقتك قريبًا.', payHistory: 'مدفوعاتك',
     payWait: 'بانتظار التأكيد', payOk: 'تم التأكيد', payNo: 'لم نجد الدفعة', payContact: 'أسئلة؟ تواصل معنا على واتساب', payOnlyOne: 'لديك دفعة بانتظار التأكيد بالفعل.',
     tabPay: 'المدفوعات', payReqs: 'بانتظار التأكيد', payNoReqs: 'لا توجد مدفوعات بانتظار التأكيد.', payAll: 'كل الطلاب', payConfirm: 'تأكيد +شهر', payReject: 'رفض', payExpired: 'منتهي', payNoPlan: 'بدون باقة', payPlus: '+شهر', payUntil: 'حتى',
@@ -259,6 +259,24 @@ async function loadAyahs(n, rw) {
 
 let sub = null, subKnown = false;
 const hasAccess = () => !session || isTeacher() || !subKnown || !!(sub && sub.paid_until >= new Date().toISOString().slice(0, 10));
+/* teacher to-do counts: recordings and payments waiting */
+let todo = { rec: 0, pay: 0 };
+const todoN = () => todo.rec + todo.pay;
+async function loadTodo() {
+  if (!session || !isTeacher()) { todo = { rec: 0, pay: 0 }; return; }
+  try {
+    const [r, p] = await Promise.all([
+      db.from('recordings').select('id', { count: 'exact', head: true }).eq('status', 'pending'),
+      db.from('payment_requests').select('id', { count: 'exact', head: true }).eq('status', 'pending'),
+    ]);
+    const n = { rec: r.count || 0, pay: p.count || 0 };
+    const changed = n.rec !== todo.rec || n.pay !== todo.pay;
+    todo = n;
+    document.title = (todoN() ? `(${todoN()}) ` : '') + document.title.replace(/^\(\d+\) /, '');
+    if (changed) renderHeader();
+  } catch (e) { /* ignore */ }
+}
+
 let subBusy = 0;   // while the plan is being loaded, the header waits so it never flashes the full menu
 async function loadSub() {
   subBusy++;
@@ -636,14 +654,15 @@ function renderHeader() {
   if (subBusy) return;   // refreshAuth draws the header again as soon as the plan is known
   const full = !!session && hasAccess();   // search and recitation switch only for people who have paid (and the teacher)
   const items = session && isTeacher()
-    ? [['/', 'home', t('navHome')], ['/review', 'check', t('review')], ['/surahs', 'book', t('surahs')], ['/guide', 'help', t('navGuide')]]
+    ? [['/', 'home', t('navHome')], ['/review', 'check', t('review')], ['/students', 'grid', t('studentsTab')], ['/payments', 'money', t('tabPay')], ['/surahs', 'book', t('surahs')], ['/guide', 'help', t('navGuide')]]
     : session && !hasAccess()
     ? [['/pay', 'money', t('navPay')]]
     : session
     ? [['/', 'home', t('navHome')], ['/goals', 'flag', t('navGoals')], ['/surahs', 'book', t('surahs')], ['/map', 'grid', t('navMap')], ['/mine', 'wave', t('mine')]]
     : [['/', 'home', t('navHome')], ['/how-it-works', 'list', t('navHow')], ['/plans', 'money', t('navPlans')], ['/questions', 'help', t('faqTitle')]];
-  const link = (it, cls = '') => `<a class="${cls}" href="${it[0]}"${it[3] ? ` data-scroll="${it[3]}"` : ''}>${ICONS[it[1]]}<span>${esc(it[2])}</span></a>`;
-  const slink = (it, i) => `<a style="--i:${i}" href="${it[0]}"${it[3] ? ` data-scroll="${it[3]}"` : ''}><i class="ico ic-${it[1]}">${ICONS[it[1]]}</i><span>${esc(it[2])}</span></a>`;
+  const nb = (it) => { const n = !(session && isTeacher()) ? 0 : it[0] === '/review' ? todo.rec : it[0] === '/payments' ? todo.pay : 0; return n ? `<em class="nbadge">${n}</em>` : ''; };
+  const link = (it, cls = '') => `<a class="${cls}" href="${it[0]}"${it[3] ? ` data-scroll="${it[3]}"` : ''}>${ICONS[it[1]]}<span>${esc(it[2])}</span>${nb(it)}</a>`;
+  const slink = (it, i) => `<a style="--i:${i}" href="${it[0]}"${it[3] ? ` data-scroll="${it[3]}"` : ''}><i class="ico ic-${it[1]}">${ICONS[it[1]]}</i><span>${esc(it[2])}</span>${nb(it)}</a>`;
   const who = (profile && profile.full_name) || (session && session.user && session.user.email) || '';
   const bottom = session
     ? `<div class="who"><span class="avatar">${esc(who.trim().charAt(0).toUpperCase())}</span><span class="whoname">${esc(who)}</span></div>
@@ -682,7 +701,7 @@ function renderHeader() {
       </div>
     </div>`;
 
-  const tabs = !session ? [] : isTeacher() || !hasAccess() ? items : [items[0], items[1], items[2], items[3], [items[4][0], items[4][1], t('tabRec')]];
+  const tabs = !session ? [] : isTeacher() ? items.filter((it) => !['/surahs', '/guide'].includes(it[0])) : !hasAccess() ? items : [items[0], items[1], items[2], items[3], [items[4][0], items[4][1], t('tabRec')]];
   $('#tabbar').innerHTML = tabs.map((it) => link(it)).join('');
   document.body.classList.toggle('hastab', !!session);
 
@@ -755,7 +774,7 @@ async function route(keepScroll) {
   startProgress();
   if (keepScroll !== true && !location.hash) window.scrollTo(0, 0);
   const sk = setTimeout(() => { const a = $('#app'); if (a) a.innerHTML = SKELETON; }, 220);   // only if the page is slow
-  try { await routeInner(); } finally {
+  try { if (session && isTeacher()) await loadTodo(); await routeInner(); } finally {
     clearTimeout(sk);
     const app = $('#app'); app.classList.remove('enter'); void app.offsetWidth; app.classList.add('enter');
     endProgress(started);
@@ -837,7 +856,9 @@ async function routeInner() {
     if (h === '/goals') return viewGoals();
     if (h === '/map') return viewMap();
     if (h === '/mine') return await viewMine();
-    if (h === '/review') return await viewReview();
+    if (h === '/review') { if (reviewTab === 'students' || reviewTab === 'payments') reviewTab = 'pending'; reviewStudent = null; return await viewReview(); }
+    if (h === '/students') { reviewTab = 'students'; reviewStudent = null; return await viewReview(); }
+    if (h === '/payments') { reviewTab = 'payments'; reviewStudent = null; return await viewReview(); }
     if (h === '/guide') return viewGuide();
     if (h === '/pay') return await viewPay();
     if (h === '/') return await viewHome();
@@ -1046,7 +1067,8 @@ function homeHero(dash, pending) {
         <div class="hero2-text">
           <h1>${esc(t('greeting'))}${first ? sep + esc(first) : ''}</h1>
           <p>${esc(pending ? t('teachHeroN').replace('{n}', pending) : t('teachHeroNone'))}</p>
-          <div class="actions"><a class="btn gold" href="/review">${esc(t('reviewBtn'))}</a></div>
+          ${todo.pay ? `<p><b>${esc(t('teachPayN').replace('{n}', todo.pay))}</b></p>` : ''}
+          <div class="actions"><a class="btn gold" href="/review">${esc(t('reviewBtn'))}</a>${todo.pay ? `<a class="btn" id="gopay" href="/payments">${esc(t('teachPayBtn'))}</a>` : ''}</div>
         </div>
         <div class="ring plain"><div class="ringtxt"><b>${pending}</b><span>${esc(t('pendingTab'))}</span></div></div>
       </section>`;
@@ -1437,6 +1459,7 @@ async function viewHome() {
     ${homePricing()}
     ${homeFaq()}
     ${homeCta()}`;
+  if ($('#gopay')) $('#gopay').addEventListener('click', () => { reviewTab = 'payments'; });
   if ($('#welcomeok')) $('#welcomeok').onclick = () => {
     try { localStorage.setItem('welcome_' + session.user.id, '1'); } catch (e) { /* ignore */ }
     $('#welcome').remove();
@@ -2101,13 +2124,13 @@ async function viewReview() {
 
   const tabs = `
     <div class="tabs">
-      <button class="${reviewTab === 'pending' ? 'active' : ''}" data-tab="pending">${t('pendingTab')}</button>
+      <button class="${reviewTab === 'pending' ? 'active' : ''}" data-tab="pending">${t('pendingTab')}${todo.rec ? `<em class="nbadge">${todo.rec}</em>` : ''}</button>
       <button class="${reviewTab === 'done' ? 'active' : ''}" data-tab="done">${t('doneTab')}</button>
       <button class="${reviewTab === 'students' ? 'active' : ''}" data-tab="students">${t('studentsTab')}</button>
-      <button class="${reviewTab === 'payments' ? 'active' : ''}" data-tab="payments">${t('tabPay')}</button>
+      <button class="${reviewTab === 'payments' ? 'active' : ''}" data-tab="payments">${t('tabPay')}${todo.pay ? `<em class="nbadge">${todo.pay}</em>` : ''}</button>
     </div>`;
   const wireTabs = () => $$('[data-tab]').forEach((b) => {
-    b.onclick = () => { reviewTab = b.dataset.tab; reviewStudent = null; viewReview(); };
+    b.onclick = () => { reviewTab = b.dataset.tab; reviewStudent = null; const to = { students: '/students', payments: '/payments' }[reviewTab] || '/review'; if (path() !== to) history.replaceState(null, '', to); markNav(); viewReview(); };
   });
 
   /* ---- payments ---- */
@@ -2252,6 +2275,7 @@ async function refreshAuth(s) {
   await loadProfile();
   await loadSub();
   await loadCovered();
+  await loadTodo();
   renderHeader();
 }
 
@@ -2273,6 +2297,8 @@ db.auth.onAuthStateChange((event, s) => {
     setTimeout(async () => { await refreshAuth(s); route(); }, 0);
   }
 });
+
+setInterval(() => { if (session && isTeacher() && !document.hidden) loadTodo(); }, 60000);
 
 (async function init() {
   if (location.hash.startsWith('#/')) { location.replace(location.hash.slice(1)); return; }   // old-style links
