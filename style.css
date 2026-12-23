@@ -1115,3 +1115,14 @@ body.hastab .helper { bottom: 5.4rem; }
 .hq:hover { border-color: var(--gold); }
 .hlinks { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .3rem; }
 @media (prefers-reduced-motion: reduce) { .hpanel { animation: none; } }
+.wabtn { background: #25d366; border-color: #25d366; color: #073b1d; font-weight: 700; display: inline-flex; align-items: center; gap: .4rem; }
+.wabtn:hover { background: #1fbd5a; }
+.wabtn .muted2 { font-weight: 500; }
+.btnlogo { height: 1.2em; width: auto; display: block; }
+.paybadge.logo { background: #fff !important; border: 1px solid var(--line, #d9d4c4); padding: 3px; }
+.paybadge.logo img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.hmore { align-self: flex-start; font-weight: 600; margin-top: .2rem; }
+.paybadge.logo.dark { background: #111 !important; border-color: #111; } .paybadges .paybadge+.paybadge, .pm h3 .paybadge+.paybadge { margin-inline-start: -.2rem; }
+.wabtn, .wabtn:hover { background: #fff; border: 2px solid #25d366; color: #0b4d26; }
+.wabtn:hover { background: #effbf3; }
+.btnlogo { height: 1.35em; }
