@@ -31,6 +31,9 @@ const CONFIG = {
   ],
   APP_NAME: { en: 'Huffaz', ar: 'حُفَّاظ' },
   CONTACT_EMAIL: 'contact@hifzreview.com',
+  // Official logo files (optional). Upload each file to your GitHub repo, then write its path here, for example
+  //   whatsapp: '/logos/whatsapp.png'. Empty = the site shows a simple icon instead. A list [a, b] shows several logos.
+  LOGOS: { whatsapp: '/logos/whatsapp.png', paypal: '/logos/paypal.jpg', wu: ['/logos/western-union-dark.png', '/logos/moneygram.png'], remitly: '/logos/remitly.jpg', bank: '/logos/attijariwafa.jpg' },
   INSTAGRAM: '',          // your Instagram link, for example 'https://instagram.com/yourname' (empty = hidden)
   // Preview video on the home page. When your video is ready, paste its link here between the quotes:
   //   a YouTube embed link like 'https://www.youtube.com/embed/XXXXXXXXXXX'  or a file like '/preview.mp4'
@@ -898,6 +901,7 @@ function homePricing() {
 }
 
 
+const waLabel = (txt = 'WhatsApp') => (CONFIG.LOGOS.whatsapp ? `<img class="btnlogo" src="${esc(CONFIG.LOGOS.whatsapp)}" alt="">` : '') + txt;
 const waLink = (msg) => (CONFIG.PAY.whatsapp ? `https://wa.me/${CONFIG.PAY.whatsapp.replace(/[^0-9]/g, '')}${msg ? `?text=${encodeURIComponent(msg)}` : ''}` : '');
 
 function viewContact() {
@@ -905,7 +909,7 @@ function viewContact() {
   $('#app').innerHTML = `
     <section class="plansintro center"><h1>${t('contactTitle')}</h1><p class="muted">${t('contactSub')}</p></section>
     <div class="contactbtns">
-      ${wa ? `<a class="btn primary" href="${wa}" target="_blank" rel="noopener">${t('cWhats')}</a>` : ''}
+      ${wa ? `<a class="btn wabtn" href="${wa}" target="_blank" rel="noopener">${waLabel(t('cWhats'))}</a>` : ''}
       <a class="btn" href="mailto:${CONFIG.CONTACT_EMAIL}">${t('cEmail')}</a>
       ${CONFIG.INSTAGRAM ? `<a class="btn" href="${esc(CONFIG.INSTAGRAM)}" target="_blank" rel="noopener">${t('cInsta')}</a>` : ''}
     </div>
@@ -954,13 +958,14 @@ function mountHelper() {
     <button class="hfab" id="hfab" aria-label="${esc(t('helperAria'))}" aria-expanded="false">${ICONS.help}</button>`;
   document.body.appendChild(el);
   const body = el.querySelector('#hbody');
-  const links = `<div class="hlinks">${wa ? `<a class="btn small primary" href="${wa}" target="_blank" rel="noopener">WhatsApp</a>` : ''}<a class="btn small" href="/contact">${t('contactLbl')}</a><a class="btn small" href="/questions">${t('helperMore')}</a></div>`;
+  const links = `<div class="hlinks">${wa ? `<a class="btn small wabtn" href="${wa}" target="_blank" rel="noopener">${waLabel()}</a>` : ''}<a class="btn small" href="/contact">${t('contactLbl')}</a></div>`;
+  const more = `<a class="hmore" href="/questions">${t('helperMore')} \u203a</a>`;
   const home = () => {
-    body.innerHTML = `<div class="hbubble">${t('helperHi')}</div>${HELPER_Q.map((q) => `<button class="hq" data-q="${q[1]}">${t('hq' + q[0])}</button>`).join('')}${links}`;
+    body.innerHTML = `${links}<div class="hbubble">${t('helperHi')}</div>${HELPER_Q.map((q) => `<button class="hq" data-q="${q[1]}">${t('hq' + q[0])}</button>`).join('')}${more}`;
     body.querySelectorAll('[data-q]').forEach((b) => { b.onclick = () => answer(+b.dataset.q, b.textContent); });
   };
   const answer = (i, q) => {
-    body.innerHTML = `<div class="hme">${esc(q)}</div><div class="hbubble">${t('qa' + i)}</div><button class="hq" id="hback">\u2039 ${t('helperBack')}</button>${links}`;
+    body.innerHTML = `${links}<div class="hme">${esc(q)}</div><div class="hbubble">${t('qa' + i)}</div><button class="hq" id="hback">\u2039 ${t('helperBack')}</button>${more}`;
     body.querySelector('#hback').onclick = home;
   };
   home();
@@ -1217,7 +1222,12 @@ const PAYICON = {
   wu: ['#b58a1b', '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5c3 3.2 3 13.8 0 17M12 3.5c-3 3.2-3 13.8 0 17"/>'],
   remitly: ['#16856b', '<path d="M21 4L3 11l7 2.5L12.5 21z"/><path d="M10 13.5L21 4"/>'],
 };
-const payBadge = (k) => `<span class="paybadge" style="background:${PAYICON[k][0]}"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PAYICON[k][1]}</svg></span>`;
+const payBadgeIcon = (k) => `<span class="paybadge" style="background:${PAYICON[k][0]}"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PAYICON[k][1]}</svg></span>`;
+const payBadge = (k) => {
+  const L = [].concat(CONFIG.LOGOS[k] || []);
+  if (!L.length) return payBadgeIcon(k);
+  return L.map((u) => `<span class="paybadge logo ${/-dark\./.test(u) ? 'dark' : ''}"><img src="${esc(u)}" alt=""></span>`).join('');
+};
 
 const priceLine = (p) => `${p.mad} MAD \u00b7 \u20ac${p.eur} \u00b7 $${p.usd}`;
 
