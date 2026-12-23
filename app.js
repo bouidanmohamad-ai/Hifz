@@ -1,2215 +1,1132 @@
-/* ============================================================
-   HifzReview | مراجعة الحفظ — first version
-   Change the values in this CONFIG block if you ever need to.
-   ============================================================ */
-const CONFIG = {
-  SUPABASE_URL: 'https://jlrabnjzvouaywdngyfl.supabase.co',
-  SUPABASE_KEY: 'sb_publishable_9UXn7lVrsU-TZLQeyd8z3g_zKyZdJo5',
-  AGING_DAYS: 14,                       // after this many days an approved surah turns gold (revise soon)
-  DUE_DAYS: 30,                         // after this many days it turns amber (due for revision)
-  // Reciters: 'folder' is the folder name on everyayah.com. 'warsh' marks recitations in Warsh (the text on screen is Hafs).
-  RECITERS: [
-    { id: 'alafasy', folder: 'Alafasy_128kbps', en: 'Mishary Alafasy', ar: 'مشاري العفاسي' },
-    { id: 'husary', folder: 'Husary_128kbps', en: 'Mahmoud Al-Husary (slow, for learning)', ar: 'محمود خليل الحصري (مرتّل، للتعلم)' },
-    { id: 'basit', folder: 'Abdul_Basit_Murattal_192kbps', en: 'Abdul Basit Abdus-Samad', ar: 'عبد الباسط عبد الصمد' },
-    { id: 'dosari', folder: 'Warsh/Warsh_Ibrahim_Aldosary_128kbps', en: 'Ibrahim Al-Dosari (Warsh)', ar: 'إبراهيم الدوسري (ورش)', warsh: true },
-    { id: 'jazairy', folder: 'Warsh/Warsh_Yassin_Al_Jazaery_64kbps', en: 'Yassin Al-Jazairi (Warsh)', ar: 'ياسين الجزائري (ورش)', warsh: true },
-  ],
-  // Goals: students work through them in order. Each step is [surah] for the whole surah,
-  // or [surah, fromAyah, toAyah] for a part (leave toAyah out for "until the end of the surah").
-  GOALS: [
-    { id: 'g1', en: 'From Al-Fatiha and An-Nas to Al-Qadr', ar: 'من الفاتحة والناس إلى القدر', steps: [
-      [1], [114], [113], [112], [111], [110], [109], [108], [107], [106], [105], [104], [103], [102], [101], [100], [99],
-      [98, 1, 6], [98, 7], [97],
-    ] },
-    { id: 'g2', en: "From Al-Alaq to Al-A'la", ar: 'من العلق إلى الأعلى', steps: [
-      [96, 1, 8], [96, 9], [95], [94], [93],
-      [92, 1, 10], [92, 11], [91, 1, 8], [91, 9], [90, 1, 10], [90, 11],
-      [89, 1, 14], [89, 15, 22], [89, 23],
-      [88, 1, 16], [88, 17], [87, 1, 7], [87, 8],
-    ] },
-  ],
-  APP_NAME: { en: 'Huffaz', ar: 'حُفَّاظ' },
-  CONTACT_EMAIL: 'contact@hifzreview.com',
-  // Official logo files (optional). Upload each file to your GitHub repo, then write its path here, for example
-  //   whatsapp: '/whatsapp.png'. Empty = the site shows a simple icon instead. A list [a, b] shows several logos.
-  LOGOS: { whatsapp: '/logos/whatsapp.png', paypal: '/logos/paypal.jpg', wu: ['/logos/western-union-dark.png', '/logos/moneygram.png'], remitly: '/logos/remitly.jpg', bank: '/logos/attijariwafa.jpg' },
-  INSTAGRAM: '',          // your Instagram link, for example 'https://instagram.com/yourname' (empty = hidden)
-  // Preview video on the home page. When your video is ready, paste its link here between the quotes:
-  //   a YouTube embed link like 'https://www.youtube.com/embed/XXXXXXXXXXX'  or a file like '/preview.mp4'
-  PREVIEW_VIDEO: '',
-  // monthly plans (the prices students see)
-  YEARLY_MONTHS: 12,      // 12 = no yearly offer. Set 10 to offer a yearly price of 10 months (2 months free)
-  TRIAL_DAYS: 0,          // set e.g. 7 to show a free-trial line on the Plans page (0 = hidden)
-  FAMILY_DISCOUNT: 0,     // set e.g. 15 to show a family-discount line (0 = hidden)
-  PLANS: { silver: { mad: 200, eur: 20, usd: 20 }, gold: { mad: 400, eur: 40, usd: 40 } },
-  // where students send money; leave a line empty to hide it
-  PAY: {
-    bankHolder: 'BOUIDAN MOHAMED', bankName: 'Attijariwafa bank', bankRib: '007720000533430040035997',
-    paypal: 'https://paypal.me/Mohamedbouidan',
-    wuName: 'Mohamed Bouidan', wuCity: 'Tetouan',
-    remitly: true,              // shows a note: send to the bank account above
-    whatsapp: '+212670900955',
-    phone: '0670900955',        // shown with the Remitly / Cash Plus receiver details
-  },
+/* =========================================================
+   HifzReview — calm, modern, green and gold. Light + dark.
+   Gold is used for hairlines and markers, never as a fill.
+   ========================================================= */
+:root {
+  --fresh-bg: #d6efe2; --fresh-bd: #3e9b73; --fresh-ink: #0d4636;
+  --aging-bg: #f6ecc9; --aging-bd: #d4aa3f; --aging-ink: #6b4d0a;
+  --due-bg: #f8dcc0; --due-bd: #d98a3b; --due-ink: #7a3f08;
+  --bg: #f6f1e4;
+  --surface: #fffcf5;
+  --surface-2: #efe8d4;
+  --ink: #14261f;
+  --muted: #54665d;
+  --line: #e3d9bd;
+  --link: #0f4c3a;
 
-  // Warsh text (King Fahd Glorious Quran Printing Complex data, pinned to one version so it never changes under us)
-  WARSH_DATA_URL: 'https://cdn.jsdelivr.net/gh/thetruetruth/quran-data-kfgqpc@281dbbe8eed1370daa5a023b6cd81655cbfd6473/warsh/data/warshData_v10.json',   // shown on the privacy page: where people ask to delete their data
-};
+  --primary: #0f4c3a;
+  --primary-ink: #ffffff;
+  --primary-hover: #0c3f31;
 
-const db = supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_KEY, {
-  auth: { flowType: 'pkce' },   // safer reset links; each page has a real address like /surah/36
-});
+  --green: #166a49;
+  --green-soft: #e0f2e9;
+  --on-green: #ffffff;
 
-/* ---------------- translations ---------------- */
-const I18N = {
-  en: {
-    surahs: 'Surahs', mine: 'My recordings', review: 'Review', login: 'Log in', signup: 'Sign up',
-    logout: 'Log out', email: 'Email', password: 'Password', fullName: 'Full name',
-    noAccount: "Don't have an account?", haveAccount: 'Already have an account?',
-    search: 'Search a surah by name or number…', ayahs: 'ayahs', playAll: '▶ Play surah', stop: '■ Stop',
-    play: '▶', record: '🎙 Start recording', stopRec: '■ Stop recording', rerecord: 'Record again',
-    submit: 'Send to teacher', sending: 'Sending…', fromAyah: 'From ayah', toAyah: 'To ayah',
-    recordTitle: 'Record your memorization', recordHelp: 'Recite the ayahs on this page from memory, record yourself, then send it to your teacher.',
-    pending: 'Waiting for review', approved: 'Approved ✓', retry: 'Try again',
-    submitted: 'Sent! Your teacher will review it soon.', teacherNote: "Teacher's note",
-    approve: '✓ Approve', tryAgain: '↻ Ask to retry', note: 'Optional note for the student…',
-    noRecordings: 'You have not sent any recordings yet.', noPending: 'Nothing here.',
-    student: 'Student', loading: 'Loading…', errGeneric: 'Something went wrong. Please try again.',
-    micDenied: 'Could not access the microphone. Please allow microphone access in your browser.',
-    back: '← All surahs', completed: 'Completed', loginToRecord: 'Log in to record and send your memorization to a teacher.',
-    checkEmail: 'Account created. Please check your email to confirm it, then log in.',
-    heroTrust: 'For every age and level · Every recording is heard by a real teacher', sampleNote: 'Masha\u2019Allah, clear and steady. Keep going.', whyTitle: 'Reviewed by a real person', whyText: 'Apps can count mistakes, but a teacher hears how you recite. Every recording you send is listened to by a teacher, who approves it with a green check or tells you what to fix, so you always know where you stand.', faqTitle: 'Questions', faq1q: 'Who can join?', faq1a: 'Anyone, at any age and any level. Start with a short surah or a few ayahs.', faq2q: 'What do I need?', faq2a: 'A phone or computer with a microphone and an internet connection.', faq3q: 'Who can hear my recordings?', faq3a: 'Only you and your teacher. You can delete a recording before it is approved.', faq4q: 'What if I make a mistake?', faq4a: 'Your teacher marks it \u201cTry again\u201d with a note. Listen, then record it again.', chipAll: 'All', chipShort: 'Juz\u2019 Amma', chipPopular: 'Popular', navMap: 'My map', mapTitle: 'Your memorization map', mapIntro: 'Each tile is a surah. Green is fresh. It fades to gold and then amber as revision becomes due. Tap a tile to revise.', legFresh: 'Fresh', legAging: 'Revise soon', legDue: 'Due for revision', legNone: 'Not started', mapEmpty: 'Your map will light up as your teacher approves your recordings.', allFresh: 'Everything is fresh. Masha\u2019Allah!', dueCount: 'Surahs to revise: {n}', dueBanner: 'Time to revise ayahs {a}\u2013{b}. They were last approved {d} days ago. Record them again to turn them green.', stDue: 'Due revision', daysAgo: 'd ago', reciterLabel: 'Reciter', warshNote: 'This reciter reads in Warsh. The text on screen is in Hafs, so a few words may look different from what you hear.', reciterError: 'This recording could not be loaded. Try another reciter.', riwayaBtn: '{r} \u21c4', riwayaTitle: 'Choose the riwaya (recitation style)', riwayaHafs: 'Hafs', riwayaWarsh: 'Warsh', navHome: 'Home', navHow: 'How it works', menuLabel: 'Menu', featTitle: 'Built for serious memorizers', f1t: 'Hafs and Warsh', f1x: 'Study in the riwaya you know, with matching text and reciters.', f2t: 'A map of your memory', f2x: 'See at a glance what is fresh and what needs revision.', f3t: 'Notes from a real teacher', f3x: 'Approved, or \u201cTry again\u201d with a clear note on what to fix.', f4t: 'Private and simple', f4x: 'Only you and your teacher hear your recordings. Works on any phone.', ctaTitle: 'Ready to start memorizing?', ctaText: 'Create your account and send your first recording today.', footTagline: 'Memorize the Quran with a teacher who listens.', footExplore: 'Explore', footAbout: 'About', footContact: 'Contact us', rs1: 'Read the page', rs2: 'Record', rs3: 'Send', metaSurah: 'Read, listen to and memorize Surah {name} ({n} ayahs). Record yourself and get a teacher\u2019s green check.', notFoundTitle: 'Page not found', notFoundText: 'This page does not exist. It may have moved.', dashContinue: 'Continue with {name}', dashStart: 'Start with {name}', ringLabel: 'of the Quran', journeyTitle: 'Your memorization journey', inProgress: 'In progress', feedTitle: 'Latest from your teacher', feedNone: 'Your teacher\u2019s feedback will appear here after your first recording is reviewed.', feedAll: 'All my recordings', surahsDone: 'Steps completed: {n} of {m}', tabRec: 'Recordings', closeLabel: 'Close', deleteRec: 'Delete', confirmDelete: 'Delete this recording? This cannot be undone.', pendingTab: 'To review', doneTab: 'Reviewed', studentsTab: 'Students', noStudents: 'No students yet.', allStudents: 'All students', stApproved: 'Ayahs approved', stPending: 'To review', stLast: 'Last recording', stNone: 'No recordings yet', stRecordings: 'All recordings', openSurah: 'Open surah', ayahRange: 'Ayahs',
-    notTeacher: 'This page is for teachers only.', passMin: 'Password must be at least 6 characters.',
-    footer: 'Quran text and translation: alquran.cloud · Warsh text: King Fahd Glorious Quran Printing Complex · Recitations via everyayah.com',
-    verified: 'Teacher-verified',
-    forgot: 'Forgot password?', forgotTitle: 'Reset your password',
-    forgotHelp: "Enter your email and we'll send you a link to choose a new password.",
-    sendLink: 'Send reset link', backToLogin: '← Back to log in',
-    resetSent: 'If this email has an account, we have sent it a link to choose a new password. Please check your inbox (and spam folder).',
-    resetTitle: 'Choose a new password', newPassword: 'New password', savePassword: 'Save password',
-    passUpdated: 'Your password has been updated.',
-    resetInvalid: 'This link is invalid or has expired. Please request a new one (open it in the same browser you used to request it).',
-    showPass: 'Show password', hidePass: 'Hide password',
-    privacy: 'Privacy Policy', agreePre: 'By creating an account you agree to our',
-    darkMode: 'Switch to dark mode', lightMode: 'Switch to light mode', allSurahs: 'All surahs',
-    greeting: 'Assalamu alaykum',
-    progressLine: '{a} of {b} ayahs approved by your teachers.',
-    progressNone: 'Pick a surah and record your first ayah.',
-    heroTitle: 'Memorize with a teacher listening.',
-    heroText: 'Record the ayahs you have memorized. A teacher listens and approves them with a green check.',
-    sampleRef: 'Surah Al-Ikhlas, ayah 1', sampleOk: 'Approved by your teacher',
-    step1Title: 'Listen and read', step1Text: 'Follow the text while the reciter recites each ayah.',
-    step2Title: 'Record yourself', step2Text: 'Say the ayahs you memorized and send the recording.',
-    step3Title: 'Get the green check', step3Text: 'A teacher reviews it and approves each ayah, or tells you what to fix.',
-    previewTitle: 'A quick look inside', navGoals: 'My goals', goalLabel: 'Goal {n} of {m}', goalLocked: 'Opens after goal {n}', goalDone: 'Goal complete', goalAllDone: 'You finished every goal, Masha\u2019Allah! New goals are coming soon.', goalStepsN: '{n} steps', goalsIntro: 'Work through your goals one at a time. Tap a goal to see its surahs.', goalNext: 'Next step', creditsLink: 'Credits', contactTitle: 'Contact us', contactSub: 'Questions about the site, your plan, or your recordings? Write to us.', cWhats: 'Chat on WhatsApp', cEmail: 'Send an email', cName: 'Your name', cEmailF: 'Your email', cMsg: 'Your message', cSend: 'Send message', cSent: 'Thank you. Your message was sent and we will reply by email.', cErr: 'The message could not be sent. Please try again, or write to us on WhatsApp.', cFill: 'Please fill in your name, a valid email and your message.', cReply: 'We usually reply within a day.', cQuick: 'Quick answers are on the Questions page.', cInsta: 'Follow us on Instagram', cWait: 'Please wait a little before sending another message.', helperTitle: 'Need help?', helperHi: 'Hi, how can I help you?', helperBack: 'Back', helperMore: 'More questions', helperAria: 'Open help', helperClose: 'Close', hq1: 'How much does it cost?', hq2: 'How do I pay?', hq3: 'How does recording work?', hq4: 'What is the weekly call?', hq5: 'Does it work on my phone?', hq6: 'Can I cancel?', callsTitle: 'Your weekly calls', callsLeft: '{n} remaining', callsNone: 'No calls left. Your next ones come with your next Gold payment.', callsHelp: 'Your teacher will arrange the time with you.', callsBook: 'Message your teacher', callsMsg: 'Hello, I would like to arrange my call.', callDone: 'Call done', callPlus: '+1 call', callsN: 'Calls: {n}', qg0: 'Getting started', qg1: 'Recording and review', qg2: 'Plans and payment', qg3: 'Privacy', qq1: 'What is Huffaz?', qa1: 'A website where you read a surah, listen to its recitation, record yourself reciting from memory, and a real teacher listens to your recording and sends you a review.', qq2: 'Who is it for?', qa2: 'Children, teenagers and adults, from complete beginners to people revising what they already know. You choose your own pace.', qq3: 'Do I need to read Arabic?', qa3: 'It helps, but you can start by listening and repeating. The text and the recitation are side by side, and an English translation is shown too. A printed mushaf is also fine for memorizing.', qq4: 'Can a parent sign up for a child?', qa4: 'Yes. Create the account with your own email, choose the goals for your child, and let them record. You will get the review emails.', qq5: 'How does recording work?', qa5: 'Open a surah, press record, recite from memory, and send. You can listen back and delete the recording before you send it. Each recording covers the page you are on.', qq6: 'What if I make mistakes?', qa6: 'Send it anyway. The teacher listens to the whole recording, and the review tells you what to fix. Mistakes are part of memorizing.', qq7: 'How will I know my recording was reviewed?', qa7: 'You get an email, and the result appears on the site: a green check if it is memorized, or a note and a request to try again.', qq8: 'What do the colors mean?', qa8: 'Green means memorized, yellow means almost there, and white means not started yet.', qq9: 'Which recitations are available?', qa9: 'Hafs and Warsh, each with a choice of reciters. You can switch from the Menu at the top.', qq10: 'Does it work on my phone?', qa10: 'Yes, on any phone, tablet or computer with a browser. Allow the microphone when your browser asks.', qq11: 'How do I keep what I have memorized?', qa11: 'The site brings back surahs for revision after about two weeks, so what you memorized stays with you.', qq12: 'How much does it cost?', qa12: 'Silver is $20 per month and Gold is $40 per month. You pay month by month.', qq13: 'What is the difference between Silver and Gold?', qa13: 'Both include listening, recording and teacher review. Gold adds a 30-minute call with your teacher every week to revise what you have memorized.', qq14: 'How do I pay?', qa14: 'By bank transfer, PayPal, Western Union / MoneyGram or Remitly. After you pay, press “I have paid” and your account opens once the payment is confirmed.', qq15: 'Can I cancel?', qa15: 'Yes. Nothing renews by itself, so you simply do not pay for the next month.', qq16: 'Who can hear my recordings?', qa16: 'Only you and your teacher. Recordings are private and are never shown to other students.', qq17: 'Can I ask to delete my recordings or my account?', qa17: 'Yes. Write to us by email or WhatsApp and we will delete them.', qCta: 'Still have a question? Ask me directly.', seeAllQ: 'See all questions', qTitle: 'Questions people ask', monthNote: 'Pay month by month. No contract, cancel any time.', plansTitle: 'Choose how you want to memorize', plansSub: 'Every recording is heard by a real teacher. Pick the plan that fits you.', billMonthly: 'Monthly', billYearly: 'Yearly', yearSave: '{n} months free', perYear: 'per year', permonthEq: '{p} per month', getPlan: 'Get {plan}', bestValue: 'Most popular', cmpTitle: 'What is in each plan', cmpFree: 'Not included', cf1: 'Listen to every surah, Hafs and Warsh', cf2: 'Record yourself as often as you like', cf3: 'Teacher review with notes or a green check', cf4: 'Goals and progress map', cf5: 'Email when your recording is reviewed', cf6: 'A 30-minute call with your teacher every week', plansPayTitle: 'How you pay', plansPayNote: 'Your account opens as soon as your payment is confirmed. You get an email when it is active.', planQTitle: 'Questions about plans', pq1: 'Can I cancel?', pa1: 'Yes. You pay month by month and nothing renews by itself. Just do not pay for the next month.', pq2: 'What if I miss a month?', pa2: 'Your access pauses on the due date. Your recordings and progress stay saved, and everything comes back as soon as you pay.', pq3: 'Can I switch from Silver to Gold?', pa3: 'Yes, any time. Message me on WhatsApp and your next payment will be at the new plan’s price.', pq4: 'How fast does my account open after I pay?', pa4: 'Usually the same day, once I see your payment. You will get an email as soon as it is active.', pq5: 'How does the weekly call work in Gold?', pa5: 'We talk for 30 minutes each week at a time we agree on together, and revise what you have memorized.', askWa: 'Not sure which plan? Ask me on WhatsApp', trialLine: 'Free trial: {n} days to try the site before you pay.', familyLine: 'Family discount: {n}% off for each extra student in the same family. Ask me on WhatsApp.', seeAllPlans: 'Compare all plans', payTerm: 'Billing', payAmount: 'Amount to send', payYear: 'Confirm +1 year', plansMeta: 'Plans and prices for memorizing the Quran with a teacher who listens to every recording.', backTo: '\u2190 Back', ayahsRange: 'ayahs {a}\u2013{b}', tabProg: 'In progress', addedByMe: 'Added by me', contTitle: 'Next for you', emptyTab: 'Nothing here yet.', vSurahs: 'Surahs', vJuz: 'Juz’', vHizb: 'Hizb', chipGoal: 'Goal {n}', juzN: 'Juz’ {n}', hizbN: 'Hizb {n}', startsAt: 'Starts at', meccan: 'Meccan', medinan: 'Medinan', prevS: 'Previous', nextS: 'Next', nothingFound: 'Nothing found.', inJuzN: 'Juz’ {n}', howTitle2: 'How it works', howSub: 'From your first surah to a green check, step by step.', howMore: 'See the full guide', hw1t: 'Choose your path', hw1p: 'Decide how you want to learn: follow the website’s goals, follow your teacher’s guidance, or pick your own surah as a personal goal.', hw2t: 'Listen and read', hw2p: 'Open a surah, read the text and listen to a reciter. Choose Hafs or Warsh and the voice you like, then play one ayah at a time or the whole surah.', hw3t: 'Memorize', hw3p: 'Memorize on the website with the text and the audio, or with your own mushaf. Repeat each ayah until it feels easy.', hw4t: 'Record yourself from memory', hw4p: 'Press record and recite by heart. Don’t worry if you make mistakes: your teacher listens to everything, and that is exactly how you improve.', hw5t: 'Your teacher reviews', hw5p: 'Your teacher listens to your recording. You get either a note about what to fix so you can try again, or a green check.', hw6t: 'What the colors mean', hw6p: 'Your progress is shown with three colors, on every surah and every goal.', hwGreen: 'Memorized', hwGreenP: 'Your teacher approved it.', hwYellow: 'Almost there', hwYellowP: 'You started, and it needs a little more work.', hwWhite: 'Not started', hwWhiteP: 'Nothing recorded yet.', hw7t: 'A weekly call with your teacher', hw7p: 'With the Gold plan, you get a 30-minute call every week. You and your teacher revise what you have memorized together and plan your next steps.', hwGoldTag: 'Gold plan', hwGoodT: 'Good to know', hwg1t: 'Email updates', hwg1p: 'You get an email whenever your teacher reviews a recording.', hwg2t: 'Private recordings', hwg2p: 'Only you and your teacher can hear your recordings.', hwg3t: 'Revision', hwg3p: 'After about two weeks, a memorized surah asks for a quick revision so it stays strong.', hwg4t: 'Recording tips', hwg4p: 'Use a quiet room, keep the phone close, and recite at your normal pace.', hwStart: 'Get started', hwGoals: 'Go to my goals', menuTop: 'Menu', menuBilling: 'Plan & billing', menuPlans: 'Plans & prices', contactLbl: 'Contact us', darkLabel: 'Dark mode', shareSite: 'Share the site', shareCopied: 'Link copied', pauseAll: '\u23f8 Pause', resumeAll: '\u25b6 Resume', authWait: 'Please wait one minute before trying again. If you already signed up, check your email (and spam folder) for the confirmation link, then log in.', authBad: 'Wrong email or password. If you just signed up, confirm your email first.', authUnconf: 'Please confirm your email first. Check your inbox and spam folder for the link.', remitlyNote: 'In Remitly choose cash pickup at Cash Plus (Morocco) and use the receiver details below.', copy: 'Copy', copied: 'Copied',
-    priceTitle: 'Simple monthly plans', priceSub: 'Every recording is heard by a real teacher. Cancel any time.', navPlans: 'Plans', pf1: 'Listen to every surah, Hafs and Warsh', pf2: 'Record yourself and get your teacher\u2019s review', pf3: 'Goals and progress tracking', pf4: 'A 30-minute call with your teacher every week', popular: 'Includes weekly call', choosePlan: 'Get started',
-    navPay: 'Subscription', payTitle: 'Your subscription', payActive: 'Active until {d}', payNone: 'Your subscription is not active. Choose a plan and pay to start learning.', payPlan: 'Plan',
-    silver: 'Silver', gold: 'Gold', silverText: 'Full access: listen, record, and get your teacher\u2019s review.', goldText: 'Everything in Silver, plus a 30-minute call with your teacher every week.', perMonth: 'per month',
-    payHow: 'How to pay', mBank: 'Bank transfer', mPaypal: 'PayPal (cards accepted)', mWu: 'Western Union / MoneyGram', wuPhone: 'Phone', mRemitly: 'Remitly (Cash Plus)', bankHolder: 'Account holder', bankName: 'Bank', bankRib: 'RIB', wuName: 'Receiver name', wuCity: 'City',
-    payAfterT: 'After you pay', payAfter: 'Tell us here so your teacher can activate your plan.', payMethod: 'How did you pay?', payRef: 'Reference or sender name (optional)', payDone: 'I have paid', paySent: 'Thank you! Your teacher will activate your plan soon.', payHistory: 'Your payments',
-    payWait: 'Waiting for confirmation', payOk: 'Confirmed', payNo: 'Not found', payContact: 'Questions? Contact us on WhatsApp', payOnlyOne: 'You already have a payment waiting for confirmation.',
-    tabPay: 'Payments', payReqs: 'Waiting for confirmation', payNoReqs: 'No payments waiting.', payAll: 'All students', payConfirm: 'Confirm +1 month', payReject: 'Reject', payExpired: 'Expired', payNoPlan: 'No plan', payPlus: '+1 month', payUntil: 'until',
-    gh9: 'Payments', gp9: 'When a student says they paid, open Review, then Payments. Check your account, then press Confirm +1 month. You can also add a month to any student yourself. When a month ends, the student is locked out until you confirm the next payment.',
-    welcomeTitle: 'Welcome! Here is how it works', w1: 'Open a surah and listen to the recitation.', w2: 'Recite from memory and record yourself.', w3: 'Your teacher listens and marks it green when it is memorized.', welcomeClose: 'Got it', navGuide: 'Teacher guide', guideTitle: 'Teacher guide', guideIntro: 'A short guide to reviewing your students.',
-    gh1: 'Reviewing a recording', gp1: 'Open Review. Under \u201cWaiting for review\u201d you will see each new recording. Listen to it, then choose one button.',
-    gh2: 'Approve', gp2: 'The ayahs the student recorded turn green for them. Use it when the recitation was correct.',
-    gh3: 'Approve whole step', gp3: 'This button appears when the recording is only part of a goal step. One click marks the whole step as memorized, which is useful when a student already knows the surah and only records it.',
-    gh4: 'Ask to retry', gp4: 'Write a short note, then press the button. The student sees your note on their home page and in My recordings, and records again.',
-    gh5: 'Notes', gp5: 'A note is optional. Students see the latest one in \u201cLatest from your teacher\u201d.',
-    gh6: 'Your students', gp6: 'The Students tab lists everyone with their email and progress, so you can see who needs attention.',
-    gh7: 'Goals and colors', gp7: 'Goals are the same for every student and open one after the other. Green means memorized, yellow means almost there, and white means not started. Students can also add their own surahs.',
-    gh8: 'Revision', gp8: 'A memorized surah slowly turns to \u201cneeds revision\u201d after two weeks. The student then records it again and you approve it again.', celebTitle: 'Masha\u2019Allah!', celebOne: 'You memorized {name}.', celebMany: 'You memorized {n} new steps.', celebClose: 'Continue', tajOn: 'Tajweed colors', tajGuide: 'Color guide', tajNote: 'Tajweed colors are shown for the Hafs text only.',
-    tj_g: 'Ghunnah', tj_f: 'Ikhfa', tj_c: 'Ikhfa shafawi', tj_i: 'Iqlab', tj_w: 'Idgham shafawi', tj_a: 'Idgham with ghunnah', tj_u: 'Idgham without ghunnah', tj_d: 'Idgham of similar or close letters',
-    tj_q: 'Qalqalah', tj_n: 'Madd, normal (2 counts)', tj_p: 'Madd, permissible (2, 4 or 6)', tj_m: 'Madd, necessary (6 counts)', tj_o: 'Madd, obligatory (4 or 5)', tj_h: 'Letters that are not pronounced',
-    myGoalsTitle: 'My own goals', myGoalsHelp: 'Want to memorize a surah that is not in your teacher\u2019s goals? Add it here and track it the same way.',
-    myGoalsNone: 'Nothing here yet.', addGoal: 'Add goal', removeGoal: 'Remove', addToGoals: '+ Add to my goals', inMyGoals: 'In my goals \u2713', wholeOrRange: 'Leave empty for the whole surah', approveWhole: '\u2713 Approve whole step', approveWholeHelp: 'Approve and mark the whole step of the goal as memorized, even though the recording covers only part of it', wholeSurah: 'Whole range of this step', teachHeroNone: 'No recordings are waiting. You are all caught up.', teachHeroN: '{n} recording(s) are waiting for your review.', reviewBtn: 'Review recordings', goalShow: 'Show surahs', stMemorized: 'Memorized', stAlmost: 'Almost there', seeGoal: 'See all steps', partAyahs: 'Ayahs {a}\u2013{b}', previewSoon: 'A short video showing each step is coming soon.', browse: 'Browse surahs', riwayaMenu: 'Recitation', loginShort: 'Log in',
-  },
-  ar: {
-    surahs: 'السور', mine: 'تسجيلاتي', review: 'المراجعة', login: 'تسجيل الدخول', signup: 'إنشاء حساب',
-    logout: 'تسجيل الخروج', email: 'البريد الإلكتروني', password: 'كلمة المرور', fullName: 'الاسم الكامل',
-    noAccount: 'ليس لديك حساب؟', haveAccount: 'لديك حساب بالفعل؟',
-    search: 'ابحث عن سورة بالاسم أو الرقم…', ayahs: 'آية', playAll: '▶ استماع للسورة', stop: '■ إيقاف',
-    play: '▶', record: '🎙 ابدأ التسجيل', stopRec: '■ إيقاف التسجيل', rerecord: 'إعادة التسجيل',
-    submit: 'إرسال إلى المعلم', sending: 'جارٍ الإرسال…', fromAyah: 'من الآية', toAyah: 'إلى الآية',
-    recordTitle: 'سجّل حفظك', recordHelp: 'اقرأ الآيات الموجودة في هذه الصفحة من حفظك، وسجّل تلاوتك، ثم أرسلها إلى معلمك.',
-    pending: 'بانتظار المراجعة', approved: 'معتمدة ✓', retry: 'تحتاج إلى إعادة',
-    submitted: 'وصل تسجيلك! سيستمع إليه معلمك قريبًا.', teacherNote: 'ملاحظة المعلم',
-    approve: '✓ اعتماد', tryAgain: '↻ اطلب الإعادة', note: 'ملاحظة اختيارية للطالب…',
-    noRecordings: 'لم ترسل أي تسجيل بعد.', noPending: 'لا شيء هنا الآن.',
-    student: 'الطالب', loading: 'جارٍ التحميل…', errGeneric: 'حدث خطأ ما، أعد المحاولة.',
-    micDenied: 'لا يمكن استخدام الميكروفون. اسمح للموقع بالوصول إليه من إعدادات المتصفح.',
-    back: '→ كل السور', completed: 'مكتملة', loginToRecord: 'سجّل دخولك لتسجّل تلاوتك وترسلها إلى معلمك.',
-    checkEmail: 'تم إنشاء حسابك. افتح بريدك لتأكيده ثم سجّل دخولك.',
-    heroTrust: 'للصغار والكبار، مبتدئين ومتقدمين · يستمع إلى كل تسجيل معلّم حقيقي', sampleNote: 'ما شاء الله، تلاوة واضحة وثابتة. واصل.', whyTitle: 'معلّم حقيقي يستمع إليك', whyText: 'التطبيقات تعدّ الأخطاء، أما المعلم فيسمع تلاوتك كما هي. يستمع معلمك إلى كل تسجيل ترسله، ثم يضع لك علامة خضراء أو يخبرك بما تصلحه، فتعرف دائمًا موضعك من الحفظ.', faqTitle: 'أسئلة شائعة', faq1q: 'من يستطيع الانضمام؟', faq1a: 'كل من يريد أن يحفظ، صغيرًا كان أو كبيرًا، مبتدئًا أو متقدمًا. ابدأ بسورة قصيرة أو بضع آيات.', faq2q: 'ماذا أحتاج؟', faq2a: 'هاتف أو حاسوب فيه ميكروفون، واتصال بالإنترنت.', faq3q: 'من يسمع تسجيلاتي؟', faq3a: 'أنت ومعلمك فقط، ويمكنك حذف التسجيل قبل اعتماده.', faq4q: 'ماذا لو أخطأت؟', faq4a: 'يضع لك المعلم «تحتاج إلى إعادة» مع ملاحظة. استمع إليها ثم أعد التسجيل.', chipAll: 'الكل', chipShort: 'جزء عمّ', chipPopular: 'الأشهر', navMap: 'خريطة حفظي', mapTitle: 'خريطة حفظي', mapIntro: 'كل مربع يمثل سورة. يكون أخضر ما دامت طازجة، ثم يصفرّ فيبرتقل كلما اقترب وقت مراجعتها. اضغط على أي سورة لتراجعها.', legFresh: 'حاضرة في ذاكرتك', legAging: 'راجعها قريبًا', legDue: 'حان وقت مراجعتها', legNone: 'لم تبدأ', mapEmpty: 'ستمتلئ الخريطة بالألوان كلما اعتمد معلمك تسجيلاتك.', allFresh: 'كل سورة حفظتها ما زالت طازجة، ما شاء الله!', dueCount: 'سور تنتظر مراجعتك: {n}', dueBanner: 'حان وقت مراجعة الآيات {a}–{b}، فقد مرّ {d} يومًا على آخر اعتماد لها. سجّلها من جديد لتعود خضراء.', stDue: 'مراجعة مستحقة', daysAgo: 'يوم', reciterLabel: 'القارئ', warshNote: 'هذا القارئ يقرأ برواية ورش، والنص المعروض برواية حفص، فقد تختلف بعض الكلمات عمّا تسمعه.', reciterError: 'تعذّر تحميل هذا التسجيل. جرّب قارئًا آخر.', riwayaBtn: '{r} \u21c4', riwayaTitle: 'اختر الرواية', riwayaHafs: 'حفص', riwayaWarsh: 'ورش', navHome: 'الرئيسية', navHow: 'كيف تبدأ', menuLabel: 'القائمة', featTitle: 'كل ما يحتاجه الحافظ', f1t: 'حفص وورش', f1x: 'ادرس بالرواية التي تحفظ بها، مع نص وقارئ على الرواية نفسها.', f2t: 'خريطة لذاكرتك', f2x: 'ترى بنظرة واحدة ما هو حاضر في ذاكرتك وما يحتاج إلى مراجعة.', f3t: 'ملاحظات من معلمك', f3x: 'اعتماد، أو ملاحظة واضحة تدلّك على ما تصلحه.', f4t: 'خاص وبسيط', f4x: 'لا يسمع تسجيلاتك إلا أنت ومعلمك. ويعمل على أي هاتف.', ctaTitle: 'هل أنت مستعد لتبدأ؟', ctaText: 'أنشئ حسابك وأرسل أول تسجيل اليوم.', footTagline: 'احفظ القرآن ومعلّمك يستمع إليك.', footExplore: 'استكشف', footAbout: 'عن الموقع', footContact: 'تواصل معنا', rs1: 'اقرأ الصفحة', rs2: 'سجّل', rs3: 'أرسل', metaSurah: 'اقرأ سورة {name} ({n} آية) واستمع إليها واحفظها، ثم سجّل تلاوتك واحصل على اعتماد معلمك.', notFoundTitle: 'الصفحة غير موجودة', notFoundText: 'هذه الصفحة غير موجودة، وربما تم نقلها.', dashContinue: 'واصل سورة {name}', dashStart: 'ابدأ سورة {name}', ringLabel: 'من القرآن', journeyTitle: 'رحلتك في الحفظ', inProgress: 'قيد الحفظ', feedTitle: 'من معلمك', feedNone: 'ستجد هنا ملاحظات معلمك بعد أن يراجع أول تسجيل لك.', feedAll: 'كل تسجيلاتي', surahsDone: 'خطوات أنجزتها: {n} من {m}', tabRec: 'تسجيلاتي', closeLabel: 'إغلاق', deleteRec: 'حذف', confirmDelete: 'هل تريد حذف هذا التسجيل؟ لا يمكن التراجع عن ذلك.', pendingTab: 'للمراجعة', doneTab: 'تمت مراجعتها', studentsTab: 'الطلاب', noStudents: 'لا يوجد طلاب بعد.', allStudents: 'كل الطلاب', stApproved: 'آيات معتمدة', stPending: 'للمراجعة', stLast: 'آخر تسجيل', stNone: 'لا توجد تسجيلات بعد', stRecordings: 'كل التسجيلات', openSurah: 'فتح السورة', ayahRange: 'الآيات',
-    notTeacher: 'هذه الصفحة للمعلمين فقط.', passMin: 'كلمة المرور قصيرة، اكتب ٦ أحرف على الأقل.',
-    footer: 'نص القرآن والترجمة: alquran.cloud · نص ورش: مجمع الملك فهد لطباعة المصحف الشريف · التلاوات عبر everyayah.com',
-    verified: 'معتمد من المعلم',
-    forgot: 'نسيت كلمة المرور؟', forgotTitle: 'استعادة كلمة المرور',
-    forgotHelp: 'اكتب بريدك الإلكتروني وسنرسل إليك رابطًا لاختيار كلمة مرور جديدة.',
-    sendLink: 'إرسال رابط الاستعادة', backToLogin: '→ العودة إلى تسجيل الدخول',
-    resetSent: 'إن كان لهذا البريد حساب لدينا فقد أرسلنا إليه رابطًا لاختيار كلمة مرور جديدة. تفقّد بريدك (ومجلد الرسائل غير المرغوبة).',
-    resetTitle: 'اختيار كلمة مرور جديدة', newPassword: 'كلمة المرور الجديدة', savePassword: 'حفظ كلمة المرور',
-    passUpdated: 'تم تحديث كلمة المرور.',
-    resetInvalid: 'الرابط غير صالح أو منتهي الصلاحية. اطلب رابطًا جديدًا (وافتحه في نفس المتصفح الذي طلبته منه).',
-    showPass: 'إظهار كلمة المرور', hidePass: 'إخفاء كلمة المرور',
-    privacy: 'سياسة الخصوصية', agreePre: 'بإنشاء حساب فإنك توافق على',
-    darkMode: 'التبديل إلى الوضع الداكن', lightMode: 'التبديل إلى الوضع الفاتح', allSurahs: 'جميع السور',
-    greeting: 'السلام عليكم',
-    progressLine: 'اعتمد معلموك {a} آية من أصل {b}.',
-    progressNone: 'اختر سورة وسجّل أول آية تحفظها.',
-    heroTitle: 'احفظ القرآن، ومعلّمك يصغي إليك.',
-    heroText: 'سجّل ما حفظته من الآيات، فيستمع إليه معلّمك ويضع لك علامة خضراء إن أتقنته.',
-    sampleRef: 'سورة الإخلاص، الآية ١', sampleOk: 'اعتمده معلمك',
-    step1Title: 'اقرأ واستمع', step1Text: 'تابع الآيات وأنت تسمع القارئ آية بعد آية.',
-    step2Title: 'سجّل تلاوتك', step2Text: 'اقرأ ما حفظته من الآيات ثم أرسل التسجيل.',
-    step3Title: 'نل العلامة الخضراء', step3Text: 'يستمع إليه معلمك فيعتمد الآيات المتقنة، أو يدلّك على ما تصلحه.',
-    previewTitle: 'نظرة سريعة على الموقع', navGoals: 'أهدافي', goalLabel: 'الهدف {n} من {m}', goalLocked: 'يُفتح بعد إتمام الهدف {n}', goalDone: 'أتممت هذا الهدف', goalAllDone: 'أتممت كل الأهداف، ما شاء الله! ستُضاف أهداف جديدة قريبًا.', goalStepsN: '{n} خطوات', goalsIntro: 'امضِ في أهدافك هدفًا بعد هدف. اضغط على الهدف لترى سوره.', goalNext: 'الخطوة التالية', creditsLink: 'المصادر والشكر', contactTitle: 'تواصل معنا', contactSub: 'أسئلة عن الموقع أو باقتك أو تسجيلاتك؟ راسلنا.', cWhats: 'تحدث معنا على واتساب', cEmail: 'أرسل بريدًا إلكترونيًا', cName: 'اسمك', cEmailF: 'بريدك الإلكتروني', cMsg: 'رسالتك', cSend: 'أرسل الرسالة', cSent: 'شكرًا لك. وصلت رسالتك وسنرد عليك بالبريد الإلكتروني.', cErr: 'تعذّر إرسال الرسالة. حاول مرة أخرى، أو راسلنا على واتساب.', cFill: 'يرجى كتابة اسمك وبريد صحيح ورسالتك.', cReply: 'نرد عادةً خلال يوم.', cQuick: 'الإجابات السريعة في صفحة الأسئلة.', cInsta: 'تابعنا على إنستغرام', cWait: 'انتظر قليلًا قبل إرسال رسالة أخرى.', helperTitle: 'تحتاج مساعدة؟', helperHi: 'مرحبًا، كيف أساعدك؟', helperBack: 'رجوع', helperMore: 'المزيد من الأسئلة', helperAria: 'افتح المساعدة', helperClose: 'إغلاق', hq1: 'كم الثمن؟', hq2: 'كيف أدفع؟', hq3: 'كيف يعمل التسجيل؟', hq4: 'ما المكالمة الأسبوعية؟', hq5: 'هل يعمل على الهاتف؟', hq6: 'هل يمكنني الإلغاء؟', callsTitle: 'مكالماتك الأسبوعية', callsLeft: 'المتبقي {n}', callsNone: 'لا توجد مكالمات متبقية. تأتيك مكالمات جديدة مع دفعتك التالية للباقة الذهبية.', callsHelp: 'سيتفق معك معلمك على الموعد.', callsBook: 'راسل معلمك', callsMsg: 'السلام عليكم، أريد ترتيب موعد مكالمتي.', callDone: 'تمت المكالمة', callPlus: '+1 مكالمة', callsN: 'المكالمات: {n}', qg0: 'البداية', qg1: 'التسجيل والمراجعة', qg2: 'الباقات والدفع', qg3: 'الخصوصية', qq1: 'ما هو حُفَّاظ؟', qa1: 'موقع تقرأ فيه السورة وتستمع إلى تلاوتها، ثم تسجّل نفسك تتلوها غيبًا، ويستمع معلّم حقيقي إلى تسجيلك ويرسل لك مراجعته.', qq2: 'لمن هذا الموقع؟', qa2: 'للصغار والمراهقين والكبار، من المبتدئين إلى من يراجعون ما حفظوه. وأنت تختار سرعتك.', qq3: 'هل أحتاج إلى قراءة العربية؟', qa3: 'تفيد القراءة، لكن يمكنك أن تبدأ بالاستماع والترديد. النص والتلاوة جنبًا إلى جنب، وتظهر الترجمة الإنجليزية أيضًا. ويمكنك الحفظ من مصحف مطبوع.', qq4: 'هل يمكن لوليّ الأمر التسجيل لطفله؟', qa4: 'نعم. أنشئ الحساب ببريدك الإلكتروني، واختر أهداف طفلك، ودعه يسجّل. وستصلك رسائل المراجعة.', qq5: 'كيف يعمل التسجيل؟', qa5: 'افتح السورة واضغط تسجيل، وتلُ من الحفظ ثم أرسل. يمكنك الاستماع إلى تسجيلك وحذفه قبل الإرسال. ويشمل كل تسجيل الصفحة التي أنت فيها.', qq6: 'ماذا لو أخطأت؟', qa6: 'أرسل التسجيل رغم ذلك. يستمع المعلّم إلى التسجيل كله، وتخبرك المراجعة بما يجب تصحيحه. والأخطاء جزء من الحفظ.', qq7: 'كيف أعرف أن تسجيلي قد روجع؟', qa7: 'تصلك رسالة بريدية، وتظهر النتيجة في الموقع: علامة صح خضراء إن كان محفوظًا، أو ملاحظة وطلب بإعادة المحاولة.', qq8: 'ماذا تعني الألوان؟', qa8: 'الأخضر يعني محفوظ، والأصفر يعني أوشكت على الحفظ، والأبيض يعني لم تبدأ بعد.', qq9: 'ما الروايات المتوفرة؟', qa9: 'حفص وورش، مع عدة قرّاء لكل رواية. ويمكنك التبديل من القائمة في الأعلى.', qq10: 'هل يعمل على الهاتف؟', qa10: 'نعم، على أي هاتف أو جهاز لوحي أو حاسوب فيه متصفح. اسمح باستخدام الميكروفون عندما يطلب المتصفح ذلك.', qq11: 'كيف أحافظ على ما حفظته؟', qa11: 'يُعيد لك الموقع السور للمراجعة بعد نحو أسبوعين، حتى يبقى ما حفظته راسخًا.', qq12: 'كم الثمن؟', qa12: 'الفضية 20 دولارًا في الشهر، والذهبية 40 دولارًا في الشهر. وتدفع شهرًا بشهر.', qq13: 'ما الفرق بين الفضية والذهبية؟', qa13: 'كلتاهما تشمل الاستماع والتسجيل ومراجعة المعلّم. وتزيد الذهبية مكالمة مدتها 30 دقيقة كل أسبوع مع معلمك لمراجعة ما حفظته.', qq14: 'كيف أدفع؟', qa14: 'بتحويل بنكي أو باي بال أو ويسترن يونيون / موني غرام أو ريميتلي. وبعد الدفع اضغط «لقد دفعت» ويُفتح حسابك عند تأكيد الدفع.', qq15: 'هل يمكنني الإلغاء؟', qa15: 'نعم. لا يتجدد شيء تلقائيًا، فيكفي ألّا تدفع للشهر التالي.', qq16: 'من يستطيع سماع تسجيلاتي؟', qa16: 'أنت ومعلمك فقط. التسجيلات خاصة ولا تُعرض على طلاب آخرين.', qq17: 'هل يمكنني طلب حذف تسجيلاتي أو حسابي؟', qa17: 'نعم. راسلنا بالبريد الإلكتروني أو واتساب وسنحذفها.', qCta: 'ما زال عندك سؤال؟ اسألني مباشرة.', seeAllQ: 'كل الأسئلة', qTitle: 'أسئلة يطرحها الناس', monthNote: 'تدفع شهرًا بشهر. بلا التزام، وتتوقف متى شئت.', plansTitle: 'اختر طريقتك في الحفظ', plansSub: 'يستمع إلى كل تسجيل معلّم حقيقي. اختر الباقة التي تناسبك.', billMonthly: 'شهري', billYearly: 'سنوي', yearSave: '{n} أشهر مجانًا', perYear: 'في السنة', permonthEq: '{p} في الشهر', getPlan: 'اختر {plan}', bestValue: 'الأكثر اختيارًا', cmpTitle: 'ما الذي تشمله كل باقة', cmpFree: 'غير متوفر', cf1: 'استمع إلى كل سورة بروايتي حفص وورش', cf2: 'سجّل تلاوتك كما تشاء', cf3: 'مراجعة المعلم بملاحظات أو علامة صح خضراء', cf4: 'الأهداف وخريطة التقدّم', cf5: 'بريد إلكتروني عند مراجعة تسجيلك', cf6: 'مكالمة مدتها 30 دقيقة كل أسبوع مع معلمك', plansPayTitle: 'طريقة الدفع', plansPayNote: 'يُفتح حسابك بمجرد تأكيد الدفع، وتصلك رسالة بريدية عند التفعيل.', planQTitle: 'أسئلة عن الباقات', pq1: 'هل يمكنني الإلغاء؟', pa1: 'نعم. تدفع شهرًا بشهر ولا يتجدد شيء تلقائيًا. يكفي ألّا تدفع للشهر التالي.', pq2: 'ماذا لو فاتني شهر؟', pa2: 'يتوقف وصولك عند موعد الاستحقاق. تبقى تسجيلاتك وتقدّمك محفوظة، ويعود كل شيء بمجرد الدفع.', pq3: 'هل يمكنني الانتقال من الفضية إلى الذهبية؟', pa3: 'نعم، في أي وقت. راسلني على واتساب وتكون دفعتك التالية بسعر الباقة الجديدة.', pq4: 'متى يُفتح حسابي بعد الدفع؟', pa4: 'عادةً في اليوم نفسه، بعد أن أرى دفعتك. تصلك رسالة بريدية فور التفعيل.', pq5: 'كيف تعمل المكالمة الأسبوعية في الذهبية؟', pa5: 'نتحدث 30 دقيقة كل أسبوع في وقت نتفق عليه معًا، ونراجع ما حفظته.', askWa: 'لست متأكدًا من الباقة؟ اسألني على واتساب', trialLine: 'تجربة مجانية: {n} أيام لتجرّب الموقع قبل الدفع.', familyLine: 'خصم العائلة: {n}% على كل طالب إضافي من الأسرة نفسها. اسألني على واتساب.', seeAllPlans: 'قارن بين الباقات', payTerm: 'مدة الاشتراك', payAmount: 'المبلغ المطلوب', payYear: 'تأكيد +سنة', plansMeta: 'باقات وأسعار حفظ القرآن مع معلّم يستمع إلى كل تسجيل.', backTo: '→ رجوع', ayahsRange: 'الآيات {a}–{b}', tabProg: 'قيد الحفظ', addedByMe: 'أضفتها أنا', contTitle: 'التالي لك', emptyTab: 'لا شيء هنا بعد.', vSurahs: 'السور', vJuz: 'الأجزاء', vHizb: 'الأحزاب', chipGoal: 'الهدف {n}', juzN: 'الجزء {n}', hizbN: 'الحزب {n}', startsAt: 'يبدأ من', meccan: 'مكية', medinan: 'مدنية', prevS: 'السابقة', nextS: 'التالية', nothingFound: 'لا توجد نتائج.', inJuzN: 'الجزء {n}', howTitle2: 'كيف يعمل الموقع', howSub: 'من أول سورة إلى العلامة الخضراء، خطوة بخطوة.', howMore: 'اقرأ الدليل الكامل', hw1t: 'اختر طريقك', hw1p: 'قرّر كيف تريد أن تتعلم: اتبع أهداف الموقع، أو اتبع توجيهات معلمك، أو اختر سورة بنفسك كهدف شخصي.', hw2t: 'استمع واقرأ', hw2p: 'افتح سورة، واقرأ النص واستمع إلى قارئ. اختر رواية حفص أو ورش والصوت الذي تحبه، ثم شغّل آية آية أو السورة كاملة.', hw3t: 'احفظ', hw3p: 'احفظ على الموقع بالنص والصوت، أو من مصحفك الخاص. كرّر كل آية حتى تصبح سهلة.', hw4t: 'سجّل تلاوتك من حفظك', hw4p: 'اضغط تسجيل واقرأ عن ظهر قلب. لا تقلق إن أخطأت، فمعلمك يستمع إلى كل شيء، وبهذا تتحسن.', hw5t: 'معلمك يراجع تسجيلك', hw5p: 'يستمع معلمك إلى تسجيلك. فإما تصلك ملاحظة بما يجب تصحيحه لتعيد المحاولة، وإما تحصل على علامة خضراء.', hw6t: 'معنى الألوان', hw6p: 'يظهر تقدمك بثلاثة ألوان، في كل سورة وفي كل هدف.', hwGreen: 'محفوظ', hwGreenP: 'اعتمده معلمك.', hwYellow: 'قريب من الإتقان', hwYellowP: 'بدأت، ويحتاج إلى مزيد من الجهد.', hwWhite: 'لم يبدأ', hwWhiteP: 'لم يُسجَّل شيء بعد.', hw7t: 'مكالمة أسبوعية مع معلمك', hw7p: 'مع الباقة الذهبية تحصل على مكالمة مدتها 30 دقيقة كل أسبوع. تراجع أنت ومعلمك ما حفظته معًا، وتخططان للخطوات القادمة.', hwGoldTag: 'الباقة الذهبية', hwGoodT: 'مهم أن تعرف', hwg1t: 'رسائل بالبريد', hwg1p: 'تصلك رسالة بريدية كلما راجع معلمك تسجيلًا لك.', hwg2t: 'تسجيلاتك خاصة', hwg2p: 'لا يسمع تسجيلاتك إلا أنت ومعلمك.', hwg3t: 'المراجعة', hwg3p: 'بعد نحو أسبوعين تطلب السورة المحفوظة مراجعة سريعة حتى يبقى حفظها قويًا.', hwg4t: 'نصائح للتسجيل', hwg4p: 'اختر مكانًا هادئًا، وقرّب الهاتف منك، واقرأ بسرعتك المعتادة.', hwStart: 'ابدأ الآن', hwGoals: 'اذهب إلى أهدافي', menuTop: 'القائمة', menuBilling: 'الاشتراك والدفع', menuPlans: 'الباقات والأسعار', contactLbl: 'تواصل معنا', darkLabel: 'الوضع الداكن', shareSite: 'شارك الموقع', shareCopied: 'تم نسخ الرابط', pauseAll: '\u23f8 إيقاف مؤقت', resumeAll: '\u25b6 استئناف', authWait: 'انتظر دقيقة ثم حاول مرة أخرى. وإن كنت قد سجّلت من قبل، فابحث في بريدك (وفي البريد المزعج) عن رابط التأكيد ثم سجّل الدخول.', authBad: 'البريد الإلكتروني أو كلمة المرور غير صحيحة. وإن كنت قد سجّلت للتو فأكّد بريدك أولًا.', authUnconf: 'أكّد بريدك الإلكتروني أولًا. ابحث عن الرابط في بريدك الوارد وفي البريد المزعج.', remitlyNote: 'في ريميتلي اختر الاستلام نقدًا من كاش بلوس (المغرب) واستعمل بيانات المستلم أدناه.', copy: 'نسخ', copied: 'تم النسخ',
-    priceTitle: 'باقات شهرية بسيطة', priceSub: 'يستمع إلى كل تسجيل معلّم حقيقي. ويمكنك التوقف متى شئت.', navPlans: 'الباقات', pf1: 'استمع إلى كل سورة بروايتي حفص وورش', pf2: 'سجّل تلاوتك واحصل على مراجعة معلمك', pf3: 'أهداف وتتبّع للتقدّم', pf4: 'مكالمة مدتها 30 دقيقة كل أسبوع مع معلمك', popular: 'تشمل مكالمة أسبوعية', choosePlan: 'ابدأ الآن',
-    navPay: 'الاشتراك', payTitle: 'اشتراكك', payActive: 'نشط حتى {d}', payNone: 'اشتراكك غير نشط. اختر باقة وادفع لتبدأ التعلّم.', payPlan: 'الباقة',
-    silver: 'الفضية', gold: 'الذهبية', silverText: 'وصول كامل: استمع وسجّل واحصل على مراجعة معلمك.', goldText: 'كل ما في الفضية، مع مكالمة مدتها 30 دقيقة كل أسبوع مع معلمك.', perMonth: 'في الشهر',
-    payHow: 'طريقة الدفع', mBank: 'تحويل بنكي', mPaypal: 'باي بال (تُقبل البطاقات)', mWu: 'ويسترن يونيون / موني غرام', wuPhone: 'الهاتف', mRemitly: 'ريميتلي (كاش بلوس)', bankHolder: 'صاحب الحساب', bankName: 'البنك', bankRib: 'رقم الحساب (RIB)', wuName: 'اسم المستلم', wuCity: 'المدينة',
-    payAfterT: 'بعد الدفع', payAfter: 'أخبرنا هنا ليفعّل معلمك باقتك.', payMethod: 'كيف دفعت؟', payRef: 'المرجع أو اسم المرسل (اختياري)', payDone: 'لقد دفعت', paySent: 'شكرًا! سيفعّل معلمك باقتك قريبًا.', payHistory: 'مدفوعاتك',
-    payWait: 'بانتظار التأكيد', payOk: 'تم التأكيد', payNo: 'لم نجد الدفعة', payContact: 'أسئلة؟ تواصل معنا على واتساب', payOnlyOne: 'لديك دفعة بانتظار التأكيد بالفعل.',
-    tabPay: 'المدفوعات', payReqs: 'بانتظار التأكيد', payNoReqs: 'لا توجد مدفوعات بانتظار التأكيد.', payAll: 'كل الطلاب', payConfirm: 'تأكيد +شهر', payReject: 'رفض', payExpired: 'منتهي', payNoPlan: 'بدون باقة', payPlus: '+شهر', payUntil: 'حتى',
-    gh9: 'المدفوعات', gp9: 'حين يخبرك طالب أنه دفع، افتح «المراجعة» ثم «المدفوعات». تحقق من حسابك ثم اضغط «تأكيد +شهر». ويمكنك أيضًا إضافة شهر لأي طالب بنفسك. عند انتهاء الشهر يُغلق الموقع على الطالب حتى تؤكد الدفعة التالية.',
-    welcomeTitle: 'أهلاً بك! هكذا يعمل الموقع', w1: 'افتح سورة واستمع إلى التلاوة.', w2: 'اقرأ من حفظك وسجّل تلاوتك.', w3: 'يستمع معلمك إلى تسجيلك ويضعه باللون الأخضر عند إتقان الحفظ.', welcomeClose: 'فهمت', navGuide: 'دليل المعلم', guideTitle: 'دليل المعلم', guideIntro: 'دليل مختصر لمراجعة تسجيلات طلابك.',
-    gh1: 'مراجعة تسجيل', gp1: 'افتح «المراجعة». تحت «بانتظار المراجعة» ستجد كل تسجيل جديد. استمع إليه ثم اختر زرًا واحدًا.',
-    gh2: 'اعتماد', gp2: 'تتحول الآيات التي سجّلها الطالب إلى اللون الأخضر عنده. استخدمه إذا كانت التلاوة صحيحة.',
-    gh3: 'اعتماد الخطوة كاملة', gp3: 'يظهر هذا الزر حين يكون التسجيل جزءًا فقط من خطوة في الهدف. بنقرة واحدة تُعتمد الخطوة كلها، وهو مفيد إذا كان الطالب يحفظ السورة أصلًا ويكتفي بتسجيلها.',
-    gh4: 'طلب الإعادة', gp4: 'اكتب ملاحظة قصيرة ثم اضغط الزر. يرى الطالب ملاحظتك في صفحته الرئيسية وفي «تسجيلاتي»، ثم يعيد التسجيل.',
-    gh5: 'الملاحظات', gp5: 'الملاحظة اختيارية. يرى الطالب آخر ملاحظة في «آخر ما كتبه معلمك».',
-    gh6: 'طلابك', gp6: 'يعرض تبويب الطلاب كل طالب مع بريده وتقدمه، لتعرف من يحتاج إلى متابعة.',
-    gh7: 'الأهداف والألوان', gp7: 'الأهداف واحدة لجميع الطلاب وتُفتح واحدًا بعد الآخر. الأخضر يعني محفوظ، والأصفر يعني قريب من الإتقان، والأبيض يعني لم يبدأ. ويمكن للطالب أن يضيف سوره الخاصة.',
-    gh8: 'المراجعة', gp8: 'السورة المحفوظة تتحول بعد أسبوعين إلى «تحتاج إلى مراجعة». يسجلها الطالب من جديد وتعتمدها مرة أخرى.', celebTitle: 'ما شاء الله!', celebOne: 'أتممت حفظ {name}.', celebMany: 'أتممت حفظ {n} خطوات جديدة.', celebClose: 'متابعة', tajOn: 'ألوان التجويد', tajGuide: 'دليل الألوان', tajNote: 'ألوان التجويد تظهر في نص حفص فقط.',
-    tj_g: 'غُنّة', tj_f: 'إخفاء', tj_c: 'إخفاء شفوي', tj_i: 'إقلاب', tj_w: 'إدغام شفوي', tj_a: 'إدغام بغُنّة', tj_u: 'إدغام بغير غُنّة', tj_d: 'إدغام المتماثلين أو المتجانسين أو المتقاربين',
-    tj_q: 'قلقلة', tj_n: 'مدّ طبيعي (حركتان)', tj_p: 'مدّ جائز (٢ أو ٤ أو ٦)', tj_m: 'مدّ لازم (٦ حركات)', tj_o: 'مدّ واجب (٤ أو ٥)', tj_h: 'حروف لا تُنطق',
-    myGoalsTitle: 'أهدافي الخاصة', myGoalsHelp: 'تريد حفظ سورة ليست في أهداف معلمك؟ أضفها هنا وتابع تقدّمك فيها بالطريقة نفسها.',
-    myGoalsNone: 'لا شيء هنا بعد.', addGoal: 'أضف الهدف', removeGoal: 'إزالة', addToGoals: '+ أضفها إلى أهدافي', inMyGoals: 'في أهدافي ✓', wholeOrRange: 'اتركه فارغًا للسورة كاملة', approveWhole: '\u2713 اعتماد الخطوة كاملة', approveWholeHelp: 'اعتماد التسجيل وتعليم الخطوة كاملة من الهدف على أنها محفوظة، وإن كان التسجيل يغطي جزءًا منها فقط', wholeSurah: 'كل آيات هذه الخطوة', teachHeroNone: 'لا توجد تسجيلات تنتظر المراجعة. أنهيت كل شيء.', teachHeroN: 'تسجيلات تنتظر مراجعتك: {n}', reviewBtn: 'مراجعة التسجيلات', goalShow: 'عرض السور', stMemorized: 'محفوظة', stAlmost: 'قيد الإتقان', seeGoal: 'كل الخطوات', partAyahs: 'الآيات {a}–{b}', previewSoon: 'فيديو قصير يشرح لك الخطوات سيظهر هنا قريبًا.', browse: 'تصفّح السور', riwayaMenu: 'الرواية', loginShort: 'دخول',
-  },
-};
+  --gold: #b48a2c;
+  --gold-soft: #f3ecd6;
+  --gold-ink: #74540f;
+  --gold-btn: #e0bc63;
 
-/* ---------------- state ---------------- */
-const store = {   // browser memory for small preferences; never crashes if the browser blocks it
-  get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
-  set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* ignore */ } },
-};
-let lang = store.get('lang') ||
-  ((navigator.language || '').toLowerCase().startsWith('ar') ? 'ar' : 'en');
-let riwaya = store.get('riwaya') === 'warsh' ? 'warsh' : 'hafs';   // which recitation style the person studies
-document.documentElement.setAttribute('data-riwaya', riwaya);
-let session = null;
-let profile = null;
-let surahs = [];                 // list of 114
-const surahCache = {};           // number -> {ar:[], en:[]}
-let coveredAt = {};             // surah -> {ayah: last approval time (ms)}
-let covered = {};                // surah -> Set(ayah) approved for this student
+  --amber: #9a5f12;
+  --on-amber: #ffffff;
+  --red: #b13a3a;
+  --red-soft: #fae6e6;
+  --on-red: #ffffff;
+  --playing: #fbf5d9;
 
-const t = (k) => (I18N[lang] && I18N[lang][k]) || I18N.en[k] || k;
-const $ = (s, r = document) => r.querySelector(s);
-const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const pad3 = (n) => String(n).padStart(3, '0');
-const isTeacher = () => profile && (profile.role === 'teacher' || profile.role === 'admin');
-const surahName = (n) => { const s = surahs[n - 1]; return s ? (lang === 'ar' ? s.name : s.englishName) : ''; };
-const ayahCount = (n) => (riwaya === 'warsh' && warshData && warshData.counts[n]) || (surahs[n - 1] ? surahs[n - 1].numberOfAyahs : 0);
-const fmtDate = (d) => new Date(d).toLocaleDateString(lang === 'ar' ? 'ar-MA' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  --hero: linear-gradient(135deg, #0f4c3a 0%, #0a3529 100%);
+  --hero-ink: #f3f7f4;
+  --hero-muted: #c3d8cd;
+  --hero-gold: #e5c46b;
 
-/* ---------------- data helpers ---------------- */
-async function loadSurahList() {
-  if (surahs.length) return;
-  const r = await fetch('https://api.alquran.cloud/v1/surah');
-  const j = await r.json();
-  surahs = j.data;
+  --font-ui: "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", Roboto, Tahoma, sans-serif;
+  --font-title: "Amiri", "IBM Plex Sans Arabic", Georgia, serif;
+  --font-quran: "Amiri Quran", "Amiri", serif;
+  color-scheme: light;
 }
 
-async function loadSurah(n) {
-  if (surahCache[n]) return surahCache[n];
-  const r = await fetch(`https://api.alquran.cloud/v1/surah/${n}/editions/quran-uthmani,en.sahih`);
-  const j = await r.json();
-  const ar = j.data[0].ayahs.map((a) => a.text);
-  const en = j.data[1].ayahs.map((a) => a.text);
-  // The API puts the Basmala at the start of ayah 1 for most surahs; show it separately instead.
-  if (n !== 1 && n !== 9 && ar[0]) ar[0] = ar[0].split(' ').slice(4).join(' ');
-  surahCache[n] = { ar, en };
-  return surahCache[n];
+:root[data-theme="dark"] {
+  --fresh-bg: #12392c; --fresh-bd: #52c795; --fresh-ink: #bff0d8;
+  --aging-bg: #3a3216; --aging-bd: #d9b45a; --aging-ink: #f0dca0;
+  --due-bg: #43260f; --due-bd: #e0924a; --due-ink: #f6c79a;
+  --bg: #0b1512;
+  --surface: #111f1a;
+  --surface-2: #182a23;
+  --ink: #e6eee9;
+  --muted: #9bada3;
+  --line: #223730;
+  --link: #7ad4ab;
+
+  --primary: #52c795;
+  --primary-ink: #06241a;
+  --primary-hover: #6fd5a9;
+
+  --green: #52c795;
+  --green-soft: #12302a;
+  --on-green: #06241a;
+
+  --gold: #d9b45a;
+  --gold-soft: #2a2512;
+  --gold-ink: #e7cc86;
+  --gold-btn: #e0bc63;
+
+  --amber: #e3a94f;
+  --on-amber: #2b1a05;
+  --red: #f08a8a;
+  --red-soft: #3a1c1c;
+  --on-red: #2a0c0c;
+  --playing: #26270f;
+
+  --hero: linear-gradient(135deg, #0f3a2d 0%, #0a2a21 100%);
+  --hero-ink: #eef5f0;
+  --hero-muted: #b9cfc4;
+  --hero-gold: #e0bc63;
+  color-scheme: dark;
 }
 
-let warshData = null;   // { texts: {surah: [ayah, ...]}, counts: {surah: n} }
-async function ensureWarsh() {
-  if (warshData) return warshData;
-  const r = await fetch(CONFIG.WARSH_DATA_URL);
-  if (!r.ok) throw new Error('Warsh data failed to load');
-  const rows = await r.json();
-  const texts = {};
-  rows.forEach((x) => {
-    (texts[x.sura_no] = texts[x.sura_no] || [])[x.aya_no - 1] = String(x.aya_text).replace(/[\s\u00a0]*[\u0660-\u06690-9]+\s*$/, '');   // drop the ayah number the file puts at the end
-  });
-  const counts = {};
-  Object.keys(texts).forEach((k) => { counts[k] = texts[k].length; });
-  warshData = { texts, counts };
-  return warshData;
+* { box-sizing: border-box; }
+html { font-size: 17px; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-ui); line-height: 1.65;
+  transition: background-color .2s, color .2s;
 }
+h1, h2, h3 { font-family: var(--font-title); font-weight: 700; line-height: 1.25; margin: 0 0 .5rem; }
+a { color: var(--link); }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.center { text-align: center; }
+.muted { color: var(--muted); }
+.small { font-size: .85rem; }
 
-// text of one surah in the chosen riwaya: { ar: [...], en: [...] }
-async function loadAyahs(n, rw) {
-  if (rw === 'warsh') { const w = await ensureWarsh(); return { ar: w.texts[n] || [], en: [] }; }
-  return loadSurah(n);
-}
 
-let sub = null, subKnown = false;
-const hasAccess = () => !session || isTeacher() || !subKnown || !!(sub && sub.paid_until >= new Date().toISOString().slice(0, 10));
-async function loadSub() {
-  sub = null; subKnown = false;
-  if (!session || isTeacher()) return;
-  const { data, error } = await db.from('subscriptions').select('*').eq('student_id', session.user.id).maybeSingle();
-  if (error) return;          // table not created yet: do not lock anyone
-  subKnown = true; sub = data;
+/* ---------- shell: sidebar + top bar + content ---------- */
+:root { --side-w: 264px; --side-bg: #0c3f31; --side-ink: #e8f1ec; --side-muted: #a9c6b9; --side-line: rgba(217,180,90,.28); }
+.shell { display: flex; min-height: 100vh; }
+.content { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.content main { width: 100%; max-width: 1080px; margin: 0 auto; padding: .4rem 1.4rem 3rem; flex: 1; }
+#side {
+  width: var(--side-w); flex: none; position: sticky; top: 0; height: 100vh; overflow-y: auto;
+  display: flex; flex-direction: column; gap: 1rem; padding: 1.2rem 1rem 1.4rem; color: var(--side-ink);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64' fill='none' stroke='%23d9b45a' stroke-width='1' opacity='.55'%3E%3Crect x='18' y='18' width='28' height='28'/%3E%3Crect x='18' y='18' width='28' height='28' transform='rotate(45 32 32)'/%3E%3C/svg%3E") bottom/64px 64px repeat-x,
+    var(--side-bg);
+  background-size: 64px 64px, auto;
+  -webkit-mask: none; border-inline-end: 1px solid var(--side-line);
 }
+#side::after { content: ""; position: absolute; inset: auto 0 0 0; height: 150px; pointer-events: none; background: linear-gradient(var(--side-bg), transparent 70%, transparent); display: none; }
+.side-top { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .2rem .4rem .8rem; border-bottom: 1px solid var(--side-line); }
+#side .brand { color: #fff; font-size: 1.45rem; }
+#side .logo .ring { fill: transparent; stroke: var(--hero-gold); }
+#side .logo .tick { stroke: var(--hero-gold); }
+#side .sideclose { display: none; background: transparent; color: #fff; border-color: var(--side-line); }
+#side nav { display: flex; flex-direction: column; gap: .2rem; flex: 1; }
+#side nav a {
+  display: flex; align-items: center; gap: .75rem; padding: .62rem .85rem; border-radius: 12px;
+  color: var(--side-muted); text-decoration: none; font-weight: 500; border: 1px solid transparent;
+}
+#side nav a svg, .tabbar a svg { width: 20px; height: 20px; flex: none; }
+#side nav a:hover { color: #fff; background: rgba(255,255,255,.07); }
+#side nav a.active { color: #fff; background: rgba(217,180,90,.16); border-color: var(--side-line); }
+#side nav a.active svg { color: var(--hero-gold); }
+.side-bottom { display: flex; flex-direction: column; gap: .55rem; padding: 1rem .2rem 3.4rem; border-top: 1px solid var(--side-line); }
+.side-bottom .btn { text-align: center; }
+.side-bottom .btn.ghost { border-color: var(--side-line); }
+.who { display: flex; align-items: center; gap: .65rem; min-width: 0; }
+.whoname { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sidebtn { background: transparent; color: var(--side-ink); border-color: var(--side-line); border-radius: 10px; padding: .45rem .9rem; }
+.sidebtn:hover { background: rgba(255,255,255,.08); }
 
-async function loadProfile() {
-  profile = null;
-  if (!session) return;
-  const { data } = await db.from('profiles').select('*').eq('id', session.user.id).single();
-  profile = data;
+header#top {
+  position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: .8rem;
+  padding: .7rem 1.4rem; background: color-mix(in srgb, var(--bg) 88%, transparent);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line);
 }
+.gsearch { flex: 1; max-width: 460px; display: flex; align-items: center; gap: .55rem; padding: 0 .95rem; border: 1px solid var(--line); background: var(--surface); border-radius: 999px; color: var(--muted); }
+.gsearch svg { width: 18px; height: 18px; flex: none; }
+.gsearch input { border: 0; background: transparent; box-shadow: none; padding: .55rem 0; min-width: 0; width: 100%; margin: 0; color: var(--ink); }
+.gsearch input:focus { outline: none; }
+.gsearch:focus-within { border-color: var(--gold); }
+.hdrtools { display: flex; align-items: center; gap: .45rem; margin-inline-start: auto; }
+.brand {
+  display: flex; align-items: center; gap: .55rem; text-decoration: none; color: var(--ink);
+  font-family: var(--font-title); font-weight: 700; font-size: 1.5rem; line-height: 1;
+}
+.logo .ring { fill: var(--gold-soft); stroke: var(--gold); }
+.logo .tick { stroke: var(--primary); }
+.btn.small { padding: .42rem 1.1rem; font-size: .95rem; }
+.avatar { width: 2.2rem; height: 2.2rem; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--hero-gold); color: #2b2208; font-weight: 700; }
+.iconbtn { width: 2.4rem; height: 2.4rem; padding: 0; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+.iconbtn svg { width: 20px; height: 20px; }
+.langbtn { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: .35rem .95rem; font: inherit; font-weight: 500; cursor: pointer; white-space: nowrap; }
+.menubtn { display: none; }
+.backdrop { display: none; }
+.tabbar { display: none; }
+[id] { scroll-margin-top: 5rem; }
 
-async function loadCovered() {
-  covered = {}; coveredAt = {};
-  if (!session) return;
-  const base = () => db.from('recordings').select('surah_number,from_ayah,to_ayah,reviewed_at,created_at')
-    .eq('student_id', session.user.id).eq('status', 'approved');
-  let { data, error } = await base().eq('riwaya', riwaya);
-  if (error && riwaya === 'hafs') ({ data } = await base());   // before the database has the riwaya column
-  (data || []).forEach((r) => {
-    const ts = new Date(r.reviewed_at || r.created_at).getTime();
-    covered[r.surah_number] = covered[r.surah_number] || new Set();
-    coveredAt[r.surah_number] = coveredAt[r.surah_number] || {};
-    for (let a = r.from_ayah; a <= r.to_ayah; a++) {
-      covered[r.surah_number].add(a);
-      if (!(coveredAt[r.surah_number][a] > ts)) coveredAt[r.surah_number][a] = ts;
-    }
-  });
-}
-
-/* freshness: how long ago was the OLDEST approved ayah of this surah last approved? */
-const DAY = 86400000;
-// Display order: Al-Fatiha first, then An-Nas back to Al-Baqara (easiest to hardest for memorizing)
-// where each Juz' and each Hizb begins: [surah, ayah] (Hafs numbering)
-const JUZ_START = [[1,1],[2,142],[2,253],[3,93],[4,24],[4,148],[5,82],[6,111],[7,88],[8,41],[9,93],[11,6],[12,53],[15,1],[17,1],[18,75],[21,1],[23,1],[25,21],[27,56],[29,46],[33,31],[36,28],[39,32],[41,47],[46,1],[51,31],[58,1],[67,1],[78,1]];
-const HIZB_START = [[1,1],[2,75],[2,142],[2,203],[2,253],[3,15],[3,93],[3,171],[4,24],[4,88],[4,148],[5,27],[5,82],[6,36],[6,111],[7,1],[7,88],[7,171],[8,41],[9,34],[9,93],[10,26],[11,6],[11,84],[12,53],[13,19],[15,1],[16,51],[17,1],[17,99],[18,75],[20,1],[21,1],[22,1],[23,1],[24,21],[25,21],[26,111],[27,56],[28,51],[29,46],[31,22],[33,31],[34,24],[36,28],[37,145],[39,32],[40,41],[41,47],[43,24],[46,1],[48,18],[51,31],[55,1],[58,1],[62,1],[67,1],[72,1],[78,1],[87,1]];
-const juzOf = (sn, an) => { let j = 1; JUZ_START.forEach((x, i) => { if (x[0] < sn || (x[0] === sn && x[1] <= an)) j = i + 1; }); return j; };
-const orderedSurahs = () => [surahs[0], ...surahs.slice(1).reverse()];
-function freshness(n) {
-  const m = coveredAt[n];
-  if (!m) return { state: 'none', days: 0, due: [] };
-  const now = Date.now();
-  const days = (a) => Math.floor((now - m[a]) / DAY);
-  const ayahs = Object.keys(m).map(Number);
-  const oldest = Math.max(...ayahs.map(days));
-  const due = ayahs.filter((a) => days(a) >= CONFIG.AGING_DAYS).sort((x, y) => x - y);
-  const state = oldest >= CONFIG.DUE_DAYS ? 'due' : oldest >= CONFIG.AGING_DAYS ? 'aging' : 'fresh';
-  return { state, days: oldest, due };
-}
-function dueSurahs() {
-  return Object.keys(covered).map(Number).filter((n) => freshness(n).state === 'due');
-}
-
-/* ---------------- small motion helpers ---------------- */
-// 1. celebration when a step turns green
-function checkCelebrate() {
-  if (!session || isTeacher()) return;
-  const all = CONFIG.GOALS.flatMap((g) => goalSteps(g)).concat(goalSteps({ steps: myGoals.map((g) => g.it) }));
-  const key = 'done_' + session.user.id;
-  let seen = null;
-  try { seen = JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) { seen = null; }
-  const id = (x) => `${x.s}:${x.a}-${x.b}`;
-  const done = all.filter((x) => x.state === 'done');
-  const fresh = seen ? done.filter((x) => !seen.includes(id(x))) : done;
-  try { localStorage.setItem(key, JSON.stringify(done.map(id))); } catch (e) { /* ignore */ }
-  if (!fresh.length) return;
-  const msg = fresh.length === 1 ? t('celebOne').replace('{name}', stepName(fresh[0])) : t('celebMany').replace('{n}', fresh.length);
-  const stars = Array.from({ length: 26 }, (_, i) => `<i style="left:${(i * 37) % 100}%;animation-delay:${((i * 53) % 90) / 100}s;animation-duration:${2.2 + (i % 5) * .35}s">\u2726</i>`).join('');
-  const el = document.createElement('div');
-  el.className = 'celeb';
-  el.setAttribute('role', 'dialog');
-  el.innerHTML = `<div class="stars" aria-hidden="true">${stars}</div><div class="celeb-card"><div class="celeb-badge">${ICONS.check}</div><h2>${t('celebTitle')}</h2><p>${esc(msg)}</p><button class="primary">${t('celebClose')}</button></div>`;
-  const close = () => { el.classList.add('out'); setTimeout(() => el.remove(), 300); };
-  el.onclick = (e) => { if (e.target === el || e.target.closest('button')) close(); };
-  document.body.appendChild(el);
-  setTimeout(close, 7000);
-}
-
-// 2. live bars while recording
-let lvCtx = null, lvRaf = 0;
-function startLevels(stream) {
-  try {
-    const AC = window.AudioContext || window.webkitAudioContext;
-    const box = $('#levels');
-    if (!AC || !box) return;
-    lvCtx = new AC();
-    const an = lvCtx.createAnalyser();
-    an.fftSize = 128;
-    lvCtx.createMediaStreamSource(stream).connect(an);
-    const data = new Uint8Array(an.frequencyBinCount);
-    const bars = $$('#levels i');
-    box.classList.add('on');
-    const tick = () => {
-      an.getByteFrequencyData(data);
-      bars.forEach((b, i) => { b.style.transform = `scaleY(${(0.12 + (data[Math.min(data.length - 1, 2 + i)] / 255) * 0.95).toFixed(2)})`; });
-      lvRaf = requestAnimationFrame(tick);
-    };
-    tick();
-  } catch (e) { /* the bars are only a nicety */ }
-}
-function stopLevels() {
-  cancelAnimationFrame(lvRaf);
-  if (lvCtx) { try { lvCtx.close(); } catch (e) { /* ignore */ } lvCtx = null; }
-  const box = $('#levels');
-  if (box) { box.classList.remove('on'); $$('#levels i').forEach((b) => { b.style.transform = ''; }); }
-}
-
-// 5. numbers count up
-function runCounts() {
-  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  $$('[data-count]').forEach((el) => {
-    const to = parseFloat(el.dataset.count), dec = parseInt(el.dataset.dec || '0', 10), suf = el.dataset.suf || '';
-    const t0 = performance.now(), dur = 1000;
-    const step = (now) => {
-      const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
-      el.textContent = (to * e).toFixed(dec) + suf;
-      if (k < 1) requestAnimationFrame(step);
-    };
-    el.textContent = (0).toFixed(dec) + suf;
-    requestAnimationFrame(step);
-  });
-}
-
-// 6. placeholder shapes while a page loads
-const SKELETON = '<div class="skel" aria-hidden="true"><i class="sk sk-h"></i><i class="sk sk-l"></i><i class="sk sk-l short"></i><div class="skgrid"><i class="sk sk-c"></i><i class="sk sk-c"></i><i class="sk sk-c"></i></div></div>';
-
-/* ---------------- personal goals (a student's own surahs) ---------------- */
-let myGoals = [];   // [{ id, it: [surah, fromAyah, toAyah] }]; saved in the database, or in this browser when the table is missing
-const myGoalsKey = () => 'mygoals_' + (session ? session.user.id : '');
-async function loadMyGoals() {
-  myGoals = [];
-  if (!session || isTeacher()) return;
-  try {
-    const { data, error } = await db.from('my_goals').select('id,surah_number,from_ayah,to_ayah').order('created_at');
-    if (error) throw error;
-    myGoals = (data || []).map((x) => ({ id: x.id, it: [x.surah_number, x.from_ayah || 1, x.to_ayah || undefined] }));
-  } catch (e) {
-    try { myGoals = JSON.parse(localStorage.getItem(myGoalsKey()) || '[]'); } catch (e2) { myGoals = []; }
+@media (max-width: 960px) {
+  #side { position: fixed; z-index: 60; inset-block: 0; inset-inline-start: 0; transform: translateX(-102%); transition: transform .25s ease; width: min(84vw, 300px); }
+  [dir="rtl"] #side { transform: translateX(102%); }
+  body.navopen #side { transform: none; }
+  #side .sideclose { display: grid; }
+  .menubtn { display: grid; }
+  .backdrop { position: fixed; inset: 0; z-index: 55; background: rgba(5,20,15,.55); }
+  body.navopen .backdrop { display: block; }
+  .content main { padding-inline: 1rem; }
+  header#top { padding: .6rem 1rem; }
+  .gsearch { max-width: none; }
+  .hide-s { display: none; }
+  body.hastab .content { padding-bottom: 4.4rem; }
+  .tabbar {
+    display: flex; position: fixed; z-index: 40; inset: auto 0 0 0; background: var(--surface); border-top: 1px solid var(--line);
+    padding: .35rem .4rem calc(.35rem + env(safe-area-inset-bottom));
   }
+  .tabbar a { flex: 1; display: flex; flex-direction: column; align-items: center; gap: .15rem; padding: .3rem .2rem; border-radius: 10px; color: var(--muted); text-decoration: none; font-size: .72rem; font-weight: 500; }
+  .tabbar a.active { color: var(--primary); background: var(--gold-soft); }
 }
-const saveLocalGoals = () => { try { localStorage.setItem(myGoalsKey(), JSON.stringify(myGoals.filter((g) => String(g.id).startsWith('l')))); } catch (e) { /* ignore */ } };
-async function addMyGoal(surah, a, b) {
-  const { data, error } = await db.from('my_goals').insert({ student_id: session.user.id, surah_number: surah, from_ayah: a || null, to_ayah: b || null }).select('id').single();
-  if (error || !data) {
-    myGoals.push({ id: 'l' + Date.now(), it: [surah, a || 1, b || undefined] });
-    saveLocalGoals();
-  } else myGoals.push({ id: data.id, it: [surah, a || 1, b || undefined] });
-}
-async function removeMyGoal(id) {
-  if (!String(id).startsWith('l')) await db.from('my_goals').delete().eq('id', id);
-  myGoals = myGoals.filter((g) => g.id !== id);
-  saveLocalGoals();
-}
+@media (max-width: 560px) { #langbtn, .riwbtn { padding: .35rem .65rem; font-size: .85rem; } .hdrtools { gap: .3rem; } }
 
-/* ---------------- goals ---------------- */
-function goalSteps(g) {
-  return g.steps.map((it) => {
-    const s = it[0], n = ayahCount(s), a = it[1] || 1, b = Math.min(it[2] || n, n);
-    if (a > n) return null;
-    const whole = a === 1 && b === n;
-    const got = covered[s] ? [...covered[s]].filter((x) => x >= a && x <= b).length : 0;
-    const total = b - a + 1;
-    const missing = covered[s] ? (() => { for (let x = a; x <= b; x++) if (!covered[s].has(x)) return x; return a; })() : a;
-    return { s, a, b, whole, got, total, missing, state: got >= total ? 'done' : got ? 'prog' : 'new' };
-  }).filter(Boolean);
+/* ---------- footer ---------- */
+footer { margin-top: 3rem; border-top: 1px solid var(--line); background: var(--surface); color: var(--muted); }
+.foot { max-width: 1080px; margin: 0 auto; padding: 2.2rem 1.4rem 1.2rem; display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 2rem; }
+.foot-brand p { margin: .6rem 0 0; max-width: 32ch; }
+.foot h4 { margin: 0 0 .6rem; font-family: var(--font-ui); font-size: .95rem; color: var(--ink); }
+.foot a:not(.brand) { display: block; color: var(--muted); text-decoration: none; padding: .15rem 0; }
+.foot a:not(.brand):hover { color: var(--ink); text-decoration: underline; }
+.credits { max-width: 1080px; margin: 0 auto; padding: 1rem 1.4rem 2.2rem; border-top: 1px solid var(--line); font-size: .82rem; }
+@media (max-width: 640px) { .foot { grid-template-columns: 1fr 1fr; } .foot-brand { grid-column: 1 / -1; } }
+
+/* ---------- buttons and inputs ---------- */
+button, .btn {
+  font: inherit; font-weight: 500; cursor: pointer; display: inline-block;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  border-radius: 999px; padding: .55rem 1.15rem; text-decoration: none;
+  transition: background-color .15s, border-color .15s;
 }
-function goalsState() {
-  const list = CONFIG.GOALS.map((g) => {
-    const steps = goalSteps(g);
-    return { g, steps, done: steps.filter((x) => x.state === 'done').length,
-      got: steps.reduce((m, x) => m + x.got, 0), total: steps.reduce((m, x) => m + x.total, 0) };
-  });
-  const cur = list.findIndex((x) => x.done < x.steps.length);
-  return { list, cur };   // cur is -1 when every goal is complete
+button:hover, .btn:hover { background: var(--surface-2); }
+button.primary, .btn.primary { background: var(--primary); border-color: var(--primary); color: var(--primary-ink); }
+button.primary:hover, .btn.primary:hover { background: var(--primary-hover); }
+button.warn { background: var(--amber); border-color: var(--amber); color: var(--on-amber); }
+button.danger { background: var(--red); border-color: var(--red); color: var(--on-red); }
+.btn.gold { background: var(--gold-btn); border-color: var(--gold-btn); color: #2b2208; }
+.btn.gold:hover { background: #ecd088; }
+.btn.ghost { background: transparent; border-color: rgba(255, 255, 255, .45); color: var(--hero-ink); }
+.btn.ghost:hover { background: rgba(255, 255, 255, .1); }
+button:disabled { opacity: .5; cursor: not-allowed; }
+input, select, textarea {
+  font: inherit; width: 100%; padding: .65rem .8rem; color: var(--ink);
+  border: 1px solid var(--line); border-radius: 10px; background: var(--surface);
 }
-const stepName = (st) => {
-  const nm = surahName(st.s);
-  return st.whole ? nm : `${nm} (${st.a}\u2013${st.b})`;
-};
-const stepLink = (st) => `/surah/${st.s}${st.whole && st.state === 'new' ? '' : `?from=${st.missing}&to=${st.b}`}`;
+input:focus, textarea:focus { border-color: var(--gold); }
+#q { border-radius: 999px; padding: .75rem 1.2rem; }
+label { display: block; margin: .85rem 0 .25rem; font-weight: 600; }
+.row { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+.row > * { flex: 0 0 auto; }
+.row .grow { flex: 1 1 200px; }
 
-/* ---------------- audio playback (recitation) ---------------- */
-const player = { audio: null, token: 0, cur: null };
+/* ---------- cards and messages ---------- */
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1.1rem 1.3rem; margin: .9rem 0; }
+.authbox { max-width: 420px; margin: 2rem auto; }
+.authbox h2 { font-size: 1.7rem; }
+.msg { padding: .65rem .9rem; border-radius: 10px; margin: .8rem 0; }
+.msg.err { background: var(--red-soft); color: var(--red); }
+.msg.ok { background: var(--green-soft); color: var(--green); }
 
-// keeps every play button in step with what is happening: playing, paused or stopped
-function syncPlayUI() {
-  const au = player.audio;
-  $$('[data-play]').forEach((b) => { b.textContent = au && !au.paused && +b.dataset.play === player.cur ? '\u23f8' : t('play'); });
-  const pa = $('#playall');
-  if (pa) pa.textContent = !au ? t('playAll') : au.paused ? t('resumeAll') : t('pauseAll');
+/* ---------- home: hero ---------- */
+.hero {
+  position: relative; overflow: hidden;
+  display: grid; grid-template-columns: 1.15fr .85fr; gap: 1.6rem; align-items: center;
+  background: var(--hero); color: var(--hero-ink);
+  border-radius: 20px; padding: 2.1rem; margin: 1rem 0 1.8rem;
 }
-function togglePause() {
-  const au = player.audio;
-  if (!au) return;
-  if (au.paused) au.play().catch(() => {}); else au.pause();
-  syncPlayUI();
+.hero > * { position: relative; z-index: 1; }
+.hero::after {
+  content: ""; position: absolute; inset-inline-end: -70px; bottom: -80px; width: 280px; height: 280px;
+  opacity: .1; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%23e5c46b' stroke-width='1.4'%3E%3Crect x='18' y='18' width='64' height='64'/%3E%3Crect x='18' y='18' width='64' height='64' transform='rotate(45 50 50)'/%3E%3Crect x='32' y='32' width='36' height='36'/%3E%3Crect x='32' y='32' width='36' height='36' transform='rotate(45 50 50)'/%3E%3C/svg%3E") no-repeat center / contain;
 }
-const recitersFor = () => CONFIG.RECITERS.filter((r) => !!r.warsh === (riwaya === 'warsh'));
-const currentReciter = () => {
-  const list = recitersFor();
-  const id = store.get('reciter_' + riwaya);
-  return list.find((r) => r.id === id) || list[0];
-};
-const ayahUrl = (s, a) => `https://everyayah.com/data/${currentReciter().folder}/${pad3(s)}${pad3(a)}.mp3`;
+.hero h1 { font-size: clamp(1.9rem, 5vw, 2.75rem); margin: 0 0 .7rem; color: var(--hero-ink); }
+.hero p { margin: 0 0 1.3rem; color: var(--hero-muted); max-width: 36ch; }
+.hero .actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+.hero.compact { grid-template-columns: 1fr; padding: 1.7rem 2.1rem; }
+.hero.compact p { margin-bottom: .2rem; max-width: none; }
+.quranbar { height: 8px; border-radius: 99px; background: rgba(255, 255, 255, .16); overflow: hidden; margin: 1rem 0 .55rem; }
+.quranbar i { display: block; height: 100%; border-radius: inherit; background: var(--hero-gold); }
 
-function stopPlayback() {
-  player.token++;
-  if (player.audio) { player.audio.pause(); player.audio = null; }
-  $$('.ayah.playing, .basmala.playing').forEach((e) => e.classList.remove('playing'));
-  player.cur = null;
-  syncPlayUI();
+/* the sample: an ayah carrying a teacher's green check */
+.sample {
+  text-align: center; padding: 1.3rem 1.2rem 1.1rem; border-radius: 16px;
+  border: 1px solid rgba(229, 196, 107, .5); background: rgba(255, 255, 255, .05);
 }
-
-const preloaded = {};   // url -> Audio that is already downloading, so the next ayah starts with no gap
-
-// everyayah's Warsh Fatiha counts the basmalah as its own file (1), so every ayah is one file later,
-// and the last two ayahs on screen (6 and 7) are recited together in the final file (7).
-const fatihaWarsh = (s) => s === 1 && riwaya === 'warsh';
-const audioFile = (s, a) => (fatihaWarsh(s) ? Math.min(a + 1, 7) : a);
-
-function preload(s, a, total) {
-  if (a > total) return;
-  const url = ayahUrl(s, audioFile(s, a));
-  if (preloaded[url]) return;
-  const au = new Audio(url);
-  au.preload = 'auto';
-  au.load();
-  preloaded[url] = au;
+.sample .quran {
+  font-family: var(--font-quran); font-size: clamp(1.9rem, 5vw, 2.5rem); line-height: 2.1;
+  direction: rtl; color: #f7f4e8;
+}
+.sample .ref { color: var(--hero-muted); font-size: .88rem; margin-top: .1rem; }
+.sample .verified {
+  display: inline-flex; align-items: center; gap: .5rem; margin-top: .8rem;
+  padding: .3rem .9rem .3rem .5rem; border-radius: 999px;
+  background: rgba(82, 199, 149, .16); color: #7fdcb2; font-weight: 600; font-size: .92rem;
 }
 
-// a = 0 means the basmalah (only in the Warsh Fatiha, where it is a separate recording)
-function playAyah(s, a, onEnd, total) {
-  stopPlayback();
-  const my = player.token;
-  const fw = fatihaWarsh(s);
-  const row = a === 0 ? document.querySelector('.basmala') : document.getElementById('ayah-' + a);
-  const next = fw && a === 6 ? document.getElementById('ayah-7') : null;      // ayahs 6 and 7 share one recording
-  const share = next && row ? row.textContent.length / (row.textContent.length + next.textContent.length) : 0;
-  const mark = (el) => { if (el) { el.classList.add('playing'); el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } };
-  mark(row);
-  const url = ayahUrl(s, a === 0 ? 1 : audioFile(s, a));
-  const au = preloaded[url] || new Audio(url);
-  delete preloaded[url];
-  au.currentTime = 0;
-  player.cur = a;
-  if (fw && a === 7) {              // jump to where ayah 7 begins inside the shared recording
-    const seek = () => { if (au.duration) au.currentTime = au.duration * (document.getElementById('ayah-6').textContent.length / (document.getElementById('ayah-6').textContent.length + row.textContent.length)); };
-    if (au.readyState >= 1) seek(); else au.addEventListener('loadedmetadata', seek, { once: true });
-  }
-  let moved = false;
-  au.ontimeupdate = () => {
-    if (next && !moved && au.duration && au.currentTime / au.duration >= share) { moved = true; row.classList.remove('playing'); mark(next); }
-  };
-  player.audio = au;
-  au.onended = () => { if (player.token !== my) return; $$('.ayah.playing, .basmala.playing').forEach((e) => e.classList.remove('playing')); if (onEnd) onEnd(); else stopPlayback(); };
-  au.onerror = () => {
-    $$('.ayah.playing, .basmala.playing').forEach((e) => e.classList.remove('playing'));
-    if (player.token === my) { const m = $('#playmsg'); if (m) m.textContent = t('reciterError'); }
-  };
-  au.play().catch(() => {});
-  syncPlayUI();
-  if (total) { preload(s, a + 1, total); preload(s, a + 2, total); }   // get the next two ayahs ready while this one plays
+/* how it works: a real sequence, so numbered */
+.steps {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1.3rem 1.6rem;
+  list-style: none; margin: 0 0 1.6rem; padding: 0;
+}
+.steps li { border-top: 1px solid var(--line); padding-top: .8rem; }
+.steps b {
+  display: inline-grid; place-items: center; width: 1.8rem; height: 1.8rem; margin-bottom: .45rem;
+  border: 1.5px solid var(--gold); border-radius: 50%; color: var(--gold-ink); font-size: .88rem;
+}
+.steps h3 { font-size: 1.25rem; margin-bottom: .15rem; }
+.steps p { margin: 0; color: var(--muted); font-size: .95rem; }
+
+.sectionhead { margin: 1.8rem 0 .8rem; }
+.sectionhead h2 { font-size: 1.7rem; margin: 0; }
+
+/* ---------- surah list ---------- */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: .6rem; margin-top: .9rem; }
+.surah {
+  display: flex; align-items: center; gap: .8rem; padding: .7rem .9rem;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+  text-decoration: none; color: inherit; transition: border-color .15s;
+}
+.surah:hover { border-color: var(--gold); }
+.surah.done { border-color: var(--green); background: var(--green-soft); }
+.surah .num {
+  flex: none; width: 2.35rem; height: 2.35rem; display: grid; place-items: center;
+  border: 1.5px solid var(--gold); border-radius: 50%; color: var(--gold-ink); font-weight: 600; font-size: .85rem;
+}
+.surah .names { flex: 1; min-width: 0; }
+.surah .ar { font-family: var(--font-title); font-size: 1.4rem; line-height: 1.35; }
+.surah .en { font-size: .82rem; color: var(--muted); }
+.bar { display: block; height: 4px; margin-top: .4rem; border-radius: 99px; background: var(--line); overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--green); border-radius: inherit; }
+.check {
+  flex: none; width: 1.75rem; height: 1.75rem; display: grid; place-items: center;
+  border-radius: 50%; background: var(--green); color: var(--on-green); font-weight: 700; font-size: .95rem;
+}
+.progress { font-size: .78rem; color: var(--green); white-space: nowrap; font-weight: 600; }
+
+/* ---------- reading page ---------- */
+.backlink { display: inline-block; margin: .5rem 0 0; color: var(--muted); text-decoration: none; }
+.backlink:hover { color: var(--ink); }
+.surahhead { text-align: center; padding: .8rem 0 .4rem; }
+.surahhead h1 { font-size: clamp(2.3rem, 7vw, 3.2rem); margin: 0; }
+.surahhead .meta { color: var(--muted); }
+.basmala { font-family: var(--font-quran); font-size: 1.9rem; text-align: center; margin: .6rem 0 1rem; color: var(--gold-ink); }
+.ayah {
+  display: flex; gap: .9rem; align-items: flex-start; padding: 1rem .4rem;
+  border-bottom: 1px solid var(--line); border-radius: 8px; transition: background-color .2s;
+}
+.ayah:last-child { border-bottom: 0; }
+.ayah.playing { background: var(--playing); }
+.ayah .tools { display: flex; flex-direction: column; align-items: center; gap: .4rem; flex: none; width: 2.7rem; }
+.ayah .tools .n {
+  min-width: 1.95rem; height: 1.95rem; padding: 0 .3rem; display: grid; place-items: center;
+  border: 1.5px solid var(--gold); border-radius: 50%; color: var(--gold-ink); font-size: .8rem; font-weight: 600;
+}
+.ayah .tools button {
+  width: 2.1rem; height: 2.1rem; padding: 0; display: grid; place-items: center;
+  border-radius: 50%; font-size: .75rem; line-height: 1;
+}
+.ayah.ok .tools::after { content: "✓"; color: var(--green); font-weight: 700; }
+.ayah .body { flex: 1; min-width: 0; }
+.ayah .quran {
+  font-family: var(--font-quran); font-size: clamp(1.7rem, 4.2vw, 2.15rem);
+  line-height: 2.25; direction: rtl; text-align: right;
+}
+.ayah .trans { color: var(--muted); direction: ltr; text-align: left; font-size: .95rem; margin-top: 0; }
+
+/* ---------- recorder ---------- */
+.recpanel { border-color: var(--gold); }
+.recpanel h3 { font-size: 1.4rem; }
+#recbtn { min-width: 12rem; padding: .75rem 1.4rem; }
+#recbtn.recording { background: var(--red); border-color: var(--red); color: var(--on-red); }
+.recdot { display: inline-block; width: .8rem; height: .8rem; background: var(--red); border-radius: 50%; margin-inline-end: .4rem; animation: pulse 1s infinite; }
+@keyframes pulse { 50% { opacity: .25; } }
+
+/* ---------- recordings and review ---------- */
+.badge { display: inline-block; padding: .15rem .75rem; border-radius: 999px; font-size: .85rem; font-weight: 600; }
+.badge.pending { background: var(--gold-soft); color: var(--gold-ink); }
+.badge.approved { background: var(--green-soft); color: var(--green); }
+.badge.retry { background: var(--red-soft); color: var(--red); }
+.rec h3 { font-size: 1.3rem; margin: 0 0 .2rem; }
+.rec audio { width: 100%; margin: .5rem 0; }
+.rec .quran-snip {
+  font-family: var(--font-quran); direction: rtl; text-align: right; font-size: 1.45rem; line-height: 2.1;
+  background: var(--surface-2); border-radius: 10px; padding: .5rem .9rem; margin: .5rem 0; max-height: 11rem; overflow: auto;
+}
+.note { background: var(--surface-2); border-radius: 10px; padding: .5rem .8rem; margin-top: .5rem; }
+.tabs { display: flex; gap: .5rem; margin: 1rem 0; }
+.tabs button.active { background: var(--primary); color: var(--primary-ink); border-color: var(--primary); }
+
+/* ---------- privacy page ---------- */
+.card h3 { font-size: 1.25rem; margin: 1.3rem 0 .2rem; }
+.card ul { margin: .3rem 0; padding-inline-start: 1.3rem; }
+
+/* ---------- small screens ---------- */
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; padding: 1.6rem 1.3rem; }
+  .hero.compact { padding: 1.4rem 1.3rem; }
+}
+@media (max-width: 520px) {
+  html { font-size: 16px; }
+  .ayah .quran { font-size: 1.65rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
-function playFrom(s, a, total) {
-  const fw = fatihaWarsh(s);
-  const go = (cur) => playAyah(s, cur, () => {
-    const nx = cur === 0 ? 1 : (fw && cur === 6 ? 8 : cur + 1);      // after ayah 6 the shared recording has already covered ayah 7
-    if (nx <= total) go(nx);
-    else stopPlayback();
-  }, total);
-  go(fw && a === 1 ? 0 : a);
+/* teacher: students dashboard */
+.stulist { display: grid; gap: .6rem; margin-top: .5rem; }
+.card.stu { display: flex; align-items: center; gap: 1rem; width: 100%; margin: 0; text-align: start; cursor: pointer; font: inherit; color: inherit; }
+.card.stu:hover { border-color: var(--primary); }
+.card.stu:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.stuname { font-weight: 600; font-size: 1.05rem; }
+.stunum { display: flex; flex-direction: column; align-items: center; min-width: 4.5rem; text-align: center; }
+.stunum b { font-size: 1.25rem; color: var(--primary); }
+.stunum span { font-size: .75rem; color: var(--muted); }
+.stunum.hot b { color: #b8741a; }
+@media (max-width: 520px) { .card.stu { flex-wrap: wrap; } .card.stu .grow { flex-basis: 100%; } .stunum { align-items: flex-start; text-align: start; } }
+.card.stu .grow { flex: 1 1 auto; min-width: 0; }
+
+.rec button.danger { margin-top: .4rem; background: transparent; color: var(--red); border-color: var(--red); }
+.rec button.danger:hover { background: var(--red); color: var(--on-red); }
+
+/* ---------- home: visitor page extras ---------- */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .09;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72' fill='none' stroke='%23b48a2c' stroke-width='1'%3E%3Crect x='20' y='20' width='32' height='32'/%3E%3Crect x='20' y='20' width='32' height='32' transform='rotate(45 36 36)'/%3E%3C/svg%3E");
+  -webkit-mask-image: linear-gradient(#000, transparent 75%); mask-image: linear-gradient(#000, transparent 75%);
+}
+.hero .trust { margin-top: 1.1rem; font-size: .88rem; color: var(--hero-muted); max-width: 40ch; }
+.sample .wave { color: var(--hero-gold); opacity: .85; margin: .9rem auto .2rem; max-width: 220px; }
+.sample .tnote {
+  margin: .7rem auto 0; max-width: 26ch; padding: .55rem .9rem; border-radius: 12px;
+  background: rgba(255, 255, 255, .08); color: #eef5f0; font-size: .92rem; line-height: 1.5;
+}
+.why { margin: .4rem 0 1.4rem; padding: 1.3rem 1.5rem; border-inline-start: 3px solid var(--gold); background: var(--surface); border-radius: 4px 14px 14px 4px; }
+[dir="rtl"] .why { border-radius: 14px 4px 4px 14px; }
+.why h2 { font-size: 1.5rem; margin-bottom: .3rem; }
+.why p { margin: 0; color: var(--muted); max-width: 62ch; }
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .8rem; }
+.chip { border-radius: 999px; padding: .35rem 1rem; font-size: .92rem; }
+.chip.active { background: var(--primary); color: var(--primary-ink); border-color: var(--primary); }
+.faq { margin: 2rem 0 1rem; }
+.faq details { border-top: 1px solid var(--line); padding: .8rem 0; }
+.faq details:last-child { border-bottom: 1px solid var(--line); }
+.faq summary { cursor: pointer; font-weight: 600; list-style-position: inside; }
+.faq details p { margin: .5rem 0 0; color: var(--muted); max-width: 62ch; }
+
+/* ---------- the living map ---------- */
+.legend { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; margin: .6rem 0 1rem; font-size: .9rem; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: .4rem; }
+.dot { width: .8rem; height: .8rem; border-radius: 4px; border: 1.5px solid var(--line); display: inline-block; }
+.dot.fresh { background: var(--fresh-bg); border-color: var(--fresh-bd); }
+.dot.aging { background: var(--aging-bg); border-color: var(--aging-bd); }
+.dot.due { background: var(--due-bg); border-color: var(--due-bd); }
+.mapsum { font-weight: 600; margin: 0 0 1rem; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: .5rem; }
+.tile {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .1rem;
+  min-height: 78px; padding: .5rem .3rem .7rem; border-radius: 12px; text-decoration: none;
+  border: 1.5px solid var(--line); background: var(--surface); color: var(--muted);
+}
+.tile:hover { transform: translateY(-2px); }
+.tile .tnum { font-size: .72rem; opacity: .8; }
+.tile .tname { font-family: var(--font-quran); font-size: 1.15rem; line-height: 1.5; text-align: center; }
+.tile .tbar { position: absolute; inset-inline: 10px; bottom: 6px; height: 3px; border-radius: 3px; background: rgba(0, 0, 0, .08); overflow: hidden; }
+.tile .tbar i { display: block; height: 100%; background: currentColor; opacity: .7; }
+.tile.fresh { background: var(--fresh-bg); border-color: var(--fresh-bd); color: var(--fresh-ink); }
+.tile.aging { background: var(--aging-bg); border-color: var(--aging-bd); color: var(--aging-ink); }
+.tile.due { background: var(--due-bg); border-color: var(--due-bd); color: var(--due-ink); }
+.tile.none .tbar { display: none; }
+.duelink { display: inline-block; margin-top: .3rem; color: var(--hero-gold); font-weight: 600; }
+.duebanner { margin: .2rem 0 .8rem; padding: .6rem .9rem; border-radius: 10px; background: var(--due-bg); border: 1px solid var(--due-bd); color: var(--due-ink); font-size: .95rem; }
+@media (prefers-reduced-motion: reduce) { .tile:hover { transform: none; } }
+
+.reciterbox { max-width: 360px; margin: 0 auto 1rem; text-align: start; }
+.reciterbox label { display: block; font-size: .9rem; color: var(--muted); margin-bottom: .25rem; }
+.reciterbox select { width: 100%; }
+.reciterbox .small { margin-top: .4rem; min-height: 1.2em; }
+
+/* ---------- Warsh text ---------- */
+@font-face {
+  font-family: 'warsh10';
+  src: url('https://cdn.jsdelivr.net/gh/thetruetruth/quran-data-kfgqpc@281dbbe8eed1370daa5a023b6cd81655cbfd6473/warsh/font/warsh.10.woff2') format('woff2');
+  font-display: swap;
+}
+.quran.warsh, .quran-snip.warsh, .basmala.warsh { font-family: 'warsh10', var(--font-quran); }
+.badge.rw { background: var(--gold-soft); color: var(--gold-ink); }
+@media (max-width: 520px) { .hdrtools { flex-wrap: wrap; } }
+
+/* ---------- home: features and call to action ---------- */
+.features { margin-top: 2.2rem; }
+.featgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; }
+.feat { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 1.3rem 1.2rem; }
+.feat h3 { font-size: 1.2rem; margin: .8rem 0 .25rem; }
+.feat p { margin: 0; color: var(--muted); font-size: .95rem; }
+.ficon { width: 2.8rem; height: 2.8rem; display: grid; place-items: center; border-radius: 12px; background: var(--gold-soft); color: var(--gold-ink); }
+.ficon svg { width: 1.5rem; height: 1.5rem; }
+.cta {
+  margin: 2.6rem 0 0; padding: 1.8rem 2rem; border-radius: 20px; background: var(--hero); color: var(--hero-ink);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.2rem;
+}
+.cta h2 { color: var(--hero-ink); margin: 0 0 .2rem; font-size: 1.7rem; }
+.cta p { margin: 0; color: var(--hero-muted); }
+
+/* ---------- reading page ---------- */
+.surahhead {
+  position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
+  padding: 1.6rem 1rem 1.2rem; margin: .4rem 0 1rem;
+}
+.surahhead::before { content: ""; position: absolute; inset: 8px; border: 1px solid var(--gold); border-radius: 14px; opacity: .4; pointer-events: none; }
+.ayah { transition: background-color .2s; }
+.ayah:hover { background: color-mix(in srgb, var(--surface-2) 55%, transparent); }
+.ayah.ok { box-shadow: inset 3px 0 0 var(--green); }
+[dir="rtl"] .ayah.ok { box-shadow: inset -3px 0 0 var(--green); }
+
+/* ---------- recording box ---------- */
+.recpanel { background: linear-gradient(180deg, var(--gold-soft), var(--surface) 60%); border-color: var(--gold); border-radius: 18px; padding: 1.3rem 1.5rem; }
+.recpanel h3 { font-size: 1.35rem; }
+.recsteps { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; margin: .3rem 0 .9rem; padding: 0; counter-reset: rs; }
+.recsteps li { counter-increment: rs; display: inline-flex; align-items: center; gap: .45rem; font-size: .9rem; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: .2rem .8rem .2rem .3rem; }
+[dir="rtl"] .recsteps li { padding: .2rem .3rem .2rem .8rem; }
+.recsteps li::before { content: counter(rs); display: grid; place-items: center; width: 1.45rem; height: 1.45rem; border-radius: 50%; background: var(--primary); color: var(--primary-ink); font-size: .78rem; font-weight: 700; }
+#recbtn { padding: .85rem 1.7rem; font-size: 1.05rem; box-shadow: 0 6px 16px -8px var(--primary); }
+
+/* ---------- page change feel ---------- */
+#progress { position: fixed; top: 0; inset-inline: 0; height: 3px; z-index: 100; background: var(--gold); transform-origin: left; transform: scaleX(0); opacity: 0; pointer-events: none; }
+[dir="rtl"] #progress { transform-origin: right; }
+#progress.run { opacity: 1; transform: scaleX(.8); transition: transform 1.2s cubic-bezier(.1, .7, .2, 1); }
+#progress.done { opacity: 0; transform: scaleX(1); transition: transform .2s ease-out, opacity .35s ease .2s; }
+#app.enter { animation: pagein .35s ease both; }
+@keyframes pagein { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { #app.enter { animation: none; } #progress { transition: none !important; } }
+
+/* ---------- redesign: hero, how-it-works, dashboard ---------- */
+.orn { position: relative; }
+.orn::before, .orn::after { content: ""; position: absolute; width: 38px; height: 38px; pointer-events: none; border: 2px solid var(--gold); opacity: .75; }
+.orn::before { top: 10px; inset-inline-start: 10px; border-width: 2px 0 0 2px; border-start-start-radius: 14px; }
+.orn::after { bottom: 10px; inset-inline-end: 10px; border-width: 0 2px 2px 0; border-end-end-radius: 14px; }
+[dir="rtl"] .orn::before { border-width: 2px 2px 0 0; }
+[dir="rtl"] .orn::after { border-width: 0 0 2px 2px; }
+
+.hero2 {
+  display: grid; grid-template-columns: 1.05fr .95fr; gap: 1.5rem; align-items: center; margin: 1rem 0 1.6rem;
+  padding: 2.4rem 2.6rem; border-radius: 22px; color: var(--hero-ink); overflow: hidden;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72' fill='none' stroke='%23d9b45a' stroke-width='1' opacity='.16'%3E%3Crect x='20' y='20' width='32' height='32'/%3E%3Crect x='20' y='20' width='32' height='32' transform='rotate(45 36 36)'/%3E%3C/svg%3E"),
+    linear-gradient(135deg, #0f4c3a 0%, #0a3529 100%);
+  border: 1px solid rgba(217,180,90,.5);
+}
+.hero2.dash { grid-template-columns: 1fr auto; padding-block: 2rem; }
+.hero2 h1 { font-size: clamp(2rem, 4.6vw, 3rem); color: #fff; margin: 0 0 .7rem; }
+.hero2 p { margin: 0 0 1.3rem; color: var(--hero-muted); max-width: 40ch; font-size: 1.05rem; }
+.hero2 .actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+.hero2 .trust { margin-top: 1.1rem; font-size: .88rem; color: var(--hero-muted); max-width: 44ch; }
+.hero2-art { position: relative; display: grid; place-items: center; min-height: 360px; align-self: stretch; margin-block: -2.4rem -2.4rem; padding-top: 1.4rem; }
+.heroart { width: min(100%, 300px); margin-inline-end: 2.5rem; height: auto; display: block; }
+.floatcard {
+  position: absolute; inset-inline-end: -.6rem; bottom: .4rem; width: 215px; padding: .9rem 1rem; border-radius: 16px; text-align: center;
+  background: rgba(10,53,41,.92); border: 1px solid rgba(217,180,90,.55); box-shadow: 0 14px 30px rgba(0,0,0,.35);
+}
+.floatcard .quran { font-size: 1.35rem; line-height: 1.9; }
+.floatcard .wave { max-width: 150px; margin-block: .4rem 0; }
+.floatcard .tnote { font-size: .8rem; padding: .35rem .6rem; }
+.floatcard .verified { margin-top: .5rem; }
+.ring { position: relative; width: 150px; height: 150px; }
+.ringtxt { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; line-height: 1.15; }
+.ringtxt b { font-family: var(--font-title); font-size: 2rem; color: #fff; }
+.ringtxt span { font-size: .78rem; color: var(--hero-muted); }
+
+.howit { margin: 1.6rem 0; padding: 1.6rem 1.6rem 1.8rem; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; }
+.howit h2 { text-align: center; font-size: 1.7rem; margin-bottom: 1.1rem; }
+.steps2 { list-style: none; margin: 0; padding: 0; display: flex; align-items: flex-start; justify-content: center; gap: .6rem; }
+.steps2 li:not(.arrow) { flex: 1; max-width: 270px; text-align: center; }
+.steps2 .arrow { align-self: center; font-size: 2.2rem; color: var(--gold); line-height: 1; padding-top: .5rem; }
+[dir="rtl"] .steps2 .arrow { transform: scaleX(-1); }
+.sicon { display: grid; place-items: center; width: 62px; height: 62px; margin: 0 auto .6rem; border-radius: 50%; background: var(--gold-soft); color: var(--primary); border: 1px solid var(--gold); }
+.sicon svg { width: 28px; height: 28px; }
+.steps2 h3 { font-size: 1.2rem; margin-bottom: .2rem; }
+.steps2 p { margin: 0; color: var(--muted); font-size: .94rem; }
+
+.sectionhead { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+.more { color: var(--primary); font-weight: 600; text-decoration: none; }
+.more:hover { text-decoration: underline; }
+.jstrip { display: grid; grid-template-columns: repeat(5, 1fr); gap: .8rem; }
+.jtile {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: .15rem; text-align: center;
+  padding: 1.2rem .6rem .9rem; text-decoration: none; color: var(--ink); background: var(--surface);
+  border: 1.5px solid var(--line); border-radius: 80px 80px 14px 14px;
+}
+.jtile:hover { border-color: var(--gold); }
+.jtile b { font-family: var(--font-title); font-size: 1.15rem; line-height: 1.2; }
+.jtile small { color: var(--muted); font-size: .8rem; }
+.jicon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--surface-2); color: var(--muted); margin-bottom: .3rem; }
+.jicon svg { width: 20px; height: 20px; }
+.jtile.done { border-color: var(--fresh-bd); } .jtile.done .jicon { background: var(--fresh-bg); color: var(--fresh-ink); }
+.jtile.prog { border-color: var(--gold); background: var(--gold-soft); } .jtile.prog .jicon { background: var(--gold); color: #fff; }
+.jbar { display: block; width: 80%; height: 5px; margin-top: .4rem; border-radius: 3px; background: rgba(0,0,0,.1); overflow: hidden; }
+.jbar u { display: block; height: 100%; background: var(--gold); text-decoration: none; }
+.feedcard { padding: 1.2rem 1.4rem; margin: 1.2rem 0; }
+.feedcard h3 { margin: 0 0 .5rem; font-size: 1.3rem; }
+.fnote { margin: .5rem 0 .6rem; padding: .6rem .9rem; background: var(--gold-soft); border-radius: 12px; font-size: 1.02rem; }
+
+.grid .surah .num {
+  display: grid; place-items: center; width: 2.5rem; height: 2.5rem; flex: none; font-weight: 700; color: var(--primary);
+  background: var(--gold-soft); clip-path: polygon(50% 0, 62% 14%, 82% 14%, 86% 34%, 100% 50%, 86% 66%, 82% 86%, 62% 86%, 50% 100%, 38% 86%, 18% 86%, 14% 66%, 0 50%, 14% 34%, 18% 14%, 38% 14%);
 }
 
-/* ---------------- header / routing ---------------- */
-function applyLang() {
-  document.documentElement.lang = lang;
-  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-  document.title = CONFIG.APP_NAME[lang].replace(/[\u064B-\u065F\u0670]/g, '');
-  $('#foot').innerHTML = `
-    <div class="foot">
-      <div class="foot-brand">
-        <a class="brand" href="/">${LOGO}<span>${esc(CONFIG.APP_NAME[lang])}</span></a>
-        <p>${t('footTagline')}</p>
-      </div>
-      <div><h4>${t('footExplore')}</h4>
-        <a href="/how-it-works">${t('navHow')}</a>
-        ${session ? `<a href="/surahs">${t('surahs')}</a>` : ''}
-        <a href="/plans">${t('navPlans')}</a>
-        <a href="/questions">${t('faqTitle')}</a></div>
-      <div><h4>${t('footAbout')}</h4>
-        <a href="/privacy">${t('privacy')}</a>
-        <a href="/contact">${t('footContact')}</a>
-        <a href="/privacy#credits">${t('creditsLink')}</a></div>
-    </div>
-    <div class="footband" aria-hidden="true"></div>`;
-  $$('#foot [data-scroll]').forEach((a) => {
-    a.onclick = (e) => { if (path() === '/') { e.preventDefault(); scrollToId(a.dataset.scroll); } };
-  });
+@media (max-width: 760px) {
+  .hero2, .hero2.dash { grid-template-columns: 1fr; padding: 1.7rem 1.3rem 1.5rem; text-align: start; }
+  .hero2-art { min-height: 300px; }
+  .floatcard { inset-inline-end: 0; width: 200px; }
+  .ring { margin-inline: auto; }
+  .steps2 { flex-direction: column; align-items: center; }
+  .steps2 .arrow { transform: rotate(90deg); padding: 0; }
+  [dir="rtl"] .steps2 .arrow { transform: rotate(90deg); }
+  .jstrip { grid-template-columns: repeat(2, 1fr); }
+  .jstrip .jtile:nth-child(n+5) { display: none; }
+}
+.heroart { margin-inline-end: 0; justify-self: start; }
+.floatcard { width: 180px; bottom: 1.2rem; }
+.floatcard .wave, .floatcard .tnote { display: none; }
+.floatcard .quran { font-size: 1.15rem; }
+
+/* ---------- round 3: fewer buttons, preview slot ---------- */
+.loginlink { color: var(--ink); text-decoration: none; font-weight: 600; padding: .3rem .5rem; white-space: nowrap; }
+.loginlink:hover { text-decoration: underline; }
+.only-s { display: none !important; }
+#side .side-bottom .sidebtn { text-align: center; text-decoration: none; display: block; }
+.preview { margin: 1.6rem 0; text-align: center; }
+.preview h2 { font-size: 1.7rem; margin-bottom: .9rem; }
+.vframe { position: relative; max-width: 760px; margin: 0 auto; aspect-ratio: 16 / 9; border-radius: 20px; overflow: hidden; border: 1px solid rgba(217,180,90,.6); background: linear-gradient(135deg, #0f4c3a, #0a3529); }
+.vframe iframe, .vframe video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #000; }
+.vsoon { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: .6rem; color: var(--hero-ink); padding: 1rem;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72' fill='none' stroke='%23d9b45a' stroke-width='1' opacity='.16'%3E%3Crect x='20' y='20' width='32' height='32'/%3E%3Crect x='20' y='20' width='32' height='32' transform='rotate(45 36 36)'/%3E%3C/svg%3E"); }
+.vsoon p { margin: 0; max-width: 32ch; color: var(--hero-muted); }
+.vplay { display: grid; place-items: center; width: 68px; height: 68px; border-radius: 50%; background: var(--hero-gold); color: #2b2208; font-size: 1.5rem; padding-inline-start: .2rem; }
+@media (max-width: 960px) {
+  .only-s { display: block !important; }
+  body:not(.hastab) #themebtn { display: none; }
 }
 
-/* logo: two overlapping squares (an eight-pointed star) around a check mark */
-const ICON_MOON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
-const ICON_SUN = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
-const CHECK_CIRCLE = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M7 12.5l3.2 3.2L17 8.8" stroke="#0a3529" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+/* ---------- goals ---------- */
+.goalno { display: block; color: var(--gold-ink); font-weight: 600; font-size: .85rem; }
+.journey .sectionhead h2, .goal h2 { margin: 0; font-size: 1.5rem; }
+.goalbar { position: relative; height: 12px; margin: .5rem 0 1rem; border-radius: 8px; background: var(--surface-2); overflow: hidden; }
+.goalbar i { position: absolute; inset-block: 0; inset-inline-start: 0; background: linear-gradient(90deg, var(--gold), var(--hero-gold)); border-radius: 8px; }
+.goalbar span { position: absolute; inset-inline-end: .5rem; top: -2px; font-size: .62rem; font-weight: 700; color: var(--ink); line-height: 16px; }
+.goal { margin: 1rem 0; padding: 1.2rem 1.3rem; }
+.ghead { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+.gstat b { display: inline-flex; align-items: center; gap: .35rem; font-size: 1.1rem; }
+.gstat svg { width: 18px; height: 18px; }
+.gstat .ok { color: var(--green); } .gstat .lock { color: var(--muted); font-size: .92rem; font-weight: 600; }
+.goal.locked { opacity: .72; border-style: dashed; }
+.steps3 { display: flex; flex-direction: column; gap: .4rem; }
+.step { position: relative; display: flex; align-items: center; gap: .8rem; padding: .65rem .9rem; border: 1px solid var(--line); border-radius: 12px; text-decoration: none; color: var(--ink); background: var(--surface); }
+.step:hover { border-color: var(--gold); }
+.step .sname { flex: 1; display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem .6rem; }
+.step .sname small, .jtile small { color: var(--muted); }
+.sdot { width: 24px; height: 24px; flex: none; border-radius: 50%; border: 2px solid var(--line); display: grid; place-items: center; color: #fff; }
+.sdot svg { width: 14px; height: 14px; }
+.step.done .sdot { background: var(--fresh-bd); border-color: var(--fresh-bd); }
+.step.prog { border-color: var(--gold); background: var(--gold-soft); } .step.prog .sdot { border-color: var(--gold); }
+.sprog { color: var(--muted); font-size: .85rem; }
+.step .jbar { position: absolute; inset-inline: .9rem; bottom: 4px; width: auto; margin: 0; height: 3px; }
+@media (max-width: 760px) { .jstrip .jtile:nth-child(n+5) { display: none; } }
 
-const currentTheme = () => (document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+/* status line: green = memorized, yellow = almost there, white = not started */
+.sline { position: absolute; inset-inline: 14px; bottom: 5px; height: 4px; border-radius: 3px; background: #fff; border: 1px solid var(--line); box-sizing: content-box; }
+:root[data-theme="dark"] .sline { background: var(--surface-2); }
+.done > .sline { background: var(--fresh-bd); border-color: var(--fresh-bd); }
+.prog > .sline { background: #e4b93c; border-color: #e4b93c; }
+.step { padding-bottom: 1.05rem; }
+.step.prog { background: var(--surface); border-color: var(--line); }
+.step.prog .sdot { border-color: #e4b93c; }
+.slabel { font-size: .82rem; color: var(--muted); }
+.step.done .slabel { color: var(--green); }
+.jtile.prog { background: var(--surface); border-color: var(--line); }
+.jtile.prog .jicon { background: #e4b93c; }
+.jtile { padding-bottom: 1.4rem; }
+.jtile .sline { inset-inline: 22%; bottom: 10px; }
 
-function toggleTheme() {
-  const next = currentTheme() === 'dark' ? 'light' : 'dark';
-  document.documentElement.setAttribute('data-theme', next);
-  store.set('theme', next);
-  renderHeader();
+/* goals as folding cards */
+details.goal > summary { list-style: none; cursor: pointer; }
+details.goal > summary::-webkit-details-marker { display: none; }
+details.goal > summary .goalbar { margin-bottom: .5rem; }
+.goalopen { display: flex; align-items: center; gap: .3rem; color: var(--primary); font-weight: 600; font-size: .92rem; }
+.goalopen b { display: inline-block; transition: transform .2s; font-size: 1.2rem; line-height: 1; }
+details.goal[open] .goalopen b { transform: rotate(180deg); }
+details.goal[open] > summary { margin-bottom: .8rem; }
+details.goal > summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; border-radius: 8px; }
+
+.ring.plain { border: 11px solid rgba(255,255,255,.14); border-radius: 50%; border-top-color: var(--hero-gold); }
+.linkbtn { background: none; border: 0; padding: 0; color: var(--primary); text-decoration: underline; font: inherit; cursor: pointer; }
+
+/* ---------- round 4: name, logo, tajweed, own goals, motion ---------- */
+.logo .lstar { fill: none; stroke: var(--gold); }
+.logo .tick { stroke: var(--primary); fill: none; }
+#side .logo .lstar { fill: none; stroke: var(--hero-gold); }
+#side .logo .tick { stroke: #fff; }
+.brand { gap: .5rem; }
+[dir="rtl"] .brand span, [dir="rtl"] .brand { font-family: "Scheherazade New", "Amiri", serif; font-size: 1.95rem; font-weight: 700; line-height: 1.5; }
+[dir="rtl"] #side .brand { font-size: 1.95rem; }
+
+/* tajweed colors */
+.tj-h, .tj-s, .tj-l { color: #9a9a9a; }
+.tj-n { color: #537fff; } .tj-p { color: #4050ff; } .tj-m { color: #000ebc; } .tj-o { color: #2144c1; }
+.tj-q { color: #dd0008; } .tj-c { color: #d500b7; } .tj-f { color: #9400a8; }
+.tj-w { color: #58b800; } .tj-i { color: #26bffd; } .tj-a { color: #169777; } .tj-u { color: #169200; }
+.tj-d, .tj-b { color: #a1a1a1; } .tj-g { color: #ff7e1e; }
+:root[data-theme="dark"] .tj-n { color: #8fb0ff; } :root[data-theme="dark"] .tj-p { color: #8a94ff; }
+:root[data-theme="dark"] .tj-m { color: #7c88ff; } :root[data-theme="dark"] .tj-o { color: #7a9bff; }
+:root[data-theme="dark"] .tj-q { color: #ff6b70; } :root[data-theme="dark"] .tj-f { color: #c968dc; }
+:root[data-theme="dark"] .tj-w { color: #7fd62a; }
+.actions2 { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.chipbtn { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: .5rem 1rem; font: inherit; font-weight: 500; cursor: pointer; }
+.chipbtn.on { border-color: var(--gold); background: var(--gold-soft); }
+.chipbtn:disabled { opacity: .7; cursor: default; }
+.tajguide { margin: .4rem 0 .2rem; }
+.tajguide summary { cursor: pointer; color: var(--primary); font-weight: 600; }
+.tajguide ul { list-style: none; margin: .5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: .3rem 1rem; font-size: .92rem; }
+.tajguide .tj { font-size: 1.1rem; }
+
+/* own goals */
+.mygoals { margin: 1.4rem 0; padding: 1.2rem 1.3rem; }
+.mygoals h2 { margin: 0 0 .2rem; font-size: 1.4rem; }
+.mgform { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-top: 1rem; }
+.mgform select { flex: 2 1 200px; } .mgform input { flex: 1 1 90px; max-width: 130px; }
+.mgform small { flex-basis: 100%; }
+.step .stepmain { flex: 1; display: flex; align-items: center; gap: .8rem; color: inherit; text-decoration: none; min-width: 0; }
+.xbtn { border: 0; background: transparent; color: var(--muted); font-size: 1.4rem; line-height: 1; cursor: pointer; padding: .1rem .5rem; border-radius: 8px; }
+.xbtn:hover { color: var(--red); background: var(--red-soft); }
+
+/* motion: small, purposeful, and off for people who ask for less */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @keyframes growx { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes ringdraw { from { stroke-dashoffset: var(--c); } }
+  @keyframes sway { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+  @keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+  @keyframes glow { 0%, 100% { opacity: .75; } 50% { opacity: 1; } }
+  @keyframes pop { 0% { transform: scale(.6); opacity: 0; } 70% { transform: scale(1.08); } 100% { transform: none; opacity: 1; } }
+
+  #app.enter .hero2-text > * { animation: rise .6s cubic-bezier(.2,.7,.2,1) both; }
+  #app.enter .hero2-text > :nth-child(2) { animation-delay: .08s; } #app.enter .hero2-text > :nth-child(3) { animation-delay: .16s; } #app.enter .hero2-text > :nth-child(4) { animation-delay: .24s; }
+  #app.enter .hero2-art, #app.enter .hero2 .ring { animation: rise .7s .15s cubic-bezier(.2,.7,.2,1) both; }
+  #app.enter .steps2 > li, #app.enter .jtile, #app.enter .feat, #app.enter .surah, #app.enter .tile, #app.enter .step, #app.enter .goal { animation: rise .5s cubic-bezier(.2,.7,.2,1) both; }
+  #app.enter .steps2 > li:nth-child(2), #app.enter .jtile:nth-child(2), #app.enter .step:nth-child(2) { animation-delay: .05s; }
+  #app.enter .steps2 > li:nth-child(3), #app.enter .jtile:nth-child(3), #app.enter .step:nth-child(3) { animation-delay: .1s; }
+  #app.enter .steps2 > li:nth-child(4), #app.enter .jtile:nth-child(4), #app.enter .step:nth-child(4) { animation-delay: .15s; }
+  #app.enter .steps2 > li:nth-child(5), #app.enter .jtile:nth-child(5), #app.enter .step:nth-child(5) { animation-delay: .2s; }
+  #app.enter .goalbar i, #app.enter .sline { transform-origin: left center; animation: growx .9s .2s cubic-bezier(.2,.7,.2,1) both; }
+  [dir="rtl"] #app.enter .goalbar i, [dir="rtl"] #app.enter .sline { transform-origin: right center; }
+  #app.enter .ring circle:nth-child(2) { animation: ringdraw 1.3s .25s cubic-bezier(.2,.7,.2,1) both; }
+  #app.enter .sdot svg { animation: pop .4s .5s both; }
+
+  .heroart .lantern { transform-origin: 180px 62px; transform-box: view-box; animation: sway 5s ease-in-out infinite; }
+  .heroart polygon[fill^="url(#beam"] { animation: glow 6s ease-in-out infinite; }
+  .floatcard { animation: floaty 6s ease-in-out infinite; }
+
+  .btn, button.primary, .chipbtn, .jtile, .step, .surah, .feat, .tile, .card { transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease, background-color .18s ease; }
+  .btn:hover, button.primary:hover, .chipbtn:hover { transform: translateY(-2px); }
+  .btn:active, button.primary:active, .chipbtn:active { transform: translateY(0) scale(.98); }
+  .jtile:hover, .surah:hover, .feat:hover, .tile:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(60,40,10,.12); }
+  .step:hover { transform: translateX(3px); } [dir="rtl"] .step:hover { transform: translateX(-3px); }
+  .goalopen b { transition: transform .25s; }
+  details.goal[open] .steps3 { animation: rise .3s both; }
+  #side nav a { transition: background-color .2s, color .2s, padding-inline-start .2s; }
+  #side nav a:hover { padding-inline-start: 1.1rem; }
+}
+.actions2 { justify-content: center; }
+.tajguide { text-align: start; }
+.tajguide summary { text-align: center; }
+
+/* phones: visitors see Log in and Sign up in the top bar (the search lives on the Surahs page) */
+@media (max-width: 960px) {
+  .hide-s { display: inline-block; }
+  body:not(.hastab) .gsearch { display: none; }
+  body:not(.hastab) .hdrtools { margin-inline-start: auto; }
+  .loginlink { padding: .3rem .35rem; font-size: .95rem; }
+}
+@media (max-width: 560px) {
+  header#top { gap: .4rem; flex-wrap: nowrap; padding-inline: .7rem; }
+  .hdrtools { gap: .25rem; flex-wrap: nowrap; }
+  .hdrtools .btn.small { padding: .4rem .8rem; font-size: .88rem; white-space: nowrap; }
+  .loginlink { font-size: .88rem; padding: .3rem .25rem; }
+  #langbtn { padding: .35rem .6rem; font-size: .82rem; }
 }
 
-const path = () => (location.pathname.replace(/\/+$/, '') || '/');   // the page address, e.g. /surah/36
+/* ---------- round 5: more motion ---------- */
+/* ayah being played */
+.ayah.playing { box-shadow: inset 4px 0 0 var(--gold); }
+[dir="rtl"] .ayah.playing { box-shadow: inset -4px 0 0 var(--gold); }
+.ayah.playing .tools .n { background: var(--gold); color: #fff; border-color: var(--gold); }
 
-const scrollToId = (id) => { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
-const svgi = (d) => `<svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
-const ICONS = {
-  star: svgi('<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>'),
-  money: svgi('<circle cx="12" cy="12" r="9"/><path d="M14.8 9.3c-.4-1-1.5-1.7-2.8-1.7-1.6 0-2.8.9-2.8 2.1 0 3 5.8 1.4 5.8 4.4 0 1.2-1.2 2.1-2.9 2.1-1.4 0-2.5-.7-2.9-1.7M12 5.8v1.8M12 16.4v1.8"/>'),
-  shield: svgi('<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>'),
-  mail: svgi('<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/>'),
-  headset: svgi('<path d="M4 14v-2a8 8 0 0116 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/>'),
-  apps: svgi('<circle cx="6" cy="6" r="1.4"/><circle cx="12" cy="6" r="1.4"/><circle cx="18" cy="6" r="1.4"/><circle cx="6" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="18" cy="12" r="1.4"/><circle cx="6" cy="18" r="1.4"/><circle cx="12" cy="18" r="1.4"/><circle cx="18" cy="18" r="1.4"/>'),
-  flag: svgi('<path d="M5 21V4"/><path d="M5 4h12l-2 4 2 4H5"/>'),
-  home: svgi('<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>'),
-  book: svgi('<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 21.5V5.5"/><path d="M9 8h7M9 12h5"/>'),
-  grid: svgi('<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>'),
-  wave: svgi('<path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/>'),
-  check: svgi('<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/>'),
-  list: svgi('<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>'),
-  help: svgi('<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7"/><circle cx="12" cy="17" r=".6"/>'),
-  headphones: svgi('<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/>'),
-  mic: svgi('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>'),
-  search: svgi('<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>'),
-  menu: svgi('<path d="M4 7h16M4 12h16M4 17h16"/>'),
-  close: svgi('<path d="M6 6l12 12M18 6L6 18"/>'),
-  lock: svgi('<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/>'),
-};
+/* goal path under the five step cards */
+.jpath { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; margin: .5rem 0 .2rem; height: 22px; }
+.jpath::before, .jpath::after { content: ""; position: absolute; top: 50%; inset-inline-start: 10%; height: 4px; margin-top: -2px; border-radius: 3px; }
+.jpath::before { width: 80%; background: var(--line); }
+.jpath::after { width: var(--fill); background: var(--gold); }
+.pnode { position: relative; z-index: 1; justify-self: center; width: 16px; height: 16px; border-radius: 50%; background: var(--surface); border: 3px solid var(--line); }
+.pnode.done { background: var(--fresh-bd); border-color: var(--fresh-bd); }
+.pnode.prog { background: var(--gold); border-color: var(--gold); }
+@media (max-width: 760px) { .jpath { display: none; } }
 
-const ICON_SHARE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.7l7.4-4.3M8.3 13.3l7.4 4.3"/></svg>';
-let pillTop = null;
-function movePill() {   // the gold highlight slides from the old menu item to the new one
-  const pill = $('#side .navpill'), a = $('#side nav a.active');
-  if (!pill) return;
-  if (!a) { pill.style.opacity = 0; return; }
-  pill.style.height = a.offsetHeight + 'px';
-  if (pillTop !== null) { pill.style.transition = 'none'; pill.style.transform = `translateY(${pillTop}px)`; void pill.offsetWidth; pill.style.transition = ''; }
-  pill.style.opacity = 1;
-  pill.style.transform = `translateY(${a.offsetTop}px)`;
-  pillTop = a.offsetTop;
+/* skeleton */
+.skel { padding-top: 1rem; }
+.sk { display: block; border-radius: 12px; background: var(--surface-2); }
+.sk-h { height: 2rem; width: 45%; margin-bottom: 1rem; } .sk-l { height: 1rem; margin-bottom: .7rem; } .sk-l.short { width: 60%; }
+.skgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; margin-top: 1.4rem; }
+.sk-c { height: 130px; border-radius: 18px; }
+
+/* recording bars */
+.levels { display: none; align-items: center; justify-content: center; gap: 3px; height: 54px; margin-top: .8rem; }
+.levels.on { display: flex; }
+.levels i { width: 5px; height: 100%; border-radius: 3px; background: var(--gold); transform: scaleY(.12); transition: transform .08s linear; }
+
+/* celebration */
+.celeb { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; background: rgba(8,30,24,.55); cursor: pointer; }
+.celeb.out { opacity: 0; transition: opacity .3s; }
+.celeb-card { position: relative; text-align: center; max-width: 340px; padding: 2rem 1.8rem 1.6rem; border-radius: 22px; background: var(--surface); border: 2px solid var(--gold); cursor: default; }
+.celeb-badge { display: grid; place-items: center; width: 74px; height: 74px; margin: -3.4rem auto .8rem; border-radius: 50%; background: var(--fresh-bd); color: #fff; border: 5px solid var(--surface); }
+.celeb-badge svg { width: 36px; height: 36px; }
+.celeb-card h2 { font-size: 1.9rem; margin: 0 0 .3rem; } .celeb-card p { margin: 0 0 1.2rem; color: var(--muted); }
+.stars { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.stars i { position: absolute; top: -8%; font-style: normal; color: var(--hero-gold); font-size: 1.4rem; opacity: 0; }
+
+/* teacher: a reviewed card slides away */
+.card.rec.leaving { overflow: hidden; border-color: var(--fresh-bd); }
+.card.rec.leaving[data-out="retry"] { border-color: var(--aging-bd); }
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes shimmer { from { opacity: .55; } to { opacity: 1; } }
+  .sk { animation: shimmer .9s ease-in-out infinite alternate; }
+  @keyframes pulsen { 0%, 100% { box-shadow: 0 0 0 0 rgba(180,138,44,.5); } 50% { box-shadow: 0 0 0 7px rgba(180,138,44,0); } }
+  .ayah.playing .tools .n { animation: pulsen 1.3s infinite; }
+  .ayah.playing { animation: glow 2s ease-in-out infinite; }
+  .jpath::after { transform-origin: left center; animation: growx 1s .4s cubic-bezier(.2,.7,.2,1) both; }
+  [dir="rtl"] .jpath::after { transform-origin: right center; }
+  .pnode { animation: pop .4s calc(.2s + var(--i) * .12s) both; }
+  .pnode.prog { animation: pop .4s calc(.2s + var(--i) * .12s) both, pulsen 1.6s 1s infinite; }
+  .celeb { animation: fadein .25s both; }
+  .celeb-card { animation: pop .5s .1s both; }
+  .stars i { animation-name: fall; animation-timing-function: linear; animation-iteration-count: 2; }
+  @keyframes fall { 0% { transform: translateY(0) rotate(0); opacity: 0; } 10% { opacity: 1; } 100% { transform: translateY(115vh) rotate(260deg); opacity: .9; } }
+  @keyframes fadein { from { opacity: 0; } }
+  .card.rec { transition: transform .4s ease, opacity .4s ease, max-height .4s ease, margin .4s ease, padding .4s ease; max-height: 1400px; }
+  .card.rec.leaving { transform: translateX(60px); opacity: 0; max-height: 0; margin-block: 0; padding-block: 0; }
+  [dir="rtl"] .card.rec.leaving { transform: translateX(-60px); }
+
+  /* cross-page fade; the menu and top bar stay in place */
+  @view-transition { navigation: auto; }
+  #side { view-transition-name: side; }
+  header#top { view-transition-name: topbar; }
+  #tabbar { view-transition-name: tabbar; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .22s; }
+}
+@media (prefers-reduced-motion: reduce) { .celeb-card, .stars i { animation: none; } .stars { display: none; } }
+
+/* welcome card + teacher guide */
+.welcome { margin-bottom: 1.2rem; background: var(--gold-soft); border-color: var(--gold); }
+.welcome h3 { margin-top: 0; }
+.guidecard { margin-bottom: .9rem; }
+.guidecard h3 { display: flex; align-items: center; gap: .6rem; margin: 0 0 .4rem; }
+.guidecard p { margin: 0; color: var(--muted); }
+.gnum { display: inline-grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: var(--primary); color: #fff; font-size: .95rem; flex: none; }
+
+/* subscription page */
+.paystatus { font-weight: 600; margin-bottom: 1rem; }
+.paystatus.on { background: var(--fresh-bg); border-color: var(--fresh-bd); color: var(--fresh-ink); }
+.paystatus.off { background: var(--gold-soft); border-color: var(--gold); }
+.plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+.plan { cursor: pointer; position: relative; }
+.plan input { width: auto; margin: 0; position: absolute; inset-block-start: 1rem; inset-inline-end: 1rem; accent-color: var(--primary); }
+.plan:has(input:checked) { border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary); }
+.plan h3 { margin: 0 0 .3rem; } .plan p { margin: .6rem 0 0; }
+.price { font-size: 1.35rem; font-weight: 700; color: var(--primary); }
+.paymethods { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+.pm h3 { margin: 0 0 .5rem; }
+.pline { display: flex; justify-content: space-between; gap: 1rem; padding: .25rem 0; border-bottom: 1px solid var(--line); }
+.pline span { color: var(--muted); }
+.payreq { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; margin-bottom: .6rem; }
+.badge.confirmed { background: var(--green-soft); color: var(--green); } .badge.rejected { background: var(--red-soft); color: var(--red); }
+
+/* pricing on the home page */
+.pricing { margin: 2.5rem 0; text-align: center; }
+.pricing .plans { max-width: 760px; margin-inline: auto; text-align: start; }
+.pcard { position: relative; padding-top: 1.6rem; }
+.pcard.gold { border: 2px solid var(--gold); }
+.ptag { position: absolute; inset-block-start: -.8rem; inset-inline-start: 1.2rem; background: var(--gold); color: #fff; padding: .15rem .8rem; border-radius: 999px; font-size: .8rem; font-weight: 600; }
+.pfeat { list-style: none; padding: 0; margin: 1rem 0 1.2rem; display: grid; gap: .55rem; }
+.pfeat li { display: flex; gap: .5rem; align-items: flex-start; }
+.pfeat svg { flex: none; width: 20px; height: 20px; color: var(--fresh-bd); margin-top: .15rem; }
+.pcard .btn { display: block; text-align: center; }
+
+.pricing .sectionhead { display: block; margin-bottom: 1.5rem; }
+.pricing .sectionhead p { margin: .4rem 0 0; }
+.pcard .pfeat { margin: 1rem 0 0; }
+.pcard .btn { margin-top: 1.4rem; }
+
+.pm h3 { display: flex; align-items: center; gap: .6rem; }
+.paybadge { display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; flex: none; }
+.paybadge svg { width: 22px; height: 22px; }
+.pline b { overflow-wrap: anywhere; text-align: end; }
+.welcome { padding: 1.3rem 1.5rem; } .welcome h3 { margin-bottom: .7rem; } .welcome .recsteps { margin-bottom: 1rem; }
+
+.basmala.playing { background: var(--playing); border-radius: 14px; padding: .3rem 1rem; }
+
+/* ---------- sidebar menu v2: sliding highlight, icon chips, quick settings ---------- */
+#side nav { position: relative; flex: none; gap: .15rem; }
+#side nav a { position: relative; z-index: 1; border-color: transparent !important; background: transparent !important; padding: .5rem .7rem; }
+#side nav a.active { color: #fff; }
+.navpill { position: absolute; z-index: 0; inset-inline: 0; top: 0; height: 0; opacity: 0; border-radius: 14px; background: rgba(217,180,90,.17); border: 1px solid rgba(217,180,90,.35); transition: transform .38s cubic-bezier(.3,.8,.25,1), height .3s, opacity .2s; pointer-events: none; }
+.navpill::before { content: ""; position: absolute; inset-block: 22%; inset-inline-start: -1px; width: 4px; border-radius: 4px; background: var(--hero-gold); }
+.ico { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; background: rgba(255,255,255,.07); flex: none; transition: background .25s, color .25s, transform .25s; }
+.ico svg { width: 19px !important; height: 19px !important; }
+#side nav a:hover .ico { background: rgba(255,255,255,.14); }
+#side nav a.active .ico { background: var(--hero-gold); color: #1d2a24; }
+#side nav a.active .ico svg { color: inherit !important; }
+#side nav a span { transition: transform .2s; }
+
+.side-tools { display: flex; flex-direction: column; gap: .15rem; padding-top: .8rem; border-top: 1px solid var(--side-line); }
+.toolrow { display: flex; align-items: center; gap: .75rem; width: 100%; padding: .4rem .7rem; border-radius: 14px; border: 0; background: transparent; color: var(--side-muted); font: inherit; font-weight: 500; text-align: start; cursor: pointer; }
+.toolrow:hover { color: #fff; background: rgba(255,255,255,.06); }
+.toolrow span { flex: 1; }
+.sw { position: relative; flex: none; width: 40px; height: 22px; border-radius: 99px; background: rgba(255,255,255,.2); transition: background .25s; }
+.sw u { position: absolute; top: 3px; inset-inline-start: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform .25s cubic-bezier(.3,.9,.3,1.2); }
+.toolrow.on .sw { background: var(--hero-gold); }
+.toolrow.on .sw u { transform: translateX(18px); }
+[dir="rtl"] .toolrow.on .sw u { transform: translateX(-18px); }
+.seglabel { margin: .7rem .7rem .3rem; font-size: .8rem; color: var(--side-muted); }
+.seg { position: relative; display: grid; grid-template-columns: 1fr 1fr; margin: 0 .4rem; padding: 3px; border-radius: 99px; background: rgba(255,255,255,.08); border: 1px solid var(--side-line); }
+.seg .thumb { position: absolute; top: 3px; bottom: 3px; inset-inline-start: 3px; width: calc(50% - 3px); border-radius: 99px; background: var(--hero-gold); transition: transform .3s cubic-bezier(.3,.9,.3,1.1); }
+.seg.warsh .thumb { transform: translateX(100%); }
+[dir="rtl"] .seg.warsh .thumb { transform: translateX(-100%); }
+.seg button { position: relative; z-index: 1; padding: .4rem 0; border: 0; background: transparent; color: var(--side-muted); font: inherit; font-weight: 600; cursor: pointer; transition: color .25s; }
+.seg.hafs button[data-rw="hafs"], .seg.warsh button[data-rw="warsh"] { color: #1d2a24; }
+.side-bottom { padding-top: .8rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes slidein { from { opacity: 0; transform: translateX(-14px); } to { opacity: 1; transform: none; } }
+  [dir="rtl"] #side nav a, [dir="rtl"] .toolrow { --sx: 14px; }
+  #side nav a { animation: slidein .45s calc(var(--i) * 70ms + .05s) both; }
+  .side-tools { animation: slidein .5s .45s both; }
+  @keyframes wiggle { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-12deg) scale(1.08); } 60% { transform: rotate(9deg) scale(1.08); } }
+  #side nav a:hover .ico, .toolrow:hover .ico { animation: wiggle .5s; }
+  @keyframes pillglow { 0%, 100% { box-shadow: 0 0 0 0 rgba(217,180,90,0); } 50% { box-shadow: 0 0 18px 0 rgba(217,180,90,.28); } }
+  .navpill { animation: pillglow 3s ease-in-out infinite; }
+}
+[dir="rtl"] #side nav a { animation-name: slidein-rtl; }
+@media (prefers-reduced-motion: no-preference) { @keyframes slidein-rtl { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } } }
+
+/* ---------- colorful icon chips + the top-right menu ---------- */
+.ico[class*="ic-"] { color: #fff; background-image: var(--g) !important; box-shadow: 0 2px 6px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.35); }
+.ico[class*="ic-"] svg { color: #fff !important; filter: drop-shadow(0 1px 1px rgba(0,0,0,.25)); }
+.ic-home { --g: linear-gradient(135deg, #ffd166, #f08a24); }
+.ic-list { --g: linear-gradient(135deg, #6cb2ff, #3a64e0); }
+.ic-book { --g: linear-gradient(135deg, #3ee0a6, #0f9d6c); }
+.ic-money { --g: linear-gradient(135deg, #7df29a, #14a04d); }
+.ic-help { --g: linear-gradient(135deg, #cf9bff, #8452ee); }
+.ic-flag { --g: linear-gradient(135deg, #ff8fa3, #e0204f); }
+.ic-grid { --g: linear-gradient(135deg, #5ce6f5, #0b8aa8); }
+.ic-wave { --g: linear-gradient(135deg, #ffb066, #e8590c); }
+.ic-check { --g: linear-gradient(135deg, #78b8ff, #2563eb); }
+.ic-headset { --g: linear-gradient(135deg, #b5a1ff, #6d3fe0); }
+.ic-moon { --g: linear-gradient(135deg, #9aa7ff, #4a45e0); }
+.ic-share { --g: linear-gradient(135deg, #62d0ff, #0279c4); }
+.ic-shield { --g: linear-gradient(135deg, #52e3cf, #0b8f85); }
+.ic-mail { --g: linear-gradient(135deg, #ffd45e, #d9780a); }
+#side nav a.active .ico[class*="ic-"] { transform: scale(1.08); box-shadow: 0 0 0 2px rgba(255,255,255,.55), 0 4px 12px rgba(0,0,0,.35); }
+#side nav a:hover .ico[class*="ic-"] { filter: brightness(1.12); }
+
+.ddwrap { position: relative; }
+.menutop { display: inline-flex; align-items: center; gap: .45rem; padding: .35rem .95rem .35rem .75rem; border-radius: 999px; border: 1.5px solid var(--gold); background: var(--surface); color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; transition: background .2s, transform .2s; }
+.menutop svg { width: 20px; height: 20px; fill: var(--gold-ink, var(--gold)); stroke: none; transition: transform .35s cubic-bezier(.3,.9,.3,1.2); }
+.menutop:hover, .ddwrap.open .menutop { background: var(--gold-soft); }
+.ddwrap.open .menutop svg { transform: rotate(90deg) scale(1.1); }
+.dd { position: absolute; z-index: 80; top: calc(100% + 10px); inset-inline-end: 0; width: min(330px, 92vw); padding: .5rem; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 20px 55px rgba(0,0,0,.25); opacity: 0; visibility: hidden; transform: translateY(-8px) scale(.96); transform-origin: top; transition: opacity .2s, transform .28s cubic-bezier(.3,.9,.3,1.1), visibility 0s .28s; }
+.ddwrap.open .dd { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.ddi { display: flex; align-items: center; gap: .75rem; width: 100%; padding: .45rem .55rem; border-radius: 14px; border: 0; background: transparent; color: var(--ink); font: inherit; font-weight: 500; text-decoration: none; text-align: start; cursor: pointer; }
+a.ddi:hover, button.ddi:hover { background: var(--surface-2); }
+.ddi span { flex: 1; }
+.ddsep { height: 1px; background: var(--line); margin: .35rem .4rem; }
+.dd .ico { width: 36px; height: 36px; }
+.dd .seg { margin: 0; width: 148px; background: var(--surface-2); border-color: var(--line); }
+.dd .seg button { color: var(--muted); }
+.dd .seg.hafs button[data-rw="hafs"], .dd .seg.warsh button[data-rw="warsh"] { color: #1d2a24; }
+.dd .sw { background: var(--line); }
+.ddi.on .sw { background: var(--gold); }
+.ddi.on .sw u { transform: translateX(18px); }
+[dir="rtl"] .ddi.on .sw u { transform: translateX(-18px); }
+@media (max-width: 560px) { .mt-label { display: none; } .menutop { padding: .35rem .6rem; } }
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes ddin { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+  .ddwrap.open .ddi { animation: ddin .35s calc(var(--i) * 50ms + .05s) both; }
 }
 
-function markNav() {   // highlight the menu link of the page you are on
-  const here = path().startsWith('/surah/') ? '/surahs' : path();
-  $$('#side nav a, #tabbar a').forEach((a) => a.classList.toggle('active', !a.dataset.scroll && a.getAttribute('href') === here));
-  movePill();
+.ic-star { --g: linear-gradient(135deg, #ffe08a, #e0a000); }
+/* how it works page */
+.howpage { max-width: 820px; margin-inline: auto; }
+.howhead { text-align: center; margin: .5rem 0 2rem; }
+.howhead h1 { font-size: 2.3rem; margin: 0 0 .4rem; }
+.timeline { list-style: none; margin: 0; padding: 0; position: relative; }
+.timeline::before { content: ""; position: absolute; inset-block: 1.2rem; inset-inline-start: 1.35rem; width: 3px; border-radius: 3px; background: linear-gradient(var(--gold), var(--line)); }
+.tstep { position: relative; display: flex; gap: 1rem; margin-bottom: 1.1rem; }
+.tnum { flex: none; z-index: 1; display: grid; place-items: center; width: 2.8rem; height: 2.8rem; border-radius: 50%; background: var(--primary); color: #fff; font-weight: 700; font-size: 1.15rem; border: 4px solid var(--bg); box-shadow: 0 0 0 2px var(--gold); }
+.tnum.gold { background: var(--gold); color: #3a2a00; }
+.tcard { flex: 1; display: flex; gap: 1rem; align-items: flex-start; padding: 1.1rem 1.2rem; }
+.tcard .ico { width: 48px; height: 48px; border-radius: 14px; }
+.tcard .ico svg { width: 26px !important; height: 26px !important; }
+.tcard h3 { margin: 0 0 .3rem; font-size: 1.2rem; } .tcard p { margin: 0; color: var(--muted); }
+.goldcard { border: 2px solid var(--gold); background: var(--gold-soft); }
+.ptag.static { position: static; display: inline-block; margin-bottom: .4rem; }
+.legend3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: .7rem; margin-top: .9rem; }
+.lg { display: flex; gap: .6rem; align-items: flex-start; padding: .6rem .7rem; border-radius: 14px; background: var(--surface-2); }
+.lg b { flex: none; width: 1.4rem; height: 1.4rem; border-radius: 50%; margin-top: .15rem; border: 2px solid var(--line); }
+.lg.green b { background: var(--fresh-bd); border-color: var(--fresh-bd); } .lg.yellow b { background: #e4b93c; border-color: #e4b93c; } .lg.white b { background: #fff; }
+.lg span { display: flex; flex-direction: column; font-size: .92rem; color: var(--muted); } .lg strong { color: var(--ink); }
+.goodtitle { text-align: center; margin: 2.2rem 0 1rem; }
+.goodgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1rem; }
+.goodcard .ico { margin-bottom: .6rem; } .goodcard h3 { margin: 0 0 .3rem; font-size: 1.05rem; } .goodcard p { margin: 0; color: var(--muted); font-size: .95rem; }
+.howcta { margin: 2rem 0 1rem; } .howcta .btn { padding: .8rem 2.2rem; font-size: 1.1rem; }
+@media (max-width: 560px) { .tcard { flex-direction: column; gap: .6rem; } .tnum { width: 2.4rem; height: 2.4rem; } .timeline::before { inset-inline-start: 1.15rem; } .howhead h1 { font-size: 1.8rem; } }
+@media (prefers-reduced-motion: no-preference) {
+  .tstep { opacity: 0; transform: translateY(26px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.8,.2,1); }
+  .tstep.in { opacity: 1; transform: none; }
+  .tstep.in .tnum { animation: pop .5s .1s both; }
+  .timeline::before { transform-origin: top; animation: growy 1.4s .2s both; }
+  @keyframes growy { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+  .goodcard { transition: transform .25s, box-shadow .25s; } .goodcard:hover { transform: translateY(-4px); }
 }
-
-const closeNav = () => document.body.classList.remove('navopen');
-
-/* logo: an eight-pointed star (the hizb marker of the mushaf) around a brain */
-const LOGO = '<svg class="logo" width="40" height="40" viewBox="0 0 100 100" fill="none" aria-hidden="true"><rect class="lstar" x="20" y="20" width="60" height="60" stroke-width="5"/><rect class="lstar" x="20" y="20" width="60" height="60" stroke-width="5" transform="rotate(45 50 50)"/><g class="tick" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" fill="none" transform="translate(50 51) scale(.56) translate(-50 -50)"><path d="M50 24C42 15 26 18 24 31C14 34 13 49 21 54C17 65 27 75 38 71C42 78 50 77 50 71Z"/><path d="M50 24C58 15 74 18 76 31C86 34 87 49 79 54C83 65 73 75 62 71C58 78 50 77 50 71Z"/><path d="M24 31C31 31 35 35 35 41M76 31C69 31 65 35 65 41M21 54C28 53 33 49 33 44M79 54C72 53 67 49 67 44"/></g></svg>';
-
-function renderHeader() {
-  const items = session && isTeacher()
-    ? [['/', 'home', t('navHome')], ['/review', 'check', t('review')], ['/surahs', 'book', t('surahs')], ['/guide', 'help', t('navGuide')]]
-    : session && !hasAccess()
-    ? [['/pay', 'money', t('navPay')]]
-    : session
-    ? [['/', 'home', t('navHome')], ['/goals', 'flag', t('navGoals')], ['/surahs', 'book', t('surahs')], ['/map', 'grid', t('navMap')], ['/mine', 'wave', t('mine')]]
-    : [['/', 'home', t('navHome')], ['/how-it-works', 'list', t('navHow')], ['/plans', 'money', t('navPlans')], ['/questions', 'help', t('faqTitle')]];
-  const link = (it, cls = '') => `<a class="${cls}" href="${it[0]}"${it[3] ? ` data-scroll="${it[3]}"` : ''}>${ICONS[it[1]]}<span>${esc(it[2])}</span></a>`;
-  const slink = (it, i) => `<a style="--i:${i}" href="${it[0]}"${it[3] ? ` data-scroll="${it[3]}"` : ''}><i class="ico ic-${it[1]}">${ICONS[it[1]]}</i><span>${esc(it[2])}</span></a>`;
-  const who = (profile && profile.full_name) || (session && session.user && session.user.email) || '';
-  const bottom = session
-    ? `<div class="who"><span class="avatar">${esc(who.trim().charAt(0).toUpperCase())}</span><span class="whoname">${esc(who)}</span></div>
-       <button class="sidebtn" id="logout">${t('logout')}</button>`
-    : `<a class="sidebtn only-s" href="/login">${t('login')}</a>`;
-  $('#side').innerHTML = `
-    <div class="side-top">
-      <a class="brand" href="/">${LOGO}<span>${esc(CONFIG.APP_NAME[lang])}</span></a>
-      <button class="iconbtn sideclose" id="sideclose" aria-label="${esc(t('closeLabel'))}">${ICONS.close}</button>
-    </div>
-    <nav><span class="navpill" aria-hidden="true"></span>${items.map((it, i) => slink(it, i)).join('')}</nav>
-    <div class="side-bottom">${bottom}</div>`;
-
-  const dark = currentTheme() === 'dark';
-  const themeLabel = dark ? t('lightMode') : t('darkMode');
-  $('#top').innerHTML = `
-    <button class="iconbtn menubtn" id="menubtn" aria-label="${esc(t('menuLabel'))}">${ICONS.menu}</button>
-    ${session ? `<form class="gsearch" id="gsearch" role="search">${ICONS.search}<input id="gq" type="search" placeholder="${esc(t('search'))}" aria-label="${esc(t('search'))}"></form>` : '<span class="gsearch-gap"></span>'}
-    <div class="hdrtools">
-      <button class="langbtn" id="langbtn">${lang === 'ar' ? 'English' : 'العربية'}</button>
-      ${session ? '' : `<a class="loginlink hide-s" href="/login">${t('login')}</a><a class="btn gold small" href="/signup">${t('signup')}</a>`}
-      <div class="ddwrap" id="ddwrap">
-        <button class="menutop" id="topmenu" aria-haspopup="true" aria-expanded="false">${ICONS.apps}<span class="mt-label">${t('menuTop')}</span></button>
-        <div class="dd" id="dd" role="menu">
-          ${!session ? `<a class="ddi" style="--i:0" href="/plans"><i class="ico ic-money">${ICONS.money}</i><span>${t('menuPlans')}</span></a>`
-            : isTeacher() ? '' : `<a class="ddi" style="--i:0" href="/pay"><i class="ico ic-money">${ICONS.money}</i><span>${t('menuBilling')}</span></a>`}
-          <div class="ddsep"></div>
-          ${session ? `<div class="ddi ddrow" style="--i:1"><i class="ico ic-headset">${ICONS.headset}</i><span>${esc(t('riwayaMenu'))}</span>
-            <div class="seg ${riwaya}" role="group" aria-label="${esc(t('riwayaTitle'))}"><b class="thumb"></b><button data-rw="hafs">${t('riwayaHafs')}</button><button data-rw="warsh">${t('riwayaWarsh')}</button></div></div>` : ''}
-          <button class="ddi ${dark ? 'on' : ''}" style="--i:2" id="ddtheme" role="switch" aria-checked="${dark}"><i class="ico ic-moon">${dark ? ICON_MOON : ICON_SUN}</i><span>${t('darkLabel')}</span><b class="sw"><u></u></b></button>
-          <button class="ddi" style="--i:3" id="ddshare"><i class="ico ic-share">${ICON_SHARE}</i><span>${t('shareSite')}</span></button>
-          <div class="ddsep"></div>
-          <a class="ddi" style="--i:4" href="/privacy"><i class="ico ic-shield">${ICONS.shield}</i><span>${t('privacy')}</span></a>
-          <a class="ddi" style="--i:5" href="/contact"><i class="ico ic-mail">${ICONS.mail}</i><span>${t('contactLbl')}</span></a>
-        </div>
-      </div>
-    </div>`;
-
-  const tabs = !session ? [] : isTeacher() || !hasAccess() ? items : [items[0], items[1], items[2], items[3], [items[4][0], items[4][1], t('tabRec')]];
-  $('#tabbar').innerHTML = tabs.map((it) => link(it)).join('');
-  document.body.classList.toggle('hastab', !!session);
-
-  $('#menubtn').onclick = () => document.body.classList.add('navopen');
-  $('#sideclose').onclick = closeNav;
-  $('#backdrop').onclick = closeNav;
-  $$('#side nav a, #tabbar a, #side .side-bottom a, #dd a').forEach((a) => {
-    a.addEventListener('click', (e) => {
-      closeNav();
-      if (a.dataset.scroll && path() === '/') { e.preventDefault(); scrollToId(a.dataset.scroll); }
-    });
-  });
-  if ($('#gq')) $('#gq').oninput = () => { if (path() === '/surahs' && window.surahDraw) window.surahDraw($('#gq').value); };
-  if ($('#gsearch')) $('#gsearch').onsubmit = (e) => {
-    e.preventDefault();
-    const q = $('#gq').value.trim();
-    if (path() === '/surahs' && window.surahDraw) window.surahDraw(q);
-    else location.assign('/surahs?q=' + encodeURIComponent(q));
-  };
-  const ddwrap = $('#ddwrap');
-  const setDD = (open) => { ddwrap.classList.toggle('open', open); $('#topmenu').setAttribute('aria-expanded', String(open)); };
-  $('#topmenu').onclick = (e) => { e.stopPropagation(); setDD(!ddwrap.classList.contains('open')); };
-  ddwrap.onclick = (e) => { if (e.target.closest('a')) setDD(false); };
-  document.onclick = (e) => { if (!e.target.closest('#ddwrap')) setDD(false); };
-  document.onkeydown = (e) => { if (e.key === 'Escape') setDD(false); };
-  $('#ddtheme').onclick = () => { $('#ddtheme').classList.toggle('on'); setTimeout(toggleTheme, 240); };
-  $('#ddshare').onclick = async () => {
-    const data = { title: CONFIG.APP_NAME[lang], url: location.origin };
-    const span = $('#ddshare span'), old = span.textContent;
-    try {
-      if (navigator.share) await navigator.share(data);
-      else { await navigator.clipboard.writeText(data.url); span.textContent = t('shareCopied'); setTimeout(() => { span.textContent = old; }, 1800); }
-    } catch (e) { /* the person closed the share sheet */ }
-  };
-  const switchRiwaya = async () => {
-    riwaya = riwaya === 'warsh' ? 'hafs' : 'warsh';
-    store.set('riwaya', riwaya);
-    document.documentElement.setAttribute('data-riwaya', riwaya);
-    Object.keys(preloaded).forEach((k) => delete preloaded[k]);
-    stopPlayback();
-    await loadCovered();
-    renderHeader(); route(true);
-  };
-  $$('.riwbtn').forEach((b) => { b.onclick = switchRiwaya; });
-  $$('#dd .seg button').forEach((b) => { b.onclick = () => { if (b.dataset.rw !== riwaya) switchRiwaya(); }; });
-  $('#langbtn').onclick = () => {
-    lang = lang === 'ar' ? 'en' : 'ar';
-    store.set('lang', lang);
-    applyLang(); renderHeader(); route(true);
-  };
-  const lo = $('#logout');
-  if (lo) lo.onclick = async () => { await db.auth.signOut(); location.assign('/'); };
-  mountHelper();
-  markNav();
-}
-
-/* page-change feel: thin loading bar, jump to the top, and a soft fade-in of the new page */
-function startProgress() {
-  let bar = $('#progress');
-  if (!bar) { bar = document.createElement('div'); bar.id = 'progress'; document.body.prepend(bar); }
-  bar.className = ''; void bar.offsetWidth; bar.className = 'run';
-}
-async function endProgress(started) {
-  const wait = Math.max(0, 350 - (Date.now() - started));
-  if (wait) await new Promise((r) => setTimeout(r, wait));
-  const bar = $('#progress'); if (bar) bar.className = 'done';
-}
-async function route(keepScroll) {
-  const started = Date.now();
-  startProgress();
-  if (keepScroll !== true && !location.hash) window.scrollTo(0, 0);
-  const sk = setTimeout(() => { const a = $('#app'); if (a) a.innerHTML = SKELETON; }, 220);   // only if the page is slow
-  try { await routeInner(); } finally {
-    clearTimeout(sk);
-    const app = $('#app'); app.classList.remove('enter'); void app.offsetWidth; app.classList.add('enter');
-    endProgress(started);
-    runCounts();
-  }
-}
-
-/* page title, description and search-engine hints for every page */
-function setMeta(title, desc, index) {
-  document.title = title;
-  const put = (sel, make, attr, val) => {
-    let el = document.head.querySelector(sel);
-    if (!el) { el = document.createElement(make); document.head.appendChild(el); }
-    Object.entries(attr).forEach(([k, v]) => el.setAttribute(k, v));
-    return el;
-  };
-  put('meta[name="description"]', 'meta', { name: 'description', content: desc });
-  put('link[rel="canonical"]', 'link', { rel: 'canonical', href: location.origin + (path() === '/' ? '/' : path()) });
-  put('meta[property="og:title"]', 'meta', { property: 'og:title', content: title });
-  put('meta[property="og:description"]', 'meta', { property: 'og:description', content: desc });
-  put('meta[property="og:url"]', 'meta', { property: 'og:url', content: location.origin + path() });
-  const robots = document.head.querySelector('meta[name="robots"]');
-  if (index) { if (robots) robots.remove(); }
-  else put('meta[name="robots"]', 'meta', { name: 'robots', content: 'noindex' });
-}
-
-function seoFor(h) {
-  const app = CONFIG.APP_NAME[lang].replace(/[\u064B-\u065F\u0670]/g, '');
-  if (h === '/') return setMeta(`${app} | ${t('heroTitle')}`, t('heroText'), true);
-  if (h.startsWith('/surah/')) {
-    const s = surahs[parseInt(h.split('/')[2], 10) - 1];
-    if (s) {
-      const nm = lang === 'ar' ? s.name : s.englishName;
-      return setMeta(`${lang === 'ar' ? s.name : `${s.englishName} (${s.name})`} | ${app}`,
-        t('metaSurah').replace('{name}', nm).replace('{n}', s.numberOfAyahs), false);
-    }
-  }
-  if (h === '/surahs') return setMeta(`${t('allSurahs')} | ${app}`, t('heroText'), false);
-  if (h === '/contact') return setMeta(`${t('contactTitle')} | ${app}`, t('contactSub'), true);
-  if (h === '/questions') return setMeta(`${t('faqTitle')} | ${app}`, t('qTitle'), true);
-  if (h === '/plans') return setMeta(`${t('navPlans')} | ${app}`, t('plansMeta'), true);
-  if (h === '/how-it-works') return setMeta(`${t('howTitle2')} | ${app}`, t('howSub'), true);
-  if (h === '/privacy') return setMeta(`${t('privacy')} | ${app}`, `${t('privacy')} | ${app}`, true);
-  return setMeta(app, t('heroText'), false);
-}
-
-function viewNotFound() {
-  $('#app').innerHTML = `<div class="card center"><h2>${t('notFoundTitle')}</h2><p class="muted">${t('notFoundText')}</p>
-    <a class="btn primary" href="/">${t('navHome')}</a></div>`;
-}
-
-async function routeInner() {
-  stopPlayback();
-  const app = $('#app');
-  const h = path();
-  markNav();
-  closeNav();
-  app.innerHTML = `<p class="muted center">${t('loading')}</p>`;
-  try {
-    await loadSurahList();
-    if (riwaya === 'warsh') await ensureWarsh();
-    seoFor(h);
-    if (session && !isTeacher() && !hasAccess() && !['/pay', '/plans', '/questions', '/contact', '/privacy', '/login', '/signup', '/forgot', '/reset'].includes(h)) { location.replace('/pay'); return; }
-    if (!session && (h === '/surahs' || h.startsWith('/surah/'))) { location.replace('/login'); return; }
-    if (h.startsWith('/surah/')) return await viewSurah(parseInt(h.split('/')[2], 10));
-    if (h === '/login') return viewAuth('login');
-    if (h === '/signup') return viewAuth('signup');
-    if (h === '/forgot') return viewForgot();
-    if (h === '/privacy') return viewPrivacy();
-    if (h === '/reset') return viewReset();
-    if (h === '/surahs') return await viewSurahs();
-    if (h === '/plans') return viewPlans();
-    if (h === '/questions') return viewQuestions();
-    if (h === '/contact') return viewContact();
-    if (h === '/how-it-works') return viewHow();
-    if (session && isTeacher() && ['/goals', '/map', '/mine'].includes(h)) { location.replace('/review'); return; }
-    if (h === '/goals') return viewGoals();
-    if (h === '/map') return viewMap();
-    if (h === '/mine') return await viewMine();
-    if (h === '/review') return await viewReview();
-    if (h === '/guide') return viewGuide();
-    if (h === '/pay') return await viewPay();
-    if (h === '/') return await viewHome();
-    return viewNotFound();
-  } catch (e) {
-    console.error(e);
-    app.innerHTML = `<div class="msg err">${t('errGeneric')}</div>`;
-  }
-}
-
-/* ---------------- views ---------------- */
-const WAVE = (() => {
-  const h = [6, 12, 20, 10, 26, 16, 30, 14, 22, 34, 18, 28, 12, 24, 32, 16, 22, 10, 18, 8, 14, 6];
-  return `<svg viewBox="0 0 ${h.length * 8} 40" width="100%" height="40" fill="currentColor">${
-    h.map((v, i) => `<rect x="${i * 8 + 1}" y="${(40 - v) / 2}" width="4" height="${v}" rx="2"/>`).join('')}</svg>`;
-})();
-
-function homeWhy() {
-  if (session) return '';
-  return `<section class="why">
-      <h2>${t('whyTitle')}</h2>
-      <p>${t('whyText')}</p>
-    </section>`;
-}
-
-const FEAT_ICONS = {
-  1: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 21.5V5.5"/><path d="M9 8h7M9 12h5"/></svg>',
-  2: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
-  3: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12.5l2.3 2.3 4.7-5"/></svg>',
-  4: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>',
-};
-
-function homeFeatures() {
-  if (session) return '';
-  return `<section class="features">
-      <div class="sectionhead"><h2>${t('featTitle')}</h2></div>
-      <div class="featgrid">${[1, 2, 3, 4].map((i) => `
-        <div class="feat">
-          <span class="ficon">${FEAT_ICONS[i]}</span>
-          <h3>${t('f' + i + 't')}</h3>
-          <p>${t('f' + i + 'x')}</p>
-        </div>`).join('')}</div>
-    </section>`;
-}
-
-function homeCta() {
-  if (session) return '';
-  return `<section class="cta">
-      <div>
-        <h2>${t('ctaTitle')}</h2>
-        <p>${t('ctaText')}</p>
-      </div>
-      <a class="btn gold" href="/signup">${t('signup')}</a>
-    </section>`;
-}
-
-function homePricing() {
-  if (session) return '';
-  const card = (k, feats, tag) => `<div class="card pcard ${k}">${tag ? `<span class="ptag">${t('popular')}</span>` : ''}
-      <h3>${t(k)}</h3><div class="price"><bdi>$${CONFIG.PLANS[k].usd}</bdi></div>
-      <div class="muted small">${t('perMonth')}</div>
-      <ul class="pfeat">${feats.map((f) => `<li>${ICONS.check}<span>${t(f)}</span></li>`).join('')}</ul>
-      <a class="btn ${tag ? 'primary' : ''}" href="/signup">${t('choosePlan')}</a></div>`;
-  return `<section class="pricing" id="pricing">
-      <div class="sectionhead"><h2>${t('priceTitle')}</h2><p class="muted">${t('priceSub')}</p></div>
-      <div class="plans">${card('silver', ['pf1', 'pf2', 'pf3'], false)}${card('gold', ['pf1', 'pf2', 'pf3', 'pf4'], true)}</div>
-      <p class="center"><a class="btn" href="/plans">${t('seeAllPlans')}</a></p>
-    </section>`;
-}
-
-
-const waLabel = (txt = 'WhatsApp') => (CONFIG.LOGOS.whatsapp ? `<img class="btnlogo" src="${esc(CONFIG.LOGOS.whatsapp)}" alt="">` : '') + txt;
-const waLink = (msg) => (CONFIG.PAY.whatsapp ? `https://wa.me/${CONFIG.PAY.whatsapp.replace(/[^0-9]/g, '')}${msg ? `?text=${encodeURIComponent(msg)}` : ''}` : '');
-
-function viewContact() {
-  const wa = waLink('');
-  $('#app').innerHTML = `
-    <section class="plansintro center"><h1>${t('contactTitle')}</h1><p class="muted">${t('contactSub')}</p></section>
-    <div class="contactbtns">
-      ${wa ? `<a class="btn wabtn" href="${wa}" target="_blank" rel="noopener">${waLabel(t('cWhats'))}</a>` : ''}
-      <a class="btn" href="mailto:${CONFIG.CONTACT_EMAIL}">${t('cEmail')}</a>
-      ${CONFIG.INSTAGRAM ? `<a class="btn" href="${esc(CONFIG.INSTAGRAM)}" target="_blank" rel="noopener">${t('cInsta')}</a>` : ''}
-    </div>
-    <form class="card contactform" id="cform" novalidate>
-      <label for="cn">${t('cName')}</label><input id="cn" maxlength="80" autocomplete="name" value="${session && profile && profile.full_name ? esc(profile.full_name) : ''}">
-      <label for="ce">${t('cEmailF')}</label><input id="ce" type="email" maxlength="120" autocomplete="email" value="${session ? esc(session.user.email || '') : ''}">
-      <label for="cm">${t('cMsg')}</label><textarea id="cm" rows="5" maxlength="2000"></textarea>
-      <input id="cweb" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <p><button class="primary" id="csend" type="submit">${t('cSend')}</button></p><div id="cmsg" aria-live="polite"></div>
-    </form>
-    <p class="center muted">${t('cReply')} <a href="/questions">${t('cQuick')}</a></p>`;
-  $('#cform').onsubmit = async (e) => {
-    e.preventDefault();
-    const name = $('#cn').value.trim(), email = $('#ce').value.trim(), message = $('#cm').value.trim();
-    const box = $('#cmsg');
-    if ($('#cweb').value) { box.innerHTML = `<div class="msg ok">${t('cSent')}</div>`; return; }   // hidden field filled = a bot
-    if (!name || !/^\S+@\S+\.\S+$/.test(email) || message.length < 3) { box.innerHTML = `<div class="msg err">${t('cFill')}</div>`; return; }
-    $('#csend').disabled = true;
-    const { error } = await db.from('contact_messages').insert({ name, email, message });
-    if (error) {
-      console.error(error);
-      $('#csend').disabled = false;
-      box.innerHTML = `<div class="msg err">${/rate|limit|many/i.test(error.message || '') ? t('cWait') : t('cErr')}</div>`;
-      return;
-    }
-    $('#cform').reset();
-    box.innerHTML = `<div class="msg ok">${t('cSent')}</div>`;
-  };
-}
-
-/* little help button in the corner: tap a question, read the answer; WhatsApp and email below */
-const HELPER_Q = [[1, 12], [2, 14], [3, 5], [4, 13], [5, 10], [6, 15]];   // [button number, index in the Questions page list]
-
-function mountHelper() {
-  let el = document.getElementById('helper');
-  if (el) el.remove();
-  el = document.createElement('div');
-  el.id = 'helper';
-  el.className = 'helper';
-  const wa = waLink('');
-  el.innerHTML = `
-    <div class="hpanel" id="hpanel" role="dialog" aria-label="${esc(t('helperTitle'))}" hidden>
-      <div class="hhead"><span class="hbot">${LOGO}</span><b>${t('helperTitle')}</b><button class="hx" id="hclose" aria-label="${esc(t('helperClose'))}">\u00d7</button></div>
-      <div class="hbody" id="hbody"></div>
-    </div>
-    <button class="hfab" id="hfab" aria-label="${esc(t('helperAria'))}" aria-expanded="false">${ICONS.help}</button>`;
-  document.body.appendChild(el);
-  const body = el.querySelector('#hbody');
-  const links = `<div class="hlinks">${wa ? `<a class="btn small wabtn" href="${wa}" target="_blank" rel="noopener">${waLabel()}</a>` : ''}<a class="btn small" href="/contact">${t('contactLbl')}</a></div>`;
-  const more = `<a class="hmore" href="/questions">${t('helperMore')} \u203a</a>`;
-  const home = () => {
-    body.innerHTML = `${links}<div class="hbubble">${t('helperHi')}</div>${HELPER_Q.map((q) => `<button class="hq" data-q="${q[1]}">${t('hq' + q[0])}</button>`).join('')}${more}`;
-    body.querySelectorAll('[data-q]').forEach((b) => { b.onclick = () => answer(+b.dataset.q, b.textContent); });
-  };
-  const answer = (i, q) => {
-    body.innerHTML = `${links}<div class="hme">${esc(q)}</div><div class="hbubble">${t('qa' + i)}</div><button class="hq" id="hback">\u2039 ${t('helperBack')}</button>${more}`;
-    body.querySelector('#hback').onclick = home;
-  };
-  home();
-  const panel = el.querySelector('#hpanel'), fab = el.querySelector('#hfab');
-  const toggle = (open) => { panel.hidden = !open; fab.setAttribute('aria-expanded', String(open)); el.classList.toggle('open', open); };
-  fab.onclick = () => toggle(panel.hidden);
-  el.querySelector('#hclose').onclick = () => { toggle(false); fab.focus(); };
-  el.addEventListener('keydown', (e) => { if (e.key === 'Escape') toggle(false); });
-}
-
-const FAQ_GROUPS = [0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3];
-
-function viewQuestions() {
-  const P = CONFIG.PAY, wa = P.whatsapp ? `https://wa.me/${P.whatsapp.replace(/[^0-9]/g, '')}` : '';
-  $('#app').innerHTML = `<section class="plansintro center"><h1>${t('qTitle')}</h1></section>` +
-    [0, 1, 2, 3].map((g) => `<section class="faq faqgroup"><h2>${t('qg' + g)}</h2>${FAQ_GROUPS.map((x, i) => (x === g ? `<details><summary>${t('qq' + (i + 1))}</summary><p>${t('qa' + (i + 1))}</p></details>` : '')).join('')}</section>`).join('') +
-    `<div class="card center qcta"><p><b>${t('qCta')}</b></p><p>${wa ? `<a class="btn primary" href="${wa}" target="_blank" rel="noopener">WhatsApp</a> ` : ''}<a class="btn" href="mailto:${CONFIG.CONTACT_EMAIL}">${t('contactLbl')}</a></p></div>`;
-}
-
-function homeFaq() {
-  if (session) return '';
-  return `<section class="faq" id="faq">
-      <div class="sectionhead"><h2>${t('faqTitle')}</h2></div>
-      ${[1, 2, 3, 4].map((i) => `<details><summary>${t('faq' + i + 'q')}</summary><p>${t('faq' + i + 'a')}</p></details>`).join('')}
-      <p class="center"><a class="btn" href="/questions">${t('seeAllQ')}</a></p>
-    </section>`;
-}
-
-/* hero illustration: a horseshoe arch, tiled floor band and a Quran open on a wooden stand */
-const HERO_ART = `<svg class="heroart" viewBox="0 0 360 400" role="img" aria-label="" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8f0da"/><stop offset="1" stop-color="#e9d8ae"/></linearGradient>
-    <linearGradient id="beam" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c4" stop-opacity=".75"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/></linearGradient>
-    <pattern id="zl" width="26" height="26" patternUnits="userSpaceOnUse">
-      <rect width="26" height="26" fill="#0f4c3a"/>
-      <g fill="none" stroke="#d9b45a" stroke-width="1.2"><rect x="6" y="6" width="14" height="14"/><rect x="6" y="6" width="14" height="14" transform="rotate(45 13 13)"/></g>
-    </pattern>
-    <clipPath id="archclip"><path d="M60 400V232A130 130 0 1 1 300 232V400Z"/></clipPath>
-  </defs>
-  <path d="M42 400V234A148 148 0 1 1 318 234V400Z" fill="none" stroke="#d9b45a" stroke-width="2" opacity=".6"/>
-  <path d="M60 400V232A130 130 0 1 1 300 232V400Z" fill="url(#wall)" stroke="#d9b45a" stroke-width="3"/>
-  <g clip-path="url(#archclip)">
-    <polygon points="0,40 150,0 300,400 60,400" fill="url(#beam)"/>
-    <rect x="40" y="328" width="280" height="80" fill="url(#zl)"/>
-    <rect x="40" y="324" width="280" height="6" fill="#d9b45a"/>
-    <ellipse cx="180" cy="334" rx="86" ry="9" fill="#000" opacity=".16"/>
-  </g>
-  <g class="lantern"><line x1="180" y1="62" x2="180" y2="96" stroke="#b8913a" stroke-width="2"/>
-  <path d="M169 96h22l6 14-6 24h-22l-6-24z" fill="#d9b45a" stroke="#a37d22" stroke-width="1.5"/>
-  <path d="M174 106h12M172 118h16" stroke="#a37d22" stroke-width="1.2"/></g>
-  <g transform="rotate(28 180 312)"><rect x="112" y="306" width="136" height="11" rx="5.5" fill="#8a5a32"/></g>
-  <g transform="rotate(-28 180 312)"><rect x="112" y="306" width="136" height="11" rx="5.5" fill="#6f4627"/></g>
-  <polygon points="108,232 178,246 178,304 104,288" fill="#fbf6e6" stroke="#8a5a32" stroke-width="3" stroke-linejoin="round"/>
-  <polygon points="252,232 182,246 182,304 256,288" fill="#f6efd8" stroke="#8a5a32" stroke-width="3" stroke-linejoin="round"/>
-  <g stroke="#0f4c3a" stroke-width="1.6" stroke-linecap="round" opacity=".7">
-    <path d="M118 247l50 10M118 257l50 10M118 267l50 10M118 277l50 10"/>
-    <path d="M242 247l-50 10M242 257l-50 10M242 267l-50 10M242 277l-50 10"/>
-  </g>
-  <path d="M118 247l12 2.4M242 247l-12 2.4" stroke="#b8913a" stroke-width="2" stroke-linecap="round"/>
-  <line x1="180" y1="246" x2="180" y2="304" stroke="#8a5a32" stroke-width="3"/>
-</svg>`;
-
-const STEP_ICONS = ['headphones', 'mic', 'check'];
-
-function homeHero(dash, pending) {
-  if (session && isTeacher()) {
-    const first = profile && profile.full_name ? profile.full_name.trim().split(/\s+/)[0] : '';
-    const sep = lang === 'ar' ? '\u060c ' : ', ';
-    return `<section class="hero2 orn dash">
-        <div class="hero2-text">
-          <h1>${esc(t('greeting'))}${first ? sep + esc(first) : ''}</h1>
-          <p>${esc(pending ? t('teachHeroN').replace('{n}', pending) : t('teachHeroNone'))}</p>
-          <div class="actions"><a class="btn gold" href="/review">${esc(t('reviewBtn'))}</a></div>
-        </div>
-        <div class="ring plain"><div class="ringtxt"><b>${pending}</b><span>${esc(t('pendingTab'))}</span></div></div>
-      </section>`;
-  }
-  const TOTAL_AYAHS = riwaya === 'warsh' ? 6214 : 6236;
-  if (session) {
-    const approved = Object.values(covered).reduce((sum, set) => sum + set.size, 0);
-    const first = profile && profile.full_name ? profile.full_name.trim().split(/\s+/)[0] : '';
-    const sep = lang === 'ar' ? '، ' : ', ';
-    const pct = approved ? Math.max(0.8, (approved / TOTAL_AYAHS) * 100) : 0;
-    const line = approved
-      ? t('progressLine').replace('{a}', approved.toLocaleString('en')).replace('{b}', TOTAL_AYAHS.toLocaleString('en'))
-      : t('progressNone');
-    const gs = goalsState();
-    const curGoal = gs.cur >= 0 ? gs.list[gs.cur] : null;
-    const nextStep = curGoal ? (curGoal.steps.find((x) => x.state === 'prog') || curGoal.steps.find((x) => x.state !== 'done')) : null;
-    const cta = nextStep ? (nextStep.state === 'prog' ? t('dashContinue') : t('dashStart')).replace('{name}', stepName(nextStep)) : '';
-    const ctaHref = nextStep ? stepLink(nextStep) : '/surahs';
-    const allSteps = gs.list.reduce((m, x) => m + x.steps.length, 0), allDone = gs.list.reduce((m, x) => m + x.done, 0);
-    const R = 54, C = 2 * Math.PI * R, off = C * (1 - Math.min(1, approved / TOTAL_AYAHS));
-    const ring = `<div class="ring" role="img" aria-label="${esc(line)}">
-        <svg viewBox="0 0 140 140" width="150" height="150"><circle cx="70" cy="70" r="${R}" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="11"/>
-          <circle cx="70" cy="70" r="${R}" fill="none" stroke="var(--hero-gold)" stroke-width="11" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" style="--c:${C.toFixed(1)}" transform="rotate(-90 70 70)"/></svg>
-        <div class="ringtxt"><b data-count="${(approved / TOTAL_AYAHS * 100).toFixed(approved / TOTAL_AYAHS < 0.1 ? 1 : 0)}" data-dec="${approved / TOTAL_AYAHS < 0.1 ? 1 : 0}" data-suf="%">${(approved / TOTAL_AYAHS * 100).toFixed(approved / TOTAL_AYAHS < 0.1 ? 1 : 0)}%</b><span>${t('ringLabel')}</span></div></div>`;
-    let goalHtml;
-    if (curGoal) {
-      const idx = curGoal.steps.findIndex((x) => x.state !== 'done');
-      const from = Math.max(0, Math.min(idx - 1, curGoal.steps.length - 5));
-      const shown = curGoal.steps.slice(from, from + 5);
-      const strip = shown.map((x) => {
-        const label = x.state === 'done' ? t('stMemorized') : x.state === 'prog' ? t('stAlmost') : t('legNone');
-        return `<a class="jtile ${x.state}" href="${stepLink(x)}">
-            <span class="jicon">${x.state === 'done' ? ICONS.check : x.state === 'prog' ? ICONS.wave : ICONS.book}</span>
-            <b>${esc(surahName(x.s))}</b>${x.whole ? '' : `<small>${esc(t('partAyahs').replace('{a}', x.a).replace('{b}', x.b))}</small>`}<small>${esc(label)}</small>
-            <i class="sline"></i></a>`;
-      }).join('');
-      const gp = Math.round(curGoal.got / curGoal.total * 100);
-      goalHtml = `<section class="journey">
-        <div class="sectionhead"><div><small class="goalno">${esc(t('goalLabel').replace('{n}', gs.cur + 1).replace('{m}', gs.list.length))}</small><h2>${esc(curGoal.g[lang])}</h2></div><a class="more" href="/goals">${t('seeGoal')}</a></div>
-        <div class="goalbar" role="img" aria-label="${gp}%"><i style="width:${gp}%"></i><span data-count="${gp}" data-suf="%">${gp}%</span></div>
-        <div class="jstrip">${strip}</div>
-        <div class="jpath" aria-hidden="true" style="--fill:${Math.max(0, (idx - from)) / 4 * 80}%">${shown.map((x, i) => `<span class="pnode ${x.state}" style="--i:${i}"></span>`).join('')}</div>
-      </section>`;
-    } else {
-      goalHtml = `<section class="journey"><div class="card center">${t('goalAllDone')}</div></section>`;
-    }
-    return `<section class="hero2 orn dash">
-        <div class="hero2-text">
-          <h1>${esc(t('greeting'))}${first ? sep + esc(first) : ''}</h1>
-          <p>${esc(line)}</p>
-          <div class="actions"><a class="btn gold" href="${ctaHref}">${esc(cta || t('allSurahs'))}</a>
-            ${dueSurahs().length ? `<a class="btn ghost" href="/map">${esc(t('dueCount').replace('{n}', dueSurahs().length))}</a>` : ''}</div>
-          <div class="trust">${esc(t('surahsDone').replace('{n}', allDone).replace('{m}', allSteps))}</div>
-        </div>
-        ${ring}
-      </section>
-      ${goalHtml}
-      ${dash || ''}`;
-  }
-  return `<section class="hero2 orn">
-      <div class="hero2-text">
-        <h1>${t('heroTitle')}</h1>
-        <p>${t('heroText')}</p>
-        <div class="actions">
-          <a class="btn gold" href="/signup">${t('signup')}</a>
-        </div>
-        <div class="trust">${t('heroTrust')}</div>
-      </div>
-      <div class="hero2-art">
-        ${HERO_ART}
-        <div class="sample floatcard" aria-hidden="true">
-          <div class="quran">قُلْ هُوَ ٱللَّهُ أَحَدٌ ﴿١﴾</div>
-          <div class="ref">${t('sampleRef')}</div>
-          <div class="wave">${WAVE}</div>
-          <div class="tnote">${t('sampleNote')}</div>
-          <div class="verified">${CHECK_CIRCLE}<span>${t('sampleOk')}</span></div>
-        </div>
-      </div>
-    </section>
-    <section class="howit orn" id="how">
-      <h2>${t('navHow')}</h2>
-      <ol class="steps2">
-        ${[1, 2, 3].map((n) => `<li><span class="sicon">${ICONS[STEP_ICONS[n - 1]]}</span><h3>${n}. ${t('step' + n + 'Title')}</h3><p>${t('step' + n + 'Text')}</p></li>`).join('<li class="arrow" aria-hidden="true">›</li>')}
-      </ol>
-      <p class="center"><a class="btn" href="/how-it-works">${t('howMore')}</a></p>
-    </section>
-    ${homePreview()}`;
-}
-
-function viewHow() {
-  const steps = [['flag', 'ic-flag'], ['headset', 'ic-headset'], ['book', 'ic-book'], ['wave', 'ic-wave'], ['check', 'ic-check']];
-  const li = (n, ic, cls, body) => `<li class="tstep"><span class="tnum">${n}</span><div class="card tcard"><i class="ico ${cls}">${ICONS[ic]}</i><div>${body}</div></div></li>`;
-  const main = steps.map((x, i) => li(i + 1, x[0], x[1], `<h3>${t('hw' + (i + 1) + 't')}</h3><p>${t('hw' + (i + 1) + 'p')}</p>`)).join('');
-  const colors = li(6, 'grid', 'ic-grid', `<h3>${t('hw6t')}</h3><p>${t('hw6p')}</p>
-      <div class="legend3"><div class="lg green"><b></b><span><strong>${t('hwGreen')}</strong>${t('hwGreenP')}</span></div>
-      <div class="lg yellow"><b></b><span><strong>${t('hwYellow')}</strong>${t('hwYellowP')}</span></div>
-      <div class="lg white"><b></b><span><strong>${t('hwWhite')}</strong>${t('hwWhiteP')}</span></div></div>`);
-  const gold = `<li class="tstep"><span class="tnum gold">7</span><div class="card tcard goldcard"><i class="ico ic-star">${ICONS.star}</i><div><span class="ptag static">${t('hwGoldTag')}</span><h3>${t('hw7t')}</h3><p>${t('hw7p')}</p></div></div></li>`;
-  const good = [['mail', 'ic-mail'], ['shield', 'ic-shield'], ['list', 'ic-list'], ['help', 'ic-help']].map((x, i) =>
-    `<div class="card goodcard"><i class="ico ${x[1]}">${ICONS[x[0]]}</i><h3>${t('hwg' + (i + 1) + 't')}</h3><p>${t('hwg' + (i + 1) + 'p')}</p></div>`).join('');
-  const cta = !session ? `<a class="btn primary" href="/signup">${t('hwStart')}</a>` : isTeacher() ? '' : `<a class="btn primary" href="/goals">${t('hwGoals')}</a>`;
-  $('#app').innerHTML = `<section class="howpage">
-      <header class="howhead"><h1>${t('howTitle2')}</h1><p class="muted">${t('howSub')}</p></header>
-      <ol class="timeline">${main}${colors}${gold}</ol>
-      <h2 class="goodtitle">${t('hwGoodT')}</h2><div class="goodgrid">${good}</div>
-      ${cta ? `<p class="center howcta">${cta}</p>` : ''}
-    </section>`;
-  const items = $$('.tstep');
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.15 });
-    items.forEach((x) => io.observe(x));
-  } else items.forEach((x) => x.classList.add('in'));
-}
-
-
-function homePreview() {
-  const v = CONFIG.PREVIEW_VIDEO;
-  let inner;
-  if (v && /\.(mp4|webm)$/i.test(v)) inner = `<video controls playsinline preload="metadata" src="${esc(v)}"></video>`;
-  else if (v) inner = `<iframe src="${esc(v)}" title="${esc(t('previewTitle'))}" loading="lazy" allowfullscreen allow="encrypted-media; picture-in-picture"></iframe>`;
-  else inner = `<div class="vsoon"><span class="vplay">\u25b6</span><p>${t('previewSoon')}</p></div>`;
-  return `<section class="preview" id="preview"><h2>${t('previewTitle')}</h2><div class="vframe">${inner}</div></section>`;
-}
-
-function viewMap() {
-  const app = $('#app');
-  if (!session) { location.assign('/login'); return; }
-  const total = Object.keys(covered).length;
-  const due = dueSurahs().length;
-  const tiles = orderedSurahs().map((s) => {
-    const f = freshness(s.number);
-    const got = covered[s.number] ? covered[s.number].size : 0;
-    const pct = Math.round((got / ayahCount(s.number)) * 100);
-    return `<a class="tile ${f.state}" href="/surah/${s.number}" title="${esc(lang === 'ar' ? s.name : s.englishName)}">
-      <span class="tnum">${s.number}</span>
-      <span class="tname"><bdi>${esc(lang === 'ar' ? s.name.replace('سُورَةُ ', '').replace('سورة ', '') : s.englishName)}</bdi></span>
-      <span class="tbar"><i style="width:${pct}%"></i></span>
-    </a>`;
-  }).join('');
-  app.innerHTML = `
-    <div class="sectionhead"><h2>${t('mapTitle')}</h2></div>
-    <p class="muted">${t('mapIntro')}</p>
-    <div class="legend">
-      <span><i class="dot fresh"></i>${t('legFresh')}</span>
-      <span><i class="dot aging"></i>${t('legAging')}</span>
-      <span><i class="dot due"></i>${t('legDue')}</span>
-      <span><i class="dot none"></i>${t('legNone')}</span>
-    </div>
-    ${!total ? `<div class="card center muted">${t('mapEmpty')}</div>`
-      : `<div class="card center mapsum">${due ? esc(t('dueCount').replace('{n}', due)) : t('allFresh')}</div>`}
-    <div class="tiles">${tiles}</div>`;
-}
-
-async function homeFeedback() {
-  let r = null;
-  try {
-    const { data } = await db.from('recordings').select('surah_number,from_ayah,to_ayah,status,teacher_note,reviewed_at,riwaya')
-      .eq('student_id', session.user.id).neq('status', 'pending').order('reviewed_at', { ascending: false }).limit(1);
-    r = data && data[0];
-  } catch (e) { /* ignore */ }
-  const body = r
-    ? `<div class="row"><b class="grow">${esc(surahName(r.surah_number))} · ${t('ayahRange')} ${r.from_ayah}\u2013${r.to_ayah}</b>${statusBadge(r.status)}</div>
-       ${r.teacher_note ? `<p class="fnote">\u201c${esc(r.teacher_note)}\u201d</p>` : ''}`
-    : `<p class="muted">${t('feedNone')}</p>`;
-  return `<section class="card orn feedcard"><h3>${t('feedTitle')}</h3>${body}<a class="more" href="/mine">${t('feedAll')}</a></section>`;
-}
-
-async function extendSub(sid, plan, reqId, days = 30) {
-  const { data: cur } = await db.from('subscriptions').select('paid_until').eq('student_id', sid).maybeSingle();
-  const today = new Date(new Date().toISOString().slice(0, 10)).getTime();
-  const from = cur && new Date(cur.paid_until).getTime() > today ? new Date(cur.paid_until).getTime() : today;
-  const until = new Date(from + days * DAY).toISOString().slice(0, 10);
-  const { error } = await db.from('subscriptions').upsert({ student_id: sid, plan, paid_until: until, updated_at: new Date().toISOString() });
-  if (error) throw error;
-  if (reqId) await db.from('payment_requests').update({ status: 'confirmed' }).eq('id', reqId);
-}
-
-const PAYICON = {
-  bank: ['#1f5f8b', '<path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8"/><path d="M3 20h18"/>'],
-  paypal: ['#2a4f9e', '<rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M3 10.5h18"/><path d="M7 15h3"/>'],
-  wu: ['#b58a1b', '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5c3 3.2 3 13.8 0 17M12 3.5c-3 3.2-3 13.8 0 17"/>'],
-  remitly: ['#16856b', '<path d="M21 4L3 11l7 2.5L12.5 21z"/><path d="M10 13.5L21 4"/>'],
-};
-const payBadgeIcon = (k) => `<span class="paybadge" style="background:${PAYICON[k][0]}"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PAYICON[k][1]}</svg></span>`;
-const payBadge = (k) => {
-  const L = [].concat(CONFIG.LOGOS[k] || []);
-  if (!L.length) return payBadgeIcon(k);
-  return L.map((u) => `<span class="paybadge logo ${/-dark\./.test(u) ? 'dark' : ''}"><img src="${esc(u)}" alt=""></span>`).join('');
-};
-
-const priceLine = (p) => `${p.mad} MAD \u00b7 \u20ac${p.eur} \u00b7 $${p.usd}`;
-
-const curSym = { mad: 'MAD', eur: '\u20ac', usd: '$' };
-const fmtMoney = (v, c) => (c === 'mad' ? `${v} MAD` : `${curSym[c]}${v}`);
-
-function viewPlans() {
-  const app = $('#app');
-  const P = CONFIG.PAY, wa = P.whatsapp ? `https://wa.me/${P.whatsapp.replace(/[^0-9]/g, '')}` : '';
-  const staff = session && isTeacher();
-  const cur = 'usd'; let bill = store.get('planbill') || 'month';
-  if (!CONFIG.YEARLY_MONTHS || CONFIG.YEARLY_MONTHS >= 12) bill = 'month';
-  const free = 12 - CONFIG.YEARLY_MONTHS;
-  const methods = [['bank', 'mBank'], ['paypal', 'mPaypal'], ['wu', 'mWu'], ['remitly', 'mRemitly']];
-  const feats = { silver: ['cf1', 'cf2', 'cf3', 'cf4', 'cf5'], gold: ['cf1', 'cf2', 'cf3', 'cf4', 'cf5', 'cf6'] };
-  const draw = () => {
-    const yearly = bill === 'year';
-    $('#plancards').innerHTML = ['silver', 'gold'].map((k) => {
-      const m = CONFIG.PLANS[k][cur];
-      const price = yearly ? m * CONFIG.YEARLY_MONTHS : m;
-      const cta = staff ? '' : session
-        ? `<a class="btn ${k === 'gold' ? 'primary' : ''}" href="/pay?plan=${k}&term=${yearly ? 'year' : 'month'}">${t('getPlan').replace('{plan}', t(k))}</a>`
-        : `<a class="btn ${k === 'gold' ? 'primary' : ''}" href="/signup">${t('choosePlan')}</a>`;
-      return `<div class="card pcard ${k}">${k === 'gold' ? `<span class="ptag">${t('bestValue')}</span>` : ''}
-        <h3>${t(k)}</h3>
-        <div class="price"><bdi>${fmtMoney(price, cur)}</bdi></div>
-        <div class="muted small">${yearly ? `${t('perYear')} \u00b7 <bdi>${t('permonthEq').replace('{p}', fmtMoney(Math.round(price / 12 * 10) / 10, cur))}</bdi>` : t('perMonth')}</div>
-        <ul class="pfeat">${feats[k].map((f) => `<li>${ICONS.check}<span>${t(f)}</span></li>`).join('')}</ul>${cta}</div>`;
-    }).join('');
-    $$('[data-bill]').forEach((b) => b.classList.toggle('on', b.dataset.bill === bill));
-  };
-  app.innerHTML = `
-    <section class="plansintro center"><h1>${t('plansTitle')}</h1><p class="muted">${t('plansSub')}</p></section>
-    ${CONFIG.TRIAL_DAYS > 0 ? `<div class="card planstrip">${esc(t('trialLine').replace('{n}', CONFIG.TRIAL_DAYS))}</div>` : ''}
-    ${free > 0 && CONFIG.YEARLY_MONTHS ? '' : `<p class="monthnote">${ICONS.check}<span>${t('monthNote')}</span></p>`}
-    <div class="plantoggles">
-      ${free > 0 && CONFIG.YEARLY_MONTHS ? `<div class="pseg" role="group"><button data-bill="month">${t('billMonthly')}</button><button data-bill="year">${t('billYearly')} <em>${esc(t('yearSave').replace('{n}', free))}</em></button></div>` : ''}
-    </div>
-    <div class="plans" id="plancards"></div>
-    <section><h2>${t('plansPayTitle')}</h2>
-      <div class="paybadges">${methods.map((m) => `<span class="paychip">${payBadge(m[0])}${t(m[1])}</span>`).join('')}</div>
-      <div class="paynote">${ICONS.check}<b>${t('plansPayNote')}</b></div></section>
-    ${CONFIG.FAMILY_DISCOUNT > 0 ? `<div class="card planstrip">${esc(t('familyLine').replace('{n}', CONFIG.FAMILY_DISCOUNT))}</div>` : ''}
-    <section class="faq"><h2>${t('planQTitle')}</h2>
-      ${[1, 2, 3, 4, 5].map((i) => `<details><summary>${t('pq' + i)}</summary><p>${t('pa' + i)}</p></details>`).join('')}</section>
-    ${wa ? `<p class="center"><a class="btn" href="${wa}" target="_blank" rel="noopener">${t('askWa')}</a></p>` : ''}
-    ${staff ? '' : `<p class="center"><a class="btn primary" href="${session ? '/pay' : '/signup'}">${session ? t('payTitle') : t('choosePlan')}</a></p>`}`;
-  $$('[data-bill]').forEach((b) => { b.onclick = () => { bill = b.dataset.bill; store.set('planbill', bill); draw(); }; });
-  draw();
-}
-
-async function viewPay() {
-  if (!session) { location.assign('/login'); return; }
-  if (isTeacher()) { location.replace('/review'); return; }
-  const app = $('#app');
-  await loadSub();
-  const { data: reqs } = await db.from('payment_requests').select('*').eq('student_id', session.user.id).order('created_at', { ascending: false }).limit(10);
-  const waiting = (reqs || []).some((r) => r.status === 'pending');
-  const P = CONFIG.PAY, active = hasAccess() && subKnown && sub;
-  const line = (k, v) => (v ? `<div class="pline"><span>${t(k)}</span><b><bdi>${esc(v)}</bdi></b></div>` : '');
-  const methods = [
-    ['bank', 'mBank', line('bankHolder', P.bankHolder) + line('bankName', P.bankName) + line('bankRib', P.bankRib) + (P.bankRib ? `<button type="button" class="chipbtn" id="ribcopy" style="margin-top:.6rem">${t('copy')}</button>` : '')],
-    ['paypal', 'mPaypal', P.paypal ? `<a class="btn small" href="${esc(P.paypal)}" target="_blank" rel="noopener">PayPal</a>` : ''],
-    ['wu', 'mWu', line('wuName', P.wuName) + line('wuCity', P.wuCity)],
-    ['remitly', 'mRemitly', P.remitly ? `<p class="small" style="margin:0 0 .5rem">${t('remitlyNote')}</p>` + line('wuName', P.wuName) + line('wuCity', P.wuCity) + line('wuPhone', P.phone) : ''],
-  ];
-  const qpay = new URLSearchParams(location.search);
-  const wantPlan = qpay.get('plan') === 'gold' ? 'gold' : 'silver', wantYear = qpay.get('term') === 'year' && CONFIG.YEARLY_MONTHS && CONFIG.YEARLY_MONTHS < 12;
-  const planCard = (k) => `<label class="card plan"><input type="radio" name="plan" value="${k}" ${k === wantPlan ? 'checked' : ''}>
-      <h3>${t(k)}</h3><div class="price">${priceLine(CONFIG.PLANS[k])}</div><div class="muted small">${t('perMonth')}</div><p>${t(k + 'Text')}</p></label>`;
-  const stText = { pending: t('payWait'), confirmed: t('payOk'), rejected: t('payNo') };
-  app.innerHTML = `
-    <h1>${t('payTitle')}</h1>
-    <div class="card paystatus ${active ? 'on' : 'off'}">${active ? `${t(sub.plan)} \u00b7 ${esc(t('payActive').replace('{d}', fmtDate(sub.paid_until)))}` : t('payNone')}</div>
-    <div class="plans">${['silver', 'gold'].map(planCard).join('')}</div>
-    ${CONFIG.YEARLY_MONTHS && CONFIG.YEARLY_MONTHS < 12 ? `<div class="card payterm"><label for="pterm">${t('payTerm')}</label>
-      <select id="pterm"><option value="month">${t('billMonthly')}</option><option value="year" ${wantYear ? 'selected' : ''}>${t('billYearly')} (${esc(t('yearSave').replace('{n}', 12 - CONFIG.YEARLY_MONTHS))})</option></select>
-      <p class="payamt"><span class="muted">${t('payAmount')}:</span> <b id="payamt"></b></p></div>` : ''}
-    <h2>${t('payHow')}</h2>
-    <div class="paymethods">${methods.map((m) => `<div class="card pm"><h3>${payBadge(m[0])}${t(m[1])}</h3>${m[2] || `<p class="muted small">${P.whatsapp ? '' : '\u2014'}</p>`}</div>`).join('')}</div>
-    ${P.whatsapp ? `<p><a href="https://wa.me/${esc(P.whatsapp.replace(/[^0-9]/g, ''))}" target="_blank" rel="noopener">${t('payContact')}</a></p>` : ''}
-    <div class="card"><h3>${t('payAfterT')}</h3><p class="muted">${t('payAfter')}</p>
-      ${waiting ? `<div class="msg ok">${t('payOnlyOne')}</div>` : `
-      <label for="pmethod">${t('payMethod')}</label>
-      <select id="pmethod">${methods.map((m) => `<option value="${m[0]}">${t(m[1])}</option>`).join('')}</select>
-      <label for="pref">${t('payRef')}</label><input id="pref" maxlength="80">
-      <p><button class="primary" id="paydone">${t('payDone')}</button></p><div id="paymsg"></div>`}
-    </div>
-    ${(reqs || []).length ? `<h3>${t('payHistory')}</h3>${reqs.map((r) => `<div class="card row"><b class="grow">${t(r.plan)} \u00b7 ${fmtDate(r.created_at)}</b><span class="badge ${r.status}">${stText[r.status]}</span></div>`).join('')}` : ''}`;
-  const showAmt = () => {
-    if (!$('#payamt')) return;
-    const k = ($('input[name=plan]:checked') || {}).value || 'silver', m = $('#pterm').value === 'year' ? CONFIG.YEARLY_MONTHS : 1, p = CONFIG.PLANS[k];
-    $('#payamt').innerHTML = `<bdi>${p.mad * m} MAD \u00b7 \u20ac${p.eur * m} \u00b7 $${p.usd * m}</bdi>`;
-  };
-  if ($('#pterm')) { $('#pterm').onchange = showAmt; $$('input[name=plan]').forEach((r) => { r.onchange = showAmt; }); showAmt(); }
-  if ($('#ribcopy')) $('#ribcopy').onclick = async () => {
-    try { await navigator.clipboard.writeText(P.bankRib); $('#ribcopy').textContent = t('copied'); } catch (e) { /* ignore */ }
-  };
-  if ($('#paydone')) $('#paydone').onclick = async () => {
-    $('#paydone').disabled = true;
-    const { error } = await db.from('payment_requests').insert({
-      plan: ($('input[name=plan]:checked') || {}).value || 'silver', method: $('#pmethod').value, reference: (($('#pterm') && $('#pterm').value === 'year' ? '[yearly] ' : '') + $('#pref').value.trim()).trim() || null });
-    if (error) { console.error(error); $('#paydone').disabled = false; $('#paymsg').innerHTML = `<div class="msg err">${t('errGeneric')}</div>`; return; }
-    viewPay();
-  };
-}
-
-function viewGuide() {
-  if (!session || !isTeacher()) { location.replace('/'); return; }
-  const secs = [1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => `<section class="card guidecard"><h3><span class="gnum">${i}</span>${t('gh' + i)}</h3><p>${t('gp' + i)}</p></section>`).join('');
-  $('#app').innerHTML = `<h1>${t('guideTitle')}</h1><p class="muted">${t('guideIntro')}</p>${secs}`;
-}
-
-function welcomeCard() {
-  if (!session || isTeacher()) return '';
-  let seen = false;
-  try { seen = !!localStorage.getItem('welcome_' + session.user.id); } catch (e) { /* ignore */ }
-  if (seen) return '';
-  return `<section class="card orn welcome" id="welcome"><h3>${t('welcomeTitle')}</h3>
-    <ol class="recsteps"><li>${t('w1')}</li><li>${t('w2')}</li><li>${t('w3')}</li></ol>
-    <button class="primary" id="welcomeok">${t('welcomeClose')}</button></section>`;
-}
-
-async function callsCard() {
-  if (!session || isTeacher()) return '';
-  await loadSub();
-  if (!sub || sub.plan !== 'gold' || !hasAccess()) return '';
-  const { data, error } = await db.from('call_log').select('delta,created_at').eq('student_id', session.user.id);
-  if (error) return '';
-  const left = Math.max(0, (data || []).reduce((a, x) => a + x.delta, 0));
-  const since = new Date(sub.paid_until).getTime() - 30 * DAY;
-  const used = Math.min(8, (data || []).filter((x) => x.delta < 0 && new Date(x.created_at).getTime() >= since).reduce((a, x) => a - x.delta, 0));
-  const dots = Array.from({ length: Math.min(left, 12) }, () => '<i class="cdot on"></i>').join('') + Array.from({ length: used }, () => '<i class="cdot"></i>').join('');
-  const wa = CONFIG.PAY.whatsapp ? `https://wa.me/${CONFIG.PAY.whatsapp.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(t('callsMsg'))}` : '';
-  return `<section class="card callscard"><div class="callshead"><i class="ico ic-headset">${ICONS.headset}</i><h3>${t('callsTitle')}</h3>
-    <b class="callsleft ${left ? '' : 'none'}">${esc(t('callsLeft').replace('{n}', left))}</b></div>
-    <div class="cdots" aria-hidden="true">${dots}</div>
-    <p class="muted small">${left ? t('callsHelp') : t('callsNone')}</p>
-    ${wa && left ? `<a class="btn small" href="${wa}" target="_blank" rel="noopener">${t('callsBook')}</a>` : ''}</section>`;
-}
-
-async function viewHome() {
-  const app = $('#app');
-  const student = session && !isTeacher();
-  if (student) await loadMyGoals();
-  const dash = student ? await homeFeedback() : '';
-  const callsHtml = student ? await callsCard() : '';
-  let pending = 0;
-  if (session && isTeacher()) {
-    try { const { data } = await db.from('recordings').select('id').eq('status', 'pending'); pending = (data || []).length; } catch (e) { /* ignore */ }
-  }
-  app.innerHTML = `
-    ${welcomeCard()}
-    ${homeHero(dash, pending)}
-    ${callsHtml}
-    ${homeWhy()}
-    ${homeFeatures()}
-    ${homePricing()}
-    ${homeFaq()}
-    ${homeCta()}`;
-  if ($('#welcomeok')) $('#welcomeok').onclick = () => {
-    try { localStorage.setItem('welcome_' + session.user.id, '1'); } catch (e) { /* ignore */ }
-    $('#welcome').remove();
-  };
-  if (student) checkCelebrate();
-  if (location.hash.length > 1) setTimeout(() => scrollToId(location.hash.slice(1)), 60);   // e.g. /#faq
-}
-
-async function viewGoals() {
-  if (!session) { location.assign('/login'); return; }
-  await loadMyGoals();
-  const gs = goalsState();
-  const html = gs.list.map((x, i) => {
-    const locked = gs.cur >= 0 && i > gs.cur, complete = x.done === x.steps.length;
-    const gp = Math.round(x.got / x.total * 100);
-    const head = `<div class="ghead"><div><small class="goalno">${esc(t('goalLabel').replace('{n}', i + 1).replace('{m}', gs.list.length))}</small>
-        <h2>${esc(x.g[lang])}</h2></div>
-        <span class="gstat">${complete ? `<b class="ok">${ICONS.check}${t('goalDone')}</b>` : locked ? `<b class="lock">${ICONS.lock}${esc(t('goalLocked').replace('{n}', i))}</b>` : `<b data-count="${gp}" data-suf="%">${gp}%</b>`}</span></div>`;
-    const rows = x.steps.map((st) => {
-      return `<a class="step ${st.state}" href="${stepLink(st)}">
-          <span class="sdot">${st.state === 'done' ? ICONS.check : ''}</span>
-          <span class="sname"><b>${esc(surahName(st.s))}</b>${st.whole ? '' : `<small>${esc(t('partAyahs').replace('{a}', st.a).replace('{b}', st.b))}</small>`}</span>
-          <span class="slabel">${esc(st.state === 'done' ? t('stMemorized') : st.state === 'prog' ? t('stAlmost') : '')}</span>
-          <i class="sline"></i></a>`;
-    }).join('');
-    return `<details class="goal card ${complete ? 'complete' : locked ? 'locked' : 'current'}">
-      <summary>${head}<div class="goalbar"><i style="width:${gp}%"></i><span>${gp}%</span></div>
-        <span class="goalopen">${esc(t('goalShow'))}<b aria-hidden="true">\u2304</b></span></summary>
-      <div class="steps3">${rows}</div></details>`;
-  }).join('');
-  const mgSteps = goalSteps({ steps: myGoals.map((g) => g.it) });
-  const mgRows = mgSteps.map((st, i) => `<div class="step ${st.state}"><a class="stepmain" href="${stepLink(st)}">
-        <span class="sdot">${st.state === 'done' ? ICONS.check : ''}</span>
-        <span class="sname"><b>${esc(surahName(st.s))}</b>${st.whole ? '' : `<small>${esc(t('partAyahs').replace('{a}', st.a).replace('{b}', st.b))}</small>`}</span>
-        <span class="slabel">${esc(st.state === 'done' ? t('stMemorized') : st.state === 'prog' ? t('stAlmost') : '')}</span></a>
-        <button class="xbtn" data-rm="${myGoals[i].id}" aria-label="${esc(t('removeGoal'))}" title="${esc(t('removeGoal'))}">\u00d7</button><i class="sline"></i></div>`).join('');
-  const mine = `<section class="card mygoals"><h2>${t('myGoalsTitle')}</h2><p class="muted">${t('myGoalsHelp')}</p>
-      <div class="steps3">${mgRows || `<p class="muted">${t('myGoalsNone')}</p>`}</div>
-      <form id="mgform" class="mgform">
-        <select id="mgs" aria-label="${esc(t('surahs'))}">${orderedSurahs().map((x) => `<option value="${x.number}">${x.number}. ${esc(lang === 'ar' ? x.name : x.englishName)}</option>`).join('')}</select>
-        <input id="mga" type="number" min="1" placeholder="${esc(t('fromAyah'))}" aria-label="${esc(t('fromAyah'))}">
-        <input id="mgb" type="number" min="1" placeholder="${esc(t('toAyah'))}" aria-label="${esc(t('toAyah'))}">
-        <button class="primary">${t('addGoal')}</button>
-        <small class="muted">${t('wholeOrRange')}</small></form></section>`;
-  $('#app').innerHTML = `<div class="sectionhead"><h2>${t('navGoals')}</h2></div><p class="muted">${t('goalsIntro')}</p>
-    <div class="legend"><span><i class="dot fresh"></i>${t('stMemorized')}</span><span><i class="dot aging"></i>${t('stAlmost')}</span><span><i class="dot none"></i>${t('legNone')}</span></div>${html}
-    ${gs.cur < 0 ? `<div class="card center">${t('goalAllDone')}</div>` : ''}${mine}`;
-  checkCelebrate();
-  $$('[data-rm]').forEach((b) => { b.onclick = async () => { await removeMyGoal(b.dataset.rm); viewGoals(); }; });
-  $('#mgform').onsubmit = async (e) => {
-    e.preventDefault();
-    const sn = +$('#mgs').value, cnt = ayahCount(sn);
-    let a = parseInt($('#mga').value, 10), b = parseInt($('#mgb').value, 10);
-    if (!(a >= 1 && a <= cnt)) a = null;
-    if (!(b >= (a || 1) && b <= cnt)) b = null;
-    if (a && !b) b = cnt;
-    if (a === 1 && b === cnt) { a = null; b = null; }
-    await addMyGoal(sn, a, b);
-    viewGoals();
-  };
-}
-
-async function viewSurahs() {
-  const app = $('#app');
-  if (session && !isTeacher()) await loadMyGoals();
-  const q0 = new URLSearchParams(location.search).get('q') || '';
-  if ($('#gq')) $('#gq').value = q0;
-  const goalSets = CONFIG.GOALS.map((g) => new Set(goalSteps(g).map((x) => x.s)));
-  const mineSet = new Set(myGoals.map((g) => g.it[0]));
-  let view = 'surah', chip = 'all', query = q0, sel = null;
-  const spanOf = (kind, n) => {
-    const L = kind === 'juz' ? JUZ_START : HIZB_START, st = L[n - 1], nx = L[n] || [114, 7];
-    const out = [];
-    for (let sn = st[0]; sn <= Math.min(nx[0], 114); sn++) {
-      const a = sn === st[0] ? st[1] : 1, b = sn === nx[0] ? nx[1] - 1 : ayahCount(sn);
-      if (b >= a) out.push({ sn, a, b });
-    }
-    return out;
-  };
-  const staff = session && isTeacher();
-  const tabs = staff ? [] : [['all', t('chipAll')], ['mine', t('navGoals')], ['prog', t('tabProg')], ['done', t('completed')]];
-  const gs = staff ? null : goalsState();
-  const nextStep = gs && gs.cur >= 0 ? (gs.list[gs.cur].steps.find((x) => x.state === 'prog') || gs.list[gs.cur].steps.find((x) => x.state !== 'done')) : null;
-  const inProg = surahs.find((x) => covered[x.number] && covered[x.number].size && covered[x.number].size < ayahCount(x.number));
-  const contHtml = nextStep
-    ? `<a class="contcard" href="${stepLink(nextStep)}"><i class="ico ic-flag">${ICONS.flag}</i><span><small>${t('contTitle')}</small><b>${esc((nextStep.state === 'prog' ? t('dashContinue') : t('dashStart')).replace('{name}', stepName(nextStep)))}</b></span><span class="arr">\u203a</span></a>`
-    : inProg ? `<a class="contcard" href="/surah/${inProg.number}"><i class="ico ic-flag">${ICONS.flag}</i><span><small>${t('contTitle')}</small><b>${esc(t('dashContinue').replace('{name}', surahName(inProg.number)))}</b></span><span class="arr">\u203a</span></a>` : '';
-  app.innerHTML = `
-    <div class="sectionhead"><h2>${t('allSurahs')}</h2></div>
-    ${contHtml}
-    <div class="viewseg v-surah" id="viewseg" role="tablist"><b class="thumb"></b>
-      <button data-v="surah">${t('vSurahs')}</button><button data-v="juz">${t('vJuz')}</button><button data-v="hizb">${t('vHizb')}</button></div>
-    <div class="tabsline" id="chips">${tabs.map((c, i) => `<button class="tabb ${i === 0 ? 'active' : ''}" data-chip="${c[0]}">${esc(c[1])}</button>`).join('')}</div>
-    <div class="mklegend" id="mklegend"><span class="mk-dot mk"></span>${t('meccan')} <span class="mk-dot md"></span>${t('medinan')}</div>
-    <div class="grid" id="grid"></div>`;
-  const nm = (n) => (lang === 'ar' ? surahs[n - 1].name : surahs[n - 1].englishName);
-  const match = (q, ...texts) => !q || texts.some((x) => String(x).toLowerCase().includes(q));
-  const startCard = (kind, n, st, extra) => {
-    const sn = st[0], an = st[1];
-    return `<a class="surah jh ${kind}" data-sel="${kind}:${n}" href="/surah/${sn}#ayah-${an}">
-      <span class="num">${n}</span>
-      <span class="names"><div class="ar">${esc(t(kind === 'juz' ? 'juzN' : 'hizbN').replace('{n}', n))}</div>
-        <div class="en">${t('startsAt')} <bdi>${esc(nm(sn))}</bdi> ${an}${extra ? ` \u00b7 ${extra}` : ''}</div></span></a>`;
-  };
-  const draw = (q) => {
-    query = (q || '').trim().toLowerCase();
-    $('#chips').style.display = view === 'surah' ? '' : 'none';
-    $('#mklegend').style.display = view === 'surah' ? '' : 'none';
-    let html = '', count = 0;
-    if (sel) {
-      $('#chips').style.display = 'none'; $('#mklegend').style.display = 'none';
-      const ttl = t(sel.kind === 'juz' ? 'juzN' : 'hizbN').replace('{n}', sel.n);
-      $('#grid').innerHTML = `<div class="drillhead"><button class="chipbtn" id="drillback">${t('backTo')}</button><h3>${esc(ttl)}</h3></div>` +
-        spanOf(sel.kind, sel.n).map((x, i) => `<a class="surah ${surahs[x.sn - 1].revelationType === 'Medinan' ? 'md' : 'mk'}" style="--i:${i}" href="/surah/${x.sn}#ayah-${x.a}">
-          <span class="num">${x.sn}</span><span class="names"><div class="ar">${esc(surahs[x.sn - 1].name)}</div>
-          <div class="en"><bdi>${esc(surahs[x.sn - 1].englishName)}</bdi> \u00b7 ${t('ayahsRange').replace('{a}', x.a).replace('{b}', x.b)}</div></span></a>`).join('');
-      $('#drillback').onclick = () => { sel = null; draw(query); };
-      return;
-    }
-    if (view === 'surah') {
-      const stat = (x) => { const got = covered[x.number] ? covered[x.number].size : 0; return got >= ayahCount(x.number) ? 'done' : got ? 'prog' : 'new'; };
-      const hit = (x) => !query || String(x.number) === query || x.englishName.toLowerCase().includes(query) || x.name.includes(query) || x.englishNameTranslation.toLowerCase().includes(query);
-      const card = (x, i) => {
-        const got = covered[x.number] ? covered[x.number].size : 0;
-        const done = got >= ayahCount(x.number);
-        const pct = Math.round((got / ayahCount(x.number)) * 100);
-        const mark = done ? `<span class="check" title="${esc(t('completed'))}">\u2713</span>` : got ? `<span class="progress">${got}/${ayahCount(x.number)}</span>` : '';
-        const bar = got && !done ? `<span class="bar"><i style="width:${pct}%"></i></span>` : '';
-        const place = x.revelationType === 'Medinan' ? 'md' : 'mk';
-        return `<a class="surah ${place} ${done ? 'done' : ''}" style="--i:${Math.min(i, 14)}" href="/surah/${x.number}">
-          <span class="num">${x.number}</span>
-          <span class="names"><div class="ar">${esc(x.name)}</div>
-            <div class="en"><bdi>${esc(x.englishName)}</bdi> \u00b7 ${ayahCount(x.number)} ${t('ayahs')}</div>${bar}</span>${mark}</a>`;
-      };
-      if (chip === 'mine') {
-        const seen = new Set();
-        const groups = goalSets.map((set, gi) => ({ h: t('chipGoal').replace('{n}', gi + 1), list: [...set] }))
-          .concat([{ h: t('addedByMe'), list: [...mineSet] }])
-          .map((g) => ({ h: g.h, list: g.list.filter((n) => !seen.has(n) && seen.add(n)).map((n) => surahs[n - 1]).filter(hit).sort((a, b) => a.number - b.number) }))
-          .filter((g) => g.list.length);
-        count = groups.length;
-        html = groups.map((g) => `<h3 class="grouph">${esc(g.h)}</h3>${g.list.map(card).join('')}`).join('');
-      } else {
-        const list = orderedSurahs().filter((x) => hit(x) && (chip === 'all' || stat(x) === chip));
-        count = list.length;
-        html = list.map(card).join('');
-      }
-    } else if (view === 'juz') {
-      const items = JUZ_START.map((st, i) => ({ n: i + 1, st })).filter((x) => match(query, x.n, nm(x.st[0]), surahs[x.st[0] - 1].englishName, surahs[x.st[0] - 1].name));
-      count = items.length;
-      html = items.map((x) => startCard('juz', x.n, x.st)).join('');
-    } else {
-      const items = HIZB_START.map((st, i) => ({ n: i + 1, st })).filter((x) => match(query, x.n, nm(x.st[0]), surahs[x.st[0] - 1].englishName, surahs[x.st[0] - 1].name));
-      count = items.length;
-      html = items.map((x) => startCard('hizb', x.n, x.st, t('juzN').replace('{n}', Math.ceil(x.n / 2)))).join('');
-    }
-    $('#grid').innerHTML = html || `<p class="muted center" style="grid-column:1/-1">${t(chip === 'all' || query ? 'nothingFound' : 'emptyTab')}</p>`;
-  };
-  window.surahDraw = draw;
-  $('#grid').onclick = (e) => {
-    const a = e.target.closest('[data-sel]');
-    if (!a) return;
-    e.preventDefault();
-    const [kind, n] = a.dataset.sel.split(':');
-    sel = { kind, n: +n };
-    draw(query);
-    window.scrollTo(0, 0);
-  };
-  draw(q0);
-  $$('[data-v]').forEach((b) => {
-    b.onclick = () => { sel = null; view = b.dataset.v; $('#viewseg').className = 'viewseg v-' + view; draw(query); };
-  });
-  $$('[data-chip]').forEach((b) => {
-    b.onclick = () => {
-      chip = b.dataset.chip;
-      $$('[data-chip]').forEach((x) => x.classList.toggle('active', x === b));
-      draw(query);
-    };
-  });
-}
-
-async function viewSurah(n) {
-  const app = $('#app');
-  if (!n || n < 1 || n > 114) { location.replace('/'); return; }
-  const s = surahs[n - 1];
-  const txt = await loadAyahs(n, riwaya);
-  const cov = covered[n] || new Set();
-  const total = ayahCount(s.number);
-  if (session && !isTeacher()) await loadMyGoals();
-  const mine = myGoals.some((g) => g.it[0] === n && !g.it[1]);
-
-  const ayahsHtml = txt.ar.map((a, i) => {
-    const num = i + 1;
-    return `<div class="ayah ${cov.has(num) ? 'ok' : ''}" id="ayah-${num}">
-      <div class="tools"><span class="n">${num}</span>
-        <button data-play="${num}" aria-label="play">${t('play')}</button></div>
-      <div class="body"><div class="quran ${riwaya === 'warsh' ? 'warsh' : ''}">${esc(a)}</div>
-        ${lang === 'en' && riwaya === 'hafs' ? `<div class="trans">${esc(txt.en[i])}</div>` : ''}</div></div>`;
-  }).join('');
-
-  const fr = session ? freshness(n) : { due: [] };
-  const dueFrom = fr.due.length ? fr.due[0] : null;
-  const dueTo = fr.due.length ? fr.due[fr.due.length - 1] : null;
-  const qp = new URLSearchParams(location.search);
-  const clampA = (v, d) => { const x = parseInt(v, 10); return x >= 1 && x <= total ? x : d; };
-  // default range: the part the student's goals still need, so one click records the whole step
-  const gStep = session ? CONFIG.GOALS.flatMap((g) => goalSteps(g)).find((x) => x.s === n && x.state !== 'done') : null;
-  const qFrom = clampA(qp.get('from'), gStep ? gStep.missing : 1), qTo = clampA(qp.get('to'), gStep ? gStep.b : Math.min(total, 5));
-  const dueBanner = dueFrom ? `<div class="duebanner">${esc(t('dueBanner').replace('{a}', dueFrom).replace('{b}', dueTo).replace('{d}', fr.days))}</div>` : '';
-
-  const recPanel = session && isTeacher() ? '' : session ? `
-    <div class="card recpanel" id="recpanel">
-      <h3>🎙 ${t('recordTitle')}</h3>
-      ${dueBanner}
-      <ol class="recsteps"><li>${t('rs1')}</li><li>${t('rs2')}</li><li>${t('rs3')}</li></ol>
-      <p class="muted">${t('recordHelp')}</p>
-      <input type="hidden" id="from" value="1"><input type="hidden" id="to" value="${total}">
-      <div class="row" style="margin-top:1rem">
-        <button class="primary" id="recbtn">${t('record')}</button>
-        <span id="rectimer" class="muted"></span>
-      </div>
-      <div class="levels" id="levels" aria-hidden="true">${'<i></i>'.repeat(28)}</div>
-      <div id="recresult"></div>
-    </div>` : `<div class="card center"><p>${t('loginToRecord')}</p>
-      <a class="btn primary" href="/login">${t('login')}</a></div>`;
-
-  app.innerHTML = `
-    <p><a class="backlink" href="/">${t('back')}</a></p>
-    <div class="surahhead">
-      <h1>${esc(s.name)}</h1>
-      <div class="meta"><bdi>${esc(s.englishName)} \u2014 ${esc(s.englishNameTranslation)}</bdi></div>
-      <div class="shpills">
-        ${s.revelationType ? `<span class="pill ${s.revelationType === 'Medinan' ? 'md' : 'mk'}">${t(s.revelationType === 'Medinan' ? 'medinan' : 'meccan')}</span>` : ''}
-        <span class="pill">${total} ${t('ayahs')}</span>
-        <span class="pill">${esc(t('inJuzN').replace('{n}', juzOf(n, 1) === juzOf(n, s.numberOfAyahs) ? juzOf(n, 1) : juzOf(n, 1) + '\u2013' + juzOf(n, s.numberOfAyahs)))}</span>
-      </div>
-      <p class="actions2"><button class="primary" id="playall">${t('playAll')}</button>
-        ${session && !isTeacher() ? `<button class="chipbtn" id="goalbtn" ${mine ? 'disabled' : ''}>${mine ? t('inMyGoals') : t('addToGoals')}</button>` : ''}</p>
-      <div class="reciterbox">
-        <label for="reciter">${t('reciterLabel')}</label>
-        <select id="reciter">${recitersFor().map((r) => `<option value="${r.id}" ${r.id === currentReciter().id ? 'selected' : ''}>${esc(r[lang])}</option>`).join('')}</select>
-        <div class="muted small" id="playmsg"></div>
-      </div>
-    </div>
-    ${recPanel}
-    ${riwaya === 'warsh'
-      ? (n !== 9 ? '<div class="basmala warsh">بِسْمِ اِ۬للهِ اِ۬لرَّحْمَٰنِ اِ۬لرَّحِيمِ</div>' : '')
-      : (n !== 1 && n !== 9 ? '<div class="basmala">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>' : '')}
-    <div class="card">${ayahsHtml}</div>
-    ${(() => {
-      const ord = orderedSurahs(), k = ord.findIndex((x) => x.number === n);
-      const pv = ord[k - 1], nx = ord[k + 1];
-      const nmS = (x) => esc(lang === 'ar' ? x.name : x.englishName);
-      return `<nav class="surahnav">${pv ? `<a class="snav prev" href="/surah/${pv.number}"><span class="arr">\u2039</span><span><small>${t('prevS')}</small><b>${nmS(pv)}</b></span></a>` : '<span></span>'}
-        ${nx ? `<a class="snav next" href="/surah/${nx.number}"><span><small>${t('nextS')}</small><b>${nmS(nx)}</b></span><span class="arr">\u203a</span></a>` : '<span></span>'}</nav>`;
-    })()}`;
-  if (location.hash.startsWith('#ayah-')) setTimeout(() => { const el = document.querySelector(location.hash); if (el) { el.scrollIntoView({ block: 'center' }); el.classList.add('flash'); } }, 120);
-
-  if ($('#goalbtn')) $('#goalbtn').onclick = async () => { $('#goalbtn').disabled = true; await addMyGoal(n); $('#goalbtn').textContent = t('inMyGoals'); };
-  $$('[data-play]').forEach((b) => {
-    b.onclick = () => {
-      const a = parseInt(b.dataset.play, 10);
-      if (player.audio && player.cur === a) togglePause(); else playAyah(n, a);
-    };
-  });
-  $('#reciter').onchange = (e) => {
-    store.set('reciter_' + riwaya, e.target.value);
-    Object.keys(preloaded).forEach((k) => delete preloaded[k]);
-    stopPlayback();
-    $('#playmsg').textContent = '';
-  };
-  $('#playall').onclick = () => {
-    if (player.audio) togglePause(); else playFrom(n, 1, total);
-  };
-  if (session) setupRecorder(n, total);
-}
-
-/* ---- recorder ---- */
-function setupRecorder(n, total) {
-  if (!$("#recbtn")) return;   // teachers and visitors have no recording panel
-  let mr = null, stream = null, chunks = [], blob = null, mime = '', timer = null, secs = 0;
-  const btn = $('#recbtn'), result = $('#recresult'), timerEl = $('#rectimer');
-
-  const fmt = (x) => `${Math.floor(x / 60)}:${String(x % 60).padStart(2, '0')}`;
-
-  btn.onclick = async () => {
-    if (mr && mr.state === 'recording') { mr.stop(); return; }
-    result.innerHTML = '';
-    try {
-      stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-    } catch (e) {
-      result.innerHTML = `<div class="msg err">${t('micDenied')}</div>`;
-      return;
-    }
-    stopPlayback();
-    startLevels(stream);
-    mime = MediaRecorder.isTypeSupported('audio/webm') ? 'audio/webm'
-      : MediaRecorder.isTypeSupported('audio/mp4') ? 'audio/mp4' : '';
-    mr = new MediaRecorder(stream, mime ? { mimeType: mime } : undefined);
-    chunks = [];
-    mr.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
-    mr.onstop = () => {
-      clearInterval(timer);
-      stopLevels();
-      btn.classList.remove('recording');
-      stream.getTracks().forEach((tr) => tr.stop());
-      blob = new Blob(chunks, { type: mr.mimeType || mime || 'audio/webm' });
-      btn.textContent = t('rerecord');
-      timerEl.innerHTML = '';
-      const url = URL.createObjectURL(blob);
-      result.innerHTML = `<audio controls src="${url}" style="width:100%;margin:1rem 0"></audio>
-        <div class="row"><button class="primary" id="sendbtn">${t('submit')}</button><button class="danger" id="discardbtn" type="button">${t('deleteRec')}</button></div><div id="sendmsg"></div>`;
-      $('#sendbtn').onclick = send;
-      $('#discardbtn').onclick = () => { blob = null; chunks = []; result.innerHTML = ''; btn.textContent = t('record'); };
-    };
-    mr.start();
-    btn.classList.add('recording');
-    secs = 0;
-    btn.textContent = t('stopRec');
-    timerEl.innerHTML = `<span class="recdot"></span>0:00`;
-    timer = setInterval(() => { secs++; timerEl.innerHTML = `<span class="recdot"></span>${fmt(secs)}`; }, 1000);
-  };
-
-  async function send() {
-    const from = parseInt($('#from').value, 10), to = parseInt($('#to').value, 10);
-    const msg = $('#sendmsg'), sb = $('#sendbtn');
-    if (!(from >= 1 && to >= from && to <= total)) { msg.innerHTML = `<div class="msg err">${t('fromAyah')} / ${t('toAyah')}</div>`; return; }
-    sb.disabled = true; sb.textContent = t('sending');
-    try {
-      const ext = (blob.type || '').includes('mp4') ? 'm4a' : 'webm';
-      const path = `${session.user.id}/${Date.now()}.${ext}`;
-      const up = await db.storage.from('recordings').upload(path, blob, { contentType: blob.type || 'audio/webm' });
-      if (up.error) throw up.error;
-      const ins = await db.from('recordings').insert({
-        student_id: session.user.id, surah_number: n, from_ayah: from, to_ayah: to, audio_path: path,
-        ...(riwaya === 'warsh' ? { riwaya: 'warsh' } : {}),
-      });
-      if (ins.error) throw ins.error;
-      result.innerHTML = `<div class="msg ok">${t('submitted')} <a href="/mine">${t('mine')}</a></div>`;
-      btn.textContent = t('record');
-      blob = null;
-    } catch (e) {
-      console.error(e);
-      sb.disabled = false; sb.textContent = t('submit');
-      msg.innerHTML = `<div class="msg err">${t('errGeneric')}</div>`;
-    }
-  }
-}
-
-/* ---- password eye (show / hide) ---- */
-const EYE = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
-const EYE_OFF = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
-
-function pwInput(id, autocomplete) {
-  return `<div style="position:relative">
-    <input id="${id}" type="password" required minlength="6" autocomplete="${autocomplete}" style="padding-inline-end:2.8rem">
-    <button type="button" class="pwtoggle" data-for="${id}" aria-label="${t('showPass')}" title="${t('showPass')}"
-      style="position:absolute;inset-inline-end:.3rem;top:50%;transform:translateY(-50%);background:none;border:0;padding:.35rem .5rem;line-height:0;color:var(--muted)">${EYE}</button>
-  </div>`;
-}
-
-function wirePwToggles() {
-  $$('.pwtoggle').forEach((b) => {
-    b.onclick = () => {
-      const inp = document.getElementById(b.dataset.for);
-      const show = inp.type === 'password';
-      inp.type = show ? 'text' : 'password';
-      b.innerHTML = show ? EYE_OFF : EYE;
-      const label = show ? t('hidePass') : t('showPass');
-      b.setAttribute('aria-label', label);
-      b.title = label;
-    };
-  });
-}
-
-/* ---- login / signup ---- */
-function viewAuth(mode) {
-  const app = $('#app');
-  const signup = mode === 'signup';
-  app.innerHTML = `
-    <div class="card authbox">
-      <h2>${signup ? t('signup') : t('login')}</h2>
-      <form id="authform">
-        ${signup ? `<label>${t('fullName')}</label><input id="fn" required autocomplete="name">` : ''}
-        <label>${t('email')}</label><input id="em" type="email" required autocomplete="email">
-        <label>${t('password')}</label>${pwInput('pw', signup ? 'new-password' : 'current-password')}
-        ${signup ? '' : `<p class="small" style="margin:.4rem 0 0"><a href="/forgot">${t('forgot')}</a></p>`}
-        <div id="authmsg"></div>
-        <p><button class="primary" style="width:100%" id="authbtn">${signup ? t('signup') : t('login')}</button></p>
-        ${signup ? `<p class="center muted small">${t('agreePre')} <a href="/privacy">${t('privacy')}</a></p>` : ''}
-      </form>
-      <p class="center muted">${signup ? t('haveAccount') : t('noAccount')}
-        <a href="/${signup ? 'login' : 'signup'}">${signup ? t('login') : t('signup')}</a></p>
-    </div>`;
-  wirePwToggles();
-  $('#authform').onsubmit = async (e) => {
-    e.preventDefault();
-    const email = $('#em').value.trim(), password = $('#pw').value;
-    const msg = $('#authmsg'), btn = $('#authbtn');
-    if (password.length < 6) { msg.innerHTML = `<div class="msg err">${t('passMin')}</div>`; return; }
-    btn.disabled = true;
-    let res;
-    if (signup) {
-      res = await db.auth.signUp({ email, password, options: { data: { full_name: $('#fn').value.trim() } } });
-    } else {
-      res = await db.auth.signInWithPassword({ email, password });
-    }
-    btn.disabled = false;
-    if (res.error) {
-      const m = res.error.message || '';
-      const friendly = /seconds|rate limit|too many/i.test(m) ? t('authWait') : /invalid login/i.test(m) ? t('authBad') : /not confirmed/i.test(m) ? t('authUnconf') : m;
-      msg.innerHTML = `<div class="msg err">${esc(friendly)}</div>`;
-      if (/seconds|rate limit|too many/i.test(m)) { btn.disabled = true; setTimeout(() => { btn.disabled = false; }, 60000); }
-      return;
-    }
-    if (signup && !res.data.session) { msg.innerHTML = `<div class="msg ok">${t('checkEmail')}</div>`; return; }
-    location.assign('/');
-  };
-}
-
-/* ---- privacy policy ---- */
-const PRIVACY = {
-  en: {
-    title: 'Privacy Policy',
-    updated: 'Last updated: December 2026',
-    sections: [
-      { h: 'What Huffaz is', p: 'Huffaz is a platform where students read the Quran, listen to recitation, record their memorization, and have it reviewed by a teacher.' },
-      { h: 'What we collect', list: [
-        'Your full name and email address.',
-        'Your password. It is stored in scrambled (hashed) form by our login provider, and we cannot read it.',
-        'The audio recordings you choose to send, together with the surah and ayah range, the date, and the teacher\'s review (status and note).',
-        'Technical data kept in your browser so that you stay logged in and keep your language choice.',
-      ] },
-      { h: 'Who can hear your recordings', p: 'Only you and the teachers and administrators of Huffaz. Recordings are private: they are not public and are not shown to other students. The links used to play them expire after about an hour.' },
-      { h: 'How we use your data', p: 'Only to run the service: so teachers can review your recordings, so you can see your progress, and to send account emails (email confirmation and password reset). We do not sell your data, show ads, or use it for marketing.' },
-      { h: 'Services we use', p: 'Supabase (accounts, database and audio storage), Vercel (hosting) and Resend (account emails). Your browser also loads the Quran text from alquran.cloud, the recitation audio from everyayah.com and fonts from Google Fonts, so those services can see your IP address, as with any website.' },
-      { h: 'Cookies and tracking', p: 'We do not use advertising or analytics trackers. The site stores in your browser only what is needed for logging in and for your language choice.' },
-      { h: 'How long we keep it', p: 'For as long as your account exists.' },
-      { h: 'Your choices', p: 'You can ask us at any time to show you, correct or delete your account and recordings by writing to {email}.' },
-      { h: 'Children', p: 'If you are under 18, please use Huffaz with the knowledge of a parent or guardian.' },
-      { h: 'Changes', p: 'We may update this page. The date at the top shows the latest version.' },
-    ],
-  },
-  ar: {
-    title: 'سياسة الخصوصية',
-    updated: 'آخر تحديث: ديسمبر 2026',
-    sections: [
-      { h: 'ما هو موقع حُفَّاظ', p: 'حُفَّاظ منصة يقرأ فيها الطلاب القرآن الكريم، ويستمعون إلى التلاوة، ويسجّلون حفظهم، ثم يراجعه معلم.' },
-      { h: 'البيانات التي نجمعها', list: [
-        'اسمك الكامل وبريدك الإلكتروني.',
-        'كلمة المرور. تُحفظ بصيغة مشفّرة لدى مزوّد تسجيل الدخول، ولا نستطيع قراءتها.',
-        'التسجيلات الصوتية التي تختار إرسالها، مع السورة ونطاق الآيات والتاريخ ومراجعة المعلم (الحالة والملاحظة).',
-        'بيانات تقنية تُحفظ في متصفحك لإبقائك مسجّلًا للدخول ولحفظ اختيار اللغة.',
-      ] },
-      { h: 'من يستطيع سماع تسجيلاتك', p: 'أنت فقط ومعلمو حُفَّاظ ومسؤولوه. التسجيلات خاصة: ليست عامة ولا تُعرض على الطلاب الآخرين. وروابط الاستماع إليها تنتهي صلاحيتها بعد نحو ساعة.' },
-      { h: 'كيف نستخدم بياناتك', p: 'فقط لتشغيل الخدمة: ليراجع المعلمون تسجيلاتك، وليظهر لك تقدّمك، ولإرسال رسائل الحساب (تأكيد البريد واستعادة كلمة المرور). لا نبيع بياناتك، ولا نعرض إعلانات، ولا نستخدمها للتسويق.' },
-      { h: 'الخدمات التي نستعين بها', p: 'Supabase (الحسابات وقاعدة البيانات وتخزين الصوت)، وVercel (الاستضافة)، وResend (رسائل الحساب). كما يحمّل متصفحك نص القرآن من alquran.cloud والتلاوة من everyayah.com والخطوط من Google Fonts، لذلك قد ترى هذه الخدمات عنوان IP الخاص بك، كما يحدث في أي موقع.' },
-      { h: 'ملفات تعريف الارتباط والتتبّع', p: 'لا نستخدم أدوات تتبّع إعلانية أو تحليلية. يحفظ الموقع في متصفحك فقط ما يلزم لتسجيل الدخول واختيار اللغة.' },
-      { h: 'مدة الاحتفاظ بالبيانات', p: 'ما دام حسابك قائمًا.' },
-      { h: 'خياراتك', p: 'يمكنك في أي وقت أن تطلب الاطّلاع على حسابك وتسجيلاتك أو تصحيحها أو حذفها بمراسلتنا على {email}.' },
-      { h: 'الأطفال', p: 'إن كان عمرك أقل من 18 عامًا فنرجو استخدام حُفَّاظ بعلم أحد والديك أو وليّ أمرك.' },
-      { h: 'التغييرات', p: 'قد نحدّث هذه الصفحة، والتاريخ في أعلاها يوضح آخر نسخة.' },
-    ],
-  },
-};
-
-function viewPrivacy() {
-  const P = PRIVACY[lang] || PRIVACY.en;
-  const mail = `<a href="mailto:${esc(CONFIG.CONTACT_EMAIL)}">${esc(CONFIG.CONTACT_EMAIL)}</a>`;
-  const body = P.sections.map((s) =>
-    `<h3>${esc(s.h)}</h3>` +
-    (s.p ? `<p>${esc(s.p).replace('{email}', mail)}</p>` : '') +
-    (s.list ? `<ul>${s.list.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>` : '')
-  ).join('');
-  $('#app').innerHTML = `<div class="card"><h2>${esc(P.title)}</h2>
-    <p class="muted small">${esc(P.updated)}</p>${body}
-    <h3 id="credits">${t('creditsLink')}</h3><p>${esc(t('footer')).replace(/(alquran\.cloud|everyayah\.com)/g, '<bdi>$1</bdi>')}</p></div>`;
-}
-
-/* ---- forgot / reset password ---- */
-function viewForgot() {
-  $('#app').innerHTML = `
-    <div class="card authbox">
-      <h2>${t('forgotTitle')}</h2>
-      <p class="muted">${t('forgotHelp')}</p>
-      <form id="forgotform">
-        <label>${t('email')}</label><input id="em" type="email" required autocomplete="email">
-        <div id="fmsg"></div>
-        <p><button class="primary" style="width:100%" id="fbtn">${t('sendLink')}</button></p>
-      </form>
-      <p class="center"><a href="/login">${t('backToLogin')}</a></p>
-    </div>`;
-  $('#forgotform').onsubmit = async (e) => {
-    e.preventDefault();
-    const btn = $('#fbtn'), msg = $('#fmsg');
-    btn.disabled = true;
-    const { error } = await db.auth.resetPasswordForEmail($('#em').value.trim(), {
-      redirectTo: location.origin + '/',
-    });
-    btn.disabled = false;
-    if (error) { msg.innerHTML = `<div class="msg err">${esc(error.message)}</div>`; return; }
-    msg.innerHTML = `<div class="msg ok">${t('resetSent')}</div>`;
-  };
-}
-
-function viewReset() {
-  if (!session) {
-    $('#app').innerHTML = `<div class="card authbox"><div class="msg err">${t('resetInvalid')}</div>
-      <p class="center"><a href="/forgot">${t('forgot')}</a></p></div>`;
-    return;
-  }
-  $('#app').innerHTML = `
-    <div class="card authbox">
-      <h2>${t('resetTitle')}</h2>
-      <form id="resetform">
-        <label>${t('newPassword')}</label>
-        ${pwInput('np', 'new-password')}
-        <div id="rmsg"></div>
-        <p><button class="primary" style="width:100%" id="rbtn">${t('savePassword')}</button></p>
-      </form>
-    </div>`;
-  wirePwToggles();
-  $('#resetform').onsubmit = async (e) => {
-    e.preventDefault();
-    const pw = $('#np').value, btn = $('#rbtn'), msg = $('#rmsg');
-    if (pw.length < 6) { msg.innerHTML = `<div class="msg err">${t('passMin')}</div>`; return; }
-    btn.disabled = true;
-    const { error } = await db.auth.updateUser({ password: pw });
-    btn.disabled = false;
-    if (error) { msg.innerHTML = `<div class="msg err">${esc(error.message)}</div>`; return; }
-    msg.innerHTML = `<div class="msg ok">${t('passUpdated')}</div>`;
-    setTimeout(() => { location.assign('/'); }, 1500);
-  };
-}
-
-/* ---- student: my recordings ---- */
-async function signedUrl(path) {
-  const { data } = await db.storage.from('recordings').createSignedUrl(path, 3600);
-  return data ? data.signedUrl : '';
-}
-
-const rwBadge = (r) => (r.riwaya === 'warsh' ? `<span class="badge rw">${t('riwayaWarsh')}</span> ` : '');
-
-function statusBadge(st) {
-  const label = st === 'approved' ? t('approved') : st === 'retry' ? t('retry') : t('pending');
-  return `<span class="badge ${st}">${label}</span>`;
-}
-
-async function viewMine() {
-  const app = $('#app');
-  if (!session) { location.assign('/login'); return; }
-  const { data, error } = await db.from('recordings').select('*')
-    .eq('student_id', session.user.id).order('created_at', { ascending: false });
-  if (error) throw error;
-  if (!data.length) { app.innerHTML = `<div class="card center muted">${t('noRecordings')}</div>`; return; }
-  app.innerHTML = data.map((r) => `
-    <div class="card rec">
-      <div class="row"><h3 class="grow">${esc(surahName(r.surah_number))} · ${t('ayahRange')} ${r.from_ayah}–${r.to_ayah}</h3>
-        ${rwBadge(r)}${statusBadge(r.status)}</div>
-      <div class="muted small">${fmtDate(r.created_at)}</div>
-      <audio controls preload="none" data-path="${esc(r.audio_path)}"></audio>
-      ${r.teacher_note ? `<div class="note"><b>${t('teacherNote')}:</b> ${esc(r.teacher_note)}</div>` : ''}
-      ${r.status !== 'approved' ? `<button class="danger" data-del="${r.id}" data-path="${esc(r.audio_path)}">${t('deleteRec')}</button>` : ''}
-    </div>`).join('');
-  $$('audio[data-path]').forEach(async (a) => { a.src = await signedUrl(a.dataset.path); });
-  $$('[data-del]').forEach((b) => {
-    b.onclick = async () => {
-      if (!confirm(t('confirmDelete'))) return;
-      b.disabled = true;
-      const { error: e1 } = await db.from('recordings').delete().eq('id', b.dataset.del).eq('student_id', session.user.id);
-      if (e1) { console.error(e1); b.disabled = false; alert(t('errGeneric')); return; }
-      await db.storage.from('recordings').remove([b.dataset.path]);
-      viewMine();
-    };
-  });
-}
-
-/* ---- teacher: review queue + students dashboard ---- */
-let reviewTab = 'pending';
-let reviewStudent = null;   // student id when looking at one student
-
-/* if this recording is part of a goal step, the full range of that step (so one click can mark all of it) */
-function wholeStepRange(r) {
-  const n = r.surah_number;
-  const warsh = r.riwaya === 'warsh';
-  if (warsh && !(typeof warshData !== 'undefined' && warshData && warshData.counts[n])) return null;
-  const count = (warsh && warshData.counts[n]) || (surahs[n - 1] && surahs[n - 1].numberOfAyahs);
-  if (!count) return null;
-  let from = r.from_ayah, to = r.to_ayah, hit = false;
-  CONFIG.GOALS.forEach((g) => g.steps.forEach((it) => {
-    if (it[0] !== n) return;
-    const a = it[1] || 1, b = Math.min(it[2] || count, count);
-    if (a > count || a > r.to_ayah || b < r.from_ayah) return;
-    hit = true; from = Math.min(from, a); to = Math.max(to, b);
-  }));
-  return hit && (from !== r.from_ayah || to !== r.to_ayah) ? { from, to } : null;
-}
-
-function recCard(r, showStudent) {
-  const whole = r.status === 'pending' ? wholeStepRange(r) : null;
-  return `
-    <div class="card rec" data-id="${r.id}">
-      <div class="row"><h3 class="grow">${esc(surahName(r.surah_number))} · ${t('ayahRange')} ${r.from_ayah}–${r.to_ayah}</h3>
-        ${rwBadge(r)}${statusBadge(r.status)}</div>
-      <div class="muted small">${showStudent ? `${t('student')}: <b>${esc((r.student && r.student.full_name) || '—')}</b> · ` : ''}${fmtDate(r.created_at)}</div>
-      <div class="quran-snip ${r.riwaya === 'warsh' ? 'warsh' : ''}" data-snip="${r.surah_number}:${r.from_ayah}:${r.to_ayah}:${r.riwaya === 'warsh' ? 'warsh' : 'hafs'}">…</div>
-      <audio controls preload="none" data-path="${esc(r.audio_path)}"></audio>
-      ${r.status === 'pending' ? `
-        <textarea rows="2" placeholder="${esc(t('note'))}"></textarea>
-        <div class="row" style="margin-top:.6rem">
-          <button class="primary" data-act="approved">${t('approve')}</button>
-          ${whole ? `<button class="primary" data-act="approved" data-from="${whole.from}" data-to="${whole.to}" title="${esc(t('approveWholeHelp'))}">${t('approveWhole')} (${whole.from}\u2013${whole.to})</button>` : ''}
-          <button class="warn" data-act="retry">${t('tryAgain')}</button>
-        </div>` : (r.teacher_note ? `<div class="note"><b>${t('teacherNote')}:</b> ${esc(r.teacher_note)}</div>` : '')}
-    </div>`;
-}
-
-function wireRecCards() {
-  $$('audio[data-path]').forEach(async (a) => { a.src = await signedUrl(a.dataset.path); });
-  $$('[data-snip]').forEach(async (el) => {
-    const parts = el.dataset.snip.split(':');
-    const [s, f, to] = parts.slice(0, 3).map(Number);
-    const txt = await loadAyahs(s, parts[3]);
-    el.textContent = txt.ar.slice(f - 1, to).map((a, i) => `${a} ﴿${f + i}﴾`).join(' ');
-  });
-  $$('[data-act]').forEach((b) => {
-    b.onclick = async () => {
-      const card = b.closest('.card');
-      const note = $('textarea', card).value.trim();
-      $$('button', card).forEach((x) => (x.disabled = true));
-      const { error: err } = await db.from('recordings').update({
-        status: b.dataset.act, teacher_note: note || null,
-        teacher_id: session.user.id, reviewed_at: new Date().toISOString(),
-        ...(b.dataset.from ? { from_ayah: +b.dataset.from, to_ayah: +b.dataset.to } : {}),
-      }).eq('id', card.dataset.id);
-      if (err) { console.error(err); $$('button', card).forEach((x) => (x.disabled = false)); alert(t('errGeneric')); return; }
-      card.dataset.out = b.dataset.act;
-      card.classList.add('leaving');
-      setTimeout(viewReview, 420);
-    };
-  });
-}
-
-async function viewReview() {
-  const app = $('#app');
-  if (!session) { location.assign('/login'); return; }
-  if (!isTeacher()) { app.innerHTML = `<div class="msg err">${t('notTeacher')}</div>`; return; }
-
-  const tabs = `
-    <div class="tabs">
-      <button class="${reviewTab === 'pending' ? 'active' : ''}" data-tab="pending">${t('pendingTab')}</button>
-      <button class="${reviewTab === 'done' ? 'active' : ''}" data-tab="done">${t('doneTab')}</button>
-      <button class="${reviewTab === 'students' ? 'active' : ''}" data-tab="students">${t('studentsTab')}</button>
-      <button class="${reviewTab === 'payments' ? 'active' : ''}" data-tab="payments">${t('tabPay')}</button>
-    </div>`;
-  const wireTabs = () => $$('[data-tab]').forEach((b) => {
-    b.onclick = () => { reviewTab = b.dataset.tab; reviewStudent = null; viewReview(); };
-  });
-
-  /* ---- payments ---- */
-  if (reviewTab === 'payments') {
-    const [pr, rq, sb, cl] = await Promise.all([
-      db.from('profiles').select('id,full_name,email').eq('role', 'student').order('full_name'),
-      db.from('payment_requests').select('*').order('created_at', { ascending: false }).limit(100),
-      db.from('subscriptions').select('*'),
-      db.from('call_log').select('student_id,delta'),
-    ]);
-    const calls = {}; ((cl && cl.data) || []).forEach((x) => { calls[x.student_id] = (calls[x.student_id] || 0) + x.delta; });
-    if (pr.error || rq.error || sb.error) throw (pr.error || rq.error || sb.error);
-    const names = {}; (pr.data || []).forEach((p) => { names[p.id] = p; });
-    const subs = {}; (sb.data || []).forEach((x) => { subs[x.student_id] = x; });
-    const today = new Date().toISOString().slice(0, 10);
-    const pend = (rq.data || []).filter((r) => r.status === 'pending');
-    const nm = (id) => esc((names[id] && names[id].full_name) || '\u2014');
-    app.innerHTML = `${tabs}
-      <h3>${t('payReqs')}</h3>
-      ${pend.length ? pend.map((r) => `<div class="card payreq"><div class="grow"><b>${nm(r.student_id)}</b>
-          <div class="muted small">${t(r.plan)} \u00b7 ${t(({ bank: 'mBank', paypal: 'mPaypal', wu: 'mWu', remitly: 'mRemitly' })[r.method] || 'mBank')} \u00b7 ${fmtDate(r.created_at)}${r.reference ? ` \u00b7 <bdi>${esc(r.reference)}</bdi>` : ''}</div></div>
-          <button class="primary small" data-ok="${r.id}" data-sid="${r.student_id}" data-plan="${r.plan}" data-days="${(r.reference || '').startsWith('[yearly]') ? 365 : 30}">${(r.reference || '').startsWith('[yearly]') ? t('payYear') : t('payConfirm')}</button>
-          <button class="danger small" data-no="${r.id}">${t('payReject')}</button></div>`).join('') : `<div class="card center muted">${t('payNoReqs')}</div>`}
-      <h3>${t('payAll')}</h3>
-      ${Object.values(names).map((p) => { const x = subs[p.id]; const on = x && x.paid_until >= today;
-        return `<div class="card payreq"><div class="grow"><b>${esc(p.full_name || '\u2014')}</b>
-          <div class="muted small">${x ? `${t(x.plan)} \u00b7 ${on ? t('payUntil') + ' ' + fmtDate(x.paid_until) : t('payExpired')}` : t('payNoPlan')}</div></div>
-          ${x && x.plan === 'gold' && on ? `<span class="callsn"><b>${esc(t('callsN').replace('{n}', Math.max(0, calls[p.id] || 0)))}</b>
-            <button class="chipbtn" data-call="-1" data-sid="${p.id}">${t('callDone')}</button><button class="chipbtn" data-call="1" data-sid="${p.id}">${t('callPlus')}</button></span>` : ''}
-          <button class="chipbtn" data-add="${p.id}" data-plan="silver">${t('silver')} ${t('payPlus')}</button>
-          <button class="chipbtn" data-add="${p.id}" data-plan="gold">${t('gold')} ${t('payPlus')}</button></div>`; }).join('')}`;
-    wireTabs();
-    const done = async (fn, b) => { $$('button', app).forEach((x) => (x.disabled = true)); try { await fn(); } catch (e) { console.error(e); alert(t('errGeneric')); } viewReview(); };
-    $$('[data-ok]').forEach((b) => { b.onclick = () => done(() => extendSub(b.dataset.sid, b.dataset.plan, b.dataset.ok, +b.dataset.days || 30), b); });
-    $$('[data-no]').forEach((b) => { b.onclick = () => done(async () => { const { error } = await db.from('payment_requests').update({ status: 'rejected' }).eq('id', b.dataset.no); if (error) throw error; }, b); });
-    $$('[data-call]').forEach((b) => { b.onclick = () => done(async () => {
-      const { error } = await db.from('call_log').insert({ student_id: b.dataset.sid, delta: +b.dataset.call, reason: +b.dataset.call < 0 ? 'call done' : 'gift' });
-      if (error) throw error;
-    }, b); });
-    $$('[data-add]').forEach((b) => { b.onclick = () => done(() => extendSub(b.dataset.add, b.dataset.plan, null), b); });
-    return;
-  }
-
-  /* ---- students dashboard ---- */
-  if (reviewTab === 'students') {
-    const getStudents = async () => {
-      let r = await db.from('profiles').select('id,full_name,email,role,created_at').eq('role', 'student').order('full_name');
-      if (r.error) r = await db.from('profiles').select('id,full_name,role,created_at').eq('role', 'student').order('full_name');
-      return r;
-    };
-    const [pr, rc] = await Promise.all([
-      getStudents(),
-      db.from('recordings').select('*'),
-    ]);
-    if (pr.error) throw pr.error;
-    if (rc.error) throw rc.error;
-    const stats = {};
-    (pr.data || []).forEach((p) => { stats[p.id] = { p, ayahs: new Set(), pending: 0, last: null, appr: {} }; });
-    (rc.data || []).forEach((r) => {
-      const st = stats[r.student_id]; if (!st) return;
-      if (r.status === 'approved') {
-        const ts = new Date(r.reviewed_at || r.created_at).getTime();
-        for (let a = r.from_ayah; a <= r.to_ayah; a++) {
-          const k = (r.riwaya === 'warsh' ? 1000000 : 0) + r.surah_number * 1000 + a;
-          st.ayahs.add(k);
-          if (!(st.appr[k] > ts)) st.appr[k] = ts;
-        }
-      }
-      if (r.status === 'pending') st.pending++;
-      if (!st.last || r.created_at > st.last) st.last = r.created_at;
-    });
-
-    Object.values(stats).forEach((st) => {   // surahs whose oldest approval is past the "due" limit
-      const oldest = {};
-      Object.entries(st.appr).forEach(([k, ts]) => {
-        const sn = Math.floor(k / 1000);
-        if (!(oldest[sn] < ts)) oldest[sn] = ts;   // keep the smallest (oldest) time
-      });
-      st.due = Object.values(oldest).filter((ts) => (Date.now() - ts) / DAY >= CONFIG.DUE_DAYS).length;
-    });
-
-    /* one student */
-    if (reviewStudent && stats[reviewStudent]) {
-      const st = stats[reviewStudent];
-      const { data, error } = await db.from('recordings').select('*, student:profiles!student_id(full_name)')
-        .eq('student_id', reviewStudent).order('created_at', { ascending: false });
-      if (error) throw error;
-      app.innerHTML = `${tabs}
-        <a href="#" class="backlink" id="backstu">${t('allStudents')}</a>
-        <div class="card">
-          <h2 style="margin:0 0 .3rem">${esc(st.p.full_name || '—')}</h2>
-          ${st.p.email ? `<div class="muted small"><bdi>${esc(st.p.email)}</bdi></div>` : ''}
-          <div class="muted small"><b>${st.ayahs.size.toLocaleString('en')}</b> ${t('stApproved')} · <b>${st.pending}</b> ${t('stPending')}</div>
-        </div>
-        ${data.length ? data.map((r) => recCard(r, false)).join('') : `<div class="card center muted">${t('stNone')}</div>`}`;
-      wireTabs();
-      $('#backstu').onclick = (e) => { e.preventDefault(); reviewStudent = null; viewReview(); };
-      wireRecCards();
-      return;
-    }
-
-    /* the list */
-    const rows = Object.values(stats).sort((a, b) => (b.pending - a.pending) || String(b.last || '').localeCompare(String(a.last || '')));
-    app.innerHTML = `${tabs}
-      ${rows.length ? `<div class="stulist">${rows.map((st) => `
-        <button class="card stu" data-stu="${st.p.id}">
-          <div class="grow">
-            <div class="stuname">${esc(st.p.full_name || '—')}</div>
-            ${st.p.email ? `<div class="muted small"><bdi>${esc(st.p.email)}</bdi></div>` : ''}
-            <div class="muted small">${st.last ? `${t('stLast')}: ${fmtDate(st.last)}` : t('stNone')}</div>
-          </div>
-          <div class="stunum"><b>${st.ayahs.size.toLocaleString('en')}</b><span>${t('stApproved')}</span></div>
-          <div class="stunum ${st.due ? 'hot' : ''}"><b>${st.due}</b><span>${t('stDue')}</span></div>
-          <div class="stunum ${st.pending ? 'hot' : ''}"><b>${st.pending}</b><span>${t('stPending')}</span></div>
-        </button>`).join('')}</div>` : `<div class="card center muted">${t('noStudents')}</div>`}`;
-    wireTabs();
-    $$('[data-stu]').forEach((b) => { b.onclick = () => { reviewStudent = b.dataset.stu; viewReview(); }; });
-    return;
-  }
-
-  /* ---- review queue ---- */
-  let q = db.from('recordings').select('*, student:profiles!student_id(full_name)');
-  q = reviewTab === 'pending' ? q.eq('status', 'pending').order('created_at', { ascending: true })
-    : q.neq('status', 'pending').order('reviewed_at', { ascending: false }).limit(50);
-  const { data, error } = await q;
-  if (error) throw error;
-
-  app.innerHTML = `${tabs}
-    ${data.length ? data.map((r) => recCard(r, true)).join('') : `<div class="card center muted">${t('noPending')}</div>`}`;
-  wireTabs();
-  wireRecCards();
-}
-
-/* ---------------- start ---------------- */
-async function refreshAuth(s) {
-  session = s;
-  await loadProfile();
-  await loadSub();
-  await loadCovered();
-  renderHeader();
-}
-
-db.auth.onAuthStateChange((event, s) => {
-  if (event === 'PASSWORD_RECOVERY') {
-    // The person clicked the reset link in their email: show the "new password" page.
-    setTimeout(async () => {
-      await refreshAuth(s);
-      if (path() === '/reset') route(); else { history.replaceState(null, '', '/reset'); route(); }
-    }, 0);
-    return;
-  }
-  if (event === 'SIGNED_IN' || event === 'SIGNED_OUT') {
-    // Supabase also fires SIGNED_IN every time the tab regains focus.
-    // Only redraw the page when the person really changed (log in / log out).
-    const before = session && session.user ? session.user.id : null;
-    const after = s && s.user ? s.user.id : null;
-    if (before === after) { session = s; return; }
-    setTimeout(async () => { await refreshAuth(s); route(); }, 0);
-  }
-});
-
-(async function init() {
-  if (location.hash.startsWith('#/')) { location.replace(location.hash.slice(1)); return; }   // old-style links
-  applyLang();
-  const { data } = await db.auth.getSession();
-  await refreshAuth(data.session);
-  route();
-})();
+.goodgrid { grid-template-columns: repeat(2, 1fr); } @media (max-width: 560px) { .goodgrid { grid-template-columns: 1fr; } }
+
+/* ---- Surahs page: view switch, revelation colors, surah header ---- */
+.viewseg { position: relative; display: inline-grid; grid-template-columns: repeat(3, 1fr); background: var(--surface-2, var(--green-soft)); border: 1px solid var(--line, #d9d4c4); border-radius: 999px; padding: 4px; margin-top: .8rem; }
+.viewseg button { position: relative; z-index: 1; background: none; border: 0; padding: .45rem 1.3rem; border-radius: 999px; font-weight: 600; color: var(--muted); cursor: pointer; }
+.viewseg .thumb { position: absolute; top: 4px; bottom: 4px; width: calc((100% - 8px) / 3); background: var(--primary); border-radius: 999px; transition: inset-inline-start .28s cubic-bezier(.4,.1,.2,1); inset-inline-start: 4px; }
+.viewseg.v-juz .thumb { inset-inline-start: calc(4px + (100% - 8px) / 3); }
+.viewseg.v-hizb .thumb { inset-inline-start: calc(4px + 2 * (100% - 8px) / 3); }
+.viewseg.v-surah button[data-v="surah"], .viewseg.v-juz button[data-v="juz"], .viewseg.v-hizb button[data-v="hizb"] { color: var(--primary-ink); }
+.mklegend { display: flex; align-items: center; gap: .5rem; font-size: .85rem; color: var(--muted); margin-top: .7rem; }
+.mk-dot { width: .7rem; height: .7rem; border-radius: 50%; display: inline-block; margin-inline-start: .6rem; }
+.mk-dot:first-child { margin-inline-start: 0; }
+.mk-dot.mk { background: var(--gold); } .mk-dot.md { background: var(--green); }
+.grid .surah { border-inline-start: 4px solid transparent; animation: cardin .35s ease both; animation-delay: calc(var(--i, 0) * 25ms); }
+.grid .surah.mk { border-inline-start-color: var(--gold); }
+.grid .surah.md { border-inline-start-color: var(--green); }
+.grid .surah.jh { border-inline-start-color: var(--gold); }
+.grid .surah .ar { font-size: 1.65rem; }
+.grid .surah .en { font-size: .88rem; }
+@keyframes cardin { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.shpills { display: flex; flex-wrap: wrap; justify-content: center; gap: .45rem; margin-top: .6rem; position: relative; }
+.shpills .pill { padding: .2rem .8rem; border-radius: 999px; border: 1px solid var(--line, #d9d4c4); font-size: .85rem; background: var(--surface, #fff); }
+.shpills .pill.mk { border-color: var(--gold); color: var(--gold); }
+.shpills .pill.md { border-color: var(--green); color: var(--green); }
+.surahnav { display: flex; justify-content: space-between; gap: .8rem; margin-top: 1.2rem; }
+.snav { display: flex; align-items: center; gap: .7rem; padding: .7rem 1rem; border: 1px solid var(--line, #d9d4c4); border-radius: 14px; background: var(--surface, #fff); text-decoration: none; color: inherit; max-width: 48%; }
+.snav:hover { border-color: var(--gold); }
+.snav small { display: block; color: var(--muted); font-size: .78rem; }
+.snav .arr { font-size: 1.8rem; color: var(--gold); line-height: 1; }
+[dir="rtl"] .snav .arr { transform: scaleX(-1); }
+.ayah.flash { animation: ayflash 2s ease; }
+@keyframes ayflash { 0%,60% { background: var(--gold-soft, #f6ecc8); } 100% { background: transparent; } }
+@media (prefers-reduced-motion: reduce) { .grid .surah, .ayah.flash { animation: none; } }
+.gsearch-gap{flex:1}
+
+/* ---- Surahs tabs + "next for you" card ---- */
+.tabsline { display: flex; gap: 1.4rem; border-bottom: 1px solid var(--line, #d9d4c4); margin-top: 1rem; overflow-x: auto; }
+.tabsline:empty { display: none; }
+.tabb { background: none; border: 0; border-bottom: 3px solid transparent; border-radius: 0; padding: .55rem .1rem; font-weight: 600; color: var(--muted); cursor: pointer; white-space: nowrap; margin-bottom: -1px; }
+.tabb.active { color: var(--text, inherit); border-bottom-color: var(--gold); }
+.contcard { display: flex; align-items: center; gap: .9rem; padding: .8rem 1rem; margin: .6rem 0 1rem; border: 1px solid var(--gold); border-radius: 16px; background: var(--surface, #fff); text-decoration: none; color: inherit; }
+.contcard:hover { background: var(--green-soft); }
+.contcard span { flex: 1; } .contcard small { display: block; color: var(--muted); font-size: .8rem; } .contcard b { font-size: 1.05rem; }
+.contcard .arr { flex: 0; font-size: 1.8rem; color: var(--gold); line-height: 1; }
+[dir="rtl"] .contcard .arr { transform: scaleX(-1); }
+.grouph { grid-column: 1 / -1; margin: .8rem 0 0; font-size: 1rem; color: var(--muted); }
+.tabb,.tabb:hover,.tabb.active{background:none;box-shadow:none}
+.drillhead { grid-column: 1 / -1; display: flex; align-items: center; gap: .9rem; margin-top: .2rem; }
+.drillhead h3 { margin: 0; font-size: 1.3rem; }
+
+/* ---- Plans page ---- */
+.plansintro { padding: .6rem 0 .2rem; } .plansintro h1 { margin-bottom: .3rem; }
+.plantoggles { display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem; margin: 1rem 0; }
+.pseg { display: inline-flex; background: var(--green-soft); border: 1px solid var(--line, #d9d4c4); border-radius: 999px; padding: 4px; }
+.pseg button { background: none; border: 0; box-shadow: none; padding: .4rem 1.1rem; border-radius: 999px; font-weight: 600; color: var(--muted); cursor: pointer; }
+.pseg button.on { background: var(--primary); color: var(--primary-ink); }
+.pseg button em { font-style: normal; font-size: .75rem; color: var(--gold); margin-inline-start: .3rem; }
+.pseg button.on em { color: #f2d98a; }
+.cmp { margin-top: 1.6rem; }
+.cmptable { width: 100%; border-collapse: collapse; background: var(--surface, #fff); border: 1px solid var(--line, #d9d4c4); border-radius: 14px; overflow: hidden; }
+.cmptable th, .cmptable td { padding: .7rem .9rem; text-align: center; border-bottom: 1px solid var(--line, #e6e1d2); }
+.cmptable th:first-child, .cmptable td:first-child { text-align: start; }
+.cmptable tr:last-child td { border-bottom: 0; }
+.cmptable td svg { width: 22px; height: 22px; color: var(--green); }
+.cmptable .dash { color: var(--muted); }
+.paybadges { display: flex; flex-wrap: wrap; gap: .6rem; margin: .6rem 0; }
+.paychip { display: inline-flex; align-items: center; gap: .5rem; padding: .35rem .9rem .35rem .4rem; border: 1px solid var(--line, #d9d4c4); border-radius: 999px; background: var(--surface, #fff); font-weight: 600; font-size: .9rem; }
+.planstrip { text-align: center; margin: .8rem 0; border-color: var(--gold); }
+.payterm select { max-width: 22rem; }
+.payamt { margin: .6rem 0 0; }
+.cmp + section { margin-top: 2rem; }
+.pcard.silver { border: 2px solid #a9b0ba; background: linear-gradient(180deg, #f3f5f8, var(--surface, #fff) 40%); }
+[data-theme="dark"] .pcard.silver { border-color: #8a929d; background: var(--surface, #1b2420); }
+.paynote { display: flex; align-items: center; gap: .8rem; margin-top: .8rem; padding: 1rem 1.2rem; border: 1px solid var(--green); border-radius: 14px; background: var(--green-soft); font-size: 1.05rem; color: var(--green); }
+.paynote svg { width: 28px; height: 28px; flex: none; }
+.paynote b { font-weight: 700; }
+.monthnote { display: flex; align-items: center; justify-content: center; gap: .5rem; margin: 1rem auto; padding: .45rem 1.1rem; width: fit-content; max-width: 100%; border-radius: 999px; background: var(--green-soft); color: var(--green); font-weight: 600; }
+.monthnote svg { width: 20px; height: 20px; flex: none; }
+.plantoggles:empty { display: none; }
+
+/* ---- Gold calls ---- */
+.callscard { margin: 1rem 0; border-color: var(--gold); }
+.callshead { display: flex; align-items: center; gap: .7rem; } .callshead h3 { margin: 0; flex: 1; }
+.callsleft { color: var(--green); } .callsleft.none { color: var(--muted); }
+.cdots { display: flex; flex-wrap: wrap; gap: .5rem; margin: .8rem 0; }
+.cdot { width: 1.6rem; height: 1.6rem; border-radius: 50%; background: #c9ccd1; display: inline-block; }
+.cdot.on { background: var(--gold); box-shadow: inset 0 0 0 3px rgba(255,255,255,.35); }
+.callsn { display: inline-flex; align-items: center; gap: .4rem; flex-wrap: wrap; }
+
+/* ---- Contact page + help button ---- */
+.contactbtns { display: flex; flex-wrap: wrap; justify-content: center; gap: .7rem; margin: 1rem 0; }
+.contactform { max-width: 36rem; margin: 1rem auto; }
+.contactform textarea { width: 100%; }
+.hp { position: absolute; inset-inline-start: -9999px; width: 1px; height: 1px; opacity: 0; }
+.helper { position: fixed; inset-inline-end: 1.1rem; bottom: 1.1rem; z-index: 40; }
+body.hastab .helper { bottom: 5.4rem; }
+@media (min-width: 900px) { body.hastab .helper { bottom: 1.1rem; } }
+.hfab { width: 3.4rem; height: 3.4rem; border-radius: 50%; border: 2px solid var(--gold); background: var(--primary); color: var(--primary-ink); display: grid; place-items: center; cursor: pointer; padding: 0; box-shadow: 0 6px 18px rgba(0,0,0,.25); transition: transform .2s; }
+.hfab:hover { transform: scale(1.06); }
+.hfab svg { width: 1.7rem; height: 1.7rem; }
+.hpanel { position: absolute; bottom: 4.2rem; inset-inline-end: 0; width: min(21rem, calc(100vw - 2.2rem)); max-height: min(30rem, 70vh); display: flex; flex-direction: column; background: var(--surface, #fff); border: 1px solid var(--gold); border-radius: 18px; box-shadow: 0 12px 34px rgba(0,0,0,.28); overflow: hidden; animation: hpop .2s ease; }
+.hpanel[hidden] { display: none; }
+@keyframes hpop { from { opacity: 0; transform: translateY(8px) scale(.97); } to { opacity: 1; transform: none; } }
+.hhead { display: flex; align-items: center; gap: .6rem; padding: .7rem .9rem; background: var(--primary); color: var(--primary-ink); }
+.hhead b { flex: 1; } .hbot svg { width: 1.8rem; height: 1.8rem; display: block; }
+.hx { background: none; border: 0; color: inherit; font-size: 1.5rem; line-height: 1; cursor: pointer; padding: 0 .3rem; box-shadow: none; }
+.hbody { padding: .8rem; overflow-y: auto; display: flex; flex-direction: column; gap: .5rem; }
+.hbubble { background: var(--green-soft); border-radius: 14px; padding: .6rem .8rem; line-height: 1.6; }
+.hme { align-self: flex-end; background: var(--gold); color: #1a1a1a; border-radius: 14px; padding: .45rem .8rem; font-weight: 600; }
+.hq { text-align: start; background: var(--surface, #fff); border: 1px solid var(--line, #d9d4c4); border-radius: 12px; padding: .5rem .8rem; cursor: pointer; font-weight: 600; }
+.hq:hover { border-color: var(--gold); }
+.hlinks { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .3rem; }
+@media (prefers-reduced-motion: reduce) { .hpanel { animation: none; } }
+.wabtn { background: #25d366; border-color: #25d366; color: #073b1d; font-weight: 700; display: inline-flex; align-items: center; gap: .4rem; }
+.wabtn:hover { background: #1fbd5a; }
+.wabtn .muted2 { font-weight: 500; }
+.btnlogo { height: 1.2em; width: auto; display: block; }
+.paybadge.logo { background: #fff !important; border: 1px solid var(--line, #d9d4c4); padding: 3px; }
+.paybadge.logo img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.hmore { align-self: flex-start; font-weight: 600; margin-top: .2rem; }
+.paybadge.logo.dark { background: #111 !important; border-color: #111; } .paybadges .paybadge+.paybadge, .pm h3 .paybadge+.paybadge { margin-inline-start: -.2rem; }
+.wabtn, .wabtn:hover { background: #fff; border: 2px solid #25d366; color: #0b4d26; }
+.wabtn:hover { background: #effbf3; }
+.btnlogo { height: 1.35em; }
+
+/* ---- footer: plain, nothing under the links (the green band is switched off; delete this line's display:none to bring it back) ---- */
+.footband { display: none; }
+.foot { padding-bottom: 2.4rem; }
