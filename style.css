@@ -1226,7 +1226,7 @@ body.onauth .hdrtools .loginlink, body.onauth .hdrtools .btn.gold { display: non
 .authside { display: none; }
 body.onauth #app { min-height: 0; }
 @media (min-width: 900px) {
-  .authwrap { display: grid; grid-template-columns: 5fr 7fr; max-width: 860px; min-height: 540px; margin: 1.2rem auto; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 18px 44px rgba(12,63,49,.16); background: var(--surface); }
+  .authwrap { display: grid; grid-template-columns: 5fr 7fr; max-width: 860px; min-height: 420px; margin: .8rem auto; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 18px 44px rgba(12,63,49,.16); background: var(--surface); }
   .authside { display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; padding: 1.8rem 1.6rem; color: #fff; border-radius: 0; margin: 0; border: 0; background: radial-gradient(circle at 50% 45%, #14583f 0%, #0c3f31 70%); }
   .authside .authlogo { display: flex; color: #fff; margin: 0; padding: 0; border: 0; justify-content: flex-start; font-size: 1.35rem; }
   .authside .logo .lstar { stroke: #d9b45a; } .authside .logo .tick { stroke: #fff; }
@@ -1237,7 +1237,15 @@ body.onauth #app { min-height: 0; }
   .authpts { list-style: none; padding: 0; margin: 0; display: grid; gap: .5rem; font-size: .92rem; }
   .authpts li { display: flex; gap: .55rem; align-items: center; color: #f3e3b0; }
   .authpts li::before { content: ""; width: .5rem; height: .5rem; background: #d9b45a; transform: rotate(45deg); flex: none; }
-  .authwrap .authbox { display: flex; flex-direction: column; justify-content: center; overflow-y: auto; border: 0; border-radius: 0; box-shadow: none; padding: 1.4rem 2rem; margin: 0; }
+  .authwrap .authbox { display: flex; flex-direction: column; justify-content: center; overflow-y: auto; border: 0; border-radius: 0; box-shadow: none; padding: 1rem 1.8rem; margin: 0; }
+  .pwrow { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
+  .authwrap .authbox label { margin-top: .35rem; font-size: .85rem; }
+  .authwrap .authbox input { padding: .36rem .65rem; font-size: .92rem; }
+  .authwrap .googlebtn { height: 36px; }
+  .authwrap .authh { margin: 0 0 .4rem; font-size: 1.3rem; }
+  .authwrap .author { margin: .5rem 0 .1rem; }
+  .authwrap .authbox form p { margin-top: .35rem; margin-bottom: .35rem; }
+  .authwrap .authbox > p { margin: .3rem 0 0; }
   .authwrap .authbox .authlogo { display: none; }
   .authwrap .authh { font-size: 1.4rem; margin: 0 0 .8rem; }
   .authwrap .authbox label { margin-top: .5rem; font-size: .9rem; }
@@ -1246,8 +1254,16 @@ body.onauth #app { min-height: 0; }
   .authwrap .author { margin: .7rem 0 .2rem; }
   .authwrap .authbox p { margin-top: .5rem; margin-bottom: .5rem; }
   .authwrap .ferr { font-size: .8rem; }
-  .authwrap .authbox label { margin-top: .4rem; }
-  .authwrap .authbox input { padding: .42rem .7rem; }
   .authwrap .passhint { display: none; }
   .authwrap .authh { margin: 0 0 .5rem; }
+}
+
+@media (min-width: 900px) { .authside { padding: 1.3rem 1.4rem; } .av-ar { font-size: 1.7rem; line-height: 1.7; } .authpts { gap: .35rem; font-size: .88rem; } }
+@media (min-width: 900px) {
+  .authwrap .authbox input { height: 34px; min-height: 0; padding-top: 0; padding-bottom: 0; }
+  .authwrap .authbox label { margin-top: .3rem; margin-bottom: .15rem; }
+  .authwrap .authbox .pwtoggle { padding: .2rem .4rem !important; }
+  .authwrap .authbox form #authbtn { padding-top: .5rem; padding-bottom: .5rem; }
+  .authwrap .authbox form p { margin-top: .25rem; margin-bottom: .25rem; }
+  .authwrap .ferr:empty { display: none; }
 }
