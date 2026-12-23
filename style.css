@@ -1156,3 +1156,11 @@ body.hastab .helper { bottom: 5.4rem; }
 .filebtn:hover { background: var(--fresh-bg); }
 .srfile { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
 .srfile:focus-visible + * , .filepick:focus-within .filebtn { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+/* ---- credits page ---- */
+.crgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin: 1rem 0; }
+.crcard { display: flex; gap: 1rem; align-items: flex-start; margin: 0; }
+.crcard h3 { margin: 0 0 .3rem; } .crcard p { margin: 0 0 .5rem; }
+.crcard .ico { flex: none; }
+.crnote { margin-top: 1rem; }
+.crsign { font-weight: 600; color: var(--primary); margin-bottom: 0; }
