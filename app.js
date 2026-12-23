@@ -879,8 +879,8 @@ function homeCta() {
 function homePricing() {
   if (session) return '';
   const card = (k, feats, tag) => `<div class="card pcard ${k}">${tag ? `<span class="ptag">${t('popular')}</span>` : ''}
-      <h3>${t(k)}</h3><div class="price"><bdi>${CONFIG.PLANS[k].mad} MAD</bdi></div>
-      <div class="muted small"><bdi>\u20ac${CONFIG.PLANS[k].eur} \u00b7 $${CONFIG.PLANS[k].usd}</bdi> \u00b7 ${t('perMonth')}</div>
+      <h3>${t(k)}</h3><div class="price"><bdi>$${CONFIG.PLANS[k].usd}</bdi></div>
+      <div class="muted small">${t('perMonth')}</div>
       <ul class="pfeat">${feats.map((f) => `<li>${ICONS.check}<span>${t(f)}</span></li>`).join('')}</ul>
       <a class="btn ${tag ? 'primary' : ''}" href="/signup">${t('choosePlan')}</a></div>`;
   return `<section class="pricing" id="pricing">
