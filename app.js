@@ -34,7 +34,7 @@ const CONFIG = {
   // Official logo files (optional). Upload each file to your GitHub repo, then write its path here, for example
   //   whatsapp: '/whatsapp.png'. Empty = the site shows a simple icon instead. A list [a, b] shows several logos.
   LOGOS: { whatsapp: '/logos/whatsapp.png', paypal: '/logos/paypal.jpg', wu: ['/logos/western-union-dark.png', '/logos/moneygram.png'], remitly: '/logos/remitly.jpg', bank: '/logos/attijariwafa.jpg' },
-  GOOGLE_LOGIN: false,    // set to true after Google sign-in is set up in Supabase (shows the 'Continue with Google' button)
+  GOOGLE_LOGIN: true,     // set to true after Google sign-in is set up in Supabase (shows the 'Continue with Google' button)
   INSTAGRAM: '',          // your Instagram link, for example 'https://instagram.com/yourname' (empty = hidden)
   // Preview video on the home page. When your video is ready, paste its link here between the quotes:
   //   a YouTube embed link like 'https://www.youtube.com/embed/XXXXXXXXXXX'  or a file like '/preview.mp4'
