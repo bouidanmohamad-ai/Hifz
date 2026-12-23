@@ -107,7 +107,7 @@ const I18N = {
     priceTitle: 'Simple monthly plans', priceSub: 'Every recording is heard by a real teacher. Cancel any time.', navPlans: 'Plans', pf1: 'Listen to every surah, Hafs and Warsh', pf2: 'Record yourself and get your teacher\u2019s review', pf3: 'Goals and progress tracking', pf4: 'A 30-minute call with your teacher every week', popular: 'Includes weekly call', choosePlan: 'Get started',
     navPay: 'Subscription', payTitle: 'Your subscription', payActive: 'Active until {d}', payNone: 'Your subscription is not active. Choose a plan and pay to start learning.', payPlan: 'Plan',
     silver: 'Silver', gold: 'Gold', silverText: 'Full access: listen, record, and get your teacher\u2019s review.', goldText: 'Everything in Silver, plus a 30-minute call with your teacher every week.', perMonth: 'per month',
-    payHow: 'How to pay', payRenewOpen: 'Renew or change my plan', pwDoneTitle: 'Password updated', pwDoneText: 'Your new password is saved and you are logged in.', confTitle: 'Email confirmed', confTextIn: 'Your account is ready. Choose a plan to start reciting with your teacher.', confTextOut: 'Your email is confirmed. Log in to continue.', confPlan: 'Choose a plan', confHome: 'Go to my account', confNote: 'Your account opens as soon as your payment is confirmed.', authVerseTr: 'And recite the Quran with measured recitation.', authVerseRef: 'Al-Muzzammil \u00b7 73:4', passConfirm: 'Confirm password', passMismatch: 'The two passwords do not match.', authSideTL: 'Welcome back', authSidePL: 'Your teacher is listening. Pick up where you left off.', authSideTS: 'Start your journey', authSidePS: 'Create your account, then choose a plan to begin.', authPt1: 'Listen to every surah recited', authPt2: 'Record yourself any time', authPt3: 'A real teacher reviews each recording', authGoogle: 'Continue with Google', authOr: 'or', signingIn: 'Signing in\u2026', creating: 'Creating your account\u2026', errName: 'Please enter your full name.', errEmail: 'Please enter a valid email address.', passHint: 'At least 8 characters.', teachPayN: '{n} payment(s) waiting for confirmation', teachPayBtn: 'Open payments', crIntro: 'The Quran and the tools behind Huffaz come from the work of others. Thank you to everyone who made them available.', crTextT: 'Quran text (Hafs)', crTextD: 'The text and its translation.', crWarshT: 'Warsh text', crWarshD: 'The Warsh text comes from the King Fahd Glorious Quran Printing Complex.', crAudioT: 'Recitations', crAudioD: 'The audio recitations.', crFontsT: 'Fonts', crFontsD: 'Amiri, Scheherazade New and IBM Plex Sans Arabic, through Google Fonts, under open licences.', crAccT: 'Found a mistake?', crAcc: 'We show the text as these sources publish it. If you notice a wrong letter, word or sound, tell us and we will check it.', crReport: 'Report a mistake', crNoteT: 'A word from your teacher', crNote: 'Huffaz started in my own class. I wanted every student to be heard, not only to read. I listen to every recording myself. Thank you for trusting me with your recitation.', crSign: 'Mohamed Bouidan, teacher', proofLabel: 'Screenshot of your payment',  proofReq: 'Please add a screenshot of your payment so your teacher can confirm it.', proofChoose: 'Choose a photo', proofNone: 'No photo chosen', proofHint: 'A photo or screenshot of the receipt helps us confirm faster.', proofErr: 'We could not upload the image. Try a smaller one, or send without it.', proofView: 'View proof', payStep1: 'Choose your plan', payStep2: 'Pay', payStep3: 'Tell us you paid', tabBank: 'Attijari wafabank', tabPaypal: 'PayPal', tabWu: 'Western Union', tabRemitly: 'Remitly', payToSend: 'Amount to send', payNameTip: 'Write your full name in the transfer so we can find it.', payOpenPaypal: 'Open PayPal', payMethodIs: 'Payment method', daysLeft: '{n} days left', payRenewNote: 'Pay again before the end date to keep your access.', mBank: 'Bank transfer', mPaypal: 'PayPal (cards accepted)', mWu: 'Western Union / MoneyGram', wuPhone: 'Phone', mRemitly: 'Remitly (Cash Plus)', bankHolder: 'Account holder', bankName: 'Bank', bankRib: 'RIB', wuName: 'Receiver name', wuCity: 'City',
+    payHow: 'How to pay', profTitle: 'My profile', profTeacher: 'Teacher', profName: 'Full name', profSave: 'Save', profSaved: 'Saved.', profEmail: 'Email', profPass: 'Password', profPassText: 'We will email you a link to choose a new password.', profPassBtn: 'Email me the link', profSub: 'Subscription', profSubNone: 'No active plan.', profSubGo: 'Manage subscription', profPrefs: 'Preferences', profLang: 'Language', profOn: 'On', profOff: 'Off', profDelT: 'Delete my account', profDelText: 'This permanently deletes your account, your recordings and your payment history. It cannot be undone.', profDelBtn: 'Delete my account', profDelType: 'Type your email to confirm', profDelYes: 'Yes, delete everything', profCancel: 'Cancel', payRenewOpen: 'Renew or change my plan', pwDoneTitle: 'Password updated', pwDoneText: 'Your new password is saved and you are logged in.', confTitle: 'Email confirmed', confTextIn: 'Your account is ready. Choose a plan to start reciting with your teacher.', confTextOut: 'Your email is confirmed. Log in to continue.', confPlan: 'Choose a plan', confHome: 'Go to my account', confNote: 'Your account opens as soon as your payment is confirmed.', authVerseTr: 'And recite the Quran with measured recitation.', authVerseRef: 'Al-Muzzammil \u00b7 73:4', passConfirm: 'Confirm password', passMismatch: 'The two passwords do not match.', authSideTL: 'Welcome back', authSidePL: 'Your teacher is listening. Pick up where you left off.', authSideTS: 'Start your journey', authSidePS: 'Create your account, then choose a plan to begin.', authPt1: 'Listen to every surah recited', authPt2: 'Record yourself any time', authPt3: 'A real teacher reviews each recording', authGoogle: 'Continue with Google', authOr: 'or', signingIn: 'Signing in\u2026', creating: 'Creating your account\u2026', errName: 'Please enter your full name.', errEmail: 'Please enter a valid email address.', passHint: 'At least 8 characters.', teachPayN: '{n} payment(s) waiting for confirmation', teachPayBtn: 'Open payments', crIntro: 'The Quran and the tools behind Huffaz come from the work of others. Thank you to everyone who made them available.', crTextT: 'Quran text (Hafs)', crTextD: 'The text and its translation.', crWarshT: 'Warsh text', crWarshD: 'The Warsh text comes from the King Fahd Glorious Quran Printing Complex.', crAudioT: 'Recitations', crAudioD: 'The audio recitations.', crFontsT: 'Fonts', crFontsD: 'Amiri, Scheherazade New and IBM Plex Sans Arabic, through Google Fonts, under open licences.', crAccT: 'Found a mistake?', crAcc: 'We show the text as these sources publish it. If you notice a wrong letter, word or sound, tell us and we will check it.', crReport: 'Report a mistake', crNoteT: 'A word from your teacher', crNote: 'Huffaz started in my own class. I wanted every student to be heard, not only to read. I listen to every recording myself. Thank you for trusting me with your recitation.', crSign: 'Mohamed Bouidan, teacher', proofLabel: 'Screenshot of your payment',  proofReq: 'Please add a screenshot of your payment so your teacher can confirm it.', proofChoose: 'Choose a photo', proofNone: 'No photo chosen', proofHint: 'A photo or screenshot of the receipt helps us confirm faster.', proofErr: 'We could not upload the image. Try a smaller one, or send without it.', proofView: 'View proof', payStep1: 'Choose your plan', payStep2: 'Pay', payStep3: 'Tell us you paid', tabBank: 'Attijari wafabank', tabPaypal: 'PayPal', tabWu: 'Western Union', tabRemitly: 'Remitly', payToSend: 'Amount to send', payNameTip: 'Write your full name in the transfer so we can find it.', payOpenPaypal: 'Open PayPal', payMethodIs: 'Payment method', daysLeft: '{n} days left', payRenewNote: 'Pay again before the end date to keep your access.', mBank: 'Bank transfer', mPaypal: 'PayPal (cards accepted)', mWu: 'Western Union / MoneyGram', wuPhone: 'Phone', mRemitly: 'Remitly (Cash Plus)', bankHolder: 'Account holder', bankName: 'Bank', bankRib: 'RIB', wuName: 'Receiver name', wuCity: 'City',
     payAfterT: 'After you pay', payAfter: 'Tell us here so your teacher can activate your plan.', payMethod: 'How did you pay?', payRef: 'Reference or sender name (optional)', payDone: 'I have paid', paySent: 'Thank you! Your teacher will activate your plan soon.', payHistory: 'Your payments',
     payWait: 'Waiting for confirmation', payOk: 'Confirmed', payNo: 'Not found', payContact: 'Questions? Contact us on WhatsApp', payOnlyOne: 'You already have a payment waiting for confirmation.',
     tabPay: 'Payments', payReqs: 'Waiting for confirmation', payNoReqs: 'No payments waiting.', payAll: 'All students', payConfirm: 'Confirm +1 month', payReject: 'Reject', payExpired: 'Expired', payNoPlan: 'No plan', payPlus: '+1 month', payUntil: 'until',
@@ -169,7 +169,7 @@ const I18N = {
     priceTitle: 'باقات شهرية بسيطة', priceSub: 'يستمع إلى كل تسجيل معلّم حقيقي. ويمكنك التوقف متى شئت.', navPlans: 'الباقات', pf1: 'استمع إلى كل سورة بروايتي حفص وورش', pf2: 'سجّل تلاوتك واحصل على مراجعة معلمك', pf3: 'أهداف وتتبّع للتقدّم', pf4: 'مكالمة مدتها 30 دقيقة كل أسبوع مع معلمك', popular: 'تشمل مكالمة أسبوعية', choosePlan: 'ابدأ الآن',
     navPay: 'الاشتراك', payTitle: 'اشتراكك', payActive: 'نشط حتى {d}', payNone: 'اشتراكك غير نشط. اختر باقة وادفع لتبدأ التعلّم.', payPlan: 'الباقة',
     silver: 'الفضية', gold: 'الذهبية', silverText: 'وصول كامل: استمع وسجّل واحصل على مراجعة معلمك.', goldText: 'كل ما في الفضية، مع مكالمة مدتها 30 دقيقة كل أسبوع مع معلمك.', perMonth: 'في الشهر',
-    payHow: 'طريقة الدفع', payRenewOpen: 'تجديد باقتي أو تغييرها', pwDoneTitle: 'تم تحديث كلمة المرور', pwDoneText: 'تم حفظ كلمة المرور الجديدة وأنت مسجّل الدخول.', confTitle: 'تم تأكيد بريدك الإلكتروني', confTextIn: 'حسابك جاهز. اختر باقة لتبدأ التلاوة مع معلّمك.', confTextOut: 'تم تأكيد بريدك الإلكتروني. سجّل الدخول للمتابعة.', confPlan: 'اختر باقة', confHome: 'اذهب إلى حسابي', confNote: 'يُفتح حسابك بمجرد تأكيد دفعتك.', authVerseTr: '', authVerseRef: 'المزمل \u00b7 ٧٣:٤', passConfirm: 'تأكيد كلمة المرور', passMismatch: 'كلمتا المرور غير متطابقتين.', authSideTL: 'أهلاً بعودتك', authSidePL: 'معلّمك يستمع إليك. أكمل من حيث توقفت.', authSideTS: 'ابدأ رحلتك', authSidePS: 'أنشئ حسابك ثم اختر باقة لتبدأ.', authPt1: 'استمع إلى كل سورة بصوت القارئ', authPt2: 'سجّل تلاوتك في أي وقت', authPt3: 'معلّم حقيقي يراجع كل تسجيل', authGoogle: 'المتابعة عبر جوجل', authOr: 'أو', signingIn: 'جارٍ تسجيل الدخول\u2026', creating: 'جارٍ إنشاء حسابك\u2026', errName: 'يرجى إدخال اسمك الكامل.', errEmail: 'يرجى إدخال بريد إلكتروني صحيح.', passHint: '٨ أحرف على الأقل.', teachPayN: '{n} دفعة بانتظار التأكيد', teachPayBtn: 'افتح المدفوعات', crIntro: 'القرآن والأدوات التي يقوم عليها حُفَّاظ هي ثمرة جهد غيرنا. شكراً لكل من أتاحها.', crTextT: 'نص القرآن (حفص)', crTextD: 'النص وترجمته.', crWarshT: 'نص ورش', crWarshD: 'نص ورش من مجمع الملك فهد لطباعة المصحف الشريف.', crAudioT: 'التلاوات', crAudioD: 'التلاوات الصوتية.', crFontsT: 'الخطوط', crFontsD: 'أميري وشهرزاد الجديد وآي بي إم بلكس عربي، عبر خطوط جوجل، برخص مفتوحة.', crAccT: 'وجدت خطأً؟', crAcc: 'نعرض النص كما تنشره هذه المصادر. إن لاحظت حرفاً أو كلمة أو صوتاً خاطئاً فأخبرنا وسنراجعه.', crReport: 'أبلغ عن خطأ', crNoteT: 'كلمة من معلّمك', crNote: 'بدأ حُفَّاظ من حلقتي أنا. أردت أن يُسمَع كل طالب لا أن يقرأ فقط. أستمع بنفسي إلى كل تسجيل. شكراً لثقتك بي في تلاوتك.', crSign: 'محمد بويدان، المعلّم', proofLabel: 'صورة أو لقطة شاشة للدفع',  proofReq: 'من فضلك أضف لقطة شاشة للدفع ليتمكن معلمك من تأكيده.', proofChoose: 'اختر صورة', proofNone: 'لم تُختر صورة', proofHint: 'صورة الإيصال تساعدنا على التأكيد أسرع.', proofErr: 'تعذّر رفع الصورة. جرّب صورة أصغر أو أرسل بدونها.', proofView: 'عرض الإثبات', payStep1: 'اختر باقتك', payStep2: 'ادفع', payStep3: 'أخبرنا أنك دفعت', tabBank: 'التجاري وفا بنك', tabPaypal: 'باي بال', tabWu: 'ويسترن يونيون', tabRemitly: 'ريميتلي', payToSend: 'المبلغ المطلوب', payNameTip: 'اكتب اسمك الكامل في التحويل حتى نجده.', payOpenPaypal: 'افتح باي بال', payMethodIs: 'طريقة الدفع', daysLeft: 'بقي {n} يوم', payRenewNote: 'ادفع من جديد قبل تاريخ الانتهاء لتحافظ على وصولك.', mBank: 'تحويل بنكي', mPaypal: 'باي بال (تُقبل البطاقات)', mWu: 'ويسترن يونيون / موني غرام', wuPhone: 'الهاتف', mRemitly: 'ريميتلي (كاش بلوس)', bankHolder: 'صاحب الحساب', bankName: 'البنك', bankRib: 'رقم الحساب (RIB)', wuName: 'اسم المستلم', wuCity: 'المدينة',
+    payHow: 'طريقة الدفع', profTitle: 'ملفي الشخصي', profTeacher: 'معلّم', profName: 'الاسم الكامل', profSave: 'حفظ', profSaved: 'تم الحفظ.', profEmail: 'البريد الإلكتروني', profPass: 'كلمة المرور', profPassText: 'سنرسل إليك رابطًا لاختيار كلمة مرور جديدة.', profPassBtn: 'أرسل لي الرابط', profSub: 'الاشتراك', profSubNone: 'لا توجد باقة نشطة.', profSubGo: 'إدارة الاشتراك', profPrefs: 'التفضيلات', profLang: 'اللغة', profOn: 'مفعّل', profOff: 'متوقف', profDelT: 'حذف حسابي', profDelText: 'سيُحذف حسابك وتسجيلاتك وسجل مدفوعاتك نهائيًا، ولا يمكن التراجع عن ذلك.', profDelBtn: 'حذف حسابي', profDelType: 'اكتب بريدك الإلكتروني للتأكيد', profDelYes: 'نعم، احذف كل شيء', profCancel: 'إلغاء', payRenewOpen: 'تجديد باقتي أو تغييرها', pwDoneTitle: 'تم تحديث كلمة المرور', pwDoneText: 'تم حفظ كلمة المرور الجديدة وأنت مسجّل الدخول.', confTitle: 'تم تأكيد بريدك الإلكتروني', confTextIn: 'حسابك جاهز. اختر باقة لتبدأ التلاوة مع معلّمك.', confTextOut: 'تم تأكيد بريدك الإلكتروني. سجّل الدخول للمتابعة.', confPlan: 'اختر باقة', confHome: 'اذهب إلى حسابي', confNote: 'يُفتح حسابك بمجرد تأكيد دفعتك.', authVerseTr: '', authVerseRef: 'المزمل \u00b7 ٧٣:٤', passConfirm: 'تأكيد كلمة المرور', passMismatch: 'كلمتا المرور غير متطابقتين.', authSideTL: 'أهلاً بعودتك', authSidePL: 'معلّمك يستمع إليك. أكمل من حيث توقفت.', authSideTS: 'ابدأ رحلتك', authSidePS: 'أنشئ حسابك ثم اختر باقة لتبدأ.', authPt1: 'استمع إلى كل سورة بصوت القارئ', authPt2: 'سجّل تلاوتك في أي وقت', authPt3: 'معلّم حقيقي يراجع كل تسجيل', authGoogle: 'المتابعة عبر جوجل', authOr: 'أو', signingIn: 'جارٍ تسجيل الدخول\u2026', creating: 'جارٍ إنشاء حسابك\u2026', errName: 'يرجى إدخال اسمك الكامل.', errEmail: 'يرجى إدخال بريد إلكتروني صحيح.', passHint: '٨ أحرف على الأقل.', teachPayN: '{n} دفعة بانتظار التأكيد', teachPayBtn: 'افتح المدفوعات', crIntro: 'القرآن والأدوات التي يقوم عليها حُفَّاظ هي ثمرة جهد غيرنا. شكراً لكل من أتاحها.', crTextT: 'نص القرآن (حفص)', crTextD: 'النص وترجمته.', crWarshT: 'نص ورش', crWarshD: 'نص ورش من مجمع الملك فهد لطباعة المصحف الشريف.', crAudioT: 'التلاوات', crAudioD: 'التلاوات الصوتية.', crFontsT: 'الخطوط', crFontsD: 'أميري وشهرزاد الجديد وآي بي إم بلكس عربي، عبر خطوط جوجل، برخص مفتوحة.', crAccT: 'وجدت خطأً؟', crAcc: 'نعرض النص كما تنشره هذه المصادر. إن لاحظت حرفاً أو كلمة أو صوتاً خاطئاً فأخبرنا وسنراجعه.', crReport: 'أبلغ عن خطأ', crNoteT: 'كلمة من معلّمك', crNote: 'بدأ حُفَّاظ من حلقتي أنا. أردت أن يُسمَع كل طالب لا أن يقرأ فقط. أستمع بنفسي إلى كل تسجيل. شكراً لثقتك بي في تلاوتك.', crSign: 'محمد بويدان، المعلّم', proofLabel: 'صورة أو لقطة شاشة للدفع',  proofReq: 'من فضلك أضف لقطة شاشة للدفع ليتمكن معلمك من تأكيده.', proofChoose: 'اختر صورة', proofNone: 'لم تُختر صورة', proofHint: 'صورة الإيصال تساعدنا على التأكيد أسرع.', proofErr: 'تعذّر رفع الصورة. جرّب صورة أصغر أو أرسل بدونها.', proofView: 'عرض الإثبات', payStep1: 'اختر باقتك', payStep2: 'ادفع', payStep3: 'أخبرنا أنك دفعت', tabBank: 'التجاري وفا بنك', tabPaypal: 'باي بال', tabWu: 'ويسترن يونيون', tabRemitly: 'ريميتلي', payToSend: 'المبلغ المطلوب', payNameTip: 'اكتب اسمك الكامل في التحويل حتى نجده.', payOpenPaypal: 'افتح باي بال', payMethodIs: 'طريقة الدفع', daysLeft: 'بقي {n} يوم', payRenewNote: 'ادفع من جديد قبل تاريخ الانتهاء لتحافظ على وصولك.', mBank: 'تحويل بنكي', mPaypal: 'باي بال (تُقبل البطاقات)', mWu: 'ويسترن يونيون / موني غرام', wuPhone: 'الهاتف', mRemitly: 'ريميتلي (كاش بلوس)', bankHolder: 'صاحب الحساب', bankName: 'البنك', bankRib: 'رقم الحساب (RIB)', wuName: 'اسم المستلم', wuCity: 'المدينة',
     payAfterT: 'بعد الدفع', payAfter: 'أخبرنا هنا ليفعّل معلمك باقتك.', payMethod: 'كيف دفعت؟', payRef: 'المرجع أو اسم المرسل (اختياري)', payDone: 'لقد دفعت', paySent: 'شكرًا! سيفعّل معلمك باقتك قريبًا.', payHistory: 'مدفوعاتك',
     payWait: 'بانتظار التأكيد', payOk: 'تم التأكيد', payNo: 'لم نجد الدفعة', payContact: 'أسئلة؟ تواصل معنا على واتساب', payOnlyOne: 'لديك دفعة بانتظار التأكيد بالفعل.',
     tabPay: 'المدفوعات', payReqs: 'بانتظار التأكيد', payNoReqs: 'لا توجد مدفوعات بانتظار التأكيد.', payAll: 'كل الطلاب', payConfirm: 'تأكيد +شهر', payReject: 'رفض', payExpired: 'منتهي', payNoPlan: 'بدون باقة', payPlus: '+شهر', payUntil: 'حتى',
@@ -605,6 +605,7 @@ const path = () => (location.pathname.replace(/\/+$/, '') || '/');   // the page
 const scrollToId = (id) => { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
 const svgi = (d) => `<svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const ICONS = {
+  user: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>',
   star: svgi('<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>'),
   money: svgi('<circle cx="12" cy="12" r="9"/><path d="M14.8 9.3c-.4-1-1.5-1.7-2.8-1.7-1.6 0-2.8.9-2.8 2.1 0 3 5.8 1.4 5.8 4.4 0 1.2-1.2 2.1-2.9 2.1-1.4 0-2.5-.7-2.9-1.7M12 5.8v1.8M12 16.4v1.8"/>'),
   shield: svgi('<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>'),
@@ -668,7 +669,7 @@ function renderHeader() {
   const slink = (it, i) => `<a style="--i:${i}" href="${it[0]}"${it[3] ? ` data-scroll="${it[3]}"` : ''}><i class="ico ic-${it[1]}">${ICONS[it[1]]}</i><span>${esc(it[2])}</span>${nb(it)}</a>`;
   const who = (profile && profile.full_name) || (session && session.user && session.user.email) || '';
   const bottom = session
-    ? `<div class="who"><span class="avatar">${esc(who.trim().charAt(0).toUpperCase())}</span><span class="whoname">${esc(who)}</span></div>
+    ? `<a class="who" href="/profile"><span class="avatar">${esc(who.trim().charAt(0).toUpperCase())}</span><span class="whoname">${esc(who)}</span></a>
        <button class="sidebtn" id="logout">${t('logout')}</button>`
     : `<a class="sidebtn only-s" href="/login">${t('login')}</a>`;
   $('#side').innerHTML = `
@@ -686,10 +687,12 @@ function renderHeader() {
     ${full ? `<form class="gsearch" id="gsearch" role="search">${ICONS.search}<input id="gq" type="search" placeholder="${esc(t('search'))}" aria-label="${esc(t('search'))}"></form>` : '<span class="gsearch-gap"></span>'}
     <div class="hdrtools">
       <button class="langbtn" id="langbtn">${lang === 'ar' ? 'English' : 'العربية'}</button>
+      ${session ? `<a class="profbtn" href="/profile" aria-label="${esc(t('profTitle'))}" title="${esc(t('profTitle'))}">${esc(who.trim().charAt(0).toUpperCase())}</a>` : ''}
       ${session ? '' : `<a class="loginlink hide-s" href="/login">${t('login')}</a><a class="btn gold small" href="/signup">${t('signup')}</a>`}
       <div class="ddwrap" id="ddwrap">
         <button class="menutop" id="topmenu" aria-haspopup="true" aria-expanded="false">${ICONS.apps}<span class="mt-label">${t('menuTop')}</span></button>
         <div class="dd" id="dd" role="menu">
+          ${session ? `<a class="ddi" style="--i:0" href="/profile"><i class="ico ic-user">${ICONS.user}</i><span>${t('profTitle')}</span></a>` : ''}
           ${!session ? `<a class="ddi" style="--i:0" href="/plans"><i class="ico ic-money">${ICONS.money}</i><span>${t('menuPlans')}</span></a>`
             : isTeacher() ? '' : `<a class="ddi" style="--i:0" href="/pay"><i class="ico ic-money">${ICONS.money}</i><span>${t('menuBilling')}</span></a>`}
           <div class="ddsep"></div>
@@ -820,6 +823,7 @@ function seoFor(h) {
   if (h === '/questions') return setMeta(`${t('faqTitle')} | ${app}`, t('qTitle'), true);
   if (h === '/plans') return setMeta(`${t('navPlans')} | ${app}`, t('plansMeta'), true);
   if (h === '/how-it-works') return setMeta(`${t('howTitle2')} | ${app}`, t('howSub'), true);
+  if (h === '/profile') return setMeta(`${t('profTitle')} | ${app}`, `${t('profTitle')} | ${app}`, false);
   if (h === '/confirmed') return setMeta(`${t('confTitle')} | ${app}`, `${t('confTitle')} | ${app}`, false);
   if (h === '/credits') return setMeta(`${t('creditsLink')} | ${app}`, `${t('creditsLink')} | ${app}`, true);
   if (h === '/privacy') return setMeta(`${t('privacy')} | ${app}`, `${t('privacy')} | ${app}`, true);
@@ -842,7 +846,7 @@ async function routeInner() {
     await loadSurahList();
     if (riwaya === 'warsh') await ensureWarsh();
     seoFor(h);
-    if (session && !isTeacher() && !hasAccess() && !['/pay', '/plans', '/questions', '/contact', '/privacy', '/credits', '/confirmed', '/login', '/signup', '/forgot', '/reset'].includes(h)) { location.replace('/pay'); return; }
+    if (session && !isTeacher() && !hasAccess() && !['/pay', '/plans', '/questions', '/contact', '/privacy', '/credits', '/confirmed', '/profile', '/login', '/signup', '/forgot', '/reset'].includes(h)) { location.replace('/pay'); return; }
     if (!session && (h === '/surahs' || h.startsWith('/surah/'))) { location.replace('/login'); return; }
     if (h.startsWith('/surah/')) return await viewSurah(parseInt(h.split('/')[2], 10));
     if (h === '/login') return viewAuth('login');
@@ -851,6 +855,7 @@ async function routeInner() {
     if (h === '/privacy') return viewPrivacy();
     if (h === '/credits') return viewCredits();
     if (h === '/confirmed') return viewConfirmed();
+    if (h === '/profile') return session ? viewProfile() : (location.replace('/login'), undefined);
     if (h === '/reset') return viewReset();
     if (h === '/surahs') return await viewSurahs();
     if (h === '/plans') return viewPlans();
@@ -1957,6 +1962,97 @@ const PRIVACY = {
     ],
   },
 };
+
+function viewProfile() {
+  const em = (session.user && session.user.email) || '';
+  const nm = (profile && profile.full_name) || '';
+  const teacher = isTeacher();
+  const dark = currentTheme() === 'dark';
+  const subTxt = teacher ? '' : (hasAccess() && sub
+    ? `<b>${t(sub.plan)}</b> \u00b7 ${esc(t('payActive').replace('{d}', fmtDate(sub.paid_until)))}`
+    : esc(t('profSubNone')));
+  $('#app').innerHTML = `
+    <div class="profile">
+      <div class="card profhead">
+        <span class="avatar big">${esc((nm || em).trim().charAt(0).toUpperCase())}</span>
+        <div><h1 id="phname">${esc(nm || em)}</h1><div class="muted"><bdi>${esc(em)}</bdi></div>${teacher ? `<span class="badge">${t('profTeacher')}</span>` : ''}</div>
+      </div>
+      <div class="card">
+        <h3>${t('profName')}</h3>
+        <form id="nameform"><input id="pname" maxlength="80" value="${esc(nm)}" autocomplete="name">
+        <p><button class="primary" id="namebtn">${t('profSave')}</button></p><div id="namemsg"></div></form>
+      </div>
+      <div class="card">
+        <h3>${t('profEmail')}</h3>
+        <p style="margin:.2rem 0 0"><bdi>${esc(em)}</bdi></p>
+      </div>
+      <div class="card">
+        <h3>${t('profPass')}</h3>
+        <p class="muted" style="margin-top:0">${t('profPassText')}</p>
+        <p><button id="passbtn">${t('profPassBtn')}</button></p><div id="passmsg"></div>
+      </div>
+      ${teacher ? '' : `<div class="card">
+        <h3>${t('profSub')}</h3>
+        <p style="margin-top:0">${subTxt}</p>
+        <p><a class="btn" href="/pay">${t('profSubGo')}</a></p>
+      </div>`}
+      <div class="card">
+        <h3>${t('profPrefs')}</h3>
+        <div class="profrow"><span>${t('profLang')}</span><button id="plang">${lang === 'ar' ? 'English' : 'العربية'}</button></div>
+        <div class="profrow"><span>${t('darkLabel')}</span><button id="ptheme">${dark ? t('profOn') : t('profOff')}</button></div>
+      </div>
+      <p><button id="plogout" class="primary">${t('logout')}</button></p>
+      ${teacher ? '' : `<div class="card danger">
+        <h3>${t('profDelT')}</h3>
+        <p class="muted" style="margin-top:0">${t('profDelText')}</p>
+        <div id="delarea"><button id="delbtn" class="dangerbtn">${t('profDelBtn')}</button></div>
+      </div>`}
+    </div>`;
+
+  $('#nameform').onsubmit = async (e) => {
+    e.preventDefault();
+    const v = $('#pname').value.trim(), msg = $('#namemsg');
+    if (!v) { msg.innerHTML = `<div class="msg err">${t('errName')}</div>`; return; }
+    $('#namebtn').disabled = true;
+    const { error } = await db.rpc('set_my_name', { new_name: v });
+    $('#namebtn').disabled = false;
+    if (error) { console.error(error); msg.innerHTML = `<div class="msg err">${t('errGeneric')}</div>`; return; }
+    if (profile) profile.full_name = v;
+    $('#phname').textContent = v;
+    renderHeader();
+    msg.innerHTML = `<div class="msg ok">${t('profSaved')}</div>`;
+  };
+  $('#passbtn').onclick = async () => {
+    const b = $('#passbtn'), msg = $('#passmsg');
+    b.disabled = true;
+    const { error } = await db.auth.resetPasswordForEmail(em, { redirectTo: location.origin + '/reset' });
+    b.disabled = false;
+    msg.innerHTML = error ? `<div class="msg err">${t('errGeneric')}</div>` : `<div class="msg ok">${t('resetSent')}</div>`;
+  };
+  $('#plang').onclick = () => $('#langbtn').click();
+  $('#ptheme').onclick = () => toggleTheme();
+  $('#plogout').onclick = async () => { await db.auth.signOut(); location.assign('/'); };
+
+  if ($('#delbtn')) $('#delbtn').onclick = () => {
+    $('#delarea').innerHTML = `<label for="delem">${t('profDelType')}</label><input id="delem" type="email" autocomplete="off" placeholder="${esc(em)}">
+      <p class="row" style="gap:.6rem"><button id="delyes" class="dangerbtn" disabled>${t('profDelYes')}</button><button id="delno">${t('profCancel')}</button></p><div id="delmsg"></div>`;
+    $('#delem').oninput = () => { $('#delyes').disabled = $('#delem').value.trim().toLowerCase() !== em.toLowerCase(); };
+    $('#delno').onclick = () => viewProfile();
+    $('#delyes').onclick = async () => {
+      $('#delyes').disabled = true; $('#delno').disabled = true;
+      try {
+        for (const bucket of ['recordings', 'proofs']) {
+          const { data: files } = await db.storage.from(bucket).list(session.user.id, { limit: 1000 });
+          if (files && files.length) await db.storage.from(bucket).remove(files.map((f) => `${session.user.id}/${f.name}`));
+        }
+        const { error } = await db.rpc('delete_my_account');
+        if (error) throw error;
+      } catch (e) { console.error(e); $('#delno').disabled = false; $('#delmsg').innerHTML = `<div class="msg err">${t('errGeneric')}</div>`; return; }
+      try { await db.auth.signOut(); } catch (e) { /* account is already gone */ }
+      location.assign('/');
+    };
+  };
+}
 
 function viewConfirmed() {
   history.replaceState(null, '', '/confirmed');   // drop the ?code=... part of the email link
