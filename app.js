@@ -559,7 +559,7 @@ function applyLang() {
       <div><h4>${t('footAbout')}</h4>
         <a href="/privacy">${t('privacy')}</a>
         <a href="/contact">${t('footContact')}</a>
-        <a href="/privacy#credits">${t('creditsLink')}</a></div>
+        <a href="/credits">${t('creditsLink')}</a></div>
     </div>
     <div class="footband" aria-hidden="true"></div>`;
   $$('#foot [data-scroll]').forEach((a) => {
@@ -798,6 +798,7 @@ function seoFor(h) {
   if (h === '/questions') return setMeta(`${t('faqTitle')} | ${app}`, t('qTitle'), true);
   if (h === '/plans') return setMeta(`${t('navPlans')} | ${app}`, t('plansMeta'), true);
   if (h === '/how-it-works') return setMeta(`${t('howTitle2')} | ${app}`, t('howSub'), true);
+  if (h === '/credits') return setMeta(`${t('creditsLink')} | ${app}`, `${t('creditsLink')} | ${app}`, true);
   if (h === '/privacy') return setMeta(`${t('privacy')} | ${app}`, `${t('privacy')} | ${app}`, true);
   return setMeta(app, t('heroText'), false);
 }
@@ -818,13 +819,14 @@ async function routeInner() {
     await loadSurahList();
     if (riwaya === 'warsh') await ensureWarsh();
     seoFor(h);
-    if (session && !isTeacher() && !hasAccess() && !['/pay', '/plans', '/questions', '/contact', '/privacy', '/login', '/signup', '/forgot', '/reset'].includes(h)) { location.replace('/pay'); return; }
+    if (session && !isTeacher() && !hasAccess() && !['/pay', '/plans', '/questions', '/contact', '/privacy', '/credits', '/login', '/signup', '/forgot', '/reset'].includes(h)) { location.replace('/pay'); return; }
     if (!session && (h === '/surahs' || h.startsWith('/surah/'))) { location.replace('/login'); return; }
     if (h.startsWith('/surah/')) return await viewSurah(parseInt(h.split('/')[2], 10));
     if (h === '/login') return viewAuth('login');
     if (h === '/signup') return viewAuth('signup');
     if (h === '/forgot') return viewForgot();
     if (h === '/privacy') return viewPrivacy();
+    if (h === '/credits') return viewCredits();
     if (h === '/reset') return viewReset();
     if (h === '/surahs') return await viewSurahs();
     if (h === '/plans') return viewPlans();
@@ -1901,6 +1903,10 @@ const PRIVACY = {
   },
 };
 
+function viewCredits() {
+  $('#app').innerHTML = `<div class="card"><h2>${t('creditsLink')}</h2><p>${esc(t('footer')).replace(/(alquran\.cloud|everyayah\.com)/g, '<bdi>$1</bdi>')}</p></div>`;
+}
+
 function viewPrivacy() {
   const P = PRIVACY[lang] || PRIVACY.en;
   const mail = `<a href="mailto:${esc(CONFIG.CONTACT_EMAIL)}">${esc(CONFIG.CONTACT_EMAIL)}</a>`;
@@ -1911,7 +1917,7 @@ function viewPrivacy() {
   ).join('');
   $('#app').innerHTML = `<div class="card"><h2>${esc(P.title)}</h2>
     <p class="muted small">${esc(P.updated)}</p>${body}
-    <h3 id="credits">${t('creditsLink')}</h3><p>${esc(t('footer')).replace(/(alquran\.cloud|everyayah\.com)/g, '<bdi>$1</bdi>')}</p></div>`;
+</div>`;
 }
 
 /* ---- forgot / reset password ---- */
