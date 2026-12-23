@@ -1318,3 +1318,11 @@ body.onauth #app { min-height: 0; }
 .okmark path { stroke-dasharray: 40; stroke-dashoffset: 40; animation: okdraw .4s .45s ease forwards; }
 @keyframes okdraw { to { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) { .okmark circle, .okmark path { animation: none; stroke-dashoffset: 0; } }
+
+/* ---- renew section (collapsed for active students) ---- */
+.renewbox { margin: 1rem 0; }
+.renewbox > summary { cursor: pointer; list-style: none; display: inline-block; padding: .65rem 1.1rem; border: 1px solid var(--gold, #c9a24a); border-radius: 999px; font-weight: 600; background: var(--card, #fff); }
+.renewbox > summary::-webkit-details-marker { display: none; }
+.renewbox > summary::after { content: " \25BE"; }
+.renewbox[open] > summary::after { content: " \25B4"; }
+.renewbox[open] > summary { margin-bottom: .5rem; }
