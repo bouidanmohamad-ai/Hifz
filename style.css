@@ -1127,7 +1127,6 @@ body.hastab .helper { bottom: 5.4rem; }
 .wabtn:hover { background: #effbf3; }
 .btnlogo { height: 1.35em; }
 
-/* ---- footer: continues the side menu's row of gold drawings, aligned with it ---- */
-.footband { height: 64px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64' fill='none' stroke='%23d9b45a' stroke-width='1' opacity='.55'%3E%3Crect x='18' y='18' width='28' height='28'/%3E%3Crect x='18' y='18' width='28' height='28' transform='rotate(45 32 32)'/%3E%3C/svg%3E") left 28px bottom / 64px 64px repeat-x, var(--side-bg); }
-[dir="rtl"] .footband { background-position: right 28px bottom, 0 0; }
-@media (max-width: 960px) { .footband { background-position: center bottom, 0 0; } [dir="rtl"] .footband { background-position: center bottom, 0 0; } }
+/* ---- footer: plain, nothing under the links (the green band is switched off; delete this line's display:none to bring it back) ---- */
+.footband { display: none; }
+.foot { padding-bottom: 2.4rem; }
