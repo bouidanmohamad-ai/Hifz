@@ -1164,3 +1164,8 @@ body.hastab .helper { bottom: 5.4rem; }
 .crcard .ico { flex: none; }
 .crnote { margin-top: 1rem; }
 .crsign { font-weight: 600; color: var(--primary); margin-bottom: 0; }
+
+/* ---- teacher notification badges ---- */
+.nbadge { font-style: normal; display: inline-grid; place-items: center; min-width: 1.3rem; height: 1.3rem; padding: 0 .35rem; margin-inline-start: .45rem; border-radius: 99px; background: #e8564a; color: #fff; font-size: .72rem; font-weight: 700; line-height: 1; }
+#tabbar a { position: relative; } #tabbar .nbadge { position: absolute; top: 2px; inset-inline-end: calc(50% - 1.6rem); margin: 0; }
+.tabs .nbadge { margin-inline-start: .4rem; }
