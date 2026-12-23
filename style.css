@@ -1150,4 +1150,9 @@ body.hastab .helper { bottom: 5.4rem; }
 .cpy.done { background: var(--primary); color: #fff; border-color: var(--primary); }
 .mbg { display: flex; gap: .3rem; justify-content: center; }
 .mtab .mbg .paybadge { width: 38px; height: 38px; }
-#pproof { padding: .6rem; background: var(--surface); }
+
+.filepick { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; position: relative; }
+.filebtn { display: inline-block; cursor: pointer; border: 1px solid var(--primary); color: var(--primary); background: var(--surface); border-radius: 999px; padding: .55rem 1.1rem; font-weight: 600; margin: 0; }
+.filebtn:hover { background: var(--fresh-bg); }
+.srfile { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+.srfile:focus-visible + * , .filepick:focus-within .filebtn { outline: 3px solid var(--gold); outline-offset: 2px; }
