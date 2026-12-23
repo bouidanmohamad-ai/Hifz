@@ -1081,3 +1081,12 @@ a.ddi:hover, button.ddi:hover { background: var(--surface-2); }
 .monthnote { display: flex; align-items: center; justify-content: center; gap: .5rem; margin: 1rem auto; padding: .45rem 1.1rem; width: fit-content; max-width: 100%; border-radius: 999px; background: var(--green-soft); color: var(--green); font-weight: 600; }
 .monthnote svg { width: 20px; height: 20px; flex: none; }
 .plantoggles:empty { display: none; }
+
+/* ---- Gold calls ---- */
+.callscard { margin: 1rem 0; border-color: var(--gold); }
+.callshead { display: flex; align-items: center; gap: .7rem; } .callshead h3 { margin: 0; flex: 1; }
+.callsleft { color: var(--green); } .callsleft.none { color: var(--muted); }
+.cdots { display: flex; flex-wrap: wrap; gap: .5rem; margin: .8rem 0; }
+.cdot { width: 1.6rem; height: 1.6rem; border-radius: 50%; background: #c9ccd1; display: inline-block; }
+.cdot.on { background: var(--gold); box-shadow: inset 0 0 0 3px rgba(255,255,255,.35); }
+.callsn { display: inline-flex; align-items: center; gap: .4rem; flex-wrap: wrap; }
