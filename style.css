@@ -1326,3 +1326,21 @@ body.onauth #app { min-height: 0; }
 .renewbox > summary::after { content: " \25BE"; }
 .renewbox[open] > summary::after { content: " \25B4"; }
 .renewbox[open] > summary { margin-bottom: .5rem; }
+
+/* ---- profile ---- */
+.ic-user { --g: linear-gradient(135deg, #c79bff, #6a35c9); }
+a.who { text-decoration: none; color: inherit; border-radius: .6rem; }
+a.who:hover .whoname { text-decoration: underline; }
+.profbtn { width: 2.3rem; height: 2.3rem; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--hero-gold); color: #2b2208; font-weight: 700; text-decoration: none; border: 2px solid transparent; }
+.profbtn:hover, .profbtn:focus-visible { border-color: var(--primary); }
+.profile { max-width: 560px; margin: 0 auto; display: grid; gap: 1rem; }
+.profile .card { margin: 0; }
+.profile h3 { margin: 0 0 .5rem; }
+.profhead { display: flex; align-items: center; gap: 1rem; }
+.profhead h1 { font-size: 1.4rem; margin: 0 0 .15rem; overflow-wrap: anywhere; }
+.avatar.big { width: 3.6rem; height: 3.6rem; font-size: 1.5rem; }
+.profrow { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .45rem 0; border-top: 1px solid var(--line, rgba(0,0,0,.08)); }
+.profrow:first-of-type { border-top: 0; }
+.profile .card.danger { border-color: #c0392b55; }
+.dangerbtn { background: #b3261e; color: #fff; border-color: #b3261e; }
+.dangerbtn:disabled { opacity: .45; }
