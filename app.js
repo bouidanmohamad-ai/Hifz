@@ -641,6 +641,7 @@ function movePill() {   // the gold highlight slides from the old menu item to t
 
 function markNav() {   // highlight the menu link of the page you are on
   const here = path().startsWith('/surah/') ? '/surahs' : path();
+  document.body.classList.toggle('nosearch', !(here === '/' || here === '/surahs'));   // the search bar belongs to the home page and the surahs only
   $$('#side nav a, #tabbar a').forEach((a) => a.classList.toggle('active', !a.dataset.scroll && a.getAttribute('href') === here));
   movePill();
 }
@@ -2122,13 +2123,11 @@ async function viewReview() {
   if (!session) { location.assign('/login'); return; }
   if (!isTeacher()) { app.innerHTML = `<div class="msg err">${t('notTeacher')}</div>`; return; }
 
-  const tabs = `
+  const tabs = reviewTab === 'pending' || reviewTab === 'done' ? `
     <div class="tabs">
       <button class="${reviewTab === 'pending' ? 'active' : ''}" data-tab="pending">${t('pendingTab')}${todo.rec ? `<em class="nbadge">${todo.rec}</em>` : ''}</button>
       <button class="${reviewTab === 'done' ? 'active' : ''}" data-tab="done">${t('doneTab')}</button>
-      <button class="${reviewTab === 'students' ? 'active' : ''}" data-tab="students">${t('studentsTab')}</button>
-      <button class="${reviewTab === 'payments' ? 'active' : ''}" data-tab="payments">${t('tabPay')}${todo.pay ? `<em class="nbadge">${todo.pay}</em>` : ''}</button>
-    </div>`;
+    </div>` : `<h1>${t(reviewTab === 'payments' ? 'tabPay' : 'studentsTab')}</h1>`;
   const wireTabs = () => $$('[data-tab]').forEach((b) => {
     b.onclick = () => { reviewTab = b.dataset.tab; reviewStudent = null; const to = { students: '/students', payments: '/payments' }[reviewTab] || '/review'; if (path() !== to) history.replaceState(null, '', to); markNav(); viewReview(); };
   });
