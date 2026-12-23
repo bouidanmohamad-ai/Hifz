@@ -651,7 +651,7 @@ function markNav() {   // highlight the menu link of the page you are on
 const closeNav = () => document.body.classList.remove('navopen');
 
 /* logo: an eight-pointed star (the hizb marker of the mushaf) around a brain */
-const LOGO = '<svg class="logo" width="40" height="40" viewBox="0 0 100 100" fill="none" aria-hidden="true"><rect class="lstar" x="20" y="20" width="60" height="60" stroke-width="5"/><rect class="lstar" x="20" y="20" width="60" height="60" stroke-width="5" transform="rotate(45 50 50)"/><g class="tick" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" fill="none" transform="translate(50 51) scale(.56) translate(-50 -50)"><path d="M50 24C42 15 26 18 24 31C14 34 13 49 21 54C17 65 27 75 38 71C42 78 50 77 50 71Z"/><path d="M50 24C58 15 74 18 76 31C86 34 87 49 79 54C83 65 73 75 62 71C58 78 50 77 50 71Z"/><path d="M24 31C31 31 35 35 35 41M76 31C69 31 65 35 65 41M21 54C28 53 33 49 33 44M79 54C72 53 67 49 67 44"/></g></svg>';
+const LOGO = '<svg class="logo" width="40" height="40" viewBox="0 0 100 100" fill="none" aria-hidden="true"><rect class="lstar" x="20" y="20" width="60" height="60" stroke-width="5"/><rect class="lstar" x="20" y="20" width="60" height="60" stroke-width="5" transform="rotate(45 50 50)"/><g class="tick" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M50 37C43 32 32 32 25 35V65C32 62 43 62 50 67Z"/><path d="M50 37C57 32 68 32 75 35V65C68 62 57 62 50 67Z"/><path d="M50 37V67"/><path d="M31 42C35 41 40 41 44 43M31 49C35 48 40 48 44 50M56 43C60 41 65 41 69 42M56 50C60 48 65 48 69 49" stroke-width="3"/></g></svg>';
 
 function renderHeader() {
   if (subBusy) return;   // refreshAuth draws the header again as soon as the plan is known
