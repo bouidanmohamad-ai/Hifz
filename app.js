@@ -259,12 +259,16 @@ async function loadAyahs(n, rw) {
 
 let sub = null, subKnown = false;
 const hasAccess = () => !session || isTeacher() || !subKnown || !!(sub && sub.paid_until >= new Date().toISOString().slice(0, 10));
+let subBusy = 0;   // while the plan is being loaded, the header waits so it never flashes the full menu
 async function loadSub() {
-  sub = null; subKnown = false;
-  if (!session || isTeacher()) return;
-  const { data, error } = await db.from('subscriptions').select('*').eq('student_id', session.user.id).maybeSingle();
-  if (error) return;          // table not created yet: do not lock anyone
-  subKnown = true; sub = data;
+  subBusy++;
+  let nsub = null, nknown = false;
+  try {
+    if (session && !isTeacher()) {
+      const { data, error } = await db.from('subscriptions').select('*').eq('student_id', session.user.id).maybeSingle();
+      if (!error) { nknown = true; nsub = data; }   // on error (table missing) do not lock anyone
+    }
+  } finally { sub = nsub; subKnown = nknown; subBusy--; }
 }
 
 async function loadProfile() {
@@ -629,6 +633,8 @@ const closeNav = () => document.body.classList.remove('navopen');
 const LOGO = '<svg class="logo" width="40" height="40" viewBox="0 0 100 100" fill="none" aria-hidden="true"><rect class="lstar" x="20" y="20" width="60" height="60" stroke-width="5"/><rect class="lstar" x="20" y="20" width="60" height="60" stroke-width="5" transform="rotate(45 50 50)"/><g class="tick" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" fill="none" transform="translate(50 51) scale(.56) translate(-50 -50)"><path d="M50 24C42 15 26 18 24 31C14 34 13 49 21 54C17 65 27 75 38 71C42 78 50 77 50 71Z"/><path d="M50 24C58 15 74 18 76 31C86 34 87 49 79 54C83 65 73 75 62 71C58 78 50 77 50 71Z"/><path d="M24 31C31 31 35 35 35 41M76 31C69 31 65 35 65 41M21 54C28 53 33 49 33 44M79 54C72 53 67 49 67 44"/></g></svg>';
 
 function renderHeader() {
+  if (subBusy) return;   // refreshAuth draws the header again as soon as the plan is known
+  const full = !!session && hasAccess();   // search and recitation switch only for people who have paid (and the teacher)
   const items = session && isTeacher()
     ? [['/', 'home', t('navHome')], ['/review', 'check', t('review')], ['/surahs', 'book', t('surahs')], ['/guide', 'help', t('navGuide')]]
     : session && !hasAccess()
@@ -655,7 +661,7 @@ function renderHeader() {
   const themeLabel = dark ? t('lightMode') : t('darkMode');
   $('#top').innerHTML = `
     <button class="iconbtn menubtn" id="menubtn" aria-label="${esc(t('menuLabel'))}">${ICONS.menu}</button>
-    ${session ? `<form class="gsearch" id="gsearch" role="search">${ICONS.search}<input id="gq" type="search" placeholder="${esc(t('search'))}" aria-label="${esc(t('search'))}"></form>` : '<span class="gsearch-gap"></span>'}
+    ${full ? `<form class="gsearch" id="gsearch" role="search">${ICONS.search}<input id="gq" type="search" placeholder="${esc(t('search'))}" aria-label="${esc(t('search'))}"></form>` : '<span class="gsearch-gap"></span>'}
     <div class="hdrtools">
       <button class="langbtn" id="langbtn">${lang === 'ar' ? 'English' : 'العربية'}</button>
       ${session ? '' : `<a class="loginlink hide-s" href="/login">${t('login')}</a><a class="btn gold small" href="/signup">${t('signup')}</a>`}
@@ -665,7 +671,7 @@ function renderHeader() {
           ${!session ? `<a class="ddi" style="--i:0" href="/plans"><i class="ico ic-money">${ICONS.money}</i><span>${t('menuPlans')}</span></a>`
             : isTeacher() ? '' : `<a class="ddi" style="--i:0" href="/pay"><i class="ico ic-money">${ICONS.money}</i><span>${t('menuBilling')}</span></a>`}
           <div class="ddsep"></div>
-          ${session ? `<div class="ddi ddrow" style="--i:1"><i class="ico ic-headset">${ICONS.headset}</i><span>${esc(t('riwayaMenu'))}</span>
+          ${full ? `<div class="ddi ddrow" style="--i:1"><i class="ico ic-headset">${ICONS.headset}</i><span>${esc(t('riwayaMenu'))}</span>
             <div class="seg ${riwaya}" role="group" aria-label="${esc(t('riwayaTitle'))}"><b class="thumb"></b><button data-rw="hafs">${t('riwayaHafs')}</button><button data-rw="warsh">${t('riwayaWarsh')}</button></div></div>` : ''}
           <button class="ddi ${dark ? 'on' : ''}" style="--i:2" id="ddtheme" role="switch" aria-checked="${dark}"><i class="ico ic-moon">${dark ? ICON_MOON : ICON_SUN}</i><span>${t('darkLabel')}</span><b class="sw"><u></u></b></button>
           <button class="ddi" style="--i:3" id="ddshare"><i class="ico ic-share">${ICON_SHARE}</i><span>${t('shareSite')}</span></button>
