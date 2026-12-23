@@ -106,7 +106,7 @@ const I18N = {
     priceTitle: 'Simple monthly plans', priceSub: 'Every recording is heard by a real teacher. Cancel any time.', navPlans: 'Plans', pf1: 'Listen to every surah, Hafs and Warsh', pf2: 'Record yourself and get your teacher\u2019s review', pf3: 'Goals and progress tracking', pf4: 'A 30-minute call with your teacher every week', popular: 'Includes weekly call', choosePlan: 'Get started',
     navPay: 'Subscription', payTitle: 'Your subscription', payActive: 'Active until {d}', payNone: 'Your subscription is not active. Choose a plan and pay to start learning.', payPlan: 'Plan',
     silver: 'Silver', gold: 'Gold', silverText: 'Full access: listen, record, and get your teacher\u2019s review.', goldText: 'Everything in Silver, plus a 30-minute call with your teacher every week.', perMonth: 'per month',
-    payHow: 'How to pay', payStep1: 'Choose your plan', payStep2: 'Pay', payStep3: 'Tell us you paid', tabBank: 'Bank', tabPaypal: 'PayPal', tabWu: 'Western Union', tabRemitly: 'Remitly', payToSend: 'Amount to send', payNameTip: 'Write your full name in the transfer so we can find it.', payOpenPaypal: 'Open PayPal', payMethodIs: 'Payment method', daysLeft: '{n} days left', payRenewNote: 'Pay again before the end date to keep your access.', mBank: 'Bank transfer', mPaypal: 'PayPal (cards accepted)', mWu: 'Western Union / MoneyGram', wuPhone: 'Phone', mRemitly: 'Remitly (Cash Plus)', bankHolder: 'Account holder', bankName: 'Bank', bankRib: 'RIB', wuName: 'Receiver name', wuCity: 'City',
+    payHow: 'How to pay', proofLabel: 'Screenshot of your payment (optional)', proofHint: 'A photo or screenshot of the receipt helps us confirm faster.', proofErr: 'We could not upload the image. Try a smaller one, or send without it.', proofView: 'View proof', payStep1: 'Choose your plan', payStep2: 'Pay', payStep3: 'Tell us you paid', tabBank: 'Bank', tabPaypal: 'PayPal', tabWu: 'Western Union', tabRemitly: 'Remitly', payToSend: 'Amount to send', payNameTip: 'Write your full name in the transfer so we can find it.', payOpenPaypal: 'Open PayPal', payMethodIs: 'Payment method', daysLeft: '{n} days left', payRenewNote: 'Pay again before the end date to keep your access.', mBank: 'Bank transfer', mPaypal: 'PayPal (cards accepted)', mWu: 'Western Union / MoneyGram', wuPhone: 'Phone', mRemitly: 'Remitly (Cash Plus)', bankHolder: 'Account holder', bankName: 'Bank', bankRib: 'RIB', wuName: 'Receiver name', wuCity: 'City',
     payAfterT: 'After you pay', payAfter: 'Tell us here so your teacher can activate your plan.', payMethod: 'How did you pay?', payRef: 'Reference or sender name (optional)', payDone: 'I have paid', paySent: 'Thank you! Your teacher will activate your plan soon.', payHistory: 'Your payments',
     payWait: 'Waiting for confirmation', payOk: 'Confirmed', payNo: 'Not found', payContact: 'Questions? Contact us on WhatsApp', payOnlyOne: 'You already have a payment waiting for confirmation.',
     tabPay: 'Payments', payReqs: 'Waiting for confirmation', payNoReqs: 'No payments waiting.', payAll: 'All students', payConfirm: 'Confirm +1 month', payReject: 'Reject', payExpired: 'Expired', payNoPlan: 'No plan', payPlus: '+1 month', payUntil: 'until',
@@ -168,7 +168,7 @@ const I18N = {
     priceTitle: 'باقات شهرية بسيطة', priceSub: 'يستمع إلى كل تسجيل معلّم حقيقي. ويمكنك التوقف متى شئت.', navPlans: 'الباقات', pf1: 'استمع إلى كل سورة بروايتي حفص وورش', pf2: 'سجّل تلاوتك واحصل على مراجعة معلمك', pf3: 'أهداف وتتبّع للتقدّم', pf4: 'مكالمة مدتها 30 دقيقة كل أسبوع مع معلمك', popular: 'تشمل مكالمة أسبوعية', choosePlan: 'ابدأ الآن',
     navPay: 'الاشتراك', payTitle: 'اشتراكك', payActive: 'نشط حتى {d}', payNone: 'اشتراكك غير نشط. اختر باقة وادفع لتبدأ التعلّم.', payPlan: 'الباقة',
     silver: 'الفضية', gold: 'الذهبية', silverText: 'وصول كامل: استمع وسجّل واحصل على مراجعة معلمك.', goldText: 'كل ما في الفضية، مع مكالمة مدتها 30 دقيقة كل أسبوع مع معلمك.', perMonth: 'في الشهر',
-    payHow: 'طريقة الدفع', payStep1: 'اختر باقتك', payStep2: 'ادفع', payStep3: 'أخبرنا أنك دفعت', tabBank: 'بنك', tabPaypal: 'باي بال', tabWu: 'ويسترن يونيون', tabRemitly: 'ريميتلي', payToSend: 'المبلغ المطلوب', payNameTip: 'اكتب اسمك الكامل في التحويل حتى نجده.', payOpenPaypal: 'افتح باي بال', payMethodIs: 'طريقة الدفع', daysLeft: 'بقي {n} يوم', payRenewNote: 'ادفع من جديد قبل تاريخ الانتهاء لتحافظ على وصولك.', mBank: 'تحويل بنكي', mPaypal: 'باي بال (تُقبل البطاقات)', mWu: 'ويسترن يونيون / موني غرام', wuPhone: 'الهاتف', mRemitly: 'ريميتلي (كاش بلوس)', bankHolder: 'صاحب الحساب', bankName: 'البنك', bankRib: 'رقم الحساب (RIB)', wuName: 'اسم المستلم', wuCity: 'المدينة',
+    payHow: 'طريقة الدفع', proofLabel: 'صورة أو لقطة شاشة للدفع (اختياري)', proofHint: 'صورة الإيصال تساعدنا على التأكيد أسرع.', proofErr: 'تعذّر رفع الصورة. جرّب صورة أصغر أو أرسل بدونها.', proofView: 'عرض الإثبات', payStep1: 'اختر باقتك', payStep2: 'ادفع', payStep3: 'أخبرنا أنك دفعت', tabBank: 'بنك', tabPaypal: 'باي بال', tabWu: 'ويسترن يونيون', tabRemitly: 'ريميتلي', payToSend: 'المبلغ المطلوب', payNameTip: 'اكتب اسمك الكامل في التحويل حتى نجده.', payOpenPaypal: 'افتح باي بال', payMethodIs: 'طريقة الدفع', daysLeft: 'بقي {n} يوم', payRenewNote: 'ادفع من جديد قبل تاريخ الانتهاء لتحافظ على وصولك.', mBank: 'تحويل بنكي', mPaypal: 'باي بال (تُقبل البطاقات)', mWu: 'ويسترن يونيون / موني غرام', wuPhone: 'الهاتف', mRemitly: 'ريميتلي (كاش بلوس)', bankHolder: 'صاحب الحساب', bankName: 'البنك', bankRib: 'رقم الحساب (RIB)', wuName: 'اسم المستلم', wuCity: 'المدينة',
     payAfterT: 'بعد الدفع', payAfter: 'أخبرنا هنا ليفعّل معلمك باقتك.', payMethod: 'كيف دفعت؟', payRef: 'المرجع أو اسم المرسل (اختياري)', payDone: 'لقد دفعت', paySent: 'شكرًا! سيفعّل معلمك باقتك قريبًا.', payHistory: 'مدفوعاتك',
     payWait: 'بانتظار التأكيد', payOk: 'تم التأكيد', payNo: 'لم نجد الدفعة', payContact: 'أسئلة؟ تواصل معنا على واتساب', payOnlyOne: 'لديك دفعة بانتظار التأكيد بالفعل.',
     tabPay: 'المدفوعات', payReqs: 'بانتظار التأكيد', payNoReqs: 'لا توجد مدفوعات بانتظار التأكيد.', payAll: 'كل الطلاب', payConfirm: 'تأكيد +شهر', payReject: 'رفض', payExpired: 'منتهي', payNoPlan: 'بدون باقة', payPlus: '+شهر', payUntil: 'حتى',
@@ -1325,6 +1325,8 @@ async function viewPay() {
       ${waiting ? `<div class="msg ok">${t('payOnlyOne')}</div>` : `
       <p class="small" style="margin:.2rem 0 .6rem">${t('payMethodIs')}: <b id="pmname"></b></p>
       <label for="pref">${t('payRef')}</label><input id="pref" maxlength="80">
+      <label for="pproof">${t('proofLabel')}</label>
+      <input id="pproof" type="file" accept="image/*"><p class="small muted" style="margin:.3rem 0 0">${t('proofHint')}</p>
       <p><button class="primary" id="paydone">${t('payDone')}</button></p><div id="paymsg"></div>`}
     </div>
     ${(reqs || []).length ? `<h3>${t('payHistory')}</h3>${reqs.map((r) => `<div class="card row"><b class="grow">${t(r.plan)} \u00b7 ${fmtDate(r.created_at)}</b><span class="badge ${r.status}">${stText[r.status]}</span></div>`).join('')}` : ''}`;
@@ -1351,7 +1353,21 @@ async function viewPay() {
   drawPanel();
   if ($('#paydone')) $('#paydone').onclick = async () => {
     $('#paydone').disabled = true;
-    const { error } = await db.from('payment_requests').insert({
+    let proof = null;
+    const pf = $('#pproof') && $('#pproof').files[0];
+    if (pf) {
+      try {
+        const bmp = await createImageBitmap(pf), sc = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+        const cv = document.createElement('canvas'); cv.width = Math.round(bmp.width * sc); cv.height = Math.round(bmp.height * sc);
+        cv.getContext('2d').drawImage(bmp, 0, 0, cv.width, cv.height);
+        const blob = await new Promise((res) => cv.toBlob(res, 'image/jpeg', 0.82));
+        const path = `${session.user.id}/${Date.now()}.jpg`;
+        const up = await db.storage.from('proofs').upload(path, blob, { contentType: 'image/jpeg' });
+        if (up.error) throw up.error;
+        proof = path;
+      } catch (e) { console.error(e); $('#paydone').disabled = false; $('#paymsg').innerHTML = `<div class="msg err">${t('proofErr')}</div>`; return; }
+    }
+    const { error } = await db.from('payment_requests').insert({ proof_path: proof,
       plan: ($('input[name=plan]:checked') || {}).value || 'silver', method: curM, reference: (($('#pterm') && $('#pterm').value === 'year' ? '[yearly] ' : '') + $('#pref').value.trim()).trim() || null });
     if (error) { console.error(error); $('#paydone').disabled = false; $('#paymsg').innerHTML = `<div class="msg err">${t('errGeneric')}</div>`; return; }
     viewPay();
@@ -2089,6 +2105,7 @@ async function viewReview() {
       <h3>${t('payReqs')}</h3>
       ${pend.length ? pend.map((r) => `<div class="card payreq"><div class="grow"><b>${nm(r.student_id)}</b>
           <div class="muted small">${t(r.plan)} \u00b7 ${t(({ bank: 'mBank', paypal: 'mPaypal', wu: 'mWu', remitly: 'mRemitly' })[r.method] || 'mBank')} \u00b7 ${fmtDate(r.created_at)}${r.reference ? ` \u00b7 <bdi>${esc(r.reference)}</bdi>` : ''}</div></div>
+          ${r.proof_path ? `<button class="chipbtn" data-proof="${esc(r.proof_path)}">${t('proofView')}</button>` : ''}
           <button class="primary small" data-ok="${r.id}" data-sid="${r.student_id}" data-plan="${r.plan}" data-days="${(r.reference || '').startsWith('[yearly]') ? 365 : 30}">${(r.reference || '').startsWith('[yearly]') ? t('payYear') : t('payConfirm')}</button>
           <button class="danger small" data-no="${r.id}">${t('payReject')}</button></div>`).join('') : `<div class="card center muted">${t('payNoReqs')}</div>`}
       <h3>${t('payAll')}</h3>
@@ -2102,6 +2119,10 @@ async function viewReview() {
     wireTabs();
     const done = async (fn, b) => { $$('button', app).forEach((x) => (x.disabled = true)); try { await fn(); } catch (e) { console.error(e); alert(t('errGeneric')); } viewReview(); };
     $$('[data-ok]').forEach((b) => { b.onclick = () => done(() => extendSub(b.dataset.sid, b.dataset.plan, b.dataset.ok, +b.dataset.days || 30), b); });
+    $$('[data-proof]').forEach((b) => { b.onclick = async () => {
+      const { data } = await db.storage.from('proofs').createSignedUrl(b.dataset.proof, 600);
+      if (data && data.signedUrl) window.open(data.signedUrl, '_blank', 'noopener');
+    }; });
     $$('[data-no]').forEach((b) => { b.onclick = () => done(async () => { const { error } = await db.from('payment_requests').update({ status: 'rejected' }).eq('id', b.dataset.no); if (error) throw error; }, b); });
     $$('[data-call]').forEach((b) => { b.onclick = () => done(async () => {
       const { error } = await db.from('call_log').insert({ student_id: b.dataset.sid, delta: +b.dataset.call, reason: +b.dataset.call < 0 ? 'call done' : 'gift' });
