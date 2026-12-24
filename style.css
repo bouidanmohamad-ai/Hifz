@@ -5,7 +5,7 @@
 :root {
   --fresh-bg: #d6efe2; --fresh-bd: #3e9b73; --fresh-ink: #0d4636;
   --aging-bg: #f6ecc9; --aging-bd: #d4aa3f; --aging-ink: #6b4d0a;
-  --due-bg: #f8dcc0; --due-bd: #d98a3b; --due-ink: #7a3f08;
+  --due-bg: #f9d9d5; --due-bd: #d4524a; --due-ink: #7d1d17;
   --bg: #f6f1e4;
   --surface: #fffcf5;
   --surface-2: #efe8d4;
@@ -48,7 +48,7 @@
 :root[data-theme="dark"] {
   --fresh-bg: #12392c; --fresh-bd: #52c795; --fresh-ink: #bff0d8;
   --aging-bg: #3a3216; --aging-bd: #d9b45a; --aging-ink: #f0dca0;
-  --due-bg: #43260f; --due-bd: #e0924a; --due-ink: #f6c79a;
+  --due-bg: #46201d; --due-bd: #e8736b; --due-ink: #ffc6bf;
   --bg: #0b1512;
   --surface: #111f1a;
   --surface-2: #182a23;
