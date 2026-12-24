@@ -1497,3 +1497,15 @@ details.tgoal.complete { border: 1.5px solid rgba(31, 138, 92, .55); }
 details.tgoal.locked { border: 1.5px dashed rgba(0, 0, 0, .25); }
 details.tgoal:not([open]) > summary .goalbar { margin-bottom: .1rem; }
 @media (max-width: 520px) { details.tgoal .ghead .gstat { margin-inline-start: 2.6rem; } }
+
+/* ---- Arabic typography: modern, friendly fonts instead of the classical serif ---- */
+:root[dir="rtl"] {
+  --font-ui: "Tajawal", "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+  --font-title: "Cairo", "Tajawal", "IBM Plex Sans Arabic", system-ui, sans-serif;
+}
+:root[dir="rtl"] body { font-size: 1.1rem; line-height: 1.85; }
+:root[dir="rtl"] h1, :root[dir="rtl"] h2, :root[dir="rtl"] h3 { line-height: 1.5; font-weight: 700; }
+:root[dir="rtl"] .btn, :root[dir="rtl"] button, :root[dir="rtl"] input, :root[dir="rtl"] select, :root[dir="rtl"] textarea { font-family: inherit; }
+:root[dir="rtl"] small, :root[dir="rtl"] .small { line-height: 1.7; font-size: max(.9em, .9rem); }
+:root[dir="rtl"] .hero2 h1 { font-size: clamp(1.8rem, 3.6vw, 2.5rem); line-height: 1.45; }
+:root[dir="rtl"] .sample .verified { white-space: nowrap; }
