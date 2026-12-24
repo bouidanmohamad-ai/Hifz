@@ -282,7 +282,23 @@ async function loadMyNew() {
   } catch (e) { /* ignore */ }
 }
 let _shownNew = 0;
+
+/* live updates: the database tells the page when something changes, so badges update without a refresh */
+let rtChan = null, rtUser = null, rtTimer = null;
+function syncRealtime() {
+  try {
+    if (!session) { if (rtChan) { db.removeChannel(rtChan); rtChan = null; rtUser = null; } return; }
+    if (rtChan && rtUser === session.user.id) return;
+    if (rtChan) db.removeChannel(rtChan);
+    const ping = () => { clearTimeout(rtTimer); rtTimer = setTimeout(() => loadTodo(), 600); };
+    rtUser = session.user.id;
+    rtChan = db.channel('live-badges');
+    ['recordings', 'my_goals', 'payment_requests'].forEach((tb) => { rtChan = rtChan.on('postgres_changes', { event: '*', schema: 'public', table: tb }, ping); });
+    rtChan.subscribe();
+  } catch (e) { /* the 60-second check below still works */ }
+}
 async function loadTodo() {
+  syncRealtime();
   if (session && !isTeacher()) { await loadMyNew(); return; }
   if (!session || !isTeacher()) { todo = { rec: 0, pay: 0, goal: 0 }; return; }
   try {
