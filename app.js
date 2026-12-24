@@ -2558,16 +2558,18 @@ async function viewMine() {
   try { localStorage.setItem(seenKey(), new Date().toISOString()); } catch (e) { /* ignore */ }
   if (myNew) { myNew = 0; _shownNew = 0; renderHeader(); }
   if (!data.length) { app.innerHTML = `<div class="card center muted">${t('noRecordings')}</div>`; return; }
-  app.innerHTML = data.map((r) => `
-    <div class="card rec">
-      <div class="row"><h3 class="grow">${esc(surahName(r.surah_number))} · ${t('ayahRange')} ${r.from_ayah}–${r.to_ayah}</h3>
+  app.innerHTML = data.map((r, i) => `
+    <details class="card rec recfold" ${i === 0 ? 'open' : ''}>
+      <summary><div class="row"><h3 class="grow">${esc(surahName(r.surah_number))} · ${t('ayahRange')} ${r.from_ayah}\u2013${r.to_ayah}</h3>
         ${rwBadge(r)}${statusBadge(r.status)}</div>
-      <div class="muted small">${fmtDate(r.created_at)}</div>
+        <div class="muted small">${fmtDate(r.created_at)}</div><i class="gchev" aria-hidden="true"></i></summary>
+      <div class="recbody">
       <audio controls preload="none" data-path="${esc(r.audio_path)}"></audio>
       ${r.teacher_note ? `<div class="note"><b>${t('teacherNote')}:</b> ${esc(r.teacher_note)}</div>` : ''}
       ${(r.marks || []).length ? `<div class="markbox" data-rid="${r.id}"></div>` : ''}
       ${r.status !== 'approved' ? `<button class="danger" data-del="${r.id}" data-path="${esc(r.audio_path)}">${t('deleteRec')}</button>` : ''}
-    </div>`).join('');
+      </div>
+    </details>`).join('');
   data.forEach((r) => { recMem[r.id] = r; });
   $$('audio[data-path]').forEach(async (a) => { a.src = await signedUrl(a.dataset.path); });
   $$('.markbox[data-rid]').forEach((el) => fillMarkBox(el, recMem[el.dataset.rid]));
