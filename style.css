@@ -1585,3 +1585,11 @@ details.tgoal:not([open]) > summary .goalbar { margin-bottom: .1rem; }
 :root[data-theme="dark"] .gchoice { background: var(--surface); color: var(--ink); border-color: rgba(217, 180, 90, .35); }
 :root[data-theme="dark"] .gchoice h2 { color: var(--ink); }
 :root[data-theme="dark"] .gchoice p { color: var(--muted); }
+
+/* my recordings: each one can be folded with the arrow */
+.recfold > summary { list-style: none; cursor: pointer; position: relative; padding-inline-end: 2.8rem; }
+.recfold > summary::-webkit-details-marker { display: none; }
+.recfold .gchev { top: .1rem; }
+details.recfold[open] > summary .gchev { transform: rotate(180deg); background: var(--primary); color: #fff; }
+.recfold > summary:hover .gchev { background: var(--primary); color: #fff; }
+.recfold .recbody { margin-top: .7rem; }
