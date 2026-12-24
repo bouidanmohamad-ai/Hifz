@@ -17,6 +17,7 @@ const CONFIG = {
   ],
   // Goals: students work through them in order. Each step is [surah] for the whole surah,
   // or [surah, fromAyah, toAyah] for a part (leave toAyah out for "until the end of the surah").
+  MAX_PENDING: 5,             // recordings a student may have waiting for review at the same time
   GOALS: [
     { id: 'g1', en: 'From Al-Fatiha and An-Nas to Al-Qadr', ar: 'من الفاتحة والناس إلى القدر', steps: [
       [1], [114], [113], [112], [111], [110], [109], [108], [107], [106], [105], [104], [103], [102], [101], [100], [99],
@@ -73,7 +74,7 @@ const I18N = {
     submit: 'Send to teacher', sending: 'Sending…', fromAyah: 'From ayah', toAyah: 'To ayah',
     recordTitle: 'Record your memorization', recordHelp: 'Recite the ayahs on this page from memory, record yourself, then send it to your teacher.',
     pending: 'Waiting for review', approved: 'Approved ✓', retry: 'Try again',
-    askGoalHead: 'Choose a surah', askGoalHelp: 'Pick the surah you would like to memorize. Your teacher will choose which ayahs to start with, and your goal will appear here.', askGoalBtn: 'Ask my teacher', goalWaitTitle: 'Waiting for your teacher', goalWaitItem: 'Your teacher will choose the ayahs', goalReqTitle: 'Goal requests', goalReqSet: 'Set goal', ayahsInSurah: 'Ayahs: {n}', goalReqInvalid: 'Please check the ayah numbers.', mkAyah: 'Ayah {a}', mkHint: 'To mark a mistake, tap a word. Tap a second word to mark a few words together.', mkRec: 'Record voice note', mkStop: 'Stop', mkAgain: 'Record again', mkAdd: 'Add mark', mkCancel: 'Cancel', mkList: 'Marked places: {n}', mkNoVoice: 'No voice note', mkTitle: 'Marked words', mkHint3: 'Your teacher marked these words. Practise them again.', mkErr: 'The voice note could not be played. Please try again in a moment.', mkHint2: 'Words with a speaker icon have a voice note from your teacher. Tap one to listen.', mkHome: 'Your teacher marked {n} place(s) and left voice notes. Tap to listen.', submitted: 'Sent! Your teacher will review it soon.', teacherNote: "Teacher's note",
+    askGoalHead: 'Choose a surah', askGoalHelp: 'Pick the surah you would like to memorize. Your teacher will choose which ayahs to start with, and your goal will appear here.', askGoalBtn: 'Ask my teacher', goalWaitTitle: 'Waiting for your teacher', goalWaitItem: 'Your teacher will choose the ayahs', goalReqTitle: 'Goal requests', goalReqSet: 'Set goal', ayahsInSurah: 'Ayahs: {n}', goalReqInvalid: 'Please check the ayah numbers.', mkAyah: 'Ayah {a}', mkHint: 'To mark a mistake, tap a word. Tap a second word to mark a few words together.', mkRec: 'Record voice note', mkStop: 'Stop', mkAgain: 'Record again', mkAdd: 'Add mark', mkCancel: 'Cancel', mkList: 'Marked places: {n}', mkNoVoice: 'No voice note', mkTitle: 'Marked words', mkHint3: 'Your teacher marked these words. Practise them again.', mkErr: 'The voice note could not be played. Please try again in a moment.', mkHint2: 'Words with a speaker icon have a voice note from your teacher. Tap one to listen.', mkHome: 'Your teacher marked {n} place(s) and left voice notes. Tap to listen.', recLockedTitle: 'Recording opens with your goals', recLockedText: 'You can read and listen to every surah. To record this one, ask your teacher to add it to your goals.', recAsk: 'Ask my teacher to add it', recAsked: 'Request sent. Your teacher will choose the ayahs for you.', recWaiting: 'Waiting for your teacher to choose the ayahs.', recAllowed: 'Ayahs open for recording: {r}', recNotOpen: 'These ayahs are not open for recording yet. Choose ayahs from the list above.', recLimit: 'You already have {n} recordings waiting for your teacher. Please wait for a review before sending more.', submitted: 'Sent! Your teacher will review it soon.', teacherNote: "Teacher's note",
     approve: '✓ Approve', tryAgain: '↻ Ask to retry', note: 'Optional note for the student…',
     noRecordings: 'You have not sent any recordings yet.', noPending: 'Nothing here.',
     student: 'Student', loading: 'Loading…', errGeneric: 'Something went wrong. Please try again.',
@@ -135,7 +136,7 @@ const I18N = {
     submit: 'إرسال إلى المعلم', sending: 'جارٍ الإرسال…', fromAyah: 'من الآية', toAyah: 'إلى الآية',
     recordTitle: 'سجّل حفظك', recordHelp: 'اقرأ الآيات الموجودة في هذه الصفحة من حفظك، وسجّل تلاوتك، ثم أرسلها إلى معلمك.',
     pending: 'بانتظار المراجعة', approved: 'معتمدة ✓', retry: 'تحتاج إلى إعادة',
-    askGoalHead: 'اختر سورة', askGoalHelp: 'اختر السورة التي تريد حفظها. سيحدّد لك معلمك الآيات التي تبدأ بها، ثم يظهر هدفك هنا.', askGoalBtn: 'اطلب من معلّمي', goalWaitTitle: 'بانتظار معلّمك', goalWaitItem: 'سيحدّد معلمك الآيات', goalReqTitle: 'طلبات الأهداف', goalReqSet: 'حفظ الهدف', ayahsInSurah: 'عدد الآيات: {n}', goalReqInvalid: 'تأكد من أرقام الآيات.', mkAyah: 'الآية {a}', mkHint: 'لتعليم خطأ، اضغط على الكلمة. واضغط على كلمة أخرى لتعليم عدّة كلمات معًا.', mkRec: 'سجّل ملاحظة صوتية', mkStop: 'إيقاف', mkAgain: 'سجّل من جديد', mkAdd: 'أضف التعليم', mkCancel: 'إلغاء', mkList: 'المواضع المعلَّمة: {n}', mkNoVoice: 'بلا ملاحظة صوتية', mkTitle: 'الكلمات المعلَّمة', mkHint3: 'علّم لك معلمك هذه الكلمات. أعد التدرّب عليها.', mkErr: 'تعذّر تشغيل الملاحظة الصوتية. حاول مرة أخرى بعد قليل.', mkHint2: 'الكلمات التي بجانبها رمز السماعة عليها ملاحظة صوتية من معلمك. اضغط عليها لتسمعها.', mkHome: 'علّم معلمك مواضع في تلاوتك وترك لك ملاحظات صوتية: {n}. اضغط للاستماع.', submitted: 'وصل تسجيلك! سيستمع إليه معلمك قريبًا.', teacherNote: 'ملاحظة المعلم',
+    askGoalHead: 'اختر سورة', askGoalHelp: 'اختر السورة التي تريد حفظها. سيحدّد لك معلمك الآيات التي تبدأ بها، ثم يظهر هدفك هنا.', askGoalBtn: 'اطلب من معلّمي', goalWaitTitle: 'بانتظار معلّمك', goalWaitItem: 'سيحدّد معلمك الآيات', goalReqTitle: 'طلبات الأهداف', goalReqSet: 'حفظ الهدف', ayahsInSurah: 'عدد الآيات: {n}', goalReqInvalid: 'تأكد من أرقام الآيات.', mkAyah: 'الآية {a}', mkHint: 'لتعليم خطأ، اضغط على الكلمة. واضغط على كلمة أخرى لتعليم عدّة كلمات معًا.', mkRec: 'سجّل ملاحظة صوتية', mkStop: 'إيقاف', mkAgain: 'سجّل من جديد', mkAdd: 'أضف التعليم', mkCancel: 'إلغاء', mkList: 'المواضع المعلَّمة: {n}', mkNoVoice: 'بلا ملاحظة صوتية', mkTitle: 'الكلمات المعلَّمة', mkHint3: 'علّم لك معلمك هذه الكلمات. أعد التدرّب عليها.', mkErr: 'تعذّر تشغيل الملاحظة الصوتية. حاول مرة أخرى بعد قليل.', mkHint2: 'الكلمات التي بجانبها رمز السماعة عليها ملاحظة صوتية من معلمك. اضغط عليها لتسمعها.', mkHome: 'علّم معلمك مواضع في تلاوتك وترك لك ملاحظات صوتية: {n}. اضغط للاستماع.', recLockedTitle: 'التسجيل يفتح مع أهدافك', recLockedText: 'يمكنك قراءة كل سورة والاستماع إليها. وإذا أردت تسجيل هذه السورة فاطلب من معلمك إضافتها إلى أهدافك.', recAsk: 'اطلب من معلّمي إضافتها', recAsked: 'وصل طلبك. سيحدّد لك معلمك الآيات.', recWaiting: 'بانتظار أن يحدّد معلمك الآيات.', recAllowed: 'الآيات المفتوحة للتسجيل: {r}', recNotOpen: 'هذه الآيات غير مفتوحة للتسجيل بعد. اختر آيات من القائمة أعلاه.', recLimit: 'لديك {n} تسجيلات تنتظر معلمك. انتظر المراجعة قبل إرسال المزيد.', submitted: 'وصل تسجيلك! سيستمع إليه معلمك قريبًا.', teacherNote: 'ملاحظة المعلم',
     approve: '✓ اعتماد', tryAgain: '↻ اطلب الإعادة', note: 'ملاحظة اختيارية للطالب…',
     noRecordings: 'لم ترسل أي تسجيل بعد.', noPending: 'لا شيء هنا الآن.',
     student: 'الطالب', loading: 'جارٍ التحميل…', errGeneric: 'حدث خطأ ما، أعد المحاولة.',
@@ -1982,6 +1983,7 @@ async function viewSurah(n) {
   const total = ayahCount(s.number);
   if (session && !isTeacher()) await loadMyGoals();
   const mine = myGoals.some((g) => g.it[0] === n && !g.it[1]);
+  const waiting = myWait.some((w) => w.n === n);
 
   const ayahsHtml = txt.ar.map((a, i) => {
     const num = i + 1;
@@ -1997,18 +1999,41 @@ async function viewSurah(n) {
   const dueTo = fr.due.length ? fr.due[fr.due.length - 1] : null;
   const qp = new URLSearchParams(location.search);
   const clampA = (v, d) => { const x = parseInt(v, 10); return x >= 1 && x <= total ? x : d; };
-  // default range: the part the student's goals still need, so one click records the whole step
-  const gStep = session ? CONFIG.GOALS.flatMap((g) => goalSteps(g)).find((x) => x.s === n && x.state !== 'done') : null;
-  const qFrom = clampA(qp.get('from'), gStep ? gStep.missing : 1), qTo = clampA(qp.get('to'), gStep ? gStep.b : Math.min(total, 5));
+  /* a student records only what the teacher opened: finished steps (to revise), the step they are on, own goals set by the teacher */
+  const allowed = new Set();
+  let defR = null;
+  const student = session && !isTeacher();
+  if (student) {
+    const add = (a, b) => { for (let k = a; k <= b; k++) allowed.add(k); };
+    const gs = goalsState();
+    const open = gs.cur >= 0 ? (gs.list[gs.cur].steps.find((x) => x.state === 'prog') || gs.list[gs.cur].steps.find((x) => x.state !== 'done')) : null;
+    gs.list.forEach((g) => g.steps.forEach((st) => { if (st.s === n && st.state === 'done') add(st.a, st.b); }));
+    if (open && open.s === n) { add(open.a, open.b); defR = [open.missing, open.b]; }
+    myGoals.forEach((g) => { if (g.it[0] === n) { const a = g.it[1] || 1, b = g.it[2] || total; add(a, b); if (!defR) defR = [a, b]; } });
+    [...cov].forEach((k) => allowed.add(k));
+    if (!defR && allowed.size) { const l = [...allowed]; defR = dueFrom ? [dueFrom, dueTo] : [Math.min(...l), Math.max(...l)]; }
+  }
+  const okRange = (a, b) => { for (let k = a; k <= b; k++) if (!allowed.has(k)) return false; return true; };
+  let rf = defR ? defR[0] : 1, rt = defR ? defR[1] : total;
+  { const qa = parseInt(qp.get('from'), 10), qb = parseInt(qp.get('to'), 10); if (qa >= 1 && qb >= qa && qb <= total && (!student || okRange(qa, qb))) { rf = qa; rt = qb; } }
+  const rangesText = () => { const l = [...allowed].sort((x, y) => x - y), out = []; let i = 0; while (i < l.length) { let j = i; while (l[j + 1] === l[j] + 1) j++; out.push(l[i] === l[j] ? l[i] : `${l[i]}\u2013${l[j]}`); i = j + 1; } return out.join(', '); };
   const dueBanner = dueFrom ? `<div class="duebanner">${esc(t('dueBanner').replace('{a}', dueFrom).replace('{b}', dueTo).replace('{d}', fr.days))}</div>` : '';
 
-  const recPanel = session && isTeacher() ? '' : session ? `
+  const recPanel = session && isTeacher() ? '' : student && !allowed.size ? `
+    <div class="card recpanel locked" id="recpanel">
+      <h3>${ICONS.lock} ${t('recLockedTitle')}</h3>
+      <p class="muted">${t('recLockedText')}</p>
+      ${waiting ? `<p><b>${t('recWaiting')}</b></p>` : `<p><button class="primary" id="recask">${t('recAsk')}</button></p>`}
+      <div id="recasked"></div>
+    </div>` : session ? `
     <div class="card recpanel" id="recpanel">
       <h3>🎙 ${t('recordTitle')}</h3>
       ${dueBanner}
       <ol class="recsteps"><li>${t('rs1')}</li><li>${t('rs2')}</li><li>${t('rs3')}</li></ol>
       <p class="muted">${t('recordHelp')}</p>
-      <input type="hidden" id="from" value="1"><input type="hidden" id="to" value="${total}">
+      ${student ? `<p class="muted small">${t('recAllowed').replace('{r}', rangesText())}</p>` : ''}
+      <div class="rangebox"><label>${t('fromAyah')} <input type="number" id="from" min="1" max="${total}" value="${rf}"></label>
+        <label>${t('toAyah')} <input type="number" id="to" min="1" max="${total}" value="${rt}"></label></div>
       <div class="row" style="margin-top:1rem">
         <button class="primary" id="recbtn">${t('record')}</button>
         <span id="rectimer" class="muted"></span>
@@ -2029,7 +2054,7 @@ async function viewSurah(n) {
         <span class="pill">${esc(t('inJuzN').replace('{n}', juzOf(n, 1) === juzOf(n, s.numberOfAyahs) ? juzOf(n, 1) : juzOf(n, 1) + '\u2013' + juzOf(n, s.numberOfAyahs)))}</span>
       </div>
       <p class="actions2"><button class="primary" id="playall">${t('playAll')}</button>
-        ${session && !isTeacher() ? `<button class="chipbtn" id="goalbtn" ${mine ? 'disabled' : ''}>${mine ? t('inMyGoals') : t('addToGoals')}</button>` : ''}</p>
+        ${student ? `<button class="chipbtn" id="goalbtn" ${mine || waiting ? 'disabled' : ''}>${mine ? t('inMyGoals') : waiting ? t('goalWaitTitle') : t('addToGoals')}</button>` : ''}</p>
       <div class="reciterbox">
         <label for="reciter">${t('reciterLabel')}</label>
         <select id="reciter">${recitersFor().map((r) => `<option value="${r.id}" ${r.id === currentReciter().id ? 'selected' : ''}>${esc(r[lang])}</option>`).join('')}</select>
@@ -2050,7 +2075,8 @@ async function viewSurah(n) {
     })()}`;
   if (location.hash.startsWith('#ayah-')) setTimeout(() => { const el = document.querySelector(location.hash); if (el) { el.scrollIntoView({ block: 'center' }); el.classList.add('flash'); } }, 120);
 
-  if ($('#goalbtn')) $('#goalbtn').onclick = async () => { $('#goalbtn').disabled = true; await addMyGoal(n); $('#goalbtn').textContent = t('inMyGoals'); };
+  if ($('#goalbtn')) $('#goalbtn').onclick = async () => { $('#goalbtn').disabled = true; await askGoal(n); $('#goalbtn').textContent = t('goalWaitTitle'); };
+  if ($('#recask')) $('#recask').onclick = async () => { $('#recask').disabled = true; await askGoal(n); $('#recasked').innerHTML = `<div class="msg ok">${t('recAsked')}</div>`; if ($('#goalbtn')) { $('#goalbtn').disabled = true; $('#goalbtn').textContent = t('goalWaitTitle'); } };
   $$('[data-play]').forEach((b) => {
     b.onclick = () => {
       const a = parseInt(b.dataset.play, 10);
@@ -2066,11 +2092,11 @@ async function viewSurah(n) {
   $('#playall').onclick = () => {
     if (player.audio) togglePause(); else playFrom(n, 1, total);
   };
-  if (session) setupRecorder(n, total);
+  if (session) setupRecorder(n, total, student ? allowed : null);
 }
 
 /* ---- recorder ---- */
-function setupRecorder(n, total) {
+function setupRecorder(n, total, allowed) {
   if (!$("#recbtn")) return;   // teachers and visitors have no recording panel
   let mr = null, stream = null, chunks = [], blob = null, mime = '', timer = null, secs = 0;
   const btn = $('#recbtn'), result = $('#recresult'), timerEl = $('#rectimer');
@@ -2119,8 +2145,15 @@ function setupRecorder(n, total) {
     const from = parseInt($('#from').value, 10), to = parseInt($('#to').value, 10);
     const msg = $('#sendmsg'), sb = $('#sendbtn');
     if (!(from >= 1 && to >= from && to <= total)) { msg.innerHTML = `<div class="msg err">${t('fromAyah')} / ${t('toAyah')}</div>`; return; }
+    if (allowed) {
+      for (let k = from; k <= to; k++) if (!allowed.has(k)) { msg.innerHTML = `<div class="msg err">${t('recNotOpen')}</div>`; return; }
+    }
     sb.disabled = true; sb.textContent = t('sending');
     try {
+      if (allowed) {   // a student can have only a few recordings waiting at once
+        const w = await db.from('recordings').select('id', { count: 'exact', head: true }).eq('student_id', session.user.id).eq('status', 'pending');
+        if ((w.count || 0) >= CONFIG.MAX_PENDING) { sb.disabled = false; sb.textContent = t('submit'); msg.innerHTML = `<div class="msg err">${t('recLimit').replace('{n}', CONFIG.MAX_PENDING)}</div>`; return; }
+      }
       const ext = (blob.type || '').includes('mp4') ? 'm4a' : 'webm';
       const path = `${session.user.id}/${Date.now()}.${ext}`;
       const up = await db.storage.from('recordings').upload(path, blob, { contentType: blob.type || 'audio/webm' });
