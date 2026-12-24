@@ -1624,3 +1624,4 @@ details.recfold[open] > summary .gchev { transform: rotate(180deg); background: 
 .hdot.used { background: var(--primary); } .hdot.add { background: #d8b04a; }
 .nextset { display: inline-flex; align-items: center; gap: .4rem; flex-wrap: wrap; }
 .nextset input { max-width: 13.5rem; }
+.plantag.silver { background: linear-gradient(135deg, #e4e7ea, #aeb4ba); color: #2b3137; }
