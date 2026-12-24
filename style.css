@@ -1465,3 +1465,22 @@ details.tgoal[open] .goalopen b { display: inline-block; transform: rotate(180de
   .stile.rv { opacity: 1; transform: none; transition: none; }
   .stile.next, .stile.shake { animation: none; }
 }
+
+/* ---- goals: a bit more compact so there is less scrolling ---- */
+.ptitle { font-size: 1.55rem; }
+.tgoal { padding: .9rem 1rem; margin: .7rem 0; }
+.tgoal .ghead h2 { font-size: 1.1rem; }
+.tgoal .gcount { font-size: .8rem; }
+.tgoal .gstat .pct { font-size: 1.2rem; }
+.tgoal .goalbar { margin: .6rem 0 .7rem; height: 10px; }
+.gnum { width: 2rem; height: 2rem; font-size: .95rem; }
+.stgrid { grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: .5rem; margin-top: .5rem; }
+.stile { border-radius: 12px; }
+.stile .stmain { padding: .55rem .3rem .5rem; gap: .05rem; }
+.stile b { font-size: .88rem; line-height: 1.25; }
+.stile small { font-size: .72rem; }
+.sicon2 { width: 1.7rem; height: 1.7rem; margin-bottom: .15rem; }
+.sicon2 svg { width: 15px; height: 15px; }
+.nexttag { margin-top: .2rem; padding: .1rem .55rem; font-size: .7rem; }
+@media (max-width: 520px) { .stgrid { grid-template-columns: repeat(3, 1fr); } .gchoice { padding: 1rem; } }
+@media (max-width: 520px) { .tgoal.current .ghead { flex-wrap: nowrap; } .tgoal.current .ghead .gstat { flex-basis: auto; margin-inline-start: 0; } }
