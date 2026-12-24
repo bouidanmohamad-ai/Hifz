@@ -74,7 +74,7 @@ const I18N = {
     submit: 'Send to teacher', sending: 'Sending…', fromAyah: 'From ayah', toAyah: 'To ayah',
     recordTitle: 'Record your memorization', recordHelp: 'Recite the ayahs on this page from memory, record yourself, then send it to your teacher.',
     pending: 'Waiting for review', approved: 'Approved ✓', retry: 'Try again',
-    askGoalHead: 'Choose a surah', askGoalHelp: 'Pick the surah you would like to memorize. Your teacher will choose which ayahs to start with, and your goal will appear here.', askGoalBtn: 'Ask my teacher', goalWaitTitle: 'Waiting for your teacher', goalWaitItem: 'Your teacher will choose the ayahs', goalReqTitle: 'Goal requests', goalReqSet: 'Set goal', ayahsInSurah: 'Ayahs: {n}', goalReqInvalid: 'Please check the ayah numbers.', mkAyah: 'Ayah {a}', mkHint: 'To mark a mistake, tap a word. Tap a second word to mark a few words together.', mkRec: 'Record voice note', mkStop: 'Stop', mkAgain: 'Record again', mkAdd: 'Add mark', mkCancel: 'Cancel', mkList: 'Marked places: {n}', mkNoVoice: 'No voice note', mkTitle: 'Marked words', newTag: 'New review', mkHint3: 'Your teacher marked these words. Practise them again.', mkErr: 'The voice note could not be played. Please try again in a moment.', mkHint2: 'Words with a speaker icon have a voice note from your teacher. Tap one to listen.', mkHome: 'Your teacher marked {n} place(s) and left voice notes. Tap to listen.', recLockedTitle: 'Recording opens with your goals', recLockedText: 'You can read and listen to every surah. To record this one, ask your teacher to add it to your goals.', recAsk: 'Ask my teacher to add it', recAsked: 'Request sent. Your teacher will choose the ayahs for you.', recWaiting: 'Waiting for your teacher to choose the ayahs.', recAllowed: 'Ayahs open for recording: {r}', recNotOpen: 'These ayahs are not open for recording yet. Choose ayahs from the list above.', recLimit: 'You already have {n} recordings waiting for your teacher. Please wait for a review before sending more.', submitted: 'Sent! Your teacher will review it soon.', teacherNote: "Teacher's note",
+    askGoalHead: 'Choose a surah', askGoalHelp: 'Pick the surah you would like to memorize. Your teacher will choose which ayahs to start with, and your goal will appear here.', askGoalBtn: 'Ask my teacher', goalWaitTitle: 'Waiting for your teacher', goalWaitItem: 'Your teacher will choose the ayahs', goalReqTitle: 'Goal requests', goalReqSet: 'Set goal', ayahsInSurah: 'Ayahs: {n}', goalReqInvalid: 'Please check the ayah numbers.', mkAyah: 'Ayah {a}', mkHint: 'To mark a mistake, tap a word. Tap a second word to mark a few words together.', mkRec: 'Record voice note', mkStop: 'Stop', mkAgain: 'Record again', mkAdd: 'Add mark', mkCancel: 'Cancel', mkList: 'Marked places: {n}', mkNoVoice: 'No voice note', mkTitle: 'Marked words', newTag: 'New review', mkHint3: 'Your teacher marked these words. Practise them again.', mkErr: 'The voice note could not be played. Please try again in a moment.', mkHint2: 'Words with a speaker icon have a voice note from your teacher. Tap one to listen.', mkHome: 'Your teacher marked {n} place(s) and left voice notes. Tap to listen.', recLockedTitle: 'Recording opens with your goals', recLockedText: 'You can read and listen to every surah. To record this one, ask your teacher to add it to your goals.', recAsk: 'Ask my teacher to add it', recAsked: 'Request sent. Your teacher will choose the ayahs for you.', recWaiting: 'Waiting for your teacher to choose the ayahs.', recAllowed: 'Ayahs open for recording: {r}', recNotOpen: 'These ayahs are not open for recording yet. Choose ayahs from the list above.', recLimit: 'You already have {n} recordings waiting for your teacher. Please wait for a review before sending more.', navCalls: 'My calls', callsRemain: 'calls remaining', callsNext: 'Next call', callsNextNone: 'No time set yet. Your teacher will arrange it with you.', callsHistory: 'History', callsUsed: 'Call done', callsAdded: '{n} calls added', callsNoHist: 'Nothing yet.', callsSave: 'Save call time', submitted: 'Sent! Your teacher will review it soon.', teacherNote: "Teacher's note",
     approve: '✓ Approve', tryAgain: '↻ Ask to retry', note: 'Optional note for the student…',
     noRecordings: 'You have not sent any recordings yet.', noPending: 'Nothing here.',
     student: 'Student', loading: 'Loading…', errGeneric: 'Something went wrong. Please try again.',
@@ -136,7 +136,7 @@ const I18N = {
     submit: 'إرسال إلى المعلم', sending: 'جارٍ الإرسال…', fromAyah: 'من الآية', toAyah: 'إلى الآية',
     recordTitle: 'سجّل حفظك', recordHelp: 'اقرأ الآيات الموجودة في هذه الصفحة من حفظك، وسجّل تلاوتك، ثم أرسلها إلى معلمك.',
     pending: 'بانتظار المراجعة', approved: 'معتمدة ✓', retry: 'تحتاج إلى إعادة',
-    askGoalHead: 'اختر سورة', askGoalHelp: 'اختر السورة التي تريد حفظها. سيحدّد لك معلمك الآيات التي تبدأ بها، ثم يظهر هدفك هنا.', askGoalBtn: 'اطلب من معلّمي', goalWaitTitle: 'بانتظار معلّمك', goalWaitItem: 'سيحدّد معلمك الآيات', goalReqTitle: 'طلبات الأهداف', goalReqSet: 'حفظ الهدف', ayahsInSurah: 'عدد الآيات: {n}', goalReqInvalid: 'تأكد من أرقام الآيات.', mkAyah: 'الآية {a}', mkHint: 'لتعليم خطأ، اضغط على الكلمة. واضغط على كلمة أخرى لتعليم عدّة كلمات معًا.', mkRec: 'سجّل ملاحظة صوتية', mkStop: 'إيقاف', mkAgain: 'سجّل من جديد', mkAdd: 'أضف التعليم', mkCancel: 'إلغاء', mkList: 'المواضع المعلَّمة: {n}', mkNoVoice: 'بلا ملاحظة صوتية', mkTitle: 'الكلمات المعلَّمة', newTag: 'مراجعة جديدة', mkHint3: 'علّم لك معلمك هذه الكلمات. أعد التدرّب عليها.', mkErr: 'تعذّر تشغيل الملاحظة الصوتية. حاول مرة أخرى بعد قليل.', mkHint2: 'الكلمات التي بجانبها رمز السماعة عليها ملاحظة صوتية من معلمك. اضغط عليها لتسمعها.', mkHome: 'علّم معلمك مواضع في تلاوتك وترك لك ملاحظات صوتية: {n}. اضغط للاستماع.', recLockedTitle: 'التسجيل يفتح مع أهدافك', recLockedText: 'يمكنك قراءة كل سورة والاستماع إليها. وإذا أردت تسجيل هذه السورة فاطلب من معلمك إضافتها إلى أهدافك.', recAsk: 'اطلب من معلّمي إضافتها', recAsked: 'وصل طلبك. سيحدّد لك معلمك الآيات.', recWaiting: 'بانتظار أن يحدّد معلمك الآيات.', recAllowed: 'الآيات المفتوحة للتسجيل: {r}', recNotOpen: 'هذه الآيات غير مفتوحة للتسجيل بعد. اختر آيات من القائمة أعلاه.', recLimit: 'لديك {n} تسجيلات تنتظر معلمك. انتظر المراجعة قبل إرسال المزيد.', submitted: 'وصل تسجيلك! سيستمع إليه معلمك قريبًا.', teacherNote: 'ملاحظة المعلم',
+    askGoalHead: 'اختر سورة', askGoalHelp: 'اختر السورة التي تريد حفظها. سيحدّد لك معلمك الآيات التي تبدأ بها، ثم يظهر هدفك هنا.', askGoalBtn: 'اطلب من معلّمي', goalWaitTitle: 'بانتظار معلّمك', goalWaitItem: 'سيحدّد معلمك الآيات', goalReqTitle: 'طلبات الأهداف', goalReqSet: 'حفظ الهدف', ayahsInSurah: 'عدد الآيات: {n}', goalReqInvalid: 'تأكد من أرقام الآيات.', mkAyah: 'الآية {a}', mkHint: 'لتعليم خطأ، اضغط على الكلمة. واضغط على كلمة أخرى لتعليم عدّة كلمات معًا.', mkRec: 'سجّل ملاحظة صوتية', mkStop: 'إيقاف', mkAgain: 'سجّل من جديد', mkAdd: 'أضف التعليم', mkCancel: 'إلغاء', mkList: 'المواضع المعلَّمة: {n}', mkNoVoice: 'بلا ملاحظة صوتية', mkTitle: 'الكلمات المعلَّمة', newTag: 'مراجعة جديدة', mkHint3: 'علّم لك معلمك هذه الكلمات. أعد التدرّب عليها.', mkErr: 'تعذّر تشغيل الملاحظة الصوتية. حاول مرة أخرى بعد قليل.', mkHint2: 'الكلمات التي بجانبها رمز السماعة عليها ملاحظة صوتية من معلمك. اضغط عليها لتسمعها.', mkHome: 'علّم معلمك مواضع في تلاوتك وترك لك ملاحظات صوتية: {n}. اضغط للاستماع.', recLockedTitle: 'التسجيل يفتح مع أهدافك', recLockedText: 'يمكنك قراءة كل سورة والاستماع إليها. وإذا أردت تسجيل هذه السورة فاطلب من معلمك إضافتها إلى أهدافك.', recAsk: 'اطلب من معلّمي إضافتها', recAsked: 'وصل طلبك. سيحدّد لك معلمك الآيات.', recWaiting: 'بانتظار أن يحدّد معلمك الآيات.', recAllowed: 'الآيات المفتوحة للتسجيل: {r}', recNotOpen: 'هذه الآيات غير مفتوحة للتسجيل بعد. اختر آيات من القائمة أعلاه.', recLimit: 'لديك {n} تسجيلات تنتظر معلمك. انتظر المراجعة قبل إرسال المزيد.', navCalls: 'مكالماتي', callsRemain: 'مكالمات متبقية', callsNext: 'المكالمة القادمة', callsNextNone: 'لم يُحدَّد موعد بعد. سيتفق معك معلمك على الوقت.', callsHistory: 'السجل', callsUsed: 'تمّت مكالمة', callsAdded: 'أُضيفت {n} مكالمات', callsNoHist: 'لا شيء بعد.', callsSave: 'حفظ موعد المكالمة', submitted: 'وصل تسجيلك! سيستمع إليه معلمك قريبًا.', teacherNote: 'ملاحظة المعلم',
     approve: '✓ اعتماد', tryAgain: '↻ اطلب الإعادة', note: 'ملاحظة اختيارية للطالب…',
     noRecordings: 'لم ترسل أي تسجيل بعد.', noPending: 'لا شيء هنا الآن.',
     student: 'الطالب', loading: 'جارٍ التحميل…', errGeneric: 'حدث خطأ ما، أعد المحاولة.',
@@ -266,10 +266,11 @@ const hasAccess = () => !session || isTeacher() || !subKnown || !!(sub && sub.pa
 let todo = { rec: 0, pay: 0, goal: 0 };
 const todoN = () => todo.rec + todo.pay + todo.goal;
 /* student: recordings the teacher reviewed since the student last opened "My recordings" */
-let myNew = 0;
+let myNew = 0, myCallNew = 0;
+const callKey = () => 'seencall_' + (session ? session.user.id : '');
 const seenKey = () => 'seenrev_' + (session ? session.user.id : '');
 async function loadMyNew() {
-  if (!session || isTeacher()) { myNew = 0; return; }
+  if (!session || isTeacher()) { myNew = 0; myCallNew = 0; return; }
   try {
     const { data, error } = await db.from('recordings').select('reviewed_at').eq('student_id', session.user.id).neq('status', 'pending').order('reviewed_at', { ascending: false }).limit(50);
     if (error || !data) return;
@@ -278,10 +279,17 @@ async function loadMyNew() {
     try { since = localStorage.getItem(seenKey()); } catch (e) { /* ignore */ }
     if (!since) { try { localStorage.setItem(seenKey(), latest || new Date().toISOString()); } catch (e) { /* ignore */ } myNew = 0; }   // a browser that has never looked only remembers
     else myNew = data.filter((x) => x.reviewed_at && x.reviewed_at > since).length;
-    if (myNew !== _shownNew) { _shownNew = myNew; renderHeader(); }
+    try {   // a Gold student gets a red 1 on "My calls" when the teacher sets a new call time
+      const sr = await db.from('subscriptions').select('plan,next_call').eq('student_id', session.user.id).maybeSingle();
+      const nc = sr && sr.data && sr.data.plan === 'gold' && sr.data.next_call && new Date(sr.data.next_call) > new Date() ? sr.data.next_call : '';
+      let seenC = '';
+      try { seenC = localStorage.getItem(callKey()) || ''; } catch (e) { /* ignore */ }
+      myCallNew = nc && nc !== seenC ? 1 : 0;
+    } catch (e) { myCallNew = 0; }
+    if (myNew !== _shownNew || myCallNew !== _shownCall) { _shownNew = myNew; _shownCall = myCallNew; renderHeader(); }
   } catch (e) { /* ignore */ }
 }
-let _shownNew = 0;
+let _shownNew = 0, _shownCall = 0;
 
 /* live updates: the database tells the page when something changes, so badges update without a refresh */
 let rtChan = null, rtUser = null, rtTimer = null;
@@ -293,7 +301,7 @@ function syncRealtime() {
     const ping = () => { clearTimeout(rtTimer); rtTimer = setTimeout(() => loadTodo(), 600); };
     rtUser = session.user.id;
     rtChan = db.channel('live-badges');
-    ['recordings', 'my_goals', 'payment_requests'].forEach((tb) => { rtChan = rtChan.on('postgres_changes', { event: '*', schema: 'public', table: tb }, ping); });
+    ['recordings', 'my_goals', 'payment_requests', 'subscriptions'].forEach((tb) => { rtChan = rtChan.on('postgres_changes', { event: '*', schema: 'public', table: tb }, ping); });
     rtChan.subscribe();
   } catch (e) { /* the 60-second check below still works */ }
 }
@@ -715,14 +723,14 @@ function renderHeader() {
     : session && !hasAccess()
     ? [['/pay', 'money', t('navPay')]]
     : session
-    ? [['/', 'home', t('navHome')], ['/goals', 'flag', t('navGoals')], ['/map', 'grid', t('navMap')], ['/mine', 'wave', t('mine')], ['/surahs', 'book', t('surahs')]]
+    ? [['/', 'home', t('navHome')], ['/goals', 'flag', t('navGoals')], ['/map', 'grid', t('navMap')], ['/mine', 'wave', t('mine')], ['/surahs', 'book', t('surahs')], ...(sub && sub.plan === 'gold' ? [['/calls', 'headset', t('navCalls')]] : [])]
     : [['/', 'home', t('navHome')], ['/how-it-works', 'list', t('navHow')], ['/plans', 'money', t('navPlans')], ['/questions', 'help', t('faqTitle')]];
-  const nb = (it) => { const n = session && !isTeacher() ? (it[0] === '/mine' ? myNew : 0) : !(session && isTeacher()) ? 0 : it[0] === '/review' ? todo.rec + todo.goal : it[0] === '/payments' ? todo.pay : 0; return n ? `<em class="nbadge">${n}</em>` : ''; };
+  const nb = (it) => { const n = session && !isTeacher() ? (it[0] === '/mine' ? myNew : it[0] === '/calls' ? myCallNew : 0) : !(session && isTeacher()) ? 0 : it[0] === '/review' ? todo.rec + todo.goal : it[0] === '/payments' ? todo.pay : 0; return n ? `<em class="nbadge">${n}</em>` : ''; };
   const link = (it, cls = '') => `<a class="${cls}" href="${it[0]}"${it[3] ? ` data-scroll="${it[3]}"` : ''}>${ICONS[it[1]]}<span>${esc(it[2])}</span>${nb(it)}</a>`;
   const slink = (it, i) => `<a style="--i:${i}" href="${it[0]}"${it[3] ? ` data-scroll="${it[3]}"` : ''}><i class="ico ic-${it[1]}">${ICONS[it[1]]}</i><span>${esc(it[2])}</span>${nb(it)}</a>`;
   const who = (profile && profile.full_name) || (session && session.user && session.user.email) || '';
   const bottom = session
-    ? `<a class="who" href="/profile"><span class="avatar">${esc(who.trim().charAt(0).toUpperCase())}</span><span class="whoname">${esc(who)}</span></a>
+    ? `<a class="who" href="/profile"><span class="avatar">${esc(who.trim().charAt(0).toUpperCase())}</span><span class="whoname">${esc(who)}</span>${session && !isTeacher() && sub && sub.plan === 'gold' && hasAccess() ? `<em class="plantag">${t('gold')}</em>` : ''}</a>
        <button class="sidebtn" id="logout">${t('logout')}</button>`
     : `<a class="sidebtn only-s" href="/login">${t('login')}</a>`;
   $('#side').innerHTML = `
@@ -876,6 +884,7 @@ function seoFor(h) {
   if (h === '/plans') return setMeta(`${t('navPlans')} | ${app}`, t('plansMeta'), true);
   if (h === '/how-it-works') return setMeta(`${t('howTitle2')} | ${app}`, t('howSub'), true);
   if (h === '/goals-builder') return setMeta(`${t('gbTitle')} | ${app}`, `${t('gbTitle')} | ${app}`, false);
+  if (h === '/calls') return setMeta(`${t('navCalls')} | ${app}`, `${t('navCalls')} | ${app}`, false);
   if (h === '/profile') return setMeta(`${t('profTitle')} | ${app}`, `${t('profTitle')} | ${app}`, false);
   if (h === '/confirmed') return setMeta(`${t('confTitle')} | ${app}`, `${t('confTitle')} | ${app}`, false);
   if (h === '/credits') return setMeta(`${t('creditsLink')} | ${app}`, `${t('creditsLink')} | ${app}`, true);
@@ -922,6 +931,7 @@ async function routeInner() {
     if (h === '/goals/mine') return viewGoalsMine();
     if (h === '/map') return viewMap();
     if (h === '/mine') return await viewMine();
+    if (h === '/calls') return session && !isTeacher() ? await viewCalls() : (location.replace('/'), undefined);
     if (h === '/review') { if (reviewTab === 'students' || reviewTab === 'payments') reviewTab = 'pending'; reviewStudent = null; return await viewReview(); }
     if (h === '/students') { reviewTab = 'students'; reviewStudent = null; return await viewReview(); }
     if (h === '/payments') { reviewTab = 'payments'; reviewStudent = null; return await viewReview(); }
@@ -1191,7 +1201,7 @@ function homeHero(dash, pending) {
     ].join('');
     const weekLine = homeS.sent ? `<p class="weekline">${esc(t('weekLine').replace('{a}', homeS.sent).replace('{b}', homeS.appr))}</p>` : `<p class="weekline">${esc(t('weekNone'))}</p>`;
     const streak = homeS.streak ? `<span class="streak" title="${esc(t('streakTip'))}">${ICONS.flame}${esc(t('streakN').replace('{n}', homeS.streak))}</span>` : '';
-    return `<section class="hero2 orn dash">
+    return `<section class="hero2 orn dash${sub && sub.plan === 'gold' && hasAccess() ? ' goldhero' : ''}">
         <div class="hero2-text">
           <h1>${esc(t('greeting'))}${first ? sep + esc(first) : ''}</h1>
           <p>${esc(line)}</p>
@@ -1498,6 +1508,38 @@ function viewGuide() {
   $('#app').innerHTML = `<h1>${t('guideTitle')}</h1><p class="muted">${t('guideIntro')}</p>${secs}`;
 }
 
+const fmtCall = (iso) => new Date(iso).toLocaleString(lang === 'ar' ? 'ar-u-nu-latn' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+async function viewCalls() {
+  const app = $('#app');
+  await loadSub();
+  if (!sub || sub.plan !== 'gold' || !hasAccess()) { location.replace('/'); return; }
+  const { data, error } = await db.from('call_log').select('delta,created_at').eq('student_id', session.user.id).order('created_at', { ascending: false });
+  if (error) throw error;
+  const rows = data || [];
+  const left = Math.max(0, rows.reduce((a, x) => a + x.delta, 0));
+  const since = new Date(sub.paid_until).getTime() - 30 * DAY;
+  const used = Math.min(8, rows.filter((x) => x.delta < 0 && new Date(x.created_at).getTime() >= since).reduce((a, x) => a - x.delta, 0));
+  const dots = Array.from({ length: Math.min(left, 12) }, () => '<i class="cdot on"></i>').join('') + Array.from({ length: used }, () => '<i class="cdot"></i>').join('');
+  const wa = CONFIG.PAY.whatsapp ? `https://wa.me/${CONFIG.PAY.whatsapp.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(t('callsMsg'))}` : '';
+  const nc = sub.next_call && new Date(sub.next_call) > new Date() ? sub.next_call : '';
+  try { localStorage.setItem(callKey(), nc || ''); } catch (e) { /* ignore */ }
+  if (myCallNew) { myCallNew = 0; _shownCall = 0; renderHeader(); }
+  app.innerHTML = `<section class="card callspage goldedge">
+      <div class="callshead"><i class="ico ic-headset">${ICONS.headset}</i><h1>${t('navCalls')}</h1><em class="plantag">${t('gold')}</em></div>
+      <div class="callsbig"><b class="${left ? '' : 'none'}">${left}</b><span>${esc(t('callsRemain'))}</span></div>
+      <div class="cdots" aria-hidden="true">${dots}</div>
+      <p class="muted small">${left ? t('callsHelp') : t('callsNone')}</p>
+    </section>
+    <section class="card nextcallcard ${nc ? 'set' : ''}">
+      <h3>${t('callsNext')}</h3>
+      ${nc ? `<p class="nctime">${esc(fmtCall(nc))}</p>` : `<p class="muted">${t('callsNextNone')}</p>`}
+      ${wa && left ? `<a class="btn small" href="${wa}" target="_blank" rel="noopener">${t('callsBook')}</a>` : ''}
+    </section>
+    <section class="card callhist"><h3>${t('callsHistory')}</h3>
+      ${rows.length ? rows.map((x) => `<div class="hrow"><i class="hdot ${x.delta < 0 ? 'used' : 'add'}"></i><span class="grow">${esc(x.delta < 0 ? t('callsUsed') : t('callsAdded').replace('{n}', x.delta))}</span><small class="muted">${fmtDate(x.created_at)}</small></div>`).join('') : `<p class="muted">${t('callsNoHist')}</p>`}
+    </section>`;
+}
+
 async function callsCard() {
   if (!session || isTeacher()) return '';
   await loadSub();
@@ -1513,7 +1555,8 @@ async function callsCard() {
     <b class="callsleft ${left ? '' : 'none'}">${esc(t('callsLeft').replace('{n}', left))}</b></div>
     <div class="cdots" aria-hidden="true">${dots}</div>
     <p class="muted small">${left ? t('callsHelp') : t('callsNone')}</p>
-    ${wa && left ? `<a class="btn small" href="${wa}" target="_blank" rel="noopener">${t('callsBook')}</a>` : ''}</section>`;
+    ${sub.next_call && new Date(sub.next_call) > new Date() ? `<p class="nctime small"><b>${t('callsNext')}:</b> ${esc(fmtCall(sub.next_call))}</p>` : ''}
+    <div class="row">${wa && left ? `<a class="btn small" href="${wa}" target="_blank" rel="noopener">${t('callsBook')}</a>` : ''}<a class="btn small ghost" href="/calls">${t('navCalls')}</a></div></section>`;
 }
 
 const GENTLE = [
@@ -2839,6 +2882,7 @@ function wireGoalReqs() {
   });
 }
 
+const localInput = (iso) => { const d = new Date(iso), p = (n) => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`; };
 async function viewReview() {
   const app = $('#app');
   if (!session) { location.assign('/login'); return; }
@@ -2880,7 +2924,8 @@ async function viewReview() {
         return `<div class="card payreq"><div class="grow"><b>${esc(p.full_name || '\u2014')}</b>
           <div class="muted small">${x ? `${t(x.plan)} \u00b7 ${on ? t('payUntil') + ' ' + fmtDate(x.paid_until) : t('payExpired')}` : t('payNoPlan')}</div></div>
           ${x && x.plan === 'gold' && on ? `<span class="callsn"><b>${esc(t('callsN').replace('{n}', Math.max(0, calls[p.id] || 0)))}</b>
-            <button class="chipbtn" data-call="-1" data-sid="${p.id}">${t('callDone')}</button><button class="chipbtn" data-call="1" data-sid="${p.id}">${t('callPlus')}</button></span>` : ''}
+            <button class="chipbtn" data-call="-1" data-sid="${p.id}">${t('callDone')}</button><button class="chipbtn" data-call="1" data-sid="${p.id}">${t('callPlus')}</button></span>
+          <span class="callsn nextset"><label class="muted small">${t('callsNext')}</label><input type="datetime-local" data-nc="${p.id}" value="${x.next_call ? localInput(x.next_call) : ''}"><button class="chipbtn" data-ncs="${p.id}">${t('callsSave')}</button></span>` : ''}
           <button class="chipbtn" data-add="${p.id}" data-plan="silver">${t('silver')} ${t('payPlus')}</button>
           <button class="chipbtn" data-add="${p.id}" data-plan="gold">${t('gold')} ${t('payPlus')}</button></div>`; }).join('')}`;
     wireTabs();
@@ -2893,6 +2938,12 @@ async function viewReview() {
     $$('[data-no]').forEach((b) => { b.onclick = () => done(async () => { const { error } = await db.from('payment_requests').update({ status: 'rejected' }).eq('id', b.dataset.no); if (error) throw error; }, b); });
     $$('[data-call]').forEach((b) => { b.onclick = () => done(async () => {
       const { error } = await db.from('call_log').insert({ student_id: b.dataset.sid, delta: +b.dataset.call, reason: +b.dataset.call < 0 ? 'call done' : 'gift' });
+      if (error) throw error;
+      if (+b.dataset.call < 0) await db.from('subscriptions').update({ next_call: null }).eq('student_id', b.dataset.sid);   // that call happened, so no next time is set
+    }, b); });
+    $$('[data-ncs]').forEach((b) => { b.onclick = () => done(async () => {
+      const v = $(`[data-nc="${b.dataset.ncs}"]`).value;
+      const { error } = await db.from('subscriptions').update({ next_call: v ? new Date(v).toISOString() : null }).eq('student_id', b.dataset.ncs);
       if (error) throw error;
     }, b); });
     $$('[data-add]').forEach((b) => { b.onclick = () => done(() => extendSub(b.dataset.add, b.dataset.plan, null), b); });
