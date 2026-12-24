@@ -2563,9 +2563,8 @@ async function viewMine() {
   if (!data.length) { app.innerHTML = `<div class="card center muted">${t('noRecordings')}</div>`; return; }
   app.innerHTML = data.map((r) => `
     <details class="card rec recfold${isNew(r) ? ' isnew' : ''}">
-      <summary><div class="row"><h3 class="grow">${isNew(r) ? `<em class="newtag">${t('newTag')}</em>` : ''}${esc(surahName(r.surah_number))} · ${t('ayahRange')} ${r.from_ayah}\u2013${r.to_ayah}</h3>
-        ${rwBadge(r)}${statusBadge(r.status)}</div>
-        <div class="muted small">${fmtDate(r.created_at)}</div><i class="gchev" aria-hidden="true"></i></summary>
+      <summary><h3>${isNew(r) ? `<em class="newtag">${t('newTag')}</em>` : ''}${esc(surahName(r.surah_number))} \u00b7 ${t('ayahRange')} ${r.from_ayah}\u2013${r.to_ayah}</h3>
+        <div class="recmeta">${rwBadge(r)}${statusBadge(r.status)}<span class="muted small">${fmtDate(r.created_at)}</span></div><i class="gchev" aria-hidden="true"></i></summary>
       <div class="recbody">
       <audio controls preload="none" data-path="${esc(r.audio_path)}"></audio>
       ${r.teacher_note ? `<div class="note"><b>${t('teacherNote')}:</b> ${esc(r.teacher_note)}</div>` : ''}
