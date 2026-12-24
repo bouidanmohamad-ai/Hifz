@@ -73,7 +73,7 @@ const I18N = {
     submit: 'Send to teacher', sending: 'Sending…', fromAyah: 'From ayah', toAyah: 'To ayah',
     recordTitle: 'Record your memorization', recordHelp: 'Recite the ayahs on this page from memory, record yourself, then send it to your teacher.',
     pending: 'Waiting for review', approved: 'Approved ✓', retry: 'Try again',
-    submitted: 'Sent! Your teacher will review it soon.', teacherNote: "Teacher's note",
+    askGoalHead: 'Choose a surah', askGoalHelp: 'Pick the surah you would like to memorize. Your teacher will choose which ayahs to start with, and your goal will appear here.', askGoalBtn: 'Ask my teacher', goalWaitTitle: 'Waiting for your teacher', goalWaitItem: 'Your teacher will choose the ayahs', goalReqTitle: 'Goal requests', goalReqSet: 'Set goal', ayahsInSurah: 'Ayahs: {n}', goalReqInvalid: 'Please check the ayah numbers.', mkAyah: 'Ayah {a}', mkHint: 'To mark a mistake, tap a word. Tap a second word to mark a few words together.', mkRec: 'Record voice note', mkStop: 'Stop', mkAgain: 'Record again', mkAdd: 'Add mark', mkCancel: 'Cancel', mkList: 'Marked places: {n}', mkNoVoice: 'No voice note', mkTitle: 'Marked words', mkHint2: 'Tap a highlighted word to hear the voice note.', mkHome: 'Your teacher marked {n} place(s) and left voice notes. Tap to listen.', submitted: 'Sent! Your teacher will review it soon.', teacherNote: "Teacher's note",
     approve: '✓ Approve', tryAgain: '↻ Ask to retry', note: 'Optional note for the student…',
     noRecordings: 'You have not sent any recordings yet.', noPending: 'Nothing here.',
     student: 'Student', loading: 'Loading…', errGeneric: 'Something went wrong. Please try again.',
@@ -135,7 +135,7 @@ const I18N = {
     submit: 'إرسال إلى المعلم', sending: 'جارٍ الإرسال…', fromAyah: 'من الآية', toAyah: 'إلى الآية',
     recordTitle: 'سجّل حفظك', recordHelp: 'اقرأ الآيات الموجودة في هذه الصفحة من حفظك، وسجّل تلاوتك، ثم أرسلها إلى معلمك.',
     pending: 'بانتظار المراجعة', approved: 'معتمدة ✓', retry: 'تحتاج إلى إعادة',
-    submitted: 'وصل تسجيلك! سيستمع إليه معلمك قريبًا.', teacherNote: 'ملاحظة المعلم',
+    askGoalHead: 'اختر سورة', askGoalHelp: 'اختر السورة التي تريد حفظها. سيحدّد لك معلمك الآيات التي تبدأ بها، ثم يظهر هدفك هنا.', askGoalBtn: 'اطلب من معلّمي', goalWaitTitle: 'بانتظار معلّمك', goalWaitItem: 'سيحدّد معلمك الآيات', goalReqTitle: 'طلبات الأهداف', goalReqSet: 'حفظ الهدف', ayahsInSurah: 'عدد الآيات: {n}', goalReqInvalid: 'تأكد من أرقام الآيات.', mkAyah: 'الآية {a}', mkHint: 'لتعليم خطأ، اضغط على الكلمة. واضغط على كلمة أخرى لتعليم عدّة كلمات معًا.', mkRec: 'سجّل ملاحظة صوتية', mkStop: 'إيقاف', mkAgain: 'سجّل من جديد', mkAdd: 'أضف التعليم', mkCancel: 'إلغاء', mkList: 'المواضع المعلَّمة: {n}', mkNoVoice: 'بلا ملاحظة صوتية', mkTitle: 'الكلمات المعلَّمة', mkHint2: 'اضغط على الكلمة الملوّنة لتسمع الملاحظة الصوتية.', mkHome: 'علّم معلمك مواضع في تلاوتك وترك لك ملاحظات صوتية: {n}. اضغط للاستماع.', submitted: 'وصل تسجيلك! سيستمع إليه معلمك قريبًا.', teacherNote: 'ملاحظة المعلم',
     approve: '✓ اعتماد', tryAgain: '↻ اطلب الإعادة', note: 'ملاحظة اختيارية للطالب…',
     noRecordings: 'لم ترسل أي تسجيل بعد.', noPending: 'لا شيء هنا الآن.',
     student: 'الطالب', loading: 'جارٍ التحميل…', errGeneric: 'حدث خطأ ما، أعد المحاولة.',
@@ -262,17 +262,18 @@ async function loadAyahs(n, rw) {
 let sub = null, subKnown = false;
 const hasAccess = () => !session || isTeacher() || !subKnown || !!(sub && sub.paid_until >= new Date().toISOString().slice(0, 10));
 /* teacher to-do counts: recordings and payments waiting */
-let todo = { rec: 0, pay: 0 };
-const todoN = () => todo.rec + todo.pay;
+let todo = { rec: 0, pay: 0, goal: 0 };
+const todoN = () => todo.rec + todo.pay + todo.goal;
 async function loadTodo() {
-  if (!session || !isTeacher()) { todo = { rec: 0, pay: 0 }; return; }
+  if (!session || !isTeacher()) { todo = { rec: 0, pay: 0, goal: 0 }; return; }
   try {
-    const [r, p] = await Promise.all([
+    const [r, p, g] = await Promise.all([
       db.from('recordings').select('id', { count: 'exact', head: true }).eq('status', 'pending'),
       db.from('payment_requests').select('id', { count: 'exact', head: true }).eq('status', 'pending'),
+      db.from('my_goals').select('id', { count: 'exact', head: true }).eq('needs_range', true),
     ]);
-    const n = { rec: r.count || 0, pay: p.count || 0 };
-    const changed = n.rec !== todo.rec || n.pay !== todo.pay;
+    const n = { rec: r.count || 0, pay: p.count || 0, goal: g.count || 0 };
+    const changed = n.rec !== todo.rec || n.pay !== todo.pay || n.goal !== todo.goal;
     todo = n;
     document.title = (todoN() ? `(${todoN()}) ` : '') + document.title.replace(/^\(\d+\) /, '');
     if (changed) renderHeader();
@@ -413,15 +414,21 @@ function runCounts() {
 const SKELETON = '<div class="skel" aria-hidden="true"><i class="sk sk-h"></i><i class="sk sk-l"></i><i class="sk sk-l short"></i><div class="skgrid"><i class="sk sk-c"></i><i class="sk sk-c"></i><i class="sk sk-c"></i></div></div>';
 
 /* ---------------- personal goals (a student's own surahs) ---------------- */
+let myWait = [];    // surahs the student chose, waiting for the teacher to pick the ayahs: [{ id, n }]
 let myGoals = [];   // [{ id, it: [surah, fromAyah, toAyah] }]; saved in the database, or in this browser when the table is missing
 const myGoalsKey = () => 'mygoals_' + (session ? session.user.id : '');
 async function loadMyGoals() {
-  myGoals = [];
+  myGoals = []; myWait = [];
   if (!session || isTeacher()) return;
   try {
-    const { data, error } = await db.from('my_goals').select('id,surah_number,from_ayah,to_ayah').order('created_at');
+    let r = await db.from('my_goals').select('id,surah_number,from_ayah,to_ayah,needs_range').order('created_at');
+    if (r.error) r = await db.from('my_goals').select('id,surah_number,from_ayah,to_ayah').order('created_at');
+    const { data, error } = r;
     if (error) throw error;
-    myGoals = (data || []).map((x) => ({ id: x.id, it: [x.surah_number, x.from_ayah || 1, x.to_ayah || undefined] }));
+    (data || []).forEach((x) => {
+      if (x.needs_range) myWait.push({ id: x.id, n: x.surah_number });
+      else myGoals.push({ id: x.id, it: [x.surah_number, x.from_ayah || 1, x.to_ayah || undefined] });
+    });
   } catch (e) {
     try { myGoals = JSON.parse(localStorage.getItem(myGoalsKey()) || '[]'); } catch (e2) { myGoals = []; }
   }
@@ -434,9 +441,15 @@ async function addMyGoal(surah, a, b) {
     saveLocalGoals();
   } else myGoals.push({ id: data.id, it: [surah, a || 1, b || undefined] });
 }
+/* the student only picks the surah; the teacher chooses the ayahs */
+async function askGoal(surah) {
+  const { error } = await db.from('my_goals').insert({ student_id: session.user.id, surah_number: surah, needs_range: true });
+  if (error) await addMyGoal(surah, null, null);   // older database: keep the whole surah
+}
 async function removeMyGoal(id) {
   if (!String(id).startsWith('l')) await db.from('my_goals').delete().eq('id', id);
   myGoals = myGoals.filter((g) => g.id !== id);
+  myWait = myWait.filter((g) => g.id !== id);
   saveLocalGoals();
 }
 
@@ -669,7 +682,7 @@ function renderHeader() {
     : session
     ? [['/', 'home', t('navHome')], ['/goals', 'flag', t('navGoals')], ['/surahs', 'book', t('surahs')], ['/map', 'grid', t('navMap')], ['/mine', 'wave', t('mine')]]
     : [['/', 'home', t('navHome')], ['/how-it-works', 'list', t('navHow')], ['/plans', 'money', t('navPlans')], ['/questions', 'help', t('faqTitle')]];
-  const nb = (it) => { const n = !(session && isTeacher()) ? 0 : it[0] === '/review' ? todo.rec : it[0] === '/payments' ? todo.pay : 0; return n ? `<em class="nbadge">${n}</em>` : ''; };
+  const nb = (it) => { const n = !(session && isTeacher()) ? 0 : it[0] === '/review' ? todo.rec + todo.goal : it[0] === '/payments' ? todo.pay : 0; return n ? `<em class="nbadge">${n}</em>` : ''; };
   const link = (it, cls = '') => `<a class="${cls}" href="${it[0]}"${it[3] ? ` data-scroll="${it[3]}"` : ''}>${ICONS[it[1]]}<span>${esc(it[2])}</span>${nb(it)}</a>`;
   const slink = (it, i) => `<a style="--i:${i}" href="${it[0]}"${it[3] ? ` data-scroll="${it[3]}"` : ''}><i class="ico ic-${it[1]}">${ICONS[it[1]]}</i><span>${esc(it[2])}</span>${nb(it)}</a>`;
   const who = (profile && profile.full_name) || (session && session.user && session.user.email) || '';
@@ -1258,13 +1271,16 @@ function viewMap() {
 async function homeFeedback() {
   let r = null;
   try {
-    const { data } = await db.from('recordings').select('surah_number,from_ayah,to_ayah,status,teacher_note,reviewed_at,riwaya')
-      .eq('student_id', session.user.id).neq('status', 'pending').order('reviewed_at', { ascending: false }).limit(1);
-    r = data && data[0];
+    const cols = 'surah_number,from_ayah,to_ayah,status,teacher_note,reviewed_at,riwaya';
+    const ask = (c) => db.from('recordings').select(c).eq('student_id', session.user.id).neq('status', 'pending').order('reviewed_at', { ascending: false }).limit(1);
+    let res = await ask(cols + ',marks');
+    if (res.error) res = await ask(cols);
+    r = res.data && res.data[0];
   } catch (e) { /* ignore */ }
   const body = r
     ? `<div class="row"><b class="grow">${esc(surahName(r.surah_number))} · ${t('ayahRange')} ${r.from_ayah}\u2013${r.to_ayah}</b>${statusBadge(r.status)}</div>
-       ${r.teacher_note ? `<p class="fnote">\u201c${esc(r.teacher_note)}\u201d</p>` : ''}`
+       ${r.teacher_note ? `<p class="fnote">\u201c${esc(r.teacher_note)}\u201d</p>` : ''}
+       ${(r.marks || []).length ? `<p class="fnote mkline"><a href="/mine">${t('mkHome').replace('{n}', r.marks.length)}</a></p>` : ''}`
     : `<p class="muted">${t('feedNone')}</p>`;
   return `<section class="card orn feedcard"><h3>${t('feedTitle')}</h3>${body}<a class="more" href="/mine">${t('feedAll')}</a></section>`;
 }
@@ -1808,26 +1824,22 @@ async function viewGoalsMine() {
   const tiles = mgSteps.map((st, i) => stile(st, `<button class="xbtn" data-rm="${myGoals[i].id}" aria-label="${esc(t('removeGoal'))}" title="${esc(t('removeGoal'))}">\u00d7</button>`, false, false, i)).join('');
   $('#app').innerHTML = `<a class="backlink" href="/goals">${t('navGoals')}</a>
     <h1 class="ptitle">${t('myGoalsTitle')}</h1><p class="muted">${t('myGoalsHelp')}</p>
-    ${mgSteps.length ? `<div class="stgrid">${tiles}</div>` : `<div class="card center muted">${t('myGoalsNone')}</div>`}
-    <section class="card mygoals"><h2>${t('addGoal')}</h2>
+    ${myWait.length ? `<section class="card waitgoals"><h3>${ICONS.clock || ''}${t('goalWaitTitle')}</h3>
+      ${myWait.map((w) => `<div class="waitrow"><div class="grow"><b>${esc(surahName(w.n))}</b><div class="muted small">${t('goalWaitItem')}</div></div>
+        <button class="xbtn" data-rm="${w.id}" aria-label="${esc(t('removeGoal'))}" title="${esc(t('removeGoal'))}">\u00d7</button></div>`).join('')}</section>` : ''}
+    ${mgSteps.length ? `<div class="stgrid">${tiles}</div>` : myWait.length ? '' : `<div class="card center muted">${t('myGoalsNone')}</div>`}
+    <section class="card mygoals"><h2>${t('askGoalHead')}</h2>
+      <p class="muted">${t('askGoalHelp')}</p>
       <form id="mgform" class="mgform">
         <select id="mgs" aria-label="${esc(t('surahs'))}">${orderedSurahs().map((x) => `<option value="${x.number}">${x.number}. ${esc(lang === 'ar' ? x.name : x.englishName)}</option>`).join('')}</select>
-        <input id="mga" type="number" min="1" placeholder="${esc(t('fromAyah'))}" aria-label="${esc(t('fromAyah'))}">
-        <input id="mgb" type="number" min="1" placeholder="${esc(t('toAyah'))}" aria-label="${esc(t('toAyah'))}">
-        <button class="primary">${t('addGoal')}</button>
-        <small class="muted">${t('wholeOrRange')}</small></form></section>`;
+        <button class="primary">${t('askGoalBtn')}</button></form></section>`;
   wireTiles();
   checkCelebrate();
   $$('[data-rm]').forEach((b) => { b.onclick = async () => { await removeMyGoal(b.dataset.rm); viewGoalsMine(); }; });
   $('#mgform').onsubmit = async (e) => {
     e.preventDefault();
-    const sn = +$('#mgs').value, cnt = ayahCount(sn);
-    let a = parseInt($('#mga').value, 10), b = parseInt($('#mgb').value, 10);
-    if (!(a >= 1 && a <= cnt)) a = null;
-    if (!(b >= (a || 1) && b <= cnt)) b = null;
-    if (a && !b) b = cnt;
-    if (a === 1 && b === cnt) { a = null; b = null; }
-    await addMyGoal(sn, a, b);
+    e.submitter && (e.submitter.disabled = true);
+    await askGoal(+$('#mgs').value);
     viewGoalsMine();
   };
 }
@@ -2500,16 +2512,20 @@ async function viewMine() {
       <div class="muted small">${fmtDate(r.created_at)}</div>
       <audio controls preload="none" data-path="${esc(r.audio_path)}"></audio>
       ${r.teacher_note ? `<div class="note"><b>${t('teacherNote')}:</b> ${esc(r.teacher_note)}</div>` : ''}
+      ${(r.marks || []).length ? `<div class="markbox" data-rid="${r.id}"></div>` : ''}
       ${r.status !== 'approved' ? `<button class="danger" data-del="${r.id}" data-path="${esc(r.audio_path)}">${t('deleteRec')}</button>` : ''}
     </div>`).join('');
+  data.forEach((r) => { recMem[r.id] = r; });
   $$('audio[data-path]').forEach(async (a) => { a.src = await signedUrl(a.dataset.path); });
+  $$('.markbox[data-rid]').forEach((el) => fillMarkBox(el, recMem[el.dataset.rid]));
   $$('[data-del]').forEach((b) => {
     b.onclick = async () => {
       if (!confirm(t('confirmDelete'))) return;
       b.disabled = true;
       const { error: e1 } = await db.from('recordings').delete().eq('id', b.dataset.del).eq('student_id', session.user.id);
       if (e1) { console.error(e1); b.disabled = false; alert(t('errGeneric')); return; }
-      await db.storage.from('recordings').remove([b.dataset.path]);
+      const notes = ((recMem[b.dataset.del] || {}).marks || []).map((m) => m.p).filter(Boolean);
+      await db.storage.from('recordings').remove([b.dataset.path, ...notes]);
       viewMine();
     };
   });
@@ -2536,14 +2552,120 @@ function wholeStepRange(r) {
   return hit && (from !== r.from_ayah || to !== r.to_ayah) ? { from, to } : null;
 }
 
+/* ---- word marks: the teacher taps words and records a voice note; the student taps a marked word to listen ---- */
+const recMem = {};   // recordings on screen, by id
+const wordList = (txt) => String(txt || '').split(/\s+/).filter(Boolean);
+function markedAyahs(ar, f, to, marks, o = {}) {
+  const hit = (a, i) => marks.findIndex((m) => m.a === a && i >= m.f && i <= m.t);
+  const list = o.only
+    ? [...new Set(marks.map((m) => m.a))].sort((x, y) => x - y)
+    : Array.from({ length: to - f + 1 }, (_, k) => f + k);
+  const one = (a) => {
+    const w = wordList(ar[a - 1]).map((x, i) => {
+      const k = hit(a, i), m = k >= 0 ? marks[k] : null;
+      const sel = o.sel && o.sel.a === a && i >= o.sel.f && i <= o.sel.t;
+      return `<span class="mw${m ? ' hit' : ''}${m && (m.p || m.blob) ? ' vo' : ''}${sel ? ' sel' : ''}" data-a="${a}" data-i="${i}"${m ? ` data-m="${k}"` : ''}${m && m.p ? ` data-p="${esc(m.p)}"` : ''}>${esc(x)}</span>`;
+    }).join(' ');
+    return `${w} <span class="aend">\ufd3f${a}\ufd3e</span>`;
+  };
+  return o.only
+    ? list.map((a) => `<p class="mline"><small class="muted">${t('mkAyah').replace('{a}', a)}</small>${one(a)}</p>`).join('')
+    : list.map(one).join(' ');
+}
+let notePlayer = null;
+async function fillMarkBox(el, r) {
+  const marks = r.marks || [];
+  if (!marks.length) return;
+  const txt = await loadAyahs(r.surah_number, r.riwaya === 'warsh' ? 'warsh' : 'hafs');
+  const urls = {};
+  await Promise.all(marks.filter((m) => m.p).map(async (m) => { urls[m.p] = await signedUrl(m.p); }));   // ready before the tap, so phones allow the sound
+  el.innerHTML = `<h4>${t('mkTitle')}</h4><p class="muted small">${t('mkHint2')}</p>
+    <div class="quran-snip mtext ${r.riwaya === 'warsh' ? 'warsh' : ''}">${markedAyahs(txt.ar, r.from_ayah, r.to_ayah, marks, { only: true })}</div>`;
+  el.onclick = (e) => {
+    const w = e.target.closest('.mw.vo');
+    if (!w || !urls[w.dataset.p]) return;
+    if (notePlayer) notePlayer.pause();
+    $$('.mw.playing').forEach((x) => x.classList.remove('playing'));
+    const k = w.dataset.m;
+    const mine = $$(`.mw[data-m="${k}"]`, el);
+    mine.forEach((x) => x.classList.add('playing'));
+    notePlayer = new Audio(urls[w.dataset.p]);
+    notePlayer.onended = () => mine.forEach((x) => x.classList.remove('playing'));
+    notePlayer.play().catch(() => mine.forEach((x) => x.classList.remove('playing')));
+  };
+}
+
+/* teacher: mark words in a recording that waits for review */
+function setupMarker(card, el, ar, f, to) {
+  const marks = [];
+  let sel = null, rec = null, mr = null, stream = null, chunks = [];
+  const box = document.createElement('div');
+  box.className = 'marker';
+  el.after(box);
+  const phrase = (m) => wordList(ar[m.a - 1]).slice(m.f, m.t + 1).join(' ');
+  const addMark = () => {
+    if (!sel) return;
+    marks.push({ ...sel, blob: rec && rec.blob, url: rec && rec.url });
+    sel = null; rec = null;
+  };
+  card._flush = () => { if (mr && mr.state === 'recording') return; addMark(); };
+  card._marks = marks;
+  const paint = () => {
+    const recording = mr && mr.state === 'recording';
+    el.innerHTML = markedAyahs(ar, f, to, marks, { sel });
+    box.innerHTML = `
+      ${sel ? `<div class="mpanel"><div class="mselt">${t('mkAyah').replace('{a}', sel.a)} \u00b7 <span class="quranw">${esc(phrase(sel))}</span></div>
+        <div class="row">
+          <button type="button" class="${recording ? 'danger' : ''}" data-mrec>${recording ? t('mkStop') : rec ? t('mkAgain') : t('mkRec')}</button>
+          <button type="button" class="primary" data-madd ${recording ? 'disabled' : ''}>${t('mkAdd')}</button>
+          <button type="button" data-mcancel>${t('mkCancel')}</button></div>
+        ${rec ? `<audio controls src="${rec.url}"></audio>` : ''}</div>` : `<p class="muted small mkhint">${t('mkHint')}</p>`}
+      ${marks.length ? `<div class="mlist"><b>${t('mkList').replace('{n}', marks.length)}</b>
+        ${marks.map((m, k) => `<div class="mitem"><span class="grow"><small class="muted">${t('mkAyah').replace('{a}', m.a)}</small> <span class="quranw">${esc(phrase(m))}</span></span>
+          ${m.url ? `<audio controls src="${m.url}"></audio>` : `<small class="muted">${t('mkNoVoice')}</small>`}
+          <button type="button" class="xbtn" data-mdel="${k}" aria-label="${esc(t('removeGoal'))}">\u00d7</button></div>`).join('')}</div>` : ''}`;
+    const q = (s2) => $(s2, box);
+    if (q('[data-mrec]')) q('[data-mrec]').onclick = async () => {
+      if (mr && mr.state === 'recording') { mr.stop(); return; }
+      try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch (e) { alert(t('micDenied')); return; }
+      const mime = MediaRecorder.isTypeSupported('audio/webm') ? 'audio/webm' : MediaRecorder.isTypeSupported('audio/mp4') ? 'audio/mp4' : '';
+      mr = new MediaRecorder(stream, mime ? { mimeType: mime } : undefined);
+      chunks = [];
+      mr.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
+      mr.onstop = () => {
+        stream.getTracks().forEach((x) => x.stop());
+        const blob = new Blob(chunks, { type: (mr && mr.mimeType) || mime || 'audio/webm' });
+        rec = { blob, url: URL.createObjectURL(blob) };
+        paint();
+      };
+      mr.start();
+      paint();
+    };
+    if (q('[data-madd]')) q('[data-madd]').onclick = () => { addMark(); paint(); };
+    if (q('[data-mcancel]')) q('[data-mcancel]').onclick = () => { if (mr && mr.state === 'recording') { mr.onstop = () => stream.getTracks().forEach((x) => x.stop()); mr.stop(); } rec = null; sel = null; paint(); };
+    $$('[data-mdel]', box).forEach((b) => { b.onclick = () => { marks.splice(+b.dataset.mdel, 1); paint(); }; });
+  };
+  el.onclick = (e) => {
+    const w = e.target.closest('.mw');
+    if (!w || (mr && mr.state === 'recording')) return;
+    const a = +w.dataset.a, i = +w.dataset.i;
+    if (!sel || sel.a !== a || sel.f !== sel.t) sel = { a, f: i, t: i };
+    else if (i === sel.f) sel = null;
+    else sel = { a, f: Math.min(sel.f, i), t: Math.max(sel.f, i) };
+    paint();
+  };
+  paint();
+}
+
 function recCard(r, showStudent) {
   const whole = r.status === 'pending' ? wholeStepRange(r) : null;
+  recMem[r.id] = r;
   return `
-    <div class="card rec" data-id="${r.id}">
+    <div class="card rec" data-id="${r.id}" data-stu="${r.student_id}">
       <div class="row"><h3 class="grow">${esc(surahName(r.surah_number))} · ${t('ayahRange')} ${r.from_ayah}–${r.to_ayah}</h3>
         ${rwBadge(r)}${statusBadge(r.status)}</div>
       <div class="muted small">${showStudent ? `${t('student')}: <b>${esc((r.student && r.student.full_name) || '—')}</b> · ` : ''}${fmtDate(r.created_at)}</div>
-      <div class="quran-snip ${r.riwaya === 'warsh' ? 'warsh' : ''}" data-snip="${r.surah_number}:${r.from_ayah}:${r.to_ayah}:${r.riwaya === 'warsh' ? 'warsh' : 'hafs'}">…</div>
+      <div class="quran-snip ${r.riwaya === 'warsh' ? 'warsh' : ''}${r.status === 'pending' ? ' marktext' : ''}" ${r.status === 'pending' ? 'data-pend="1" ' : ''}data-snip="${r.surah_number}:${r.from_ayah}:${r.to_ayah}:${r.riwaya === 'warsh' ? 'warsh' : 'hafs'}">…</div>
       <audio controls preload="none" data-path="${esc(r.audio_path)}"></audio>
       ${r.status === 'pending' ? `
         <textarea rows="2" placeholder="${esc(t('note'))}"></textarea>
@@ -2551,7 +2673,7 @@ function recCard(r, showStudent) {
           <button class="primary" data-act="approved">${t('approve')}</button>
           ${whole ? `<button class="primary" data-act="approved" data-from="${whole.from}" data-to="${whole.to}" title="${esc(t('approveWholeHelp'))}">${t('approveWhole')} (${whole.from}\u2013${whole.to})</button>` : ''}
           <button class="warn" data-act="retry">${t('tryAgain')}</button>
-        </div>` : (r.teacher_note ? `<div class="note"><b>${t('teacherNote')}:</b> ${esc(r.teacher_note)}</div>` : '')}
+        </div>` : `${r.teacher_note ? `<div class="note"><b>${t('teacherNote')}:</b> ${esc(r.teacher_note)}</div>` : ''}${(r.marks || []).length ? `<div class="markbox" data-rid="${r.id}"></div>` : ''}`}
     </div>`;
 }
 
@@ -2561,15 +2683,33 @@ function wireRecCards() {
     const parts = el.dataset.snip.split(':');
     const [s, f, to] = parts.slice(0, 3).map(Number);
     const txt = await loadAyahs(s, parts[3]);
+    if (el.dataset.pend) { setupMarker(el.closest('.card'), el, txt.ar, f, to); return; }
     el.textContent = txt.ar.slice(f - 1, to).map((a, i) => `${a} ﴿${f + i}﴾`).join(' ');
   });
+  $$('.markbox[data-rid]').forEach((el) => fillMarkBox(el, recMem[el.dataset.rid]));
   $$('[data-act]').forEach((b) => {
     b.onclick = async () => {
       const card = b.closest('.card');
       const note = $('textarea', card).value.trim();
+      if (card._flush) card._flush();
       $$('button', card).forEach((x) => (x.disabled = true));
+      const out = [];
+      try {
+        const mk = card._marks || [];
+        for (let k = 0; k < mk.length; k++) {
+          let p = null;
+          if (mk[k].blob) {
+            const ext = (mk[k].blob.type || '').includes('mp4') ? 'm4a' : 'webm';
+            p = `${card.dataset.stu}/note-${card.dataset.id}-${k}-${Date.now()}.${ext}`;
+            const up = await db.storage.from('recordings').upload(p, mk[k].blob, { contentType: mk[k].blob.type || 'audio/webm' });
+            if (up.error) throw up.error;
+          }
+          out.push({ a: mk[k].a, f: mk[k].f, t: mk[k].t, p });
+        }
+      } catch (e) { console.error(e); $$('button', card).forEach((x) => (x.disabled = false)); alert(t('errGeneric')); return; }
       const { error: err } = await db.from('recordings').update({
         status: b.dataset.act, teacher_note: note || null,
+        ...(out.length ? { marks: out } : {}),
         teacher_id: session.user.id, reviewed_at: new Date().toISOString(),
         ...(b.dataset.from ? { from_ayah: +b.dataset.from, to_ayah: +b.dataset.to } : {}),
       }).eq('id', card.dataset.id);
@@ -2581,6 +2721,47 @@ function wireRecCards() {
   });
 }
 
+/* ---- teacher: surahs students asked for, waiting for the ayah range ---- */
+async function loadGoalReqs() {
+  try {
+    const { data, error } = await db.from('my_goals').select('id,student_id,surah_number').eq('needs_range', true).order('created_at');
+    if (error || !data || !data.length) return [];
+    const ids = [...new Set(data.map((x) => x.student_id))];
+    const pr = await db.from('profiles').select('id,full_name').in('id', ids);
+    const nm = {};
+    ((pr && pr.data) || []).forEach((p) => { nm[p.id] = p.full_name; });
+    return data.map((x) => ({ id: x.id, n: x.surah_number, name: nm[x.student_id] || '\u2014' }));
+  } catch (e) { return []; }
+}
+function goalReqsHtml(reqs) {
+  if (!reqs.length) return '';
+  return `<section class="card goalreqs"><h3>${t('goalReqTitle')} <em class="nbadge">${reqs.length}</em></h3>
+    ${reqs.map((r) => { const c = ayahCount(r.n); return `
+    <form class="greq" data-id="${r.id}" data-n="${r.n}">
+      <div class="grow"><b>${esc(r.name)}</b>
+        <div class="muted small">${esc(surahName(r.n))} \u00b7 ${t('ayahsInSurah').replace('{n}', c)} \u00b7 <a href="/surah/${r.n}" target="_blank" rel="noopener">${t('openSurah')}</a></div></div>
+      <input type="number" data-f min="1" max="${c}" value="1" aria-label="${esc(t('fromAyah'))}" placeholder="${esc(t('fromAyah'))}">
+      <input type="number" data-t min="1" max="${c}" value="${c}" aria-label="${esc(t('toAyah'))}" placeholder="${esc(t('toAyah'))}">
+      <button class="primary" type="submit">${t('goalReqSet')}</button>
+    </form>`; }).join('')}</section>`;
+}
+function wireGoalReqs() {
+  $$('.greq').forEach((f) => {
+    f.onsubmit = async (e) => {
+      e.preventDefault();
+      const c = ayahCount(+f.dataset.n);
+      const a = parseInt($('[data-f]', f).value, 10), b = parseInt($('[data-t]', f).value, 10);
+      if (!(a >= 1 && b >= a && b <= c)) { alert(t('goalReqInvalid')); return; }
+      $$('button,input', f).forEach((x) => (x.disabled = true));
+      const whole = a === 1 && b === c;
+      const { error } = await db.from('my_goals').update({ from_ayah: whole ? null : a, to_ayah: whole ? null : b, needs_range: false }).eq('id', f.dataset.id);
+      if (error) { console.error(error); $$('button,input', f).forEach((x) => (x.disabled = false)); alert(t('errGeneric')); return; }
+      await loadTodo();
+      viewReview();
+    };
+  });
+}
+
 async function viewReview() {
   const app = $('#app');
   if (!session) { location.assign('/login'); return; }
@@ -2588,7 +2769,7 @@ async function viewReview() {
 
   const tabs = reviewTab === 'pending' || reviewTab === 'done' ? `
     <div class="tabs">
-      <button class="${reviewTab === 'pending' ? 'active' : ''}" data-tab="pending">${t('pendingTab')}${todo.rec ? `<em class="nbadge">${todo.rec}</em>` : ''}</button>
+      <button class="${reviewTab === 'pending' ? 'active' : ''}" data-tab="pending">${t('pendingTab')}${todo.rec + todo.goal ? `<em class="nbadge">${todo.rec + todo.goal}</em>` : ''}</button>
       <button class="${reviewTab === 'done' ? 'active' : ''}" data-tab="done">${t('doneTab')}</button>
     </div>` : `<h1>${t(reviewTab === 'payments' ? 'tabPay' : 'studentsTab')}</h1>`;
   const wireTabs = () => $$('[data-tab]').forEach((b) => {
@@ -2727,10 +2908,13 @@ async function viewReview() {
     : q.neq('status', 'pending').order('reviewed_at', { ascending: false }).limit(50);
   const { data, error } = await q;
   if (error) throw error;
+  const reqs = reviewTab === 'pending' ? await loadGoalReqs() : [];
 
   app.innerHTML = `${tabs}
-    ${data.length ? data.map((r) => recCard(r, true)).join('') : `<div class="card center muted">${t('noPending')}</div>`}`;
+    ${goalReqsHtml(reqs)}
+    ${data.length ? data.map((r) => recCard(r, true)).join('') : reqs.length ? '' : `<div class="card center muted">${t('noPending')}</div>`}`;
   wireTabs();
+  wireGoalReqs();
   wireRecCards();
 }
 
