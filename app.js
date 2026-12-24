@@ -1677,7 +1677,7 @@ async function callsCard() {
     <div class="cdots" aria-hidden="true">${dots}</div>
     <p class="muted small">${left ? t('callsHelp') : t('callsNone')}</p>
     ${sub.next_call && new Date(sub.next_call) > new Date() ? `<p class="nctime small"><b>${t('callsNext')}:</b> ${esc(fmtCall(sub.next_call))}</p>` : ''}
-    <div class="row">${wa && left ? `<a class="btn small" href="${wa}" target="_blank" rel="noopener">${t('callsBook')}</a>` : ''}<a class="btn small ghost" href="/calls">${t('navCalls')}</a></div></section>`;
+    <div class="row"><a class="btn small primary" href="/calls">${sub.next_call && new Date(sub.next_call) > new Date() ? t('navCalls') : t('bkHead')}</a>${wa && left ? `<a class="btn small ghost" href="${wa}" target="_blank" rel="noopener">${t('callsBook')}</a>` : ''}</div></section>`;
 }
 
 const GENTLE = [
