@@ -1509,3 +1509,30 @@ details.tgoal:not([open]) > summary .goalbar { margin-bottom: .1rem; }
 :root[dir="rtl"] small, :root[dir="rtl"] .small { line-height: 1.7; font-size: max(.9em, .9rem); }
 :root[dir="rtl"] .hero2 h1 { font-size: clamp(1.8rem, 3.6vw, 2.5rem); line-height: 1.45; }
 :root[dir="rtl"] .sample .verified { white-space: nowrap; }
+
+/* ---- goals builder (teacher) ---- */
+.gbgoal { display: flex; align-items: center; gap: .9rem; flex-wrap: wrap; margin: .7rem 0; padding: .8rem 1rem; }
+.gbbtns { display: inline-flex; gap: .4rem; flex-wrap: wrap; }
+.gbbtns button { padding: .35rem .8rem; }
+.gbstep { display: flex; align-items: center; gap: .7rem; flex-wrap: wrap; padding: .5rem 0; border-top: 1px solid var(--line, rgba(0,0,0,.08)); }
+.gbstep:first-of-type { border-top: 0; }
+.gbstep .gbbtns { margin-inline-start: auto; }
+.gbn { width: 1.8rem; height: 1.8rem; display: grid; place-items: center; border-radius: 50%; background: var(--surface-2, #f3ecd9); font-weight: 700; font-size: .85rem; }
+.gbpick { display: flex; gap: .6rem; flex-wrap: wrap; }
+.gbpick select { flex: 1; min-width: 180px; }
+.gbctl { display: flex; gap: .8rem; flex-wrap: wrap; align-items: end; margin: .4rem 0 1rem; }
+.gbctl label { display: grid; gap: .2rem; font-size: .9rem; }
+.gbctl input { width: 5.5rem; }
+.gbchead { margin: .9rem 0 .3rem; padding: .45rem .8rem; border-radius: 10px; background: #e4f3ea; border: 1px solid rgba(31, 138, 92, .4); font-size: .92rem; }
+.gbwarn { font-style: normal; margin-inline-start: .5rem; padding: .05rem .5rem; border-radius: 999px; background: #fbe3df; color: #9a2a1b; font-size: .78rem; font-weight: 700; }
+.gbayah { position: relative; display: flex; gap: .7rem; align-items: flex-start; padding: .35rem .6rem; }
+.gbnum { flex: none; min-width: 2rem; color: var(--gold-ink, #7a5a12); font-weight: 700; }
+.gbtxt { font-family: var(--font-quran); font-size: 1.35rem; line-height: 2; direction: rtl; text-align: right; flex: 1; }
+.gbsec { position: absolute; top: -.15rem; inset-inline-end: .6rem; font-style: normal; font-size: .72rem; font-weight: 700; padding: .05rem .5rem; border-radius: 999px; background: var(--green, #1f8a5c); color: #fff; }
+.gbcut { display: block; width: 100%; height: 14px; margin: 0; padding: 0; border: 0; background: transparent; cursor: pointer; position: relative; }
+.gbcut::before { content: ""; position: absolute; inset-inline: 0; top: 50%; border-top: 1px dashed rgba(0, 0, 0, .18); }
+.gbcut:hover::before { border-top: 2px solid var(--gold); }
+.gbcut.on { height: 26px; }
+.gbcut.on::before { border-top: 3px solid var(--primary); }
+.gbcut span { position: relative; z-index: 1; display: inline-block; padding: 0 .6rem; background: var(--card, #fffdf6); color: var(--primary); font-size: .8rem; font-weight: 700; }
+.gbfoot { margin-top: 1rem; position: sticky; bottom: .6rem; }
