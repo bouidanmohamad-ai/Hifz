@@ -1576,3 +1576,7 @@ details.tgoal:not([open]) > summary .goalbar { margin-bottom: .1rem; }
 .rangebox label { display: flex; align-items: center; gap: .5rem; font-weight: 600; }
 .rangebox input { width: 5.5rem; }
 .recpanel.locked h3 { display: flex; align-items: center; gap: .5rem; }
+
+/* map tiles: numbers always on the same line, names in a box tall enough for two lines */
+.tile { justify-content: flex-start; padding-top: .8rem; padding-bottom: 1rem; }
+.tile .tname { display: flex; align-items: center; justify-content: center; min-height: 3.1em; margin-top: .35rem; }
