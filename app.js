@@ -1577,7 +1577,7 @@ async function viewCallTimes() {
 
 const fmtCall = (iso) => new Date(iso).toLocaleString(lang === 'ar' ? 'ar-u-nu-latn' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
 let _slotsCache = [];
-async function bookingHtml(left, nc) {
+async function bookingHtml(left, nc, wa) {
   let slots = [];
   try {
     const r = await db.from('call_slots').select('id,starts_at,student_id').gt('starts_at', new Date().toISOString()).order('starts_at');
@@ -1602,6 +1602,7 @@ async function bookingHtml(left, nc) {
   open.forEach((x) => { const k = new Date(x.starts_at).toLocaleDateString(loc, { weekday: 'long', day: 'numeric', month: 'long' }); (groups[k] = groups[k] || []).push(x); });
   return `<section class="card"><h3>${t('bkHead')}</h3><p class="muted small">${t('bkHelp')}</p>
     ${open.length ? Object.keys(groups).map((d) => `<div class="ctday"><b>${esc(d)}</b><div class="ctslots">${groups[d].map((x) => `<button class="slotbtn" data-book="${x.id}" data-at="${x.starts_at}">${new Date(x.starts_at).toLocaleTimeString(loc, { hour: '2-digit', minute: '2-digit' })}</button>`).join('')}</div></div>`).join('') : `<p class="muted">${t('bkNone')}</p>`}
+    ${wa ? `<p class="small"><a class="btn small ghost" href="${wa}" target="_blank" rel="noopener">${t('callsBook')}</a></p>` : ''}
     <div id="bkmsg"></div></section>`;
 }
 function wireBooking() {
@@ -1643,18 +1644,17 @@ async function viewCalls() {
   const nc = sub.next_call && new Date(sub.next_call) > new Date() ? sub.next_call : '';
   try { localStorage.setItem(callKey(), nc || ''); } catch (e) { /* ignore */ }
   if (myCallNew) { myCallNew = 0; _shownCall = 0; renderHeader(); }
+  const bk = await bookingHtml(left, nc, wa);
+  const booked = _slotsCache.some((x) => x.student_id === session.user.id);
   app.innerHTML = `<section class="card callspage goldedge">
       <div class="callshead"><i class="ico ic-headset">${ICONS.headset}</i><h1>${t('navCalls')}</h1><em class="plantag">${t('gold')}</em></div>
       <div class="callsbig"><b class="${left ? '' : 'none'}">${left}</b><span>${esc(t('callsRemain'))}</span></div>
       <div class="cdots" aria-hidden="true">${dots}</div>
       <p class="muted small">${left ? t('callsHelp') : t('callsNone')}</p>
     </section>
-    ${await bookingHtml(left, nc)}
-    <section class="card nextcallcard ${nc ? 'set' : ''}">
-      <h3>${t('callsNext')}</h3>
-      ${nc ? `<p class="nctime">${esc(fmtCall(nc))}</p>` : `<p class="muted">${t('callsNextNone')}</p>`}
-      ${wa && left ? `<a class="btn small" href="${wa}" target="_blank" rel="noopener">${t('callsBook')}</a>` : ''}
-    </section>
+    ${bk}
+    ${nc && !booked ? `<section class="card nextcallcard set"><h3>${t('callsNext')}</h3><p class="nctime">${esc(fmtCall(nc))}</p>
+      ${wa ? `<a class="btn small" href="${wa}" target="_blank" rel="noopener">${t('callsBook')}</a>` : ''}</section>` : ''}
     <section class="card callhist"><h3>${t('callsHistory')}</h3>
       ${rows.length ? rows.map((x) => `<div class="hrow"><i class="hdot ${x.delta < 0 ? 'used' : 'add'}"></i><span class="grow">${esc(x.delta < 0 ? t('callsUsed') : t('callsAdded').replace('{n}', x.delta))}</span><small class="muted">${fmtDate(x.created_at)}</small></div>`).join('') : `<p class="muted">${t('callsNoHist')}</p>`}
     </section>`;
