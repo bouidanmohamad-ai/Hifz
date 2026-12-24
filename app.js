@@ -1785,8 +1785,12 @@ async function viewGoals() {
   const cur = gs.cur >= 0 ? gs.list[gs.cur] : null;
   const nx = cur ? nextOf(cur.steps) : null;
   const jp = juzProgress();
-  let jn = nx ? juzOf(nx.s, nx.whole ? 1 : (nx.missing || nx.a || 1)) : 0;
-  if (!jn) { const p = jp.find((x) => x.pct > 0 && x.pct < 100); jn = p ? p.j : 30; }
+  /* the ring shows the Juz' the student worked on most recently (any approved ayah counts, from the teacher's goals or their own);
+     a new student, or one who finished that Juz', sees the Juz' of the next step */
+  let jn = 0, best = 0;
+  Object.keys(coveredAt).forEach((sn) => Object.keys(coveredAt[sn]).forEach((an) => { if (coveredAt[sn][an] > best) { best = coveredAt[sn][an]; jn = juzOf(+sn, +an); } }));
+  const nextJ = nx ? juzOf(nx.s, nx.whole ? 1 : (nx.missing || nx.a || 1)) : 0;
+  if (!jn || (jp[jn - 1].pct >= 100 && nextJ)) jn = nextJ || jn || 30;
   const pct = jp[jn - 1].pct;
   const R = 54, C = 2 * Math.PI * R, off = C * (1 - pct / 100);
   const ring = `<div class="ring" role="img" aria-label="${esc(t('juzN').replace('{n}', jn))}: ${pct}%">
