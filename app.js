@@ -73,7 +73,7 @@ const I18N = {
     submit: 'Send to teacher', sending: 'Sending…', fromAyah: 'From ayah', toAyah: 'To ayah',
     recordTitle: 'Record your memorization', recordHelp: 'Recite the ayahs on this page from memory, record yourself, then send it to your teacher.',
     pending: 'Waiting for review', approved: 'Approved ✓', retry: 'Try again',
-    askGoalHead: 'Choose a surah', askGoalHelp: 'Pick the surah you would like to memorize. Your teacher will choose which ayahs to start with, and your goal will appear here.', askGoalBtn: 'Ask my teacher', goalWaitTitle: 'Waiting for your teacher', goalWaitItem: 'Your teacher will choose the ayahs', goalReqTitle: 'Goal requests', goalReqSet: 'Set goal', ayahsInSurah: 'Ayahs: {n}', goalReqInvalid: 'Please check the ayah numbers.', mkAyah: 'Ayah {a}', mkHint: 'To mark a mistake, tap a word. Tap a second word to mark a few words together.', mkRec: 'Record voice note', mkStop: 'Stop', mkAgain: 'Record again', mkAdd: 'Add mark', mkCancel: 'Cancel', mkList: 'Marked places: {n}', mkNoVoice: 'No voice note', mkTitle: 'Marked words', mkHint2: 'Tap a highlighted word to hear the voice note.', mkHome: 'Your teacher marked {n} place(s) and left voice notes. Tap to listen.', submitted: 'Sent! Your teacher will review it soon.', teacherNote: "Teacher's note",
+    askGoalHead: 'Choose a surah', askGoalHelp: 'Pick the surah you would like to memorize. Your teacher will choose which ayahs to start with, and your goal will appear here.', askGoalBtn: 'Ask my teacher', goalWaitTitle: 'Waiting for your teacher', goalWaitItem: 'Your teacher will choose the ayahs', goalReqTitle: 'Goal requests', goalReqSet: 'Set goal', ayahsInSurah: 'Ayahs: {n}', goalReqInvalid: 'Please check the ayah numbers.', mkAyah: 'Ayah {a}', mkHint: 'To mark a mistake, tap a word. Tap a second word to mark a few words together.', mkRec: 'Record voice note', mkStop: 'Stop', mkAgain: 'Record again', mkAdd: 'Add mark', mkCancel: 'Cancel', mkList: 'Marked places: {n}', mkNoVoice: 'No voice note', mkTitle: 'Marked words', mkHint3: 'Your teacher marked these words. Practise them again.', mkErr: 'The voice note could not be played. Please try again in a moment.', mkHint2: 'Words with a speaker icon have a voice note from your teacher. Tap one to listen.', mkHome: 'Your teacher marked {n} place(s) and left voice notes. Tap to listen.', submitted: 'Sent! Your teacher will review it soon.', teacherNote: "Teacher's note",
     approve: '✓ Approve', tryAgain: '↻ Ask to retry', note: 'Optional note for the student…',
     noRecordings: 'You have not sent any recordings yet.', noPending: 'Nothing here.',
     student: 'Student', loading: 'Loading…', errGeneric: 'Something went wrong. Please try again.',
@@ -135,7 +135,7 @@ const I18N = {
     submit: 'إرسال إلى المعلم', sending: 'جارٍ الإرسال…', fromAyah: 'من الآية', toAyah: 'إلى الآية',
     recordTitle: 'سجّل حفظك', recordHelp: 'اقرأ الآيات الموجودة في هذه الصفحة من حفظك، وسجّل تلاوتك، ثم أرسلها إلى معلمك.',
     pending: 'بانتظار المراجعة', approved: 'معتمدة ✓', retry: 'تحتاج إلى إعادة',
-    askGoalHead: 'اختر سورة', askGoalHelp: 'اختر السورة التي تريد حفظها. سيحدّد لك معلمك الآيات التي تبدأ بها، ثم يظهر هدفك هنا.', askGoalBtn: 'اطلب من معلّمي', goalWaitTitle: 'بانتظار معلّمك', goalWaitItem: 'سيحدّد معلمك الآيات', goalReqTitle: 'طلبات الأهداف', goalReqSet: 'حفظ الهدف', ayahsInSurah: 'عدد الآيات: {n}', goalReqInvalid: 'تأكد من أرقام الآيات.', mkAyah: 'الآية {a}', mkHint: 'لتعليم خطأ، اضغط على الكلمة. واضغط على كلمة أخرى لتعليم عدّة كلمات معًا.', mkRec: 'سجّل ملاحظة صوتية', mkStop: 'إيقاف', mkAgain: 'سجّل من جديد', mkAdd: 'أضف التعليم', mkCancel: 'إلغاء', mkList: 'المواضع المعلَّمة: {n}', mkNoVoice: 'بلا ملاحظة صوتية', mkTitle: 'الكلمات المعلَّمة', mkHint2: 'اضغط على الكلمة الملوّنة لتسمع الملاحظة الصوتية.', mkHome: 'علّم معلمك مواضع في تلاوتك وترك لك ملاحظات صوتية: {n}. اضغط للاستماع.', submitted: 'وصل تسجيلك! سيستمع إليه معلمك قريبًا.', teacherNote: 'ملاحظة المعلم',
+    askGoalHead: 'اختر سورة', askGoalHelp: 'اختر السورة التي تريد حفظها. سيحدّد لك معلمك الآيات التي تبدأ بها، ثم يظهر هدفك هنا.', askGoalBtn: 'اطلب من معلّمي', goalWaitTitle: 'بانتظار معلّمك', goalWaitItem: 'سيحدّد معلمك الآيات', goalReqTitle: 'طلبات الأهداف', goalReqSet: 'حفظ الهدف', ayahsInSurah: 'عدد الآيات: {n}', goalReqInvalid: 'تأكد من أرقام الآيات.', mkAyah: 'الآية {a}', mkHint: 'لتعليم خطأ، اضغط على الكلمة. واضغط على كلمة أخرى لتعليم عدّة كلمات معًا.', mkRec: 'سجّل ملاحظة صوتية', mkStop: 'إيقاف', mkAgain: 'سجّل من جديد', mkAdd: 'أضف التعليم', mkCancel: 'إلغاء', mkList: 'المواضع المعلَّمة: {n}', mkNoVoice: 'بلا ملاحظة صوتية', mkTitle: 'الكلمات المعلَّمة', mkHint3: 'علّم لك معلمك هذه الكلمات. أعد التدرّب عليها.', mkErr: 'تعذّر تشغيل الملاحظة الصوتية. حاول مرة أخرى بعد قليل.', mkHint2: 'الكلمات التي بجانبها رمز السماعة عليها ملاحظة صوتية من معلمك. اضغط عليها لتسمعها.', mkHome: 'علّم معلمك مواضع في تلاوتك وترك لك ملاحظات صوتية: {n}. اضغط للاستماع.', submitted: 'وصل تسجيلك! سيستمع إليه معلمك قريبًا.', teacherNote: 'ملاحظة المعلم',
     approve: '✓ اعتماد', tryAgain: '↻ اطلب الإعادة', note: 'ملاحظة اختيارية للطالب…',
     noRecordings: 'لم ترسل أي تسجيل بعد.', noPending: 'لا شيء هنا الآن.',
     student: 'الطالب', loading: 'جارٍ التحميل…', errGeneric: 'حدث خطأ ما، أعد المحاولة.',
@@ -2574,7 +2574,7 @@ function markedAyahs(ar, f, to, marks, o = {}) {
     const w = wordList(ar[a - 1]).map((x, i) => {
       const k = hit(a, i), m = k >= 0 ? marks[k] : null;
       const sel = o.sel && o.sel.a === a && i >= o.sel.f && i <= o.sel.t;
-      return `<span class="mw${m ? ' hit' : ''}${m && (m.p || m.blob) ? ' vo' : ''}${sel ? ' sel' : ''}" data-a="${a}" data-i="${i}"${m ? ` data-m="${k}"` : ''}${m && m.p ? ` data-p="${esc(m.p)}"` : ''}>${esc(x)}</span>`;
+      return `<span class="mw${m ? ' hit' : ''}${m && (m.p || m.blob) ? ' vo' : ''}${sel ? ' sel' : ''}" data-a="${a}" data-i="${i}"${m ? ` data-m="${k}"` : ''}${m && m.p ? ` data-p="${esc(m.p)}"` : ''}>${esc(x)}${m && (m.p || m.blob) && i === m.t ? '<svg class="spk" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>' : ''}</span>`;
     }).join(' ');
     return `${w} <span class="aend">\ufd3f${a}\ufd3e</span>`;
   };
@@ -2589,11 +2589,14 @@ async function fillMarkBox(el, r) {
   const txt = await loadAyahs(r.surah_number, r.riwaya === 'warsh' ? 'warsh' : 'hafs');
   const urls = {};
   await Promise.all(marks.filter((m) => m.p).map(async (m) => { urls[m.p] = await signedUrl(m.p); }));   // ready before the tap, so phones allow the sound
-  el.innerHTML = `<h4>${t('mkTitle')}</h4><p class="muted small">${t('mkHint2')}</p>
+  el.innerHTML = `<h4>${t('mkTitle')}</h4><p class="muted small">${t(marks.some((m) => m.p) ? 'mkHint2' : 'mkHint3')}</p><p class="mkerr" hidden>${t('mkErr')}</p>
     <div class="quran-snip mtext ${r.riwaya === 'warsh' ? 'warsh' : ''}">${markedAyahs(txt.ar, r.from_ayah, r.to_ayah, marks, { only: true })}</div>`;
-  el.onclick = (e) => {
+  el.onclick = async (e) => {
     const w = e.target.closest('.mw.vo');
-    if (!w || !urls[w.dataset.p]) return;
+    if (!w) return;
+    const bad = () => { $('.mkerr', el).hidden = false; };
+    if (!urls[w.dataset.p]) { urls[w.dataset.p] = await signedUrl(w.dataset.p); if (!urls[w.dataset.p]) { bad(); return; } }
+    $('.mkerr', el).hidden = true;
     if (notePlayer) notePlayer.pause();
     $$('.mw.playing').forEach((x) => x.classList.remove('playing'));
     const k = w.dataset.m;
@@ -2601,7 +2604,8 @@ async function fillMarkBox(el, r) {
     mine.forEach((x) => x.classList.add('playing'));
     notePlayer = new Audio(urls[w.dataset.p]);
     notePlayer.onended = () => mine.forEach((x) => x.classList.remove('playing'));
-    notePlayer.play().catch(() => mine.forEach((x) => x.classList.remove('playing')));
+    notePlayer.onerror = () => { mine.forEach((x) => x.classList.remove('playing')); bad(); };
+    notePlayer.play().catch(() => { mine.forEach((x) => x.classList.remove('playing')); bad(); });
   };
 }
 
