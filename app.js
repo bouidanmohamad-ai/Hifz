@@ -1623,8 +1623,8 @@ async function viewGoalsTeacher() {
     const head = `<div class="ghead"><span class="gnum" aria-hidden="true">${i + 1}</span><div class="gtitle"><h2>${esc(x.g[lang])}</h2><small class="gcount">${esc(t('goalCount').replace('{a}', x.done).replace('{b}', x.steps.length))}</small></div><span class="gstat">${status}</span></div>`;
     const bar = locked ? '' : `<div class="goalbar"><i style="width:${gp}%"></i></div>`;
     const tiles = `<div class="stgrid">${x.steps.map((st, k) => stile(st, '', nx === st, locked || (isCur && st.state === 'new' && st !== nx), k)).join('')}</div>`;
-    if (isCur) return `<section class="tgoal card current orn">${head}${bar}${tiles}</section>`;
-    return `<details class="tgoal card ${complete ? 'complete' : 'locked'}"><summary>${head}${bar}<span class="goalopen">${esc(t('goalShow'))}<b aria-hidden="true">\u2304</b></span></summary>${tiles}</details>`;
+    const chev = `<span class="gchev" aria-hidden="true"></span>`;
+    return `<details class="tgoal card ${isCur ? 'current' : complete ? 'complete' : 'locked'}" ${isCur ? 'open' : ''}><summary aria-label="${esc(x.g[lang])}">${head}${bar}${chev}</summary>${tiles}</details>`;
   }).join('');
   $('#app').innerHTML = `<a class="backlink" href="/goals">${t('navGoals')}</a>
     <h1 class="ptitle">${t('gcTeacherT')}</h1><p class="muted">${t('tgIntro')}</p>
