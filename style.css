@@ -1593,3 +1593,10 @@ details.tgoal:not([open]) > summary .goalbar { margin-bottom: .1rem; }
 details.recfold[open] > summary .gchev { transform: rotate(180deg); background: var(--primary); color: #fff; }
 .recfold > summary:hover .gchev { background: var(--primary); color: #fff; }
 .recfold .recbody { margin-top: .7rem; }
+.recfold.isnew { border-color: var(--red); box-shadow: 0 0 0 2px var(--red-soft); }
+.newtag { display: inline-block; margin-inline-end: .5rem; padding: .1rem .55rem; border-radius: 999px; background: var(--red); color: #fff; font-size: .72rem; font-style: normal; font-weight: 700; vertical-align: middle; }
+.recfold.isnew .newtag::before { content: ""; display: inline-block; width: .45rem; height: .45rem; margin-inline-end: .35rem; border-radius: 50%; background: #fff; animation: newpulse 1.4s ease-in-out infinite; }
+@keyframes newpulse { 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .recfold.isnew .newtag::before { animation: none; } }
+:root[data-theme="dark"] .newtag { color: #3a0d0d; }
+:root[data-theme="dark"] .recfold.isnew .newtag::before { background: #3a0d0d; }
