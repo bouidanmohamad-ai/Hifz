@@ -1625,3 +1625,21 @@ details.recfold[open] > summary .gchev { transform: rotate(180deg); background: 
 .nextset { display: inline-flex; align-items: center; gap: .4rem; flex-wrap: wrap; }
 .nextset input { max-width: 13.5rem; }
 .plantag.silver { background: linear-gradient(135deg, #e4e7ea, #aeb4ba); color: #2b3137; }
+
+/* ---- call booking ---- */
+.ctform { display: flex; flex-wrap: wrap; gap: .8rem; align-items: flex-end; }
+.ctform label { display: flex; flex-direction: column; gap: .25rem; font-weight: 600; font-size: .9rem; }
+.ctform input[type="number"] { width: 5rem; }
+.ctday { margin: .7rem 0; }
+.ctslots { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .4rem; }
+.ctslot { position: relative; display: inline-flex; flex-direction: column; align-items: center; padding: .4rem 1.6rem .4rem .8rem; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+:root[dir="rtl"] .ctslot { padding: .4rem .8rem .4rem 1.6rem; }
+.ctslot.booked { border-color: var(--fresh-bd); background: var(--fresh-bg); color: var(--fresh-ink); }
+.ctslot small { font-size: .72rem; opacity: .85; }
+.ctslot .xbtn { position: absolute; top: .1rem; inset-inline-end: .2rem; }
+.slotbtn { padding: .55rem 1rem; border-radius: 12px; border: 1.5px solid var(--primary); background: var(--surface); color: var(--primary); font-weight: 700; cursor: pointer; font: inherit; font-weight: 700; }
+.slotbtn:hover, .slotbtn:focus-visible { background: var(--primary); color: #fff; }
+.slotbtn:disabled { opacity: .5; }
+.bookedcard { border-color: var(--fresh-bd); }
+.ctslot { padding-inline-end: 2.1rem; }
+.ctslot b { padding-inline-end: .2rem; }
