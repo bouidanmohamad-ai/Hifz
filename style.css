@@ -1536,3 +1536,36 @@ details.tgoal:not([open]) > summary .goalbar { margin-bottom: .1rem; }
 .gbcut.on::before { border-top: 3px solid var(--primary); }
 .gbcut span { position: relative; z-index: 1; display: inline-block; padding: 0 .6rem; background: var(--card, #fffdf6); color: var(--primary); font-size: .8rem; font-weight: 700; }
 .gbfoot { margin-top: 1rem; position: sticky; bottom: .6rem; }
+
+/* ---- goal requests, waiting goals, word marks ---- */
+.waitgoals h3 { display: flex; align-items: center; gap: .5rem; margin: 0 0 .6rem; }
+.waitrow { display: flex; align-items: center; gap: .7rem; flex-wrap: wrap; padding: .45rem 0; border-top: 1px dashed var(--line); }
+.waitrow:first-of-type { border-top: 0; }
+.goalreqs h3 { margin: 0 0 .6rem; }
+.greq { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; padding: .6rem 0; border-top: 1px solid var(--line); }
+.greq:first-of-type { border-top: 0; }
+.greq .grow { flex: 1 1 200px; }
+.greq input { width: 5.2rem; }
+.mw { border-radius: 6px; padding: 0 .12em; }
+.marktext .mw { cursor: pointer; }
+.marktext .mw:hover { background: var(--gold-soft); }
+.mw.hit { background: var(--red-soft); color: var(--red); box-shadow: inset 0 -2px 0 var(--red); }
+.mw.vo { cursor: pointer; }
+.mw.sel { background: var(--gold-soft); box-shadow: inset 0 -2px 0 var(--gold); }
+.mw.playing { background: var(--green-soft); color: var(--green); box-shadow: inset 0 -2px 0 var(--green); }
+.aend { color: var(--gold); font-size: .85em; }
+.rec .quran-snip.marktext { max-height: none; }
+.mline { margin: .2rem 0; } .mline small { display: block; font-family: var(--font-ui, inherit); direction: ltr; font-size: .75rem; }
+:root[dir="rtl"] .mline small { direction: rtl; }
+.markbox { margin-top: .7rem; padding-top: .6rem; border-top: 1px dashed var(--line); }
+.markbox h4 { margin: 0 0 .2rem; }
+.markbox .mtext { max-height: none; }
+.marker { margin: .3rem 0 .6rem; }
+.mpanel { background: var(--surface-2); border-radius: 12px; padding: .7rem .9rem; margin: .4rem 0; }
+.mselt { margin-bottom: .5rem; font-weight: 600; }
+.quranw { font-family: var(--font-quran); font-size: 1.25rem; font-weight: 400; }
+.mpanel audio { width: 100%; margin-top: .6rem; }
+.mlist { margin-top: .5rem; }
+.mitem { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; padding: .4rem 0; border-top: 1px solid var(--line); }
+.mitem audio { flex: 1 1 200px; max-width: 320px; height: 36px; margin: 0; }
+.mkline a { color: var(--red); font-weight: 600; }
