@@ -1600,3 +1600,5 @@ details.recfold[open] > summary .gchev { transform: rotate(180deg); background: 
 @media (prefers-reduced-motion: reduce) { .recfold.isnew .newtag::before { animation: none; } }
 :root[data-theme="dark"] .newtag { color: #3a0d0d; }
 :root[data-theme="dark"] .recfold.isnew .newtag::before { background: #3a0d0d; }
+.recfold > summary h3 { margin: 0 0 .5rem; }
+.recmeta { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem .7rem; }
