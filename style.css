@@ -1572,3 +1572,7 @@ details.tgoal:not([open]) > summary .goalbar { margin-bottom: .1rem; }
 .mw .spk { vertical-align: -2px; margin-inline-start: .2em; }
 .mw.hit:not(.vo) { cursor: default; }
 .mkerr { color: var(--red); font-weight: 600; }
+.rangebox { display: flex; gap: 1rem; flex-wrap: wrap; margin: .8rem 0 0; }
+.rangebox label { display: flex; align-items: center; gap: .5rem; font-weight: 600; }
+.rangebox input { width: 5.5rem; }
+.recpanel.locked h3 { display: flex; align-items: center; gap: .5rem; }
