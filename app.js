@@ -730,7 +730,7 @@ function renderHeader() {
   const slink = (it, i) => `<a style="--i:${i}" href="${it[0]}"${it[3] ? ` data-scroll="${it[3]}"` : ''}><i class="ico ic-${it[1]}">${ICONS[it[1]]}</i><span>${esc(it[2])}</span>${nb(it)}</a>`;
   const who = (profile && profile.full_name) || (session && session.user && session.user.email) || '';
   const bottom = session
-    ? `<a class="who" href="/profile"><span class="avatar">${esc(who.trim().charAt(0).toUpperCase())}</span><span class="whoname">${esc(who)}</span>${session && !isTeacher() && sub && sub.plan === 'gold' && hasAccess() ? `<em class="plantag">${t('gold')}</em>` : ''}</a>
+    ? `<a class="who" href="/profile"><span class="avatar">${esc(who.trim().charAt(0).toUpperCase())}</span><span class="whoname">${esc(who)}</span>${session && !isTeacher() && sub && (sub.plan === 'gold' || sub.plan === 'silver') && hasAccess() ? `<em class="plantag ${sub.plan}">${t(sub.plan)}</em>` : ''}</a>
        <button class="sidebtn" id="logout">${t('logout')}</button>`
     : `<a class="sidebtn only-s" href="/login">${t('login')}</a>`;
   $('#side').innerHTML = `
