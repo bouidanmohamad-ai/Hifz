@@ -1321,7 +1321,7 @@ body.onauth #app { min-height: 0; }
 
 /* ---- renew section (collapsed for active students) ---- */
 .renewbox { margin: 1rem 0; }
-.renewbox > summary { cursor: pointer; list-style: none; display: inline-block; padding: .65rem 1.1rem; border: 1px solid var(--gold, #c9a24a); border-radius: 999px; font-weight: 600; background: var(--card, #fff); }
+.renewbox > summary { cursor: pointer; list-style: none; display: inline-block; padding: .65rem 1.1rem; border: 1px solid var(--gold, #c9a24a); border-radius: 999px; font-weight: 600; background: var(--surface); }
 .renewbox > summary::-webkit-details-marker { display: none; }
 .renewbox > summary::after { content: " \25BE"; }
 .renewbox[open] > summary::after { content: " \25B4"; }
@@ -1412,7 +1412,7 @@ a.who:hover .whoname { text-decoration: underline; }
 .goalshero .hero2-text p { max-width: 30rem; }
 .gchoose { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.2rem 0; }
 @media (max-width: 700px) { .gchoose { grid-template-columns: 1fr; } }
-.gchoice { position: relative; display: flex; align-items: center; gap: 1rem; padding: 1.3rem 1.2rem; border-radius: 18px; background: var(--card, #fffdf6); border: 1px solid rgba(180, 138, 44, .4); text-decoration: none; color: inherit; box-shadow: 0 6px 18px rgba(15, 76, 58, .07); transition: transform .15s, box-shadow .15s, border-color .15s; }
+.gchoice { position: relative; display: flex; align-items: center; gap: 1rem; padding: 1.3rem 1.2rem; border-radius: 18px; background: var(--surface); border: 1px solid rgba(180, 138, 44, .4); text-decoration: none; color: inherit; box-shadow: 0 6px 18px rgba(15, 76, 58, .07); transition: transform .15s, box-shadow .15s, border-color .15s; }
 .gchoice:hover, .gchoice:focus-visible { transform: translateY(-2px); border-color: var(--primary); box-shadow: 0 10px 24px rgba(15, 76, 58, .13); }
 .gchoice .ico { flex: none; width: 3.4rem; height: 3.4rem; border-radius: 16px; }
 .gchoice .ico svg { width: 26px; height: 26px; }
@@ -1488,7 +1488,7 @@ details.tgoal[open] .goalopen b { display: inline-block; transform: rotate(180de
 /* ---- goal cards: whole card opens and closes with an arrow ---- */
 details.tgoal > summary { position: relative; display: block; }
 details.tgoal .ghead { padding-inline-end: 2.7rem; }
-.gchev { position: absolute; top: .05rem; inset-inline-end: 0; width: 2rem; height: 2rem; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid var(--primary); color: var(--primary); background: var(--card, #fffdf6); transition: background .2s, transform .25s; }
+.gchev { position: absolute; top: .05rem; inset-inline-end: 0; width: 2rem; height: 2rem; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid var(--primary); color: var(--primary); background: var(--surface); transition: background .2s, transform .25s; }
 .gchev::before { content: ""; width: .5rem; height: .5rem; border-inline-end: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); }
 details.tgoal[open] > summary .gchev { transform: rotate(180deg); background: var(--primary); color: #fff; }
 details.tgoal > summary:hover .gchev { background: var(--primary); color: #fff; }
@@ -1534,7 +1534,7 @@ details.tgoal:not([open]) > summary .goalbar { margin-bottom: .1rem; }
 .gbcut:hover::before { border-top: 2px solid var(--gold); }
 .gbcut.on { height: 26px; }
 .gbcut.on::before { border-top: 3px solid var(--primary); }
-.gbcut span { position: relative; z-index: 1; display: inline-block; padding: 0 .6rem; background: var(--card, #fffdf6); color: var(--primary); font-size: .8rem; font-weight: 700; }
+.gbcut span { position: relative; z-index: 1; display: inline-block; padding: 0 .6rem; background: var(--surface); color: var(--primary); font-size: .8rem; font-weight: 700; }
 .gbfoot { margin-top: 1rem; position: sticky; bottom: .6rem; }
 
 /* ---- goal requests, waiting goals, word marks ---- */
@@ -1580,3 +1580,8 @@ details.tgoal:not([open]) > summary .goalbar { margin-bottom: .1rem; }
 /* map tiles: numbers always on the same line, names in a box tall enough for two lines */
 .tile { justify-content: flex-start; padding-top: .8rem; padding-bottom: 1rem; }
 .tile .tname { display: flex; align-items: center; justify-content: center; min-height: 3.1em; margin-top: .35rem; }
+
+/* goal choice cards: readable in dark mode */
+:root[data-theme="dark"] .gchoice { background: var(--surface); color: var(--ink); border-color: rgba(217, 180, 90, .35); }
+:root[data-theme="dark"] .gchoice h2 { color: var(--ink); }
+:root[data-theme="dark"] .gchoice p { color: var(--muted); }
