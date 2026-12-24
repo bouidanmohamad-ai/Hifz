@@ -681,7 +681,7 @@ function renderHeader() {
     : session && !hasAccess()
     ? [['/pay', 'money', t('navPay')]]
     : session
-    ? [['/', 'home', t('navHome')], ['/goals', 'flag', t('navGoals')], ['/surahs', 'book', t('surahs')], ['/map', 'grid', t('navMap')], ['/mine', 'wave', t('mine')]]
+    ? [['/', 'home', t('navHome')], ['/goals', 'flag', t('navGoals')], ['/map', 'grid', t('navMap')], ['/mine', 'wave', t('mine')], ['/surahs', 'book', t('surahs')]]
     : [['/', 'home', t('navHome')], ['/how-it-works', 'list', t('navHow')], ['/plans', 'money', t('navPlans')], ['/questions', 'help', t('faqTitle')]];
   const nb = (it) => { const n = !(session && isTeacher()) ? 0 : it[0] === '/review' ? todo.rec + todo.goal : it[0] === '/payments' ? todo.pay : 0; return n ? `<em class="nbadge">${n}</em>` : ''; };
   const link = (it, cls = '') => `<a class="${cls}" href="${it[0]}"${it[3] ? ` data-scroll="${it[3]}"` : ''}>${ICONS[it[1]]}<span>${esc(it[2])}</span>${nb(it)}</a>`;
@@ -725,7 +725,7 @@ function renderHeader() {
       </div>
     </div>`;
 
-  const tabs = !session ? [] : isTeacher() ? items.filter((it) => !['/surahs', '/guide', '/goals-builder'].includes(it[0])) : !hasAccess() ? items : [items[0], items[1], items[2], items[3], [items[4][0], items[4][1], t('tabRec')]];
+  const tabs = !session ? [] : isTeacher() ? items.filter((it) => !['/surahs', '/guide', '/goals-builder'].includes(it[0])) : !hasAccess() ? items : [items[0], items[1], items[2], [items[3][0], items[3][1], t('tabRec')], items[4]];
   $('#tabbar').innerHTML = tabs.map((it) => link(it)).join('');
   document.body.classList.toggle('hastab', !!session);
 
@@ -1873,7 +1873,7 @@ async function viewSurahs() {
     return out;
   };
   const staff = session && isTeacher();
-  const tabs = staff ? [] : [['all', t('chipAll')], ['mine', t('navGoals')], ['prog', t('tabProg')], ['done', t('completed')]];
+  const tabs = [];
   const gs = staff ? null : goalsState();
   const nextStep = gs && gs.cur >= 0 ? (gs.list[gs.cur].steps.find((x) => x.state === 'prog') || gs.list[gs.cur].steps.find((x) => x.state !== 'done')) : null;
   const inProg = surahs.find((x) => covered[x.number] && covered[x.number].size && covered[x.number].size < ayahCount(x.number));
@@ -1882,7 +1882,6 @@ async function viewSurahs() {
     : inProg ? `<a class="contcard" href="/surah/${inProg.number}"><i class="ico ic-flag">${ICONS.flag}</i><span><small>${t('contTitle')}</small><b>${esc(t('dashContinue').replace('{name}', surahName(inProg.number)))}</b></span><span class="arr">\u203a</span></a>` : '';
   app.innerHTML = `
     <div class="sectionhead"><h2>${t('allSurahs')}</h2></div>
-    ${contHtml}
     <div class="viewseg v-surah" id="viewseg" role="tablist"><b class="thumb"></b>
       <button data-v="surah">${t('vSurahs')}</button><button data-v="juz">${t('vJuz')}</button><button data-v="hizb">${t('vHizb')}</button></div>
     <div class="tabsline" id="chips">${tabs.map((c, i) => `<button class="tabb ${i === 0 ? 'active' : ''}" data-chip="${c[0]}">${esc(c[1])}</button>`).join('')}</div>
