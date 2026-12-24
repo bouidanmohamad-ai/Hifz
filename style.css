@@ -1569,3 +1569,6 @@ details.tgoal:not([open]) > summary .goalbar { margin-bottom: .1rem; }
 .mitem { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; padding: .4rem 0; border-top: 1px solid var(--line); }
 .mitem audio { flex: 1 1 200px; max-width: 320px; height: 36px; margin: 0; }
 .mkline a { color: var(--red); font-weight: 600; }
+.mw .spk { vertical-align: -2px; margin-inline-start: .2em; }
+.mw.hit:not(.vo) { cursor: default; }
+.mkerr { color: var(--red); font-weight: 600; }
