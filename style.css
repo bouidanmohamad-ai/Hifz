@@ -1373,3 +1373,36 @@ a.who:hover .whoname { text-decoration: underline; }
 .gentle small { display: block; margin-top: .15rem; color: var(--muted, #667); }
 .ringtxt b.bism { font-size: 1.35rem; }
 [dir="rtl"] .ringtxt b.bism { font-size: 1.5rem; line-height: 1.6; }
+
+/* ---- goals page ---- */
+.ptitle { margin: 0; font-size: 1.9rem; }
+.juzband { margin: 1rem 0 1.4rem; }
+.jbhead h2 { margin: 0 0 .2rem; }
+.jbhead p { margin: 0 0 .9rem; }
+.juzgrid { display: grid; grid-template-columns: repeat(10, 1fr); gap: .5rem; }
+.jz { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; gap: .1rem; padding: .5rem .2rem .65rem; border-radius: 10px; background: var(--surface-2, #f3ecd9); border: 1px solid transparent; }
+.jz small { font-size: .7rem; color: var(--muted, #667); }
+.jz b { font-size: 1rem; color: var(--ink, #1f2a26); }
+.jz i { position: absolute; inset-inline-start: 0; bottom: 0; height: 5px; background: linear-gradient(90deg, var(--gold), var(--hero-gold)); border-radius: 0 3px 3px 0; }
+.jz.part { background: #fbf3dc; border-color: rgba(180, 138, 44, .45); }
+.jz.full { background: var(--primary); border-color: var(--primary); }
+.jz.full small, .jz.full b { color: #fff; }
+.jz.full i { background: var(--hero-gold); }
+@media (max-width: 900px) { .juzgrid { grid-template-columns: repeat(5, 1fr); } }
+@media (max-width: 420px) { .juzgrid { gap: .4rem; } .jz b { font-size: .92rem; } }
+.gsechead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem 1rem; margin: 1.4rem 0 .2rem; }
+.gsechead h2 { margin: 0; font-size: 1.3rem; }
+.gsechead .legend { margin: 0; }
+.ghead { align-items: center; }
+.gnum { flex: none; width: 2.4rem; height: 2.4rem; display: grid; place-items: center; border-radius: 50%; background: var(--surface-2, #f3ecd9); color: var(--primary); font-weight: 700; font-size: 1.05rem; }
+.gtitle { flex: 1; min-width: 0; }
+.gtitle h2 { margin: .05rem 0 .1rem; }
+.gcount { display: block; color: var(--muted, #667); font-size: .88rem; }
+.goal.current { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(15, 76, 58, .08); }
+.goal.current .gnum { background: var(--primary); color: #fff; }
+.goal.complete .gnum { background: var(--green, #1f8a5c); color: #fff; }
+.mygoals h2 { font-size: 1.3rem; }
+@media (max-width: 520px) {
+  .ghead { flex-wrap: wrap; }
+  .ghead .gstat { flex-basis: 100%; margin-inline-start: 3.4rem; }
+}
