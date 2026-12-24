@@ -351,7 +351,7 @@ function checkCelebrate() {
   try { seen = JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) { seen = null; }
   const id = (x) => `${x.s}:${x.a}-${x.b}`;
   const done = all.filter((x) => x.state === 'done');
-  const fresh = seen ? done.filter((x) => !seen.includes(id(x))) : done;
+  const fresh = seen ? done.filter((x) => !seen.includes(id(x))) : [];   // a browser that never looked before only remembers what is done
   try { localStorage.setItem(key, JSON.stringify(done.map(id))); } catch (e) { /* ignore */ }
   if (!fresh.length) return;
   const msg = fresh.length === 1 ? t('celebOne').replace('{name}', stepName(fresh[0])) : t('celebMany').replace('{n}', fresh.length);
@@ -1465,16 +1465,6 @@ function viewGuide() {
   $('#app').innerHTML = `<h1>${t('guideTitle')}</h1><p class="muted">${t('guideIntro')}</p>${secs}`;
 }
 
-function welcomeCard() {
-  if (!session || isTeacher()) return '';
-  let seen = false;
-  try { seen = !!localStorage.getItem('welcome_' + session.user.id); } catch (e) { /* ignore */ }
-  if (seen) return '';
-  return `<section class="card orn welcome" id="welcome"><h3>${t('welcomeTitle')}</h3>
-    <ol class="recsteps"><li>${t('w1')}</li><li>${t('w2')}</li><li>${t('w3')}</li></ol>
-    <button class="primary" id="welcomeok">${t('welcomeClose')}</button></section>`;
-}
-
 async function callsCard() {
   if (!session || isTeacher()) return '';
   await loadSub();
@@ -1541,7 +1531,6 @@ async function viewHome() {
     try { const { data } = await db.from('recordings').select('id').eq('status', 'pending'); pending = (data || []).length; } catch (e) { /* ignore */ }
   }
   app.innerHTML = `
-    ${welcomeCard()}
     ${homeHero(dash, pending)}
     ${callsHtml}
     ${homeWhy()}
@@ -1550,10 +1539,6 @@ async function viewHome() {
     ${homeFaq()}
     ${homeCta()}`;
   if ($('#gopay')) $('#gopay').addEventListener('click', () => { reviewTab = 'payments'; });
-  if ($('#welcomeok')) $('#welcomeok').onclick = () => {
-    try { localStorage.setItem('welcome_' + session.user.id, '1'); } catch (e) { /* ignore */ }
-    $('#welcome').remove();
-  };
   if (student) checkCelebrate();
   if (location.hash.length > 1) setTimeout(() => scrollToId(location.hash.slice(1)), 60);   // e.g. /#faq
 }
