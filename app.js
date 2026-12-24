@@ -1570,7 +1570,7 @@ function juzProgress() {
       const a = sn === st[0] ? st[1] : 1, b = sn === nx[0] ? nx[1] - 1 : ayahCount(sn);
       for (let k = a; k <= b; k++) { total++; if (covered[sn] && covered[sn].has(k)) got++; }
     }
-    out.push({ j, total, got, pct: total ? Math.floor(got / total * 100) : 0 });
+    out.push({ j, total, got, pct: total ? Math.floor(got / total * 100) : 0, exact: total ? got / total * 100 : 0 });
   }
   return out;
 }
@@ -1791,12 +1791,14 @@ async function viewGoals() {
   Object.keys(coveredAt).forEach((sn) => Object.keys(coveredAt[sn]).forEach((an) => { if (coveredAt[sn][an] > best) { best = coveredAt[sn][an]; jn = juzOf(+sn, +an); } }));
   const nextJ = nx ? juzOf(nx.s, nx.whole ? 1 : (nx.missing || nx.a || 1)) : 0;
   if (!jn || (jp[jn - 1].pct >= 100 && nextJ)) jn = nextJ || jn || 30;
-  const pct = jp[jn - 1].pct;
-  const R = 54, C = 2 * Math.PI * R, off = C * (1 - pct / 100);
+  const ex = jp[jn - 1].exact, got = jp[jn - 1].got;
+  const pct = ex >= 10 || !got ? Math.floor(ex) : Math.max(0.1, Math.round(ex * 10) / 10);   // a short surah is under 1% of a Juz', so small amounts show one decimal
+  const dec = pct % 1 ? 1 : 0;
+  const R = 54, C = 2 * Math.PI * R, off = C * (1 - (got ? Math.max(pct, 2.5) : 0) / 100);
   const ring = `<div class="ring" role="img" aria-label="${esc(t('juzN').replace('{n}', jn))}: ${pct}%">
       <svg viewBox="0 0 140 140" width="150" height="150"><circle cx="70" cy="70" r="${R}" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="11"/>
         <circle cx="70" cy="70" r="${R}" fill="none" stroke="var(--hero-gold)" stroke-width="11" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" style="--c:${C.toFixed(1)}" transform="rotate(-90 70 70)"/></svg>
-      <div class="ringtxt"><b data-count="${pct}" data-suf="%">${pct}%</b><span>${esc(t('juzN').replace('{n}', jn))}</span></div></div>`;
+      <div class="ringtxt"><b data-count="${pct}" data-dec="${dec}" data-suf="%">${pct}%</b><span>${esc(t('juzN').replace('{n}', jn))}</span></div></div>`;
   const mineN = myGoals.length;
   $('#app').innerHTML = `<section class="hero2 orn dash goalshero">
       <div class="hero2-text"><h1>${t('navGoals')}</h1><p>${esc(t('goalsHeroSub').replace('{n}', jn))}</p></div>
