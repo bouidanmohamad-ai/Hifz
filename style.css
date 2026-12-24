@@ -1484,3 +1484,16 @@ details.tgoal[open] .goalopen b { display: inline-block; transform: rotate(180de
 .nexttag { margin-top: .2rem; padding: .1rem .55rem; font-size: .7rem; }
 @media (max-width: 520px) { .stgrid { grid-template-columns: repeat(3, 1fr); } .gchoice { padding: 1rem; } }
 @media (max-width: 520px) { .tgoal.current .ghead { flex-wrap: nowrap; } .tgoal.current .ghead .gstat { flex-basis: auto; margin-inline-start: 0; } }
+
+/* ---- goal cards: whole card opens and closes with an arrow ---- */
+details.tgoal > summary { position: relative; display: block; }
+details.tgoal .ghead { padding-inline-end: 2.7rem; }
+.gchev { position: absolute; top: .05rem; inset-inline-end: 0; width: 2rem; height: 2rem; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid var(--primary); color: var(--primary); background: var(--card, #fffdf6); transition: background .2s, transform .25s; }
+.gchev::before { content: ""; width: .5rem; height: .5rem; border-inline-end: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); }
+details.tgoal[open] > summary .gchev { transform: rotate(180deg); background: var(--primary); color: #fff; }
+details.tgoal > summary:hover .gchev { background: var(--primary); color: #fff; }
+details.tgoal.current { border: 2px solid var(--primary); box-shadow: 0 0 0 4px rgba(15, 76, 58, .08), 0 8px 22px rgba(15, 76, 58, .1); }
+details.tgoal.complete { border: 1.5px solid rgba(31, 138, 92, .55); }
+details.tgoal.locked { border: 1.5px dashed rgba(0, 0, 0, .25); }
+details.tgoal:not([open]) > summary .goalbar { margin-bottom: .1rem; }
+@media (max-width: 520px) { details.tgoal .ghead .gstat { margin-inline-start: 2.6rem; } }
