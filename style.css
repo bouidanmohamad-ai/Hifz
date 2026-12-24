@@ -1448,3 +1448,20 @@ details.tgoal > summary { list-style: none; cursor: pointer; }
 details.tgoal > summary::-webkit-details-marker { display: none; }
 details.tgoal[open] .goalopen b { display: inline-block; transform: rotate(180deg); }
 .mygoals { margin-top: 1.2rem; }
+
+/* ---- goal tiles: reveal on scroll, glow, locked ---- */
+.stile.rv { opacity: 0; transform: translateY(12px); transition: opacity .45s ease, transform .45s ease, box-shadow .2s, border-color .2s; transition-delay: calc(var(--i, 0) * 45ms), calc(var(--i, 0) * 45ms), 0s, 0s; }
+.stile.rv.in { opacity: 1; transform: none; }
+.stile.rv.in:not(.locked):hover, .stile.rv.in:not(.locked):focus-within { transform: translateY(-3px); transition-delay: 0s; border-color: var(--hero-gold, #e5c46b); box-shadow: 0 0 0 2px var(--hero-gold, #e5c46b), 0 10px 26px rgba(201, 162, 74, .5); }
+.stile.next { animation: nextglow 2.4s ease-in-out infinite; }
+@keyframes nextglow { 0%, 100% { box-shadow: 0 0 0 3px rgba(15, 76, 58, .14); } 50% { box-shadow: 0 0 0 5px rgba(229, 196, 107, .55), 0 0 22px rgba(229, 196, 107, .55); } }
+.stile.locked { background: var(--surface-2, #f3ecd9); opacity: .6; cursor: not-allowed; filter: grayscale(.35); }
+.stile.rv.in.locked { opacity: .6; }
+.stile.locked .stmain { cursor: not-allowed; }
+.stile.locked .sicon2 { background: rgba(0, 0, 0, .08); }
+.stile.shake { animation: tshake .4s; }
+@keyframes tshake { 20%, 60% { transform: translateX(-5px); } 40%, 80% { transform: translateX(5px); } }
+@media (prefers-reduced-motion: reduce) {
+  .stile.rv { opacity: 1; transform: none; transition: none; }
+  .stile.next, .stile.shake { animation: none; }
+}
