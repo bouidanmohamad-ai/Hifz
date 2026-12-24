@@ -1351,3 +1351,16 @@ a.who:hover .whoname { text-decoration: underline; }
 .penbtn { flex: none; width: 2.2rem; height: 2.2rem; padding: 0; display: grid; place-items: center; border-radius: 50%; }
 .fldedit input { width: 100%; }
 .fldbtns { display: flex; gap: .6rem; margin-top: .6rem; }
+
+/* ---- student home: Today card, streak ---- */
+.ic-clock { --g: linear-gradient(135deg, #ffcf6b, #e08a12); }
+.streak { display: inline-flex; align-items: center; gap: .4rem; margin: .3rem 0 .2rem; padding: .3rem .8rem; border-radius: 999px; background: rgba(240, 210, 138, .16); color: var(--hero-gold, #f0d28a); font-weight: 700; font-size: .95rem; }
+.streak svg { color: #ffb347; }
+.today { margin: 1rem 0; }
+.today h2 { margin: 0 0 .6rem; font-size: 1.25rem; }
+.trow { display: flex; align-items: center; gap: .8rem; padding: .65rem 0; border-top: 1px solid var(--line, rgba(0,0,0,.08)); }
+.trow:first-of-type { border-top: 0; }
+.trow .ico { flex: none; }
+.trow .grow { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.trow .btn { flex: none; }
+.weekline { margin: .5rem 0 .4rem; padding-top: .7rem; border-top: 1px solid var(--line, rgba(0,0,0,.08)); color: var(--muted, #667); font-size: .95rem; }
