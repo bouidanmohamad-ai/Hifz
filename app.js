@@ -265,7 +265,25 @@ const hasAccess = () => !session || isTeacher() || !subKnown || !!(sub && sub.pa
 /* teacher to-do counts: recordings and payments waiting */
 let todo = { rec: 0, pay: 0, goal: 0 };
 const todoN = () => todo.rec + todo.pay + todo.goal;
+/* student: recordings the teacher reviewed since the student last opened "My recordings" */
+let myNew = 0;
+const seenKey = () => 'seenrev_' + (session ? session.user.id : '');
+async function loadMyNew() {
+  if (!session || isTeacher()) { myNew = 0; return; }
+  try {
+    const { data, error } = await db.from('recordings').select('reviewed_at').eq('student_id', session.user.id).neq('status', 'pending').order('reviewed_at', { ascending: false }).limit(50);
+    if (error || !data) return;
+    const latest = (data[0] && data[0].reviewed_at) || '';
+    let since = null;
+    try { since = localStorage.getItem(seenKey()); } catch (e) { /* ignore */ }
+    if (!since) { try { localStorage.setItem(seenKey(), latest || new Date().toISOString()); } catch (e) { /* ignore */ } myNew = 0; }   // a browser that has never looked only remembers
+    else myNew = data.filter((x) => x.reviewed_at && x.reviewed_at > since).length;
+    if (myNew !== _shownNew) { _shownNew = myNew; renderHeader(); }
+  } catch (e) { /* ignore */ }
+}
+let _shownNew = 0;
 async function loadTodo() {
+  if (session && !isTeacher()) { await loadMyNew(); return; }
   if (!session || !isTeacher()) { todo = { rec: 0, pay: 0, goal: 0 }; return; }
   try {
     const [r, p, g] = await Promise.all([
@@ -683,7 +701,7 @@ function renderHeader() {
     : session
     ? [['/', 'home', t('navHome')], ['/goals', 'flag', t('navGoals')], ['/map', 'grid', t('navMap')], ['/mine', 'wave', t('mine')], ['/surahs', 'book', t('surahs')]]
     : [['/', 'home', t('navHome')], ['/how-it-works', 'list', t('navHow')], ['/plans', 'money', t('navPlans')], ['/questions', 'help', t('faqTitle')]];
-  const nb = (it) => { const n = !(session && isTeacher()) ? 0 : it[0] === '/review' ? todo.rec + todo.goal : it[0] === '/payments' ? todo.pay : 0; return n ? `<em class="nbadge">${n}</em>` : ''; };
+  const nb = (it) => { const n = session && !isTeacher() ? (it[0] === '/mine' ? myNew : 0) : !(session && isTeacher()) ? 0 : it[0] === '/review' ? todo.rec + todo.goal : it[0] === '/payments' ? todo.pay : 0; return n ? `<em class="nbadge">${n}</em>` : ''; };
   const link = (it, cls = '') => `<a class="${cls}" href="${it[0]}"${it[3] ? ` data-scroll="${it[3]}"` : ''}>${ICONS[it[1]]}<span>${esc(it[2])}</span>${nb(it)}</a>`;
   const slink = (it, i) => `<a style="--i:${i}" href="${it[0]}"${it[3] ? ` data-scroll="${it[3]}"` : ''}><i class="ico ic-${it[1]}">${ICONS[it[1]]}</i><span>${esc(it[2])}</span>${nb(it)}</a>`;
   const who = (profile && profile.full_name) || (session && session.user && session.user.email) || '';
@@ -798,7 +816,7 @@ async function route(keepScroll) {
   startProgress();
   if (keepScroll !== true && !location.hash) window.scrollTo(0, 0);
   const sk = setTimeout(() => { const a = $('#app'); if (a) a.innerHTML = SKELETON; }, 220);   // only if the page is slow
-  try { if (session) await loadGoalsDb(); if (session && isTeacher()) await loadTodo(); await routeInner(); } finally {
+  try { if (session) await loadGoalsDb(); if (session) await loadTodo(); await routeInner(); } finally {
     clearTimeout(sk);
     const app = $('#app'); app.classList.remove('enter'); void app.offsetWidth; app.classList.add('enter');
     endProgress(started);
@@ -1523,7 +1541,7 @@ async function viewHome() {
   const app = $('#app');
   const student = session && !isTeacher();
   if (student) await loadMyGoals();
-  const dash = student ? await homeFeedback() : '';
+  const dash = '';   // the "Latest from your teacher" card was removed from the student home page
   const callsHtml = student ? await callsCard() : '';
   if (student) homeS = await homeStats();
   let pending = 0;
@@ -2531,6 +2549,8 @@ async function viewMine() {
   const { data, error } = await db.from('recordings').select('*')
     .eq('student_id', session.user.id).order('created_at', { ascending: false });
   if (error) throw error;
+  try { localStorage.setItem(seenKey(), new Date().toISOString()); } catch (e) { /* ignore */ }
+  if (myNew) { myNew = 0; _shownNew = 0; renderHeader(); }
   if (!data.length) { app.innerHTML = `<div class="card center muted">${t('noRecordings')}</div>`; return; }
   app.innerHTML = data.map((r) => `
     <div class="card rec">
@@ -2978,7 +2998,7 @@ db.auth.onAuthStateChange((event, s) => {
   }
 });
 
-setInterval(() => { if (session && isTeacher() && !document.hidden) loadTodo(); }, 60000);
+setInterval(() => { if (session && !document.hidden) loadTodo(); }, 60000);
 
 (async function init() {
   if (location.hash.startsWith('#/')) { location.replace(location.hash.slice(1)); return; }   // old-style links
