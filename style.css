@@ -1364,3 +1364,12 @@ a.who:hover .whoname { text-decoration: underline; }
 .trow .grow { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .trow .btn { flex: none; }
 .weekline { margin: .5rem 0 .4rem; padding-top: .7rem; border-top: 1px solid var(--line, rgba(0,0,0,.08)); color: var(--muted, #667); font-size: .95rem; }
+
+/* ---- gentle reminder banner ---- */
+.ic-leaf { --g: linear-gradient(135deg, #7bd88f, #2f9e55); }
+.gentle { display: flex; align-items: center; gap: .9rem; margin: 1rem 0; padding: .9rem 1.1rem; border-radius: 14px; background: var(--gold-soft, #f6ecd0); border: 1px solid rgba(180, 138, 44, .35); }
+.gentle .ico { flex: none; }
+.gentle .gtext { margin: 0; font-size: 1.02rem; line-height: 1.6; color: var(--ink, #1f2a26); }
+.gentle small { display: block; margin-top: .15rem; color: var(--muted, #667); }
+.ringtxt b.bism { font-size: 1.35rem; }
+[dir="rtl"] .ringtxt b.bism { font-size: 1.5rem; line-height: 1.6; }
