@@ -1593,17 +1593,18 @@ const fmtCall = (iso) => new Date(iso).toLocaleString(lang === 'ar' ? 'ar-u-nu-l
 /* countdown: disables a button, shows the seconds left, and enables it again at zero */
 function cooldown(btn, msgEl, secs) {
   const lab = btn.querySelector('.btxt') || btn, label = lab.textContent;
-  let n = Math.max(1, Math.min(300, Math.round(secs) || 60));
+  const end = Date.now() + Math.max(1, Math.min(300, Math.round(secs) || 60)) * 1000;   // a real end time, so it stays right when the phone sleeps
   btn.disabled = true;
   const tick = () => {
     if (!document.body.contains(btn)) return;
+    const n = Math.ceil((end - Date.now()) / 1000);
     if (n <= 0) { btn.disabled = false; lab.textContent = label; if (msgEl) msgEl.innerHTML = ''; return; }
     const txt = t('waitCount').replace('{n}', n);
     if (msgEl) msgEl.innerHTML = `<div class="msg err">${esc(txt)}</div>`;
     lab.textContent = `${label} (${n})`;
-    n -= 1;
-    setTimeout(tick, 1000);
+    setTimeout(tick, 500);
   };
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
   tick();
 }
 const waitSecs = (m) => { const x = /(\d+)\s*second/i.exec(m || ''); return x ? +x[1] : 60; };
