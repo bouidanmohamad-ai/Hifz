@@ -3236,6 +3236,12 @@ setInterval(() => { if (session && !document.hidden) loadTodo(); }, 60000);
 (async function init() {
   if (location.hash.startsWith('#/')) { location.replace(location.hash.slice(1)); return; }   // old-style links
   applyLang();
+  // Reset link from the email: works in any browser or mail app, because it carries its own one-time code
+  const qs = new URLSearchParams(location.search);
+  if (path() === '/reset' && qs.get('token_hash') && qs.get('type') === 'recovery') {
+    try { await db.auth.verifyOtp({ token_hash: qs.get('token_hash'), type: 'recovery' }); } catch (e) { console.error(e); }
+    history.replaceState(null, '', '/reset');
+  }
   const { data } = await db.auth.getSession();
   await refreshAuth(data.session);
   route();
