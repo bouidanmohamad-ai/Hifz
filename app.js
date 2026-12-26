@@ -35,7 +35,7 @@ const CONFIG = {
   CONTACT_EMAIL: 'contact@hifzreview.com',
   // Official logo files (optional). Upload each file to your GitHub repo, then write its path here, for example
   //   whatsapp: '/whatsapp.png'. Empty = the site shows a simple icon instead. A list [a, b] shows several logos.
-  LOGOS: { whatsapp: '/logos/whatsapp.png', paypal: '/logos/paypal.jpg', wu: ['/logos/western-union-dark.png', '/logos/moneygram.png'], remitly: '/logos/remitly.jpg', bank: '/logos/attijariwafa.jpg' },
+  LOGOS: { instagram: '/logos/instagram.png', whatsapp: '/logos/whatsapp.png', paypal: '/logos/paypal.jpg', wu: ['/logos/western-union-dark.png', '/logos/moneygram.png'], remitly: '/logos/remitly.jpg', bank: '/logos/attijariwafa.jpg' },
   GOOGLE_LOGIN: true,     // set to true after Google sign-in is set up in Supabase (shows the 'Continue with Google' button)
   INSTAGRAM: 'https://www.instagram.com/hifzreview/',          // your Instagram link, for example 'https://instagram.com/yourname' (empty = hidden)
   // Preview video on the home page. When your video is ready, paste its link here between the quotes:
@@ -807,7 +807,7 @@ function applyLang() {
         <a href="/privacy">${t('privacy')}</a>
         <a href="/contact">${t('footContact')}</a>
         <a href="/credits">${t('creditsLink')}</a>
-        ${CONFIG.INSTAGRAM ? `<a href="${esc(CONFIG.INSTAGRAM)}" target="_blank" rel="noopener">Instagram</a>` : ''}</div>
+        ${CONFIG.INSTAGRAM ? `<a href="${esc(CONFIG.INSTAGRAM)}" target="_blank" rel="noopener" class="instafoot">${instaLabel('Instagram')}</a>` : ''}</div>
     </div>
     <div class="footband" aria-hidden="true"></div>`;
   $$('#foot [data-scroll]').forEach((a) => {
@@ -1194,6 +1194,7 @@ function homePricing() {
 
 const waNum = (p) => { let d = String(p || '').replace(/[^0-9+]/g, ''); if (d.startsWith('+')) d = d.slice(1); else if (d.startsWith('00')) d = d.slice(2); else if (d.startsWith('0')) d = '212' + d.slice(1); return d.replace(/\D/g, ''); };
 const waLabel = (txt = 'WhatsApp') => (CONFIG.LOGOS.whatsapp ? `<img class="btnlogo" src="${esc(CONFIG.LOGOS.whatsapp)}" alt="">` : '') + txt;
+const instaLabel = (txt) => (CONFIG.LOGOS.instagram ? `<img class="btnlogo" src="${esc(CONFIG.LOGOS.instagram)}" alt="" onerror="this.remove()">` : '') + txt;
 const waLink = (msg) => (CONFIG.PAY.whatsapp ? `https://wa.me/${CONFIG.PAY.whatsapp.replace(/[^0-9]/g, '')}${msg ? `?text=${encodeURIComponent(msg)}` : ''}` : '');
 
 function viewContact() {
@@ -1203,7 +1204,7 @@ function viewContact() {
     <div class="contactbtns">
       ${wa ? `<a class="btn wabtn" href="${wa}" target="_blank" rel="noopener">${waLabel(t('cWhats'))}</a>` : ''}
       <a class="btn" href="mailto:${CONFIG.CONTACT_EMAIL}">${t('cEmail')}</a>
-      ${CONFIG.INSTAGRAM ? `<a class="btn" href="${esc(CONFIG.INSTAGRAM)}" target="_blank" rel="noopener">${t('cInsta')}</a>` : ''}
+      ${CONFIG.INSTAGRAM ? `<a class="btn instabtn" href="${esc(CONFIG.INSTAGRAM)}" target="_blank" rel="noopener">${instaLabel(t('cInsta'))}</a>` : ''}
     </div>
     <form class="card contactform" id="cform" novalidate>
       <label for="cn">${t('cName')}</label><input id="cn" maxlength="80" autocomplete="name" value="${session && profile && profile.full_name ? esc(profile.full_name) : ''}">
