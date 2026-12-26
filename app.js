@@ -94,7 +94,7 @@ const I18N = {
     passUpdated: 'Your password has been updated.',
     resetInvalid: 'This link is invalid or has expired. Please request a new one (open it in the same browser you used to request it).',
     showPass: 'Show password', hidePass: 'Hide password',
-    privacy: 'Privacy Policy', agreePre: 'By creating an account you agree to our',
+    privacy: 'Privacy Policy', agreePre: 'By creating an account you agree to our', bkpTitle: 'Backup', bkpText: 'Save a copy of everything on the site (students, recordings list, payments, goals, calls and notes) to your computer. Do this once a week and keep the file somewhere safe. It contains private data, so never share it.', bkpBtn: 'Download backup', bkpCsv: 'Students list (Excel)', bkpBusy: 'Preparing\u2026', bkpDone: 'Done. The file was saved to your Downloads.', bkpNote: 'The audio files are not inside this file. They stay safe in the site\u2019s private storage.', bkpErr: 'Could not read some data: ',  terms: 'Terms of Use', agreeAnd: 'and', agreeMinor: 'If you are under 18, a parent or guardian must create or approve the account.',
     darkMode: 'Switch to dark mode', lightMode: 'Switch to light mode', allSurahs: 'All surahs',
     greeting: 'Assalamu alaykum',
     progressLine: 'You have memorized {a} ayahs, approved by your teacher. Well done.',
@@ -156,7 +156,7 @@ const I18N = {
     passUpdated: 'تم تحديث كلمة المرور.',
     resetInvalid: 'الرابط غير صالح أو انتهت مدته. اطلب رابطًا جديدًا، وافتحه في المتصفح نفسه الذي طلبته منه.',
     showPass: 'إظهار كلمة المرور', hidePass: 'إخفاء كلمة المرور',
-    privacy: 'سياسة الخصوصية', agreePre: 'بإنشاء حساب فإنك توافق على',
+    privacy: 'سياسة الخصوصية', agreePre: 'بإنشاء حساب فإنك توافق على', bkpTitle: 'نسخة احتياطية', bkpText: 'احفظ على حاسوبك نسخة من كل ما في الموقع (الطلاب وقائمة التسجيلات والمدفوعات والأهداف والمكالمات والملاحظات). افعل ذلك مرة كل أسبوع واحتفظ بالملف في مكان آمن. فيه بيانات خاصة، فلا تشاركه مع أحد.', bkpBtn: 'تنزيل النسخة الاحتياطية', bkpCsv: 'قائمة الطلاب (إكسل)', bkpBusy: 'جارٍ التحضير\u2026', bkpDone: 'تم. حُفظ الملف في مجلد التنزيلات.', bkpNote: 'ملفات الصوت ليست داخل هذا الملف، فهي محفوظة في مخزن الموقع الخاص.', bkpErr: 'تعذّرت قراءة بعض البيانات: ',  terms: 'شروط الاستخدام', agreeAnd: 'و', agreeMinor: 'إن كان عمرك أقل من 18 عامًا فيجب أن ينشئ الحساب أحد والديك أو وليّ أمرك، أو يوافق عليه.',
     darkMode: 'التبديل إلى الوضع الداكن', lightMode: 'التبديل إلى الوضع الفاتح', allSurahs: 'جميع السور',
     greeting: 'السلام عليكم',
     progressLine: 'حفظتَ {a} آية اعتمدها معلّمك. بارك الله فيك.',
@@ -689,6 +689,7 @@ function applyLang() {
         <a href="/plans">${t('navPlans')}</a>
         <a href="/questions">${t('faqTitle')}</a></div>
       <div><p class="fh">${t('footAbout')}</p>
+        <a href="/terms">${t('terms')}</a>
         <a href="/privacy">${t('privacy')}</a>
         <a href="/contact">${t('footContact')}</a>
         <a href="/credits">${t('creditsLink')}</a></div>
@@ -821,7 +822,8 @@ function renderHeader() {
           <button class="ddi" style="--i:3" id="ddshare"><i class="ico ic-share">${ICON_SHARE}</i><span>${t('shareSite')}</span></button>
           <div class="ddsep"></div>
           <a class="ddi" style="--i:4" href="/privacy"><i class="ico ic-shield">${ICONS.shield}</i><span>${t('privacy')}</span></a>
-          <a class="ddi" style="--i:5" href="/contact"><i class="ico ic-mail">${ICONS.mail}</i><span>${t('contactLbl')}</span></a>
+          <a class="ddi" style="--i:5" href="/terms"><i class="ico ic-list">${ICONS.list}</i><span>${t('terms')}</span></a>
+          <a class="ddi" style="--i:6" href="/contact"><i class="ico ic-mail">${ICONS.mail}</i><span>${t('contactLbl')}</span></a>
         </div>
       </div>
     </div>`;
@@ -949,6 +951,7 @@ function seoFor(h) {
   if (h === '/confirmed') return setMeta(`${t('confTitle')} | ${app}`, `${t('confTitle')} | ${app}`, false);
   if (h === '/credits') return setMeta(`${t('creditsLink')} | ${app}`, `${t('creditsLink')} | ${app}`, true);
   if (h === '/privacy') return setMeta(`${t('privacy')} | ${app}`, `${t('privacy')} | ${app}`, true);
+  if (h === '/terms') return setMeta(`${t('terms')} | ${app}`, `${t('terms')} | ${app}`, true);
   return setMeta(app, t('heroText'), false);
 }
 
@@ -968,13 +971,14 @@ async function routeInner() {
     await loadSurahList();
     if (riwaya === 'warsh') await ensureWarsh();
     seoFor(h);
-    if (session && !isTeacher() && !hasAccess() && !['/pay', '/plans', '/questions', '/contact', '/privacy', '/credits', '/confirmed', '/profile', '/login', '/signup', '/forgot', '/reset'].includes(h)) { location.replace('/pay'); return; }
+    if (session && !isTeacher() && !hasAccess() && !['/pay', '/plans', '/questions', '/contact', '/privacy', '/terms', '/credits', '/confirmed', '/profile', '/login', '/signup', '/forgot', '/reset'].includes(h)) { location.replace('/pay'); return; }
     if (!session && (h === '/surahs' || h.startsWith('/surah/'))) { location.replace('/login'); return; }
     if (h.startsWith('/surah/')) return await viewSurah(parseInt(h.split('/')[2], 10));
     if (h === '/login') return viewAuth('login');
     if (h === '/signup') return viewAuth('signup');
     if (h === '/forgot') return viewForgot();
     if (h === '/privacy') return viewPrivacy();
+    if (h === '/terms') return viewTerms();
     if (h === '/credits') return viewCredits();
     if (h === '/confirmed') return viewConfirmed();
     if (h === '/profile') return session ? viewProfile() : (location.replace('/login'), undefined);
@@ -2520,7 +2524,7 @@ function viewAuth(mode) {
           ${signup ? '' : `<p class="small" style="margin:.4rem 0 0"><a href="/forgot">${t('forgot')}</a></p>`}
           <div id="authmsg"></div>
           <p><button class="primary" style="width:100%" id="authbtn"><span class="spin" aria-hidden="true"></span><span class="btxt">${signup ? t('signup') : t('login')}</span></button></p>
-          ${signup ? `<p class="center muted small">${t('agreePre')} <a href="/privacy">${t('privacy')}</a></p>` : ''}
+          ${signup ? `<p class="center muted small">${t('agreePre')} <a href="/terms">${t('terms')}</a> ${t('agreeAnd')} <a href="/privacy">${t('privacy')}</a>.<br>${t('agreeMinor')}</p>` : ''}
         </form>
         <p class="center muted">${signup ? t('haveAccount') : t('noAccount')}
           <a href="/${signup ? 'login' : 'signup'}">${signup ? t('login') : t('signup')}</a></p>
@@ -2583,7 +2587,7 @@ const PRIVACY = {
       { h: 'Cookies and tracking', p: 'We do not use advertising or analytics trackers. The site stores in your browser only what is needed for logging in and for your language choice.' },
       { h: 'How long we keep it', p: 'For as long as your account exists.' },
       { h: 'Your choices', p: 'You can ask us at any time to show you, correct or delete your account and recordings by writing to {email}.' },
-      { h: 'Children', p: 'If you are under 18, please use Huffaz with the knowledge of a parent or guardian.' },
+      { h: 'Children', p: 'If you are under 18, a parent or guardian must create or approve your account. Parents can ask us at any time to show, correct or delete their child\'s account and recordings.' },
       { h: 'Changes', p: 'We may update this page. The date at the top shows the latest version.' },
     ],
   },
@@ -2604,7 +2608,7 @@ const PRIVACY = {
       { h: 'ملفات تعريف الارتباط والتتبّع', p: 'لا نستخدم أدوات تتبّع إعلانية أو تحليلية. يحفظ الموقع في متصفحك فقط ما يلزم لتسجيل الدخول واختيار اللغة.' },
       { h: 'مدة الاحتفاظ بالبيانات', p: 'ما دام حسابك قائمًا.' },
       { h: 'خياراتك', p: 'يمكنك في أي وقت أن تطلب الاطّلاع على حسابك وتسجيلاتك أو تصحيحها أو حذفها بمراسلتنا على {email}.' },
-      { h: 'الأطفال', p: 'إن كان عمرك أقل من 18 عامًا فنرجو استخدام حُفَّاظ بعلم أحد والديك أو وليّ أمرك.' },
+      { h: 'الأطفال', p: 'إن كان عمرك أقل من 18 عامًا فيجب أن ينشئ حسابك أحد والديك أو وليّ أمرك، أو يوافق عليه. ويمكن للوالدين في أي وقت أن يطلبوا الاطّلاع على حساب طفلهم وتسجيلاته أو تصحيحها أو حذفها.' },
       { h: 'التغييرات', p: 'قد نحدّث هذه الصفحة، والتاريخ في أعلاها يوضح آخر نسخة.' },
     ],
   },
@@ -2653,6 +2657,9 @@ function viewProfile() {
         <div class="profrow"><span>${t('profLang')}</span><button id="plang">${lang === 'ar' ? 'English' : 'العربية'}</button></div>
         <div class="profrow"><span>${t('darkLabel')}</span><button id="ptheme">${dark ? t('profOn') : t('profOff')}</button></div>
       </div>
+      ${teacher ? `<div class="card"><h3>${t('bkpTitle')}</h3><p class="muted" style="margin-top:0">${t('bkpText')}</p>
+        <p class="row" style="gap:.6rem"><button class="primary" id="bkpbtn">${t('bkpBtn')}</button><button id="bkpcsv">${t('bkpCsv')}</button></p>
+        <p class="small muted">${t('bkpNote')}</p><div id="bkpmsg" aria-live="polite"></div></div>` : ''}
       <p><button id="plogout" class="primary">${t('logout')}</button></p>
       ${teacher ? '' : `<div class="card danger">
         <h3>${t('profDelT')}</h3>
@@ -2696,6 +2703,46 @@ function viewProfile() {
   };
   $('#plang').onclick = () => $('#langbtn').click();
   $('#ptheme').onclick = () => toggleTheme();
+  const bkpFetch = async (table) => {
+    let all = [], from = 0;
+    for (;;) {
+      const { data, error } = await db.from(table).select('*').range(from, from + 999);
+      if (error) throw new Error(table + ': ' + error.message);
+      all = all.concat(data || []);
+      if (!data || data.length < 1000) break;
+      from += 1000;
+    }
+    return all;
+  };
+  const bkpSave = (name, text, type) => {
+    const url = URL.createObjectURL(new Blob([text], { type }));
+    const a = document.createElement('a');
+    a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+  };
+  const bkpRun = async (btn, work) => {
+    const msg = $('#bkpmsg'), lbl = btn.textContent;
+    btn.disabled = true; btn.textContent = t('bkpBusy'); msg.textContent = '';
+    try { const problems = await work(); msg.innerHTML = `<div class="msg ok">${t('bkpDone')}</div>` + (problems.length ? `<p class="muted small">${t('bkpErr')}${esc(problems.join(', '))}</p>` : ''); }
+    catch (e) { msg.innerHTML = `<div class="msg err">${esc(e.message || String(e))}</div>`; }
+    btn.disabled = false; btn.textContent = lbl;
+  };
+  const stamp = () => new Date().toISOString().slice(0, 10);
+  if ($('#bkpbtn')) $('#bkpbtn').onclick = (ev) => bkpRun(ev.currentTarget, async () => {
+    const tables = ['profiles', 'subscriptions', 'payment_requests', 'recordings', 'call_log', 'call_slots', 'goal_sets', 'my_goals', 'teacher_notes', 'surah_revisions', 'contact_messages'];
+    const out = { exported_at: new Date().toISOString(), site: 'hifzreview.com' }, problems = [];
+    for (const tb of tables) { try { out[tb] = await bkpFetch(tb); } catch (e) { problems.push(tb); out[tb] = []; } }
+    bkpSave('huffaz-backup-' + stamp() + '.json', JSON.stringify(out, null, 1), 'application/json');
+    return problems;
+  });
+  if ($('#bkpcsv')) $('#bkpcsv').onclick = (ev) => bkpRun(ev.currentTarget, async () => {
+    const rows = await bkpFetch('profiles');
+    const cols = [...new Set(rows.flatMap((r) => Object.keys(r)))];
+    const cell = (v) => { const s = v == null ? '' : typeof v === 'object' ? JSON.stringify(v) : String(v); return '"' + s.replace(/"/g, '""') + '"'; };
+    const csv = '\ufeff' + [cols.map(cell).join(',')].concat(rows.map((r) => cols.map((c) => cell(r[c])).join(','))).join('\r\n');
+    bkpSave('huffaz-students-' + stamp() + '.csv', csv, 'text/csv;charset=utf-8');
+    return [];
+  });
   $('#plogout').onclick = async () => { await db.auth.signOut(); location.assign('/'); };
 
   if ($('#delbtn')) $('#delbtn').onclick = () => {
@@ -2758,6 +2805,74 @@ function viewPrivacy() {
     <p class="muted small">${esc(P.updated)}</p>${body}
 </div>`;
 }
+
+function viewTerms() {
+  const P = TERMS[lang] || TERMS.en;
+  const mail = `<a href="mailto:${esc(CONFIG.CONTACT_EMAIL)}">${esc(CONFIG.CONTACT_EMAIL)}</a>`;
+  const body = P.sections.map((s) =>
+    `<h3>${esc(s.h)}</h3>` +
+    (s.p ? `<p>${esc(s.p).replace('{email}', mail)}</p>` : '') +
+    (s.list ? `<ul>${s.list.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>` : '')
+  ).join('');
+  $('#app').innerHTML = `<div class="card"><h1 class="legalh">${esc(P.title)}</h1>
+    <p class="muted small">${esc(P.updated)}</p>${body}
+</div>`;
+}
+
+const TERMS = {
+  en: {
+    title: 'Terms of Use',
+    updated: 'Last updated: December 2026',
+    sections: [
+      { h: 'Using Huffaz', p: 'Huffaz helps you memorize and revise the Quran: you read, listen, record yourself, and a teacher reviews your recordings. Please give true information when you sign up, keep your password private, and use one account per person.' },
+      { h: 'Age', p: 'If you are under 18, a parent or guardian must create or approve the account, and by doing so agrees to these terms for the child.' },
+      { h: 'Plans and payment', list: [
+        'There are two monthly plans, Silver and Gold. The prices are shown on the Plans page.',
+        'You pay by one of the methods listed on the payment page. Your account opens once your payment is confirmed.',
+        'Nothing renews by itself. If you do not pay for the next month, your access pauses. Your recordings and progress stay saved, and everything returns when you pay again.',
+        'A price change applies from your next payment, never to a month you have already paid.',
+      ] },
+      { h: 'Refunds', p: 'If you paid for a month and nothing has been reviewed yet and no call has been held in that month, you can ask for a full refund by writing to {email}. Once a recording has been reviewed or a call has been held, that month is not refunded. A refund goes back by the same method. Any fee charged by the transfer service itself may be deducted.' },
+      { h: 'Reviews and calls', list: [
+        'Your teacher listens to the recordings you send and replies with a green check, or with a note and a request to try again. We usually reply quickly, but we cannot promise an exact time.',
+        'With the Gold plan you get a 30-minute call each week, booked from a free time on the site. You can cancel a booked call on the site up to 12 hours before it starts. After that, please write to your teacher.',
+        'A green check is your teacher\'s review of that recording. It is not a formal certificate or ijaza.',
+      ] },
+      { h: 'Your recordings', p: 'Your recordings belong to you. By sending one, you allow your teacher to listen to it, keep it and review it. Recordings are private and are never published or shown to other students. You can ask us to delete them at any time.' },
+      { h: 'Respectful use', p: 'Please be respectful with your teacher and others. Do not share your account, do not try to break or misuse the site, and do not copy or share other people\'s recordings or messages. We may suspend an account that does.' },
+      { h: 'Quran text and audio', p: 'The Quran text and recitations come from the sources listed on the Credits page. We take great care, but no site is free of mistakes. If you notice one, please tell us so we can fix it.' },
+      { h: 'The service', p: 'We do our best to keep Huffaz running and your data safe, but the site may sometimes be unavailable, and it is provided as it is. We may improve or change features over time.' },
+      { h: 'Ending your account', p: 'You can stop at any time, and you can delete your account from your profile page or by writing to {email}. We may close an account that breaks these terms.' },
+      { h: 'Questions', p: 'For anything about these terms, write to {email}. We may update this page, and the date at the top shows the latest version.' },
+    ],
+  },
+  ar: {
+    title: 'شروط الاستخدام',
+    updated: 'آخر تحديث: ديسمبر 2026',
+    sections: [
+      { h: 'استخدام حُفَّاظ', p: 'يساعدك حُفَّاظ على حفظ القرآن ومراجعته: تقرأ وتستمع وتسجّل نفسك، ويراجع معلّم تسجيلاتك. نرجو أن تكتب معلومات صحيحة عند التسجيل، وأن تحافظ على سرّية كلمة المرور، وأن يكون لكل شخص حساب واحد.' },
+      { h: 'السن', p: 'إن كان عمر الطالب أقل من 18 عامًا فيجب أن ينشئ الحساب أحد والديه أو وليّ أمره، أو يوافق عليه، وبذلك يوافق على هذه الشروط نيابةً عن الطفل.' },
+      { h: 'الباقات والدفع', list: [
+        'توجد باقتان شهريتان: الفضية والذهبية. وتظهر الأسعار في صفحة الباقات.',
+        'تدفع بإحدى الطرق المذكورة في صفحة الدفع، ويُفتح حسابك عند تأكيد الدفع.',
+        'لا يتجدد شيء تلقائيًا. وإن لم تدفع للشهر التالي توقف وصولك مؤقتًا، وتبقى تسجيلاتك وتقدّمك محفوظة، ويعود كل شيء عندما تدفع من جديد.',
+        'أي تغيير في الأسعار يسري من دفعتك التالية، ولا يمسّ شهرًا دفعت ثمنه.',
+      ] },
+      { h: 'استرداد المبلغ', p: 'إذا دفعت عن شهر ولم تتم مراجعة أي تسجيل فيه ولم تُعقد أي مكالمة، فيمكنك طلب استرداد المبلغ كاملًا بمراسلتنا على {email}. وبعد مراجعة تسجيل أو عقد مكالمة لا يُسترد ثمن ذلك الشهر. ويُرد المبلغ بالطريقة نفسها التي دفعت بها، وقد تُخصم منه الرسوم التي تأخذها جهة التحويل نفسها.' },
+      { h: 'المراجعة والمكالمات', list: [
+        'يستمع معلمك إلى التسجيلات التي ترسلها ويرد عليك بعلامة خضراء، أو بملاحظة وطلب إعادة المحاولة. وعادةً نرد بسرعة، لكن لا نستطيع الوعد بوقت محدد.',
+        'مع الباقة الذهبية تحصل على مكالمة مدتها 30 دقيقة كل أسبوع، تحجزها من وقت متاح في الموقع. ويمكنك إلغاء مكالمة محجوزة من الموقع قبل موعدها بـ 12 ساعة على الأقل، وبعد ذلك راسل معلمك.',
+        'العلامة الخضراء هي مراجعة معلمك لذلك التسجيل، وليست شهادة رسمية ولا إجازة.',
+      ] },
+      { h: 'تسجيلاتك', p: 'تسجيلاتك ملكك. وبإرسالك التسجيل تأذن لمعلمك بالاستماع إليه وحفظه ومراجعته. التسجيلات خاصة، ولا تُنشر ولا تُعرض على طلاب آخرين. ويمكنك أن تطلب حذفها في أي وقت.' },
+      { h: 'الاستخدام باحترام', p: 'نرجو أن تحترم معلمك والآخرين. لا تشارك حسابك مع غيرك، ولا تحاول تعطيل الموقع أو إساءة استخدامه، ولا تنسخ تسجيلات الآخرين أو رسائلهم أو تنشرها. وقد نوقف الحساب الذي يخالف ذلك.' },
+      { h: 'نص القرآن والصوت', p: 'نص القرآن والتلاوات مأخوذة من المصادر المذكورة في صفحة المصادر والشكر. نحرص على الدقة، لكن لا يخلو موقع من الأخطاء. فإن لاحظت خطأً فأخبرنا لنصححه.' },
+      { h: 'الخدمة', p: 'نبذل جهدنا ليبقى حُفَّاظ يعمل وتبقى بياناتك محفوظة، لكن قد يتعذر الدخول إلى الموقع أحيانًا، وهو يُقدَّم كما هو. وقد نحسّن المزايا أو نغيّرها مع الوقت.' },
+      { h: 'إنهاء حسابك', p: 'يمكنك التوقف في أي وقت، ويمكنك حذف حسابك من صفحة ملفك الشخصي أو بمراسلتنا على {email}. وقد نغلق الحساب الذي يخالف هذه الشروط.' },
+      { h: 'أسئلة', p: 'لأي استفسار عن هذه الشروط راسلنا على {email}. وقد نحدّث هذه الصفحة، والتاريخ في أعلاها يوضح آخر نسخة.' },
+    ],
+  },
+};
 
 /* ---- forgot / reset password ---- */
 function viewForgot() {
