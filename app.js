@@ -37,7 +37,7 @@ const CONFIG = {
   //   whatsapp: '/whatsapp.png'. Empty = the site shows a simple icon instead. A list [a, b] shows several logos.
   LOGOS: { whatsapp: '/logos/whatsapp.png', paypal: '/logos/paypal.jpg', wu: ['/logos/western-union-dark.png', '/logos/moneygram.png'], remitly: '/logos/remitly.jpg', bank: '/logos/attijariwafa.jpg' },
   GOOGLE_LOGIN: true,     // set to true after Google sign-in is set up in Supabase (shows the 'Continue with Google' button)
-  INSTAGRAM: '',          // your Instagram link, for example 'https://instagram.com/yourname' (empty = hidden)
+  INSTAGRAM: 'https://www.instagram.com/hifzreview/',          // your Instagram link, for example 'https://instagram.com/yourname' (empty = hidden)
   // Preview video on the home page. When your video is ready, paste its link here between the quotes:
   //   a YouTube embed link like 'https://www.youtube.com/embed/XXXXXXXXXXX'  or a file like '/preview.mp4'
   PREVIEW_VIDEO: '',
@@ -806,7 +806,8 @@ function applyLang() {
         <a href="/terms">${t('terms')}</a>
         <a href="/privacy">${t('privacy')}</a>
         <a href="/contact">${t('footContact')}</a>
-        <a href="/credits">${t('creditsLink')}</a></div>
+        <a href="/credits">${t('creditsLink')}</a>
+        ${CONFIG.INSTAGRAM ? `<a href="${esc(CONFIG.INSTAGRAM)}" target="_blank" rel="noopener">Instagram</a>` : ''}</div>
     </div>
     <div class="footband" aria-hidden="true"></div>`;
   $$('#foot [data-scroll]').forEach((a) => {
