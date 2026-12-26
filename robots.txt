@@ -16,5 +16,6 @@ Disallow: /payments
 Disallow: /students
 Disallow: /profile
 Disallow: /calls
+Disallow: /who
 
 Sitemap: https://www.hifzreview.com/sitemap.xml
