@@ -683,12 +683,12 @@ function applyLang() {
         <a class="brand" href="/">${LOGO}<span>${esc(CONFIG.APP_NAME[lang])}</span></a>
         <p>${t('footTagline')}</p>
       </div>
-      <div><h4>${t('footExplore')}</h4>
+      <div><p class="fh">${t('footExplore')}</p>
         <a href="/how-it-works">${t('navHow')}</a>
         ${session ? `<a href="/surahs">${t('surahs')}</a>` : ''}
         <a href="/plans">${t('navPlans')}</a>
         <a href="/questions">${t('faqTitle')}</a></div>
-      <div><h4>${t('footAbout')}</h4>
+      <div><p class="fh">${t('footAbout')}</p>
         <a href="/privacy">${t('privacy')}</a>
         <a href="/contact">${t('footContact')}</a>
         <a href="/credits">${t('creditsLink')}</a></div>
@@ -810,7 +810,7 @@ function renderHeader() {
       ${session ? `<a class="profbtn" href="/profile" aria-label="${esc(t('profTitle'))}" title="${esc(t('profTitle'))}">${esc(who.trim().charAt(0).toUpperCase())}</a>` : ''}
       ${session ? '' : `<a class="loginlink hide-s" href="/login">${t('login')}</a><a class="btn gold small" href="/signup">${t('signup')}</a>`}
       <div class="ddwrap" id="ddwrap">
-        <button class="menutop" id="topmenu" aria-haspopup="true" aria-expanded="false">${ICONS.apps}<span class="mt-label">${t('menuTop')}</span></button>
+        <button class="menutop" id="topmenu" aria-haspopup="true" aria-expanded="false" aria-label="${esc(t('menuTop'))}">${ICONS.apps}<span class="mt-label">${t('menuTop')}</span></button>
         <div class="dd" id="dd" role="menu">
           ${!session ? `<a class="ddi" style="--i:0" href="/plans"><i class="ico ic-money">${ICONS.money}</i><span>${t('menuPlans')}</span></a>`
             : isTeacher() ? '' : `<a class="ddi" style="--i:0" href="/pay"><i class="ico ic-money">${ICONS.money}</i><span>${t('menuBilling')}</span></a>`}
@@ -1313,18 +1313,18 @@ function homeHero(dash, pending) {
 function viewHow() {
   const steps = [['flag', 'ic-flag'], ['headset', 'ic-headset'], ['book', 'ic-book'], ['wave', 'ic-wave'], ['check', 'ic-check']];
   const li = (n, ic, cls, body) => `<li class="tstep"><span class="tnum">${n}</span><div class="card tcard"><i class="ico ${cls}">${ICONS[ic]}</i><div>${body}</div></div></li>`;
-  const main = steps.map((x, i) => li(i + 1, x[0], x[1], `<h3>${t('hw' + (i + 1) + 't')}</h3><p>${t('hw' + (i + 1) + 'p')}</p>`)).join('');
-  const colors = li(6, 'list', 'ic-list', `<h3>${t('hw6t')}</h3><p>${t('hw6p')}</p>
+  const main = steps.map((x, i) => li(i + 1, x[0], x[1], `<h2>${t('hw' + (i + 1) + 't')}</h2><p>${t('hw' + (i + 1) + 'p')}</p>`)).join('');
+  const colors = li(6, 'list', 'ic-list', `<h2>${t('hw6t')}</h2><p>${t('hw6p')}</p>
       <div class="legend3"><div class="lg green"><b></b><span><strong>${t('hwGreen')}</strong>${t('hwGreenP')}</span></div>
       <div class="lg yellow"><b></b><span><strong>${t('hwYellow')}</strong>${t('hwYellowP')}</span></div>
       <div class="lg white"><b></b><span><strong>${t('hwWhite')}</strong>${t('hwWhiteP')}</span></div></div>`);
-  const map = li(7, 'grid', 'ic-grid', `<h3>${t('hwMapT')}</h3><p>${t('hwMapP')}</p>
+  const map = li(7, 'grid', 'ic-grid', `<h2>${t('hwMapT')}</h2><p>${t('hwMapP')}</p>
       <div class="legend3"><div class="lg green"><b></b><span><strong>${t('legFresh')}</strong></span></div>
       <div class="lg yellow"><b></b><span><strong>${t('legAging')}</strong></span></div>
       <div class="lg red"><b></b><span><strong>${t('legDue')}</strong></span></div></div>`);
-  const gold = `<li class="tstep"><span class="tnum gold">8</span><div class="card tcard goldcard"><i class="ico ic-star">${ICONS.star}</i><div><span class="ptag static">${t('hwGoldTag')}</span><h3>${t('hw7t')}</h3><p>${t('hw7p')}</p></div></div></li>`;
+  const gold = `<li class="tstep"><span class="tnum gold">8</span><div class="card tcard goldcard"><i class="ico ic-star">${ICONS.star}</i><div><span class="ptag static">${t('hwGoldTag')}</span><h2>${t('hw7t')}</h2><p>${t('hw7p')}</p></div></div></li>`;
   const good = [['mail', 'ic-mail'], ['shield', 'ic-shield'], ['list', 'ic-list'], ['help', 'ic-help']].map((x, i) =>
-    `<div class="card goodcard"><i class="ico ${x[1]}">${ICONS[x[0]]}</i><h3>${t('hwg' + (i + 1) + 't')}</h3><p>${t('hwg' + (i + 1) + 'p')}</p></div>`).join('');
+    `<div class="card goodcard"><i class="ico ${x[1]}">${ICONS[x[0]]}</i><h2>${t('hwg' + (i + 1) + 't')}</h2><p>${t('hwg' + (i + 1) + 'p')}</p></div>`).join('');
   const cta = !session ? `<a class="btn primary" href="/signup">${t('hwStart')}</a>` : isTeacher() ? '' : `<a class="btn primary" href="/goals">${t('hwGoals')}</a>`;
   $('#app').innerHTML = `<section class="howpage">
       <header class="howhead"><h1>${t('howTitle2')}</h1><p class="muted">${t('howSub')}</p></header>
