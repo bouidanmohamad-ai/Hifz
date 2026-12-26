@@ -8,5 +8,13 @@ Disallow: /goals
 Disallow: /map
 Disallow: /mine
 Disallow: /review
+Disallow: /guide
+Disallow: /goals-builder
+Disallow: /pay
+Disallow: /calltimes
+Disallow: /payments
+Disallow: /students
+Disallow: /profile
+Disallow: /calls
 
 Sitemap: https://www.hifzreview.com/sitemap.xml
