@@ -780,7 +780,7 @@ function renderHeader() {
     : session && !hasAccess()
     ? [['/pay', 'money', t('navPay')]]
     : session
-    ? [['/', 'home', t('navHome')], ['/goals', 'flag', t('navGoals')], ['/map', 'grid', t('navMap')], ['/mine', 'wave', t('mine')], ['/surahs', 'book', t('surahs')], ...(sub && sub.plan === 'gold' ? [['/calls', 'headset', t('navCalls')]] : [])]
+    ? [['/', 'home', t('navHome')], ['/goals', 'flag', t('navGoals')], ['/map', 'grid', t('navMap')], ['/mine', 'wave', t('mine')], ['/surahs', 'book', t('surahs')], ...(sub && sub.plan === 'gold' ? [['/calls', 'headset', t('navCalls')]] : []), ['/how-it-works', 'list', t('navHow')]]
     : [['/', 'home', t('navHome')], ['/how-it-works', 'list', t('navHow')], ['/plans', 'money', t('navPlans')], ['/questions', 'help', t('faqTitle')]];
   const nb = (it) => { const n = session && !isTeacher() ? (it[0] === '/mine' ? myNew : it[0] === '/calls' ? myCallNew : 0) : !(session && isTeacher()) ? 0 : it[0] === '/review' ? todo.rec + todo.goal : it[0] === '/payments' ? todo.pay : it[0] === '/calltimes' ? todo.call : 0; const prev = badgeSeen[it[0]], bump = prev !== undefined && n > prev;   // a number that just went up pops once
     badgeNext[it[0]] = n; setTimeout(() => { Object.assign(badgeSeen, badgeNext); }, 0);
