@@ -1747,3 +1747,7 @@ header#top { min-height: 3.9rem; }
 .instabtn { display: inline-flex; align-items: center; gap: .45rem; }
 .instafoot { display: inline-flex; align-items: center; gap: .4rem; }
 .instafoot .btnlogo { height: 1.1em; }
+/* Instagram button: ring in Instagram's pink, like the WhatsApp one is ringed in green */
+.instabtn, .instabtn:hover { background: #fff; border: 2px solid #dd2a7b; color: #6b1240; font-weight: 700; }
+.instabtn:hover { background: #fff1f7; }
+.instabtn .btnlogo { height: 1.35em; }
