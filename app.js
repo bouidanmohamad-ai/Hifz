@@ -94,7 +94,7 @@ const I18N = {
     passUpdated: 'Your password has been updated.',
     resetInvalid: 'This link is invalid or has expired. Please request a new one (open it in the same browser you used to request it).',
     showPass: 'Show password', hidePass: 'Hide password',
-    privacy: 'Privacy Policy', agreePre: 'By creating an account you agree to our', bkpTitle: 'Backup', bkpText: 'Save a copy of everything on the site (students, recordings list, payments, goals, calls and notes) to your computer. Do this once a week and keep the file somewhere safe. It contains private data, so never share it.', bkpBtn: 'Download backup', bkpCsv: 'Students list (Excel)', bkpBusy: 'Preparing\u2026', bkpDone: 'Done. The file was saved to your Downloads.', bkpNote: 'The audio files are not inside this file. They stay safe in the site\u2019s private storage.', bkpErr: 'Could not read some data: ',  terms: 'Terms of Use', agreeAnd: 'and', agreeMinor: 'If you are under 18, a parent or guardian must create or approve the account.',
+    privacy: 'Privacy Policy', agreePre: 'By creating an account you agree to our', bkpTitle: 'Backup', bkpText: 'Save a copy of everything on the site (students, recordings list, payments, goals, calls and notes) to your computer. Do this once a week and keep the file somewhere safe. It contains private data, so never share it.', bkpBtn: 'Download backup', bkpCsv: 'Students list (Excel)', bkpBusy: 'Preparing\u2026', bkpDone: 'Done. The file was saved to your Downloads.', bkpNote: 'The audio files are not inside this file. They stay safe in the site\u2019s private storage.', bkpErr: 'Could not read some data: ', famTitle: 'Who is practicing?', famSub: 'Choose a student to continue.', famAdd: 'Add a child', famNameLbl: 'Child\u2019s name', famAddBtn: 'Add child', famAdding: 'Adding\u2026', famPrice: 'Each child has their own plan and payment. Two children means two payments.', famSwitch: 'Switch student', famCard: 'Family', famCardSub: 'Everyone who uses this login. Open a profile to practice or to pay for that child.', famMain: 'Main account', famCurrent: 'Open now', famOpen: 'Open', famNoPlan: 'No plan yet', famManaged: 'This profile is managed from the parent\u2019s login.', famLimit: 'You can add up to 4 children.', famErr: 'Could not add the child. Please try again.', famSwitchErr: 'Could not switch. Please log in again with the parent email.', famDelFirst: 'To delete this account, first open each child profile and delete it. Their recordings are removed with them.', famDelType: 'Type this child\u2019s name to confirm', famFor: 'Paying for {name}', famTag: 'Family', famOf: 'Family of {name}', famPlans: 'More than one child? One login, one profile for each child. Every child has their own plan and payment.', qq19: 'Can I register more than one child with one email?', qa19: 'Yes. Log in with your email, open Profile and tap \u201cAdd a child\u201d. Each child gets their own profile with separate recordings, goals and plan, and you choose who is practicing each time you log in. Every child needs their own plan, so two children means two payments.',  terms: 'Terms of Use', agreeAnd: 'and', agreeMinor: 'If you are under 18, a parent or guardian must create or approve the account.',
     darkMode: 'Switch to dark mode', lightMode: 'Switch to light mode', allSurahs: 'All surahs',
     greeting: 'Assalamu alaykum',
     progressLine: 'You have memorized {a} ayahs, approved by your teacher. Well done.',
@@ -156,7 +156,7 @@ const I18N = {
     passUpdated: 'تم تحديث كلمة المرور.',
     resetInvalid: 'الرابط غير صالح أو انتهت مدته. اطلب رابطًا جديدًا، وافتحه في المتصفح نفسه الذي طلبته منه.',
     showPass: 'إظهار كلمة المرور', hidePass: 'إخفاء كلمة المرور',
-    privacy: 'سياسة الخصوصية', agreePre: 'بإنشاء حساب فإنك توافق على', bkpTitle: 'نسخة احتياطية', bkpText: 'احفظ على حاسوبك نسخة من كل ما في الموقع (الطلاب وقائمة التسجيلات والمدفوعات والأهداف والمكالمات والملاحظات). افعل ذلك مرة كل أسبوع واحتفظ بالملف في مكان آمن. فيه بيانات خاصة، فلا تشاركه مع أحد.', bkpBtn: 'تنزيل النسخة الاحتياطية', bkpCsv: 'قائمة الطلاب (إكسل)', bkpBusy: 'جارٍ التحضير\u2026', bkpDone: 'تم. حُفظ الملف في مجلد التنزيلات.', bkpNote: 'ملفات الصوت ليست داخل هذا الملف، فهي محفوظة في مخزن الموقع الخاص.', bkpErr: 'تعذّرت قراءة بعض البيانات: ',  terms: 'شروط الاستخدام', agreeAnd: 'و', agreeMinor: 'إن كان عمرك أقل من 18 عامًا فيجب أن ينشئ الحساب أحد والديك أو وليّ أمرك، أو يوافق عليه.',
+    privacy: 'سياسة الخصوصية', agreePre: 'بإنشاء حساب فإنك توافق على', bkpTitle: 'نسخة احتياطية', bkpText: 'احفظ على حاسوبك نسخة من كل ما في الموقع (الطلاب وقائمة التسجيلات والمدفوعات والأهداف والمكالمات والملاحظات). افعل ذلك مرة كل أسبوع واحتفظ بالملف في مكان آمن. فيه بيانات خاصة، فلا تشاركه مع أحد.', bkpBtn: 'تنزيل النسخة الاحتياطية', bkpCsv: 'قائمة الطلاب (إكسل)', bkpBusy: 'جارٍ التحضير\u2026', bkpDone: 'تم. حُفظ الملف في مجلد التنزيلات.', bkpNote: 'ملفات الصوت ليست داخل هذا الملف، فهي محفوظة في مخزن الموقع الخاص.', bkpErr: 'تعذّرت قراءة بعض البيانات: ', famTitle: 'من يتدرّب الآن؟', famSub: 'اختر الطالب لتتابع.', famAdd: 'إضافة طفل', famNameLbl: 'اسم الطفل', famAddBtn: 'إضافة', famAdding: 'جارٍ الإضافة\u2026', famPrice: 'لكل طفل باقته ودفعته الخاصة، فطفلان يعنيان دفعتين.', famSwitch: 'تغيير الطالب', famCard: 'العائلة', famCardSub: 'جميع من يستخدمون هذا الحساب. افتح الملف الشخصي لتتدرّب أو لتدفع عن ذلك الطفل.', famMain: 'الحساب الرئيسي', famCurrent: 'مفتوح الآن', famOpen: 'فتح', famNoPlan: 'لا توجد باقة بعد', famManaged: 'هذا الملف يُدار من حساب الوالد.', famLimit: 'يمكنك إضافة 4 أطفال على الأكثر.', famErr: 'تعذّرت إضافة الطفل. حاول مرة أخرى.', famSwitchErr: 'تعذّر التبديل. سجّل الدخول من جديد ببريد الوالد.', famDelFirst: 'لحذف هذا الحساب افتح ملف كل طفل واحذفه أولًا، وتُحذف تسجيلاته معه.', famDelType: 'اكتب اسم هذا الطفل للتأكيد', famFor: 'الدفع عن {name}', famTag: 'عائلة', famOf: 'عائلة {name}', famPlans: 'عندك أكثر من طفل؟ حساب واحد وملف لكل طفل، ولكل طفل باقته ودفعته.', qq19: 'هل يمكنني تسجيل أكثر من طفل ببريد واحد؟', qa19: 'نعم. سجّل الدخول ببريدك، وافتح الملف الشخصي، واضغط «إضافة طفل». لكل طفل ملفه الخاص بتسجيلاته وأهدافه وباقته، وتختار في كل مرة تدخل فيها من يتدرّب. ولكل طفل باقته، فطفلان يعنيان دفعتين.',  terms: 'شروط الاستخدام', agreeAnd: 'و', agreeMinor: 'إن كان عمرك أقل من 18 عامًا فيجب أن ينشئ الحساب أحد والديك أو وليّ أمرك، أو يوافق عليه.',
     darkMode: 'التبديل إلى الوضع الداكن', lightMode: 'التبديل إلى الوضع الفاتح', allSurahs: 'جميع السور',
     greeting: 'السلام عليكم',
     progressLine: 'حفظتَ {a} آية اعتمدها معلّمك. بارك الله فيك.',
@@ -349,6 +349,120 @@ async function loadProfile() {
   if (!session) return;
   const { data } = await db.from('profiles').select('*').eq('id', session.user.id).single();
   profile = data;
+}
+
+/* ---- family accounts: one parent login, one profile per child ---- */
+let family = [], famBusy = false;
+const FAM_KEY = 'fam_root';
+const ss = {
+  get: (k) => { try { return sessionStorage.getItem(k); } catch (e) { return null; } },
+  set: (k, v) => { try { sessionStorage.setItem(k, v); } catch (e) { /* private mode */ } },
+  del: (k) => { try { sessionStorage.removeItem(k); } catch (e) { /* private mode */ } },
+};
+const isChild = () => !!(profile && profile.parent_id);
+async function loadFamily() {
+  family = [];
+  if (!session || isTeacher()) return;
+  try {
+    const { data, error } = await db.rpc('family_members');
+    if (!error && Array.isArray(data)) family = data;
+  } catch (e) { /* family accounts are not installed yet */ }
+}
+function famPlanTag(m) {
+  const on = m.plan && m.paid_until && new Date(m.paid_until + 'T23:59:59') >= new Date();
+  return on ? `<em class="plantag ${m.plan}">${t(m.plan)}</em>` : `<span class="muted small">${t('famNoPlan')}</span>`;
+}
+/* Switch to another student of the family. The parent's own session is kept on this device so they can come back. */
+async function famSwitch(id, backToPicker) {
+  const root = family.find((m) => m.is_root);
+  const cur = session.user.id;
+  if (id === cur && !backToPicker) { ss.set('fam_ok', '1'); location.assign('/'); return true; }
+  famBusy = true;
+  try {
+    if (root && cur === root.id) {
+      const { data } = await db.auth.getSession();
+      if (data && data.session) localStorage.setItem(FAM_KEY, JSON.stringify({ id: root.id, a: data.session.access_token, r: data.session.refresh_token }));
+    }
+    if (root && id === root.id) {
+      const sv = JSON.parse(localStorage.getItem(FAM_KEY) || 'null');
+      if (!sv || sv.id !== root.id) throw new Error('parent session not saved');
+      const { error } = await db.auth.setSession({ access_token: sv.a, refresh_token: sv.r });
+      if (error) throw error;
+    } else {
+      const { data, error } = await db.rpc('family_switch', { target: id });
+      const c = Array.isArray(data) ? data[0] : data;
+      if (error || !c) throw error || new Error('no login');
+      const r = await db.auth.signInWithPassword({ email: c.email, password: c.password });
+      if (r.error) throw r.error;
+    }
+    if (backToPicker) ss.del('fam_ok'); else ss.set('fam_ok', '1');
+    location.assign(backToPicker ? '/who' : '/');
+    return true;
+  } catch (e) {
+    console.error(e);
+    famBusy = false;
+    const s = await db.auth.getSession();
+    if (!(s && s.data && s.data.session)) setTimeout(() => location.assign('/login'), 1800);
+    return false;
+  }
+}
+/* Log out of everything: the current student and the saved parent session. */
+async function fullSignOut() {
+  let sv = null;
+  try { sv = JSON.parse(localStorage.getItem(FAM_KEY) || 'null'); } catch (e) { /* nothing saved */ }
+  famBusy = true;
+  try { await db.auth.signOut(); } catch (e) { /* already signed out */ }
+  if (sv) {
+    try { const r = await db.auth.setSession({ access_token: sv.a, refresh_token: sv.r }); if (!r.error) await db.auth.signOut(); } catch (e) { /* expired anyway */ }
+  }
+  try { localStorage.removeItem(FAM_KEY); } catch (e) { /* ignore */ }
+  ss.del('fam_ok');
+}
+const famAddHtml = () => `<form class="famadd" id="famform"><label for="famname">${t('famNameLbl')}</label>
+  <div class="row"><input id="famname" maxlength="80" autocomplete="off" required><button class="primary" id="famgo">${t('famAddBtn')}</button></div>
+  <p class="small muted">${t('famPrice')}</p><div id="fammsg" aria-live="polite"></div></form>`;
+function wireFamAdd() {
+  const f = $('#famform');
+  if (!f) return;
+  f.onsubmit = async (e) => {
+    e.preventDefault();
+    const nm = $('#famname').value.trim();
+    if (!nm) return;
+    const b = $('#famgo');
+    b.disabled = true; b.textContent = t('famAdding');
+    const { error } = await db.rpc('family_add_child', { child_name: nm });
+    b.disabled = false; b.textContent = t('famAddBtn');
+    if (error) { $('#fammsg').innerHTML = `<div class="msg err">${esc(/limit/i.test(error.message || '') ? t('famLimit') : t('famErr'))}</div>`; return; }
+    ss.set('fam_ok', '1');
+    await loadFamily();
+    renderHeader();
+    route(true);
+  };
+}
+function famRowsHtml() {
+  const cur = session.user.id;
+  return `<div class="famlist">${family.map((m) => `<div class="famrow"><span class="avatar stav">${esc((m.full_name || '?').trim().charAt(0).toUpperCase())}</span>
+    <div class="grow"><b>${esc(m.full_name || '\u2014')}</b>${m.is_root ? `<div class="muted small">${t('famMain')}</div>` : ''}<div>${famPlanTag(m)}</div></div>
+    ${m.id === cur ? `<span class="badge">${t('famCurrent')}</span>` : `<button class="small" data-fam="${m.id}">${t('famOpen')}</button>`}</div>`).join('')}</div>`;
+}
+function wireFamRows() {
+  $$('[data-fam]').forEach((b) => {
+    b.onclick = async () => {
+      $$('[data-fam], .whocard').forEach((x) => { x.disabled = true; });
+      const ok = await famSwitch(b.dataset.fam);
+      if (!ok) { const m = $('#fammsg') || $('#whomsg'); if (m) m.innerHTML = `<div class="msg err">${esc(t('famSwitchErr'))}</div>`; $$('[data-fam], .whocard').forEach((x) => { x.disabled = false; }); }
+    };
+  });
+}
+function viewWho() {
+  if (!session || isTeacher()) { location.replace('/'); return; }
+  $('#app').innerHTML = `<section class="whowrap"><h1 class="center">${t('famTitle')}</h1><p class="muted center">${t('famSub')}</p>
+    <div class="whogrid">${family.map((m) => `<button class="whocard card" data-fam="${m.id}"><span class="avatar big">${esc((m.full_name || '?').trim().charAt(0).toUpperCase())}</span>
+      <b>${esc(m.full_name || '\u2014')}</b><span>${famPlanTag(m)}</span></button>`).join('')}</div>
+    <div id="whomsg" aria-live="polite"></div>
+    ${isChild() ? '' : `<div class="card"><h3>${t('famAdd')}</h3>${famAddHtml()}</div>`}</section>`;
+  wireFamRows();
+  wireFamAdd();
 }
 
 async function loadCovered() {
@@ -791,6 +905,7 @@ function renderHeader() {
   const who = (profile && profile.full_name) || (session && session.user && session.user.email) || '';
   const bottom = session
     ? `<a class="who" href="/profile"><span class="avatar">${esc(who.trim().charAt(0).toUpperCase())}</span><span class="whoname">${esc(who)}</span>${session && !isTeacher() && sub && (sub.plan === 'gold' || sub.plan === 'silver') && hasAccess() ? `<em class="plantag ${sub.plan}">${t(sub.plan)}</em>` : ''}</a>
+       ${!isTeacher() && family.length > 1 ? `<a class="sidebtn" href="/who">${t('famSwitch')}</a>` : ''}
        <button class="sidebtn" id="logout">${t('logout')}</button>`
     : `<a class="sidebtn only-s" href="/login">${t('login')}</a>`;
   $('#side').innerHTML = `
@@ -815,6 +930,7 @@ function renderHeader() {
         <div class="dd" id="dd" role="menu">
           ${!session ? `<a class="ddi" style="--i:0" href="/plans"><i class="ico ic-money">${ICONS.money}</i><span>${t('menuPlans')}</span></a>`
             : isTeacher() ? '' : `<a class="ddi" style="--i:0" href="/pay"><i class="ico ic-money">${ICONS.money}</i><span>${t('menuBilling')}</span></a>`}
+          ${session && !isTeacher() && family.length > 1 ? `<a class="ddi" style="--i:0" href="/who"><i class="ico ic-user">${ICONS.user}</i><span>${t('famSwitch')}</span></a>` : ''}
           <div class="ddsep"></div>
           ${full ? `<div class="ddi ddrow" style="--i:1"><i class="ico ic-headset">${ICONS.headset}</i><span>${esc(t('riwayaMenu'))}</span>
             <div class="seg ${riwaya}" role="group" aria-label="${esc(t('riwayaTitle'))}"><b class="thumb"></b><button data-rw="hafs">${t('riwayaHafs')}</button><button data-rw="warsh">${t('riwayaWarsh')}</button></div></div>` : ''}
@@ -880,7 +996,7 @@ function renderHeader() {
     applyLang(); renderHeader(); route(true);
   };
   const lo = $('#logout');
-  if (lo) lo.onclick = async () => { await db.auth.signOut(); location.assign('/'); };
+  if (lo) lo.onclick = async () => { await fullSignOut(); location.assign('/'); };
   mountHelper();
   markNav();
 }
@@ -971,6 +1087,10 @@ async function routeInner() {
     await loadSurahList();
     if (riwaya === 'warsh') await ensureWarsh();
     seoFor(h);
+    if (session && !isTeacher() && family.length > 1 && !ss.get('fam_ok') && !['/who', '/plans', '/questions', '/contact', '/how-it-works', '/privacy', '/terms', '/credits', '/confirmed', '/login', '/signup', '/forgot', '/reset'].includes(h)) {
+      history.replaceState(null, '', '/who'); markNav(); return viewWho();
+    }
+    if (h === '/who') return viewWho();
     if (session && !isTeacher() && !hasAccess() && !['/pay', '/plans', '/questions', '/contact', '/privacy', '/terms', '/credits', '/confirmed', '/profile', '/login', '/signup', '/forgot', '/reset'].includes(h)) { location.replace('/pay'); return; }
     if (!session && (h === '/surahs' || h.startsWith('/surah/'))) { location.replace('/login'); return; }
     if (h.startsWith('/surah/')) return await viewSurah(parseInt(h.split('/')[2], 10));
@@ -1086,7 +1206,7 @@ function viewContact() {
     </div>
     <form class="card contactform" id="cform" novalidate>
       <label for="cn">${t('cName')}</label><input id="cn" maxlength="80" autocomplete="name" value="${session && profile && profile.full_name ? esc(profile.full_name) : ''}">
-      <label for="ce">${t('cEmailF')}</label><input id="ce" type="email" maxlength="120" autocomplete="email" value="${session ? esc(session.user.email || '') : ''}">
+      <label for="ce">${t('cEmailF')}</label><input id="ce" type="email" maxlength="120" autocomplete="email" value="${session && !isChild() ? esc(session.user.email || '') : ''}">
       <label for="cm">${t('cMsg')}</label><textarea id="cm" rows="5" maxlength="2000"></textarea>
       <input id="cweb" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <p><button class="primary" id="csend" type="submit">${t('cSend')}</button></p><div id="cmsg" aria-live="polite"></div>
@@ -1147,7 +1267,7 @@ function mountHelper() {
   el.addEventListener('keydown', (e) => { if (e.key === 'Escape') toggle(false); });
 }
 
-const FAQ_GROUPS = [0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 0];
+const FAQ_GROUPS = [0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 0, 2];
 
 function viewQuestions() {
   const P = CONFIG.PAY, wa = P.whatsapp ? `https://wa.me/${P.whatsapp.replace(/[^0-9]/g, '')}` : '';
@@ -1462,6 +1582,7 @@ function viewPlans() {
     <section><h2>${t('plansPayTitle')}</h2>
       <div class="paybadges">${methods.map((m) => `<span class="paychip">${payBadge(m[0])}${t(m[1])}</span>`).join('')}</div>
       <div class="paynote">${ICONS.check}<b>${t('plansPayNote')}</b></div></section>
+    <div class="card planstrip">${esc(t('famPlans'))}</div>
     ${CONFIG.FAMILY_DISCOUNT > 0 ? `<div class="card planstrip">${esc(t('familyLine').replace('{n}', CONFIG.FAMILY_DISCOUNT))}</div>` : ''}
     <section class="faq"><h2>${t('planQTitle')}</h2>
       ${[1, 2, 3, 4, 5].map((i) => `<details><summary>${t('pq' + i)}</summary><p>${t('pa' + i)}</p></details>`).join('')}</section>
@@ -1503,6 +1624,7 @@ async function viewPay() {
   let curM = 'bank';
   app.innerHTML = `
     <h1>${t('payTitle')}</h1>
+    ${family.length > 1 ? `<div class="card famfor"><b>${esc(t('famFor').replace('{name}', (profile && profile.full_name) || ''))}</b> <a href="/who">${t('famSwitch')}</a></div>` : ''}
     ${statusCard}
     ${active ? `<details class="renewbox"><summary>${t('payRenewOpen')}</summary>` : ''}
     ${step(1, 'payStep1')}
@@ -2587,7 +2709,7 @@ const PRIVACY = {
       { h: 'Cookies and tracking', p: 'We do not use advertising or analytics trackers. The site stores in your browser only what is needed for logging in and for your language choice.' },
       { h: 'How long we keep it', p: 'For as long as your account exists.' },
       { h: 'Your choices', p: 'You can ask us at any time to show you, correct or delete your account and recordings by writing to {email}.' },
-      { h: 'Children', p: 'If you are under 18, a parent or guardian must create or approve your account. Parents can ask us at any time to show, correct or delete their child\'s account and recordings.' },
+      { h: 'Children', p: 'If you are under 18, a parent or guardian must create or approve your account. A parent can add children to their own account; each child has a separate profile, and emails about a child go to the parent. Parents can ask us at any time to show, correct or delete their child\'s account and recordings.' },
       { h: 'Changes', p: 'We may update this page. The date at the top shows the latest version.' },
     ],
   },
@@ -2608,14 +2730,14 @@ const PRIVACY = {
       { h: 'ملفات تعريف الارتباط والتتبّع', p: 'لا نستخدم أدوات تتبّع إعلانية أو تحليلية. يحفظ الموقع في متصفحك فقط ما يلزم لتسجيل الدخول واختيار اللغة.' },
       { h: 'مدة الاحتفاظ بالبيانات', p: 'ما دام حسابك قائمًا.' },
       { h: 'خياراتك', p: 'يمكنك في أي وقت أن تطلب الاطّلاع على حسابك وتسجيلاتك أو تصحيحها أو حذفها بمراسلتنا على {email}.' },
-      { h: 'الأطفال', p: 'إن كان عمرك أقل من 18 عامًا فيجب أن ينشئ حسابك أحد والديك أو وليّ أمرك، أو يوافق عليه. ويمكن للوالدين في أي وقت أن يطلبوا الاطّلاع على حساب طفلهم وتسجيلاته أو تصحيحها أو حذفها.' },
+      { h: 'الأطفال', p: 'إن كان عمرك أقل من 18 عامًا فيجب أن ينشئ حسابك أحد والديك أو وليّ أمرك، أو يوافق عليه. ويمكن للوالد أن يضيف أطفاله إلى حسابه، ولكل طفل ملف مستقل، وتُرسل الرسائل الخاصة بالطفل إلى الوالد. ويمكن للوالدين في أي وقت أن يطلبوا الاطّلاع على حساب طفلهم وتسجيلاته أو تصحيحها أو حذفها.' },
       { h: 'التغييرات', p: 'قد نحدّث هذه الصفحة، والتاريخ في أعلاها يوضح آخر نسخة.' },
     ],
   },
 };
 
 function viewProfile() {
-  const em = (session.user && session.user.email) || '';
+  const em = isChild() ? '' : ((session.user && session.user.email) || '');
   const nm = (profile && profile.full_name) || '';
   const ph = (profile && profile.phone) || '';
   const teacher = isTeacher();
@@ -2633,12 +2755,12 @@ function viewProfile() {
         <h3>${t('profName')}</h3>
         <div class="fldview"><span id="v_name">${nm ? esc(nm) : '<span class="muted">\u2014</span>'}</span><button type="button" class="penbtn" data-edit="name" aria-label="${esc(t('profEdit'))}" title="${esc(t('profEdit'))}">${PEN}</button></div>
       </div>
-      ${teacher ? '' : `<div class="card" id="fld_phone">
+      ${teacher || isChild() ? '' : `<div class="card" id="fld_phone">
         <h3>${t('profPhone')}</h3>
         <div class="fldview"><span id="v_phone">${ph ? `<bdi>${esc(ph)}</bdi>` : `<span class="muted">${t('profPhoneNone')}</span>`}</span><button type="button" class="penbtn" data-edit="phone" aria-label="${esc(t('profEdit'))}" title="${esc(t('profEdit'))}">${PEN}</button></div>
         <p class="small muted" style="margin:.4rem 0 0">${t('profPhoneHint')}</p>
       </div>`}
-      <div class="card">
+      ${isChild() ? '' : `<div class="card">
         <h3>${t('profEmail')}</h3>
         <p style="margin:.2rem 0 0"><bdi>${esc(em)}</bdi></p>
       </div>
@@ -2646,12 +2768,15 @@ function viewProfile() {
         <h3>${t('profPass')}</h3>
         <p class="muted" style="margin-top:0">${t('profPassText')}</p>
         <p><button id="passbtn">${t('profPassBtn')}</button></p><div id="passmsg"></div>
-      </div>
+      </div>`}
       ${teacher ? '' : `<div class="card">
         <h3>${t('profSub')}</h3>
         <p style="margin-top:0">${subTxt}</p>
         <p><a class="btn" href="/pay">${t('profSubGo')}</a></p>
       </div>`}
+      ${teacher ? '' : `<div class="card" id="famcard"><h3>${t('famCard')}</h3>
+        <p class="muted" style="margin-top:0">${isChild() ? t('famManaged') : t('famCardSub')}</p>
+        ${family.length > 1 ? famRowsHtml() : ''}${isChild() ? '<div id="fammsg" aria-live="polite"></div>' : famAddHtml()}</div>`}
       <div class="card">
         <h3>${t('profPrefs')}</h3>
         <div class="profrow"><span>${t('profLang')}</span><button id="plang">${lang === 'ar' ? 'English' : 'العربية'}</button></div>
@@ -2663,11 +2788,13 @@ function viewProfile() {
       <p><button id="plogout" class="primary">${t('logout')}</button></p>
       ${teacher ? '' : `<div class="card danger">
         <h3>${t('profDelT')}</h3>
-        <p class="muted" style="margin-top:0">${t('profDelText')}</p>
-        <div id="delarea"><button id="delbtn" class="dangerbtn">${t('profDelBtn')}</button></div>
+        ${!isChild() && family.length > 1 ? `<p class="muted" style="margin:0">${t('famDelFirst')}</p>` : `<p class="muted" style="margin-top:0">${t('profDelText')}</p>
+        <div id="delarea"><button id="delbtn" class="dangerbtn">${t('profDelBtn')}</button></div>`}
       </div>`}
     </div>`;
 
+  wireFamRows();
+  wireFamAdd();
   const FIELDS = {
     name: { rpc: 'set_my_name', arg: 'new_name', key: 'full_name', max: 80, req: true, type: 'text', ac: 'name' },
     phone: { rpc: 'set_my_phone', arg: 'new_phone', key: 'phone', max: 30, req: false, type: 'tel', ac: 'tel' },
@@ -2694,7 +2821,7 @@ function viewProfile() {
       };
     };
   });
-  $('#passbtn').onclick = async () => {
+  if ($('#passbtn')) $('#passbtn').onclick = async () => {
     const b = $('#passbtn'), msg = $('#passmsg');
     b.disabled = true;
     const { error } = await db.auth.resetPasswordForEmail(em, { redirectTo: location.origin + '/reset' });
@@ -2743,12 +2870,13 @@ function viewProfile() {
     bkpSave('huffaz-students-' + stamp() + '.csv', csv, 'text/csv;charset=utf-8');
     return [];
   });
-  $('#plogout').onclick = async () => { await db.auth.signOut(); location.assign('/'); };
+  $('#plogout').onclick = async () => { await fullSignOut(); location.assign('/'); };
 
   if ($('#delbtn')) $('#delbtn').onclick = () => {
-    $('#delarea').innerHTML = `<label for="delem">${t('profDelType')}</label><input id="delem" type="email" autocomplete="off" placeholder="${esc(em)}">
+    const confirmTxt = isChild() ? ((profile && profile.full_name) || '') : em;
+    $('#delarea').innerHTML = `<label for="delem">${t(isChild() ? 'famDelType' : 'profDelType')}</label><input id="delem" type="${isChild() ? 'text' : 'email'}" autocomplete="off" placeholder="${esc(confirmTxt)}">
       <p class="row" style="gap:.6rem"><button id="delyes" class="dangerbtn" disabled>${t('profDelYes')}</button><button id="delno">${t('profCancel')}</button></p><div id="delmsg"></div>`;
-    $('#delem').oninput = () => { $('#delyes').disabled = $('#delem').value.trim().toLowerCase() !== em.toLowerCase(); };
+    $('#delem').oninput = () => { $('#delyes').disabled = !confirmTxt || $('#delem').value.trim().toLowerCase() !== confirmTxt.toLowerCase(); };
     $('#delno').onclick = () => viewProfile();
     $('#delyes').onclick = async () => {
       $('#delyes').disabled = true; $('#delno').disabled = true;
@@ -2760,7 +2888,12 @@ function viewProfile() {
         const { error } = await db.rpc('delete_my_account');
         if (error) throw error;
       } catch (e) { console.error(e); $('#delno').disabled = false; $('#delmsg').innerHTML = `<div class="msg err">${t('errGeneric')}</div>`; return; }
-      try { await db.auth.signOut(); } catch (e) { /* account is already gone */ }
+      if (isChild()) {
+        const root = family.find((m) => m.is_root);
+        if (root && await famSwitch(root.id, true)) return;   // back to the family screen
+        location.assign('/login'); return;
+      }
+      try { await fullSignOut(); } catch (e) { /* account is already gone */ }
       location.assign('/');
     };
   };
@@ -2830,6 +2963,7 @@ const TERMS = {
         'There are two monthly plans, Silver and Gold. The prices are shown on the Plans page.',
         'You pay by one of the methods listed on the payment page. Your account opens once your payment is confirmed.',
         'Nothing renews by itself. If you do not pay for the next month, your access pauses. Your recordings and progress stay saved, and everything returns when you pay again.',
+        'Several children can use one login. Each child has their own profile, plan and payment, so two children means two payments.',
         'A price change applies from your next payment, never to a month you have already paid.',
       ] },
       { h: 'Refunds', p: 'If you paid for a month and nothing has been reviewed yet and no call has been held in that month, you can ask for a full refund by writing to {email}. Once a recording has been reviewed or a call has been held, that month is not refunded. A refund goes back by the same method. Any fee charged by the transfer service itself may be deducted.' },
@@ -2856,6 +2990,7 @@ const TERMS = {
         'توجد باقتان شهريتان: الفضية والذهبية. وتظهر الأسعار في صفحة الباقات.',
         'تدفع بإحدى الطرق المذكورة في صفحة الدفع، ويُفتح حسابك عند تأكيد الدفع.',
         'لا يتجدد شيء تلقائيًا. وإن لم تدفع للشهر التالي توقف وصولك مؤقتًا، وتبقى تسجيلاتك وتقدّمك محفوظة، ويعود كل شيء عندما تدفع من جديد.',
+        'يمكن لعدة أطفال استخدام حساب واحد. ولكل طفل ملفه وباقته ودفعته، فطفلان يعنيان دفعتين.',
         'أي تغيير في الأسعار يسري من دفعتك التالية، ولا يمسّ شهرًا دفعت ثمنه.',
       ] },
       { h: 'استرداد المبلغ', p: 'إذا دفعت عن شهر ولم تتم مراجعة أي تسجيل فيه ولم تُعقد أي مكالمة، فيمكنك طلب استرداد المبلغ كاملًا بمراسلتنا على {email}. وبعد مراجعة تسجيل أو عقد مكالمة لا يُسترد ثمن ذلك الشهر. ويُرد المبلغ بالطريقة نفسها التي دفعت بها، وقد تُخصم منه الرسوم التي تأخذها جهة التحويل نفسها.' },
@@ -3246,19 +3381,21 @@ async function viewReview() {
 
   /* ---- payments ---- */
   if (reviewTab === 'payments') {
-    const [pr, rq, sb, cl] = await Promise.all([
-      db.from('profiles').select('id,full_name,email').eq('role', 'student').order('full_name'),
+    let [pr, rq, sb, cl] = await Promise.all([
+      db.from('profiles').select('id,full_name,email,parent_id').eq('role', 'student').order('full_name'),
       db.from('payment_requests').select('*').order('created_at', { ascending: false }).limit(100),
       db.from('subscriptions').select('*'),
       db.from('call_log').select('student_id,delta'),
     ]);
+    if (pr.error) pr = await db.from('profiles').select('id,full_name,email').eq('role', 'student').order('full_name');   // before the family update
     const calls = {}; ((cl && cl.data) || []).forEach((x) => { calls[x.student_id] = (calls[x.student_id] || 0) + x.delta; });
     if (pr.error || rq.error || sb.error) throw (pr.error || rq.error || sb.error);
     const names = {}; (pr.data || []).forEach((p) => { names[p.id] = p; });
     const subs = {}; (sb.data || []).forEach((x) => { subs[x.student_id] = x; });
     const today = new Date().toISOString().slice(0, 10);
     const pend = (rq.data || []).filter((r) => r.status === 'pending');
-    const nm = (id) => esc((names[id] && names[id].full_name) || '\u2014');
+    const famNote = (p) => (p && p.parent_id && names[p.parent_id] ? ` <span class="muted small">\u00b7 ${esc(t('famOf').replace('{name}', names[p.parent_id].full_name || '\u2014'))}</span>` : '');
+    const nm = (id) => esc((names[id] && names[id].full_name) || '\u2014') + famNote(names[id]);
     app.innerHTML = `${tabs}
       <h3>${t('payReqs')}</h3>
       ${pend.length ? pend.map((r) => `<div class="card payreq"><div class="grow"><b>${nm(r.student_id)}</b>
@@ -3268,7 +3405,7 @@ async function viewReview() {
           <button class="danger small" data-no="${r.id}">${t('payReject')}</button></div>`).join('') : `<div class="card center muted">${t('payNoReqs')}</div>`}
       <h3>${t('payAll')}</h3>
       ${Object.values(names).map((p) => { const x = subs[p.id]; const on = x && x.paid_until >= today;
-        return `<div class="card payreq"><div class="grow"><b>${esc(p.full_name || '\u2014')}</b>
+        return `<div class="card payreq"><div class="grow"><b>${esc(p.full_name || '\u2014')}</b>${famNote(p)}
           <div class="muted small">${x ? `${t(x.plan)} \u00b7 ${on ? t('payUntil') + ' ' + fmtDate(x.paid_until) : t('payExpired')}` : t('payNoPlan')}</div></div>
           ${x && x.plan === 'gold' && on ? `<span class="callsn"><b>${esc(t('callsN').replace('{n}', Math.max(0, calls[p.id] || 0)))}</b>
             <button class="chipbtn" data-call="-1" data-sid="${p.id}">${t('callDone')}</button><button class="chipbtn" data-call="1" data-sid="${p.id}">${t('callPlus')}</button></span>
@@ -3300,7 +3437,8 @@ async function viewReview() {
   /* ---- students dashboard ---- */
   if (reviewTab === 'students') {
     const getStudents = async () => {
-      let r = await db.from('profiles').select('id,full_name,email,phone,role,created_at').eq('role', 'student').order('full_name');
+      let r = await db.from('profiles').select('id,full_name,email,phone,role,created_at,parent_id').eq('role', 'student').order('full_name');
+      if (r.error) r = await db.from('profiles').select('id,full_name,email,phone,role,created_at').eq('role', 'student').order('full_name');   // before the family update
       if (r.error) r = await db.from('profiles').select('id,full_name,email,role,created_at').eq('role', 'student').order('full_name');
       if (r.error) r = await db.from('profiles').select('id,full_name,role,created_at').eq('role', 'student').order('full_name');
       return r;
@@ -3316,6 +3454,12 @@ async function viewReview() {
     ]);
     if (pr.error) throw pr.error;
     if (rc.error) throw rc.error;
+    { /* families: a child shows the parent's email and phone, and the parent is tagged */
+      const byId = {}; (pr.data || []).forEach((p) => { byId[p.id] = p; });
+      (pr.data || []).forEach((p) => { const par = p.parent_id && byId[p.parent_id]; if (par) { p.famOf = par.full_name || '\u2014'; p.email = par.email; p.phone = par.phone; par.fam = true; } });
+    }
+    const famLine = (p) => (p.famOf ? `<div class="muted small">${esc(t('famOf').replace('{name}', p.famOf))}</div>` : '');
+    const famTagHtml = (p) => (p.fam ? `<em class="plantag fam">${t('famTag')}</em>` : '');
     const subOf = {}, callsOf = {}, noteOf = {}, revOf = {};
     (rvr.data || []).forEach((x) => { (revOf[x.student_id] = revOf[x.student_id] || {})[x.surah_number] = { status: x.status, at: new Date(x.updated_at).getTime(), level: x.level || 0 }; });
     (sb.data || []).forEach((x) => { subOf[x.student_id] = x; });
@@ -3385,7 +3529,7 @@ async function viewReview() {
       ].map((x) => `<div class="stunum ${x[2]}"><b>${x[0]}</b><span>${esc(x[1])}</span></div>`).join('');
       const head = `<div class="card sthead">
           <div class="stwho">${avatar(st.p)}<div class="grow">
-            <h2>${esc(st.p.full_name || '\u2014')}${planTag(id)}</h2>
+            <h2>${esc(st.p.full_name || '\u2014')}${planTag(id)}${famTagHtml(st.p)}</h2>${famLine(st.p)}
             ${st.p.email ? `<div class="muted small"><bdi>${esc(st.p.email)}</bdi></div>` : ''}
             ${st.p.phone ? `<div class="muted small"><bdi dir="ltr">${esc(st.p.phone)}</bdi></div>` : ''}
             <div class="muted small">${st.p.created_at ? `${t('stuJoined')} ${fmtDate(st.p.created_at)}` : ''}${st.p.created_at && st.last ? ' \u00b7 ' : ''}${st.last ? ` \u00b7 ${t('stLast')}: ${fmtDate(st.last)}` : ''}</div>
@@ -3471,7 +3615,7 @@ async function viewReview() {
       return `<button class="card stu" data-stu="${st.p.id}">
           ${avatar(st.p)}
           <div class="grow">
-            <div class="stuname">${esc(st.p.full_name || '\u2014')}${planTag(st.p.id)}</div>
+            <div class="stuname">${esc(st.p.full_name || '\u2014')}${planTag(st.p.id)}${famTagHtml(st.p)}</div>${famLine(st.p)}
             <div class="muted small">${st.last ? `${t('stLast')}: ${fmtDate(st.last)}` : t('stNone')}</div>
             <div class="stbar" title="${pct}%"><i style="width:${Math.max(pct, st.ayahs.size ? 2 : 0)}%"></i></div>
           </div>
@@ -3512,6 +3656,7 @@ async function viewReview() {
 async function refreshAuth(s) {
   session = s;
   await loadProfile();
+  await loadFamily();
   await loadSub();
   await loadCovered();
   await loadTodo();
@@ -3527,6 +3672,7 @@ db.auth.onAuthStateChange((event, s) => {
     }, 0);
     return;
   }
+  if (famBusy) return;   // switching student or logging out: the page reloads by itself
   if (event === 'SIGNED_IN' || event === 'SIGNED_OUT') {
     // Supabase also fires SIGNED_IN every time the tab regains focus.
     // Only redraw the page when the person really changed (log in / log out).
