@@ -1715,3 +1715,14 @@ button.tile { font: inherit; cursor: pointer; text-align: inherit; }
 
 /* Reserve the header height so the page does not jump while it loads. */
 header#top { min-height: 3.9rem; }
+
+.legalh { font-size: 1.7rem; margin: 0 0 .3rem; }
+/* Very small phones: keep the whole header on screen (Arabic words are wider). */
+@media (max-width: 400px) {
+  header#top { gap: .3rem; padding-inline: .5rem; }
+  .hdrtools { gap: .2rem; }
+  .hdrtools .btn.small { padding: .38rem .6rem; font-size: .84rem; }
+  .loginlink { font-size: .84rem; padding: .3rem .1rem; }
+  #langbtn { padding: .32rem .5rem; font-size: .78rem; }
+  .menutop { padding: .35rem .5rem; }
+}
