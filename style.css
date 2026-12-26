@@ -1726,3 +1726,21 @@ header#top { min-height: 3.9rem; }
   #langbtn { padding: .32rem .5rem; font-size: .78rem; }
   .menutop { padding: .35rem .5rem; }
 }
+
+/* ---- family accounts ---- */
+.whowrap { max-width: 640px; margin: 0 auto; }
+.whogrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin: 1.4rem 0; }
+.whocard { display: flex; flex-direction: column; align-items: center; gap: .5rem; padding: 1.3rem .8rem; cursor: pointer; text-align: center; font: inherit; color: inherit; border: 1px solid var(--line); transition: border-color .15s, transform .15s; }
+.whocard:hover, .whocard:focus-visible { border-color: var(--gold); transform: translateY(-2px); }
+.whocard:disabled { opacity: .6; cursor: default; transform: none; }
+.whocard b { font-size: 1.1rem; }
+.famlist { display: grid; margin: .6rem 0 1rem; }
+.famrow { display: flex; align-items: center; gap: .7rem; padding: .6rem .1rem; border-bottom: 1px solid var(--line); }
+.famrow:last-child { border-bottom: 0; }
+.famadd label { display: block; font-weight: 600; margin-bottom: .3rem; }
+.famadd .row { display: flex; gap: .6rem; }
+.famadd input { flex: 1; min-width: 0; margin: 0; }
+.famfor { display: flex; flex-wrap: wrap; gap: .4rem 1rem; justify-content: space-between; align-items: center; }
+.plantag.fam { background: color-mix(in srgb, var(--green) 14%, var(--surface)); color: var(--green); }
+.famrow .grow { min-width: 0; }
+.famrow .badge, .famrow button { white-space: nowrap; flex: none; }
