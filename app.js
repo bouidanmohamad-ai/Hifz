@@ -110,7 +110,7 @@ const I18N = {
     silver: 'Silver', gold: 'Gold', silverText: 'Full access: listen, record, and get your teacher\u2019s review.', goldText: 'Everything in Silver, plus a 30-minute call with your teacher every week.', perMonth: 'per month',
     payHow: 'How to pay', navBuilder: 'Build goals', gbRestoreText: 'The first goals that came with the site are not in your list. You can bring them back. They will be placed first, and your own goals stay after them.', gbRestore: 'Bring back the built-in goals', gbTitle: 'Goals builder', gbIntro: 'Build the goals your students follow. A goal is a list of steps, and a step is a whole surah or part of one.', gbMissing: 'The goals table does not exist yet. Run add-goals-table.sql in Supabase (SQL Editor), then reload this page.', gbBuiltin: 'Students currently see the built-in goals. Copy them here to edit them.', gbCopy: 'Copy the built-in goals here', gbNew: '+ New goal', gbSteps: 'Steps: {n}', gbEdit: 'Edit', gbConfirmDel: 'Delete this goal? Students will no longer see it.', gbEditTitle: 'Edit goal', gbTitleEn: 'Title in English', gbTitleAr: 'Title in Arabic', gbStepsHead: 'Steps', gbNoSteps: 'No steps yet. Add a surah below.', gbAddHead: 'Add steps from a surah', gbSplit: 'Open surah', gbSplitHelp: 'Tap between two ayahs to cut there. Each piece becomes one step. The green label shows where a new section of the surah starts.', gbHafsNote: 'Ayah numbers follow the Hafs text.', gbMin: 'Fewest ayahs', gbMax: 'Most ayahs', gbSuggest: 'Suggest cuts', gbNoCuts: 'Whole surah as one step', gbAddSteps: 'Add these steps to the goal', gbStepN: 'Step {n}', gbAyahsN: 'Ayahs: {n}', gbWordsN: 'Words: {n}', gbLong: 'Long', gbShort: 'Short', gbSection: 'New section', gbCutHere: 'Cut here', wholeSurah2: 'Whole surah', goalsHeroSub: 'You are working on Hizb {n}. Take it one ayah at a time.', gcTeacherT: 'Goals from my teacher', gcTeacherP: 'Your path, step by step, chosen by your teacher.', gcMineT: 'My own goals', gcMineP: 'Surahs you choose to memorize yourself.', gcMineN: '{n} goals', gcMineNone: 'Add your first goal', tgIntro: 'One goal at a time. Your next surah is highlighted.', tgNext: 'Next', tgLockTip: 'Finish the surahs before this one first.', tgContinue: 'Continue', juzTitle: 'Your 30 parts (Juz)', juzN: 'Juz {n}', juzDone: '{n} parts completed. Keep going, one ayah at a time.', juzNone: 'Each part fills up as your teacher approves your ayahs. Every ayah counts.', teacherGoals: 'Your teacher\u2019s goals', goalCount: '{a} of {b} surahs memorized', ringAyahs: 'ayahs', ringBegin: 'Bismillah', ringBeginSub: 'start today', gentleLabel: 'A gentle reminder', todayTitle: 'Today', todayOpen: 'Open', todayView: 'View', todayWait1: '1 recording is waiting for your teacher', todayWaitN: '{n} recordings are waiting for your teacher', todayGoals: 'See all my goals', weekLine: 'This week: {a} sent, {b} approved', weekNone: 'No recordings sent this week yet. One short recitation is enough to start.', streakN: '{n}-day streak', streakTip: 'Days in a row with a recording sent', profEdit: 'Edit', profPhone: 'Phone number', profPhoneNone: 'Not added', profPhoneHint: 'Optional. Only your teacher can see it. Use the international format, for example +212 6XX XXX XXX.', profPhoneBad: 'Please enter a valid phone number.', profTitle: 'My profile', profTeacher: 'Teacher', profName: 'Full name', profSave: 'Save', profSaved: 'Saved.', profEmail: 'Email', profPass: 'Password', profPassText: 'We will email you a link to choose a new password.', profPassBtn: 'Email me the link', profSub: 'Subscription', profSubNone: 'No active plan.', profSubGo: 'Manage subscription', profPrefs: 'Preferences', profLang: 'Language', profOn: 'On', profOff: 'Off', profDelT: 'Delete my account', profDelText: 'This permanently deletes your account, your recordings and your payment history. It cannot be undone.', profDelBtn: 'Delete my account', profDelType: 'Type your email to confirm', profDelYes: 'Yes, delete everything', profCancel: 'Cancel', payRenewOpen: 'Renew or change my plan', pwDoneTitle: 'Password updated', pwDoneText: 'Your new password is saved and you are logged in.', confTitle: 'Email confirmed', confTextIn: 'Your account is ready. Choose a plan to start reciting with your teacher.', confTextOut: 'Your email is confirmed. Log in to continue.', confPlan: 'Choose a plan', confHome: 'Go to my account', confNote: 'Your account opens as soon as your payment is confirmed.', authVerseTr: 'And recite the Quran with measured recitation.', authVerseRef: 'Al-Muzzammil \u00b7 73:4', passConfirm: 'Confirm password', passMismatch: 'The two passwords do not match.', authSideTL: 'Welcome back', authSidePL: 'Your teacher is listening. Pick up where you left off.', authSideTS: 'Start your journey', authSidePS: 'Create your account, then choose a plan to begin.', authPt1: 'Listen to every surah recited', authPt2: 'Record yourself any time', authPt3: 'A real teacher reviews each recording', authGoogle: 'Continue with Google', authOr: 'or', signingIn: 'Signing in\u2026', creating: 'Creating your account\u2026', errName: 'Please enter your full name.', errEmail: 'Please enter a valid email address.', passHint: 'At least 8 characters.', teachPayN: '{n} payment(s) waiting for confirmation', teachPayBtn: 'Open payments', crIntro: 'The Quran and the tools behind Huffaz come from the work of others. Thank you to everyone who made them available.', crTextT: 'Quran text (Hafs)', crTextD: 'The text and its translation.', crWarshT: 'Warsh text', crWarshD: 'The Warsh text comes from the King Fahd Glorious Quran Printing Complex.', crAudioT: 'Recitations', crAudioD: 'The audio recitations.', crFontsT: 'Fonts', crFontsD: 'Amiri, Scheherazade New, Cairo, Tajawal and IBM Plex Sans Arabic, through Google Fonts, under open licenses.', crAccT: 'Found a mistake?', crAcc: 'We show the text as these sources publish it. If you notice a wrong letter, word or sound, tell us and we will check it.', crReport: 'Report a mistake', crNoteT: 'A word from your teacher', crNote: 'Huffaz started in my own class. I wanted every student to be heard, not only to read. I listen to every recording myself. Thank you for trusting me with your recitation.', crSign: 'Mohamed Bouidan, teacher', proofLabel: 'Screenshot of your payment',  proofReq: 'Please add a screenshot of your payment so your teacher can confirm it.', proofChoose: 'Choose a photo', proofNone: 'No photo chosen', proofHint: 'A photo or screenshot of the receipt helps us confirm faster.', proofErr: 'We could not upload the image. Try a smaller one, or send without it.', proofView: 'View proof', payStep1: 'Choose your plan', payStep2: 'Pay', payStep3: 'Tell us you paid', tabBank: 'Attijari wafabank', tabPaypal: 'PayPal', tabWu: 'Western Union', tabRemitly: 'Remitly', payToSend: 'Amount to send', payNameTip: 'Write your full name in the transfer so we can find it.', payOpenPaypal: 'Open PayPal', payMethodIs: 'Payment method', daysLeft: '{n} days left', payRenewNote: 'Pay again before the end date to keep your access.', mBank: 'Bank transfer', mPaypal: 'PayPal (cards accepted)', mWu: 'Western Union / MoneyGram', wuPhone: 'Phone', mRemitly: 'Remitly (Cash Plus)', bankHolder: 'Account holder', bankName: 'Bank', bankRib: 'RIB', wuName: 'Receiver name', wuCity: 'City',
     payAfterT: 'After you pay', payAfter: 'Tell us here so your teacher can activate your plan.', payMethod: 'How did you pay?', payRef: 'Reference or sender name (optional)', payDone: 'I have paid', paySent: 'Thank you! Your teacher will activate your plan soon.', payHistory: 'Your payments',
-    payWait: 'Waiting for confirmation', payOk: 'Confirmed', payNo: 'Not found', payContact: 'Questions? Contact us on WhatsApp', payThanks: 'Thank you! We received your payment notice and your screenshot. Your account opens as soon as the payment is confirmed. You will get an email.', waitCount: 'Please wait {n} seconds before trying again.', finalStep: 'Full recitation', gbFinal: 'Final step: the whole surah in one recording', tgMore: 'More goals appear here as you complete each one.', stuMapTitle: 'Memorization map', stuTabOv: 'Overview', stuTabRec: 'Recordings', stuTabPlan: 'Plan', stuSearch: 'Search by name, email or phone', fAll: 'All', fReview: 'Needs review', fDue: 'Due for revision', fGold: 'Gold', fSilver: 'Silver', fIdle: 'Inactive 7 days', stuSurahs: 'Surahs', stuStreak: 'Day streak', stuJoined: 'Joined', stuEmail: 'Email', stuRecent: 'Latest recordings', stuMapEmpty: 'No approved surahs yet.', stuPlanNone: 'No active plan.', stuCalls: 'Calls left', stuNextCall: 'Next call', stuNotes: 'Private notes', stuNotesHelp: 'Only teachers can see this. The student never does.', stuNotesSave: 'Save notes', stuSaved: 'Saved', stuNotesMissing: 'Could not save. Run add-student-notes.sql in Supabase first.', stuNoMatch: 'No student matches.', payOnlyOne: 'You already have a payment waiting for confirmation.',
+    payWait: 'Waiting for confirmation', payOk: 'Confirmed', payNo: 'Not found', payContact: 'Questions? Contact us on WhatsApp', payThanks: 'Thank you! We received your payment notice and your screenshot. Your account opens as soon as the payment is confirmed. You will get an email.', waitCount: 'Please wait {n} seconds before trying again.', finalStep: 'Full recitation', gbFinal: 'Final step: the whole surah in one recording', tgMore: 'More goals appear here as you complete each one.', stuMapTitle: 'Memorization map', stuTabOv: 'Overview', stuTabRec: 'Recordings', stuTabPlan: 'Plan', stuSearch: 'Search by name, email or phone', fAll: 'All', fReview: 'Needs review', fDue: 'Due for revision', fGold: 'Gold', fSilver: 'Silver', fIdle: 'Inactive 7 days', stuSurahs: 'Surahs', stuStreak: 'Day streak', stuJoined: 'Joined', stuEmail: 'Email', stuRecent: 'Latest recordings', stuMapEmpty: 'No approved surahs yet.', stuPlanNone: 'No active plan.', stuCalls: 'Calls left', stuNextCall: 'Next call', stuNotes: 'Private notes', stuNotesHelp: 'Only teachers can see this. The student never does.', stuNotesSave: 'Save notes', stuSaved: 'Saved', stuNotesMissing: 'Could not save. Run add-student-notes.sql in Supabase first.', stuNoMatch: 'No student matches.', againBanner: 'Your teacher asked you to revise this whole surah again. Record it once more.', revBadge: 'Revision', rvTitle: 'Revision', rvPick: 'Tap a surah on the map to mark its revision.', rvOk: 'Revised \u2713', rvAgain: 'Needs more revision', rvNow: 'Marked revised', rvNowAgain: 'Marked as needing more revision', rvMissing: 'Could not save. Run add-revision.sql in Supabase first.', mapReviseHint: 'Tap a red or gold surah, then record it again to revise it.', payOnlyOne: 'You already have a payment waiting for confirmation.',
     tabPay: 'Payments', payReqs: 'Waiting for confirmation', payNoReqs: 'No payments waiting.', payAll: 'All students', payConfirm: 'Confirm +1 month', payReject: 'Reject', payExpired: 'Expired', payNoPlan: 'No plan', payPlus: '+1 month', payUntil: 'until',
     gh9: 'Payments', gp9: 'When a student says they paid, open Review, then Payments. Check your account, then press Confirm +1 month. You can also add a month to any student yourself. When a month ends, the student is locked out until you confirm the next payment.',
     welcomeTitle: 'Welcome! Here is how it works', w1: 'Open a surah and listen to the recitation.', w2: 'Recite from memory and record yourself.', w3: 'Your teacher listens and marks it green when it is memorized.', welcomeClose: 'Got it', navGuide: 'Teacher guide', guideTitle: 'Teacher guide', guideIntro: 'A short guide to reviewing your students.',
@@ -172,7 +172,7 @@ const I18N = {
     silver: 'الفضية', gold: 'الذهبية', silverText: 'وصول كامل: استمع وسجّل واحصل على مراجعة معلمك.', goldText: 'كل ما في الفضية، مع مكالمة مدتها 30 دقيقة كل أسبوع مع معلمك.', perMonth: 'في الشهر',
     payHow: 'طريقة الدفع', navBuilder: 'بناء الأهداف', gbRestoreText: 'الأهداف الأولى التي جاء بها الموقع غير موجودة في قائمتك. يمكنك إعادتها، وستوضع في البداية وتبقى أهدافك بعدها.', gbRestore: 'أعد الأهداف الأصلية', gbTitle: 'منشئ الأهداف', gbIntro: 'ابنِ الأهداف التي يتبعها طلابك. الهدف قائمة من الخطوات، والخطوة سورة كاملة أو جزء منها.', gbMissing: 'جدول الأهداف غير موجود بعد. شغّل ملف add-goals-table.sql في Supabase (SQL Editor) ثم أعد تحميل الصفحة.', gbBuiltin: 'يرى الطلاب الآن الأهداف الأساسية المضمّنة. انسخها إلى هنا لتتمكن من تعديلها.', gbCopy: 'انسخ الأهداف الأساسية إلى هنا', gbNew: '+ هدف جديد', gbSteps: 'الخطوات: {n}', gbEdit: 'تعديل', gbConfirmDel: 'هل تريد حذف هذا الهدف؟ لن يراه الطلاب بعد الآن.', gbEditTitle: 'تعديل الهدف', gbTitleEn: 'العنوان بالإنجليزية', gbTitleAr: 'العنوان بالعربية', gbStepsHead: 'الخطوات', gbNoSteps: 'لا توجد خطوات بعد. أضف سورة من الأسفل.', gbAddHead: 'أضف خطوات من سورة', gbSplit: 'افتح السورة', gbSplitHelp: 'اضغط بين آيتين لتقطع عندهما. كل قطعة تصبح خطوة واحدة. العلامة الخضراء تبيّن بداية مقطع جديد من السورة.', gbHafsNote: 'ترقيم الآيات حسب رواية حفص.', gbMin: 'أقل عدد آيات', gbMax: 'أكثر عدد آيات', gbSuggest: 'اقترح مواضع القطع', gbNoCuts: 'السورة كلها خطوة واحدة', gbAddSteps: 'أضف هذه الخطوات إلى الهدف', gbStepN: 'الخطوة {n}', gbAyahsN: 'الآيات: {n}', gbWordsN: 'الكلمات: {n}', gbLong: 'طويلة', gbShort: 'قصيرة', gbSection: 'بداية مقطع جديد', gbCutHere: 'اقطع هنا', wholeSurah2: 'السورة كاملة', goalsHeroSub: 'أنت الآن في الحزب {n}. تقدّم آية بعد آية.', gcTeacherT: 'أهداف من معلّمي', gcTeacherP: 'طريقك خطوة خطوة، يحدده معلّمك.', gcMineT: 'أهدافي الخاصة', gcMineP: 'سور تختار حفظها بنفسك.', gcMineN: 'عدد الأهداف: {n}', gcMineNone: 'أضف هدفك الأول', tgIntro: 'هدفًا بعد هدف. سورتك التالية مميّزة.', tgNext: 'التالية', tgLockTip: 'أتمّ السور التي قبل هذه أولًا.', tgContinue: 'واصل', juzTitle: 'أجزاؤك الثلاثون', juzN: 'الجزء {n}', juzDone: 'الأجزاء التي أتممتها: {n}. واصل، آية بعد آية.', juzNone: 'يمتلئ كل جزء كلما اعتمد معلّمك آياتك. كل آية لها قيمتها.', teacherGoals: 'أهداف معلّمك', goalCount: 'السور المحفوظة: {a} من {b}', ringAyahs: 'آية', ringBegin: 'بسم الله', ringBeginSub: 'ابدأ اليوم', gentleLabel: 'تذكير لطيف', todayTitle: 'اليوم', todayOpen: 'افتح', todayView: 'عرض', todayWait1: 'تسجيل واحد ينتظر معلّمك', todayWaitN: 'تسجيلات تنتظر معلّمك: {n}', todayGoals: 'عرض كل أهدافي', weekLine: 'هذا الأسبوع: تسجيلات مرسلة {a}، ومعتمدة {b}', weekNone: 'لم تُرسل أي تسجيل هذا الأسبوع بعد. تلاوة قصيرة واحدة تكفي للبداية.', streakN: 'أيام متتالية: {n}', streakTip: 'أيام متتالية أرسلت فيها تسجيلًا', profEdit: 'تعديل', profPhone: 'رقم الهاتف', profPhoneNone: 'لم يُضف', profPhoneHint: 'اختياري، ولا يراه إلا معلّمك. اكتبه بالصيغة الدولية، مثل +212 6XX XXX XXX.', profPhoneBad: 'من فضلك اكتب رقم هاتف صحيحًا.', profTitle: 'ملفي الشخصي', profTeacher: 'معلّم', profName: 'الاسم الكامل', profSave: 'حفظ', profSaved: 'تم الحفظ.', profEmail: 'البريد الإلكتروني', profPass: 'كلمة المرور', profPassText: 'سنرسل إليك رابطًا لاختيار كلمة مرور جديدة.', profPassBtn: 'أرسل لي الرابط', profSub: 'الاشتراك', profSubNone: 'لا توجد باقة نشطة.', profSubGo: 'إدارة الاشتراك', profPrefs: 'التفضيلات', profLang: 'اللغة', profOn: 'مفعّل', profOff: 'متوقف', profDelT: 'حذف حسابي', profDelText: 'سيُحذف حسابك وتسجيلاتك وسجل مدفوعاتك نهائيًا، ولا يمكن التراجع عن ذلك.', profDelBtn: 'حذف حسابي', profDelType: 'اكتب بريدك الإلكتروني للتأكيد', profDelYes: 'نعم، احذف كل شيء', profCancel: 'إلغاء', payRenewOpen: 'تجديد باقتي أو تغييرها', pwDoneTitle: 'تم تحديث كلمة المرور', pwDoneText: 'تم حفظ كلمة المرور الجديدة وأنت مسجّل الدخول.', confTitle: 'تم تأكيد بريدك الإلكتروني', confTextIn: 'حسابك جاهز. اختر باقة لتبدأ التلاوة مع معلّمك.', confTextOut: 'تم تأكيد بريدك الإلكتروني. سجّل الدخول للمتابعة.', confPlan: 'اختر باقة', confHome: 'اذهب إلى حسابي', confNote: 'يُفتح حسابك بمجرد تأكيد دفعتك.', authVerseTr: '', authVerseRef: 'المزمل \u00b7 73:4', passConfirm: 'تأكيد كلمة المرور', passMismatch: 'كلمتا المرور غير متطابقتين.', authSideTL: 'أهلًا بعودتك', authSidePL: 'معلّمك يستمع إليك. أكمل من حيث توقفت.', authSideTS: 'ابدأ رحلتك', authSidePS: 'أنشئ حسابك ثم اختر باقة لتبدأ.', authPt1: 'استمع إلى كل سورة بصوت القارئ', authPt2: 'سجّل تلاوتك في أي وقت', authPt3: 'معلّم حقيقي يراجع كل تسجيل', authGoogle: 'المتابعة عبر Google', authOr: 'أو', signingIn: 'جارٍ تسجيل الدخول\u2026', creating: 'جارٍ إنشاء حسابك\u2026', errName: 'يرجى إدخال اسمك الكامل.', errEmail: 'يرجى إدخال بريد إلكتروني صحيح.', passHint: '8 أحرف على الأقل.', teachPayN: '{n} دفعة بانتظار التأكيد', teachPayBtn: 'افتح المدفوعات', crIntro: 'القرآن والأدوات التي يقوم عليها حُفَّاظ هي ثمرة جهد غيرنا. شكرًا لكل من أتاحها.', crTextT: 'نص القرآن (حفص)', crTextD: 'النص وترجمته.', crWarshT: 'نص ورش', crWarshD: 'نص ورش من مجمع الملك فهد لطباعة المصحف الشريف.', crAudioT: 'التلاوات', crAudioD: 'التلاوات الصوتية.', crFontsT: 'الخطوط', crFontsD: 'أميري وشهرزاد الجديد وكايرو وتجوال وآي بي إم بلكس عربي، عبر خطوط Google، برخص مفتوحة.', crAccT: 'وجدت خطأً؟', crAcc: 'نعرض النص كما تنشره هذه المصادر. إن لاحظت حرفًا أو كلمة أو صوتاً خاطئاً فأخبرنا وسنراجعه.', crReport: 'أبلغ عن خطأ', crNoteT: 'كلمة من معلّمك', crNote: 'بدأ حُفَّاظ من حلقتي أنا. أردت أن يُسمَع كل طالب لا أن يقرأ فقط. أستمع بنفسي إلى كل تسجيل. شكرًا لثقتك بي في تلاوتك.', crSign: 'محمد بويدان، المعلّم', proofLabel: 'صورة أو لقطة شاشة للدفع',  proofReq: 'من فضلك أضف لقطة شاشة للدفع ليتمكن معلمك من تأكيده.', proofChoose: 'اختر صورة', proofNone: 'لم تُختر صورة', proofHint: 'صورة الإيصال تساعدنا على التأكيد بشكل أسرع.', proofErr: 'تعذّر رفع الصورة. جرّب صورة أصغر أو أرسل بدونها.', proofView: 'عرض الإثبات', payStep1: 'اختر باقتك', payStep2: 'ادفع', payStep3: 'أخبرنا أنك دفعت', tabBank: 'التجاري وفا بنك', tabPaypal: 'باي بال', tabWu: 'ويسترن يونيون', tabRemitly: 'ريميتلي', payToSend: 'المبلغ المطلوب', payNameTip: 'اكتب اسمك الكامل في التحويل حتى نجده.', payOpenPaypal: 'افتح باي بال', payMethodIs: 'طريقة الدفع', daysLeft: 'الأيام المتبقية: {n}', payRenewNote: 'ادفع من جديد قبل تاريخ الانتهاء لتحافظ على وصولك.', mBank: 'تحويل بنكي', mPaypal: 'باي بال (تُقبل البطاقات)', mWu: 'ويسترن يونيون / موني غرام', wuPhone: 'الهاتف', mRemitly: 'ريميتلي (كاش بلوس)', bankHolder: 'صاحب الحساب', bankName: 'البنك', bankRib: 'رقم الحساب (RIB)', wuName: 'اسم المستلم', wuCity: 'المدينة',
     payAfterT: 'بعد الدفع', payAfter: 'أخبرنا هنا ليفعّل معلمك باقتك.', payMethod: 'كيف دفعت؟', payRef: 'المرجع أو اسم المرسل (اختياري)', payDone: 'لقد دفعت', paySent: 'شكرًا! سيفعّل معلمك باقتك قريبًا.', payHistory: 'مدفوعاتك',
-    payWait: 'بانتظار التأكيد', payOk: 'تم التأكيد', payNo: 'لم نجد الدفعة', payContact: 'أسئلة؟ تواصل معنا على واتساب', payThanks: 'شكرًا لك! وصلنا إشعار الدفع وصورة الإثبات. سيُفتح حسابك فور تأكيد الدفعة، وسيصلك بريد إلكتروني.', waitCount: 'يرجى الانتظار {n} ثانية قبل المحاولة مرة أخرى.', finalStep: 'تلاوة كاملة', gbFinal: 'خطوة أخيرة: السورة كاملة في تسجيل واحد', tgMore: 'تظهر هنا أهداف أخرى كلما أتممت هدفًا.', stuMapTitle: 'خريطة الحفظ', stuTabOv: 'نظرة عامة', stuTabRec: 'التسجيلات', stuTabPlan: 'الباقة', stuSearch: 'ابحث بالاسم أو البريد أو الهاتف', fAll: 'الكل', fReview: 'تنتظر المراجعة', fDue: 'تحتاج مراجعة', fGold: 'الذهبية', fSilver: 'الفضية', fIdle: 'غير نشط منذ 7 أيام', stuSurahs: 'السور', stuStreak: 'أيام متتالية', stuJoined: 'انضم في', stuEmail: 'البريد', stuRecent: 'آخر التسجيلات', stuMapEmpty: 'لا توجد سور معتمدة بعد.', stuPlanNone: 'لا توجد باقة مفعّلة.', stuCalls: 'المكالمات المتبقية', stuNextCall: 'المكالمة القادمة', stuNotes: 'ملاحظات خاصة', stuNotesHelp: 'يراها المعلمون فقط ولا تظهر للطالب أبدًا.', stuNotesSave: 'حفظ الملاحظات', stuSaved: 'تم الحفظ', stuNotesMissing: 'تعذّر الحفظ. شغّل ملف add-student-notes.sql في Supabase أولًا.', stuNoMatch: 'لا يوجد طالب مطابق.', payOnlyOne: 'لديك دفعة بانتظار التأكيد بالفعل.',
+    payWait: 'بانتظار التأكيد', payOk: 'تم التأكيد', payNo: 'لم نجد الدفعة', payContact: 'أسئلة؟ تواصل معنا على واتساب', payThanks: 'شكرًا لك! وصلنا إشعار الدفع وصورة الإثبات. سيُفتح حسابك فور تأكيد الدفعة، وسيصلك بريد إلكتروني.', waitCount: 'يرجى الانتظار {n} ثانية قبل المحاولة مرة أخرى.', finalStep: 'تلاوة كاملة', gbFinal: 'خطوة أخيرة: السورة كاملة في تسجيل واحد', tgMore: 'تظهر هنا أهداف أخرى كلما أتممت هدفًا.', stuMapTitle: 'خريطة الحفظ', stuTabOv: 'نظرة عامة', stuTabRec: 'التسجيلات', stuTabPlan: 'الباقة', stuSearch: 'ابحث بالاسم أو البريد أو الهاتف', fAll: 'الكل', fReview: 'تنتظر المراجعة', fDue: 'تحتاج مراجعة', fGold: 'الذهبية', fSilver: 'الفضية', fIdle: 'غير نشط منذ 7 أيام', stuSurahs: 'السور', stuStreak: 'أيام متتالية', stuJoined: 'انضم في', stuEmail: 'البريد', stuRecent: 'آخر التسجيلات', stuMapEmpty: 'لا توجد سور معتمدة بعد.', stuPlanNone: 'لا توجد باقة مفعّلة.', stuCalls: 'المكالمات المتبقية', stuNextCall: 'المكالمة القادمة', stuNotes: 'ملاحظات خاصة', stuNotesHelp: 'يراها المعلمون فقط ولا تظهر للطالب أبدًا.', stuNotesSave: 'حفظ الملاحظات', stuSaved: 'تم الحفظ', stuNotesMissing: 'تعذّر الحفظ. شغّل ملف add-student-notes.sql في Supabase أولًا.', stuNoMatch: 'لا يوجد طالب مطابق.', againBanner: 'طلب منك معلّمك مراجعة هذه السورة كاملة من جديد. سجّلها مرة أخرى.', revBadge: 'مراجعة', rvTitle: 'المراجعة', rvPick: 'اضغط على سورة في الخريطة لتسجيل مراجعتها.', rvOk: 'تمّت المراجعة \u2713', rvAgain: 'تحتاج مراجعة أكثر', rvNow: 'تم تسجيلها كمراجَعة', rvNowAgain: 'تم تسجيلها كسورة تحتاج مراجعة أكثر', rvMissing: 'تعذّر الحفظ. شغّل ملف add-revision.sql في Supabase أولًا.', mapReviseHint: 'اضغط على سورة حمراء أو ذهبية ثم سجّلها من جديد لمراجعتها.', payOnlyOne: 'لديك دفعة بانتظار التأكيد بالفعل.',
     tabPay: 'المدفوعات', payReqs: 'بانتظار التأكيد', payNoReqs: 'لا توجد مدفوعات بانتظار التأكيد.', payAll: 'كل الطلاب', payConfirm: 'تأكيد +شهر', payReject: 'رفض', payExpired: 'منتهي', payNoPlan: 'بدون باقة', payPlus: '+شهر', payUntil: 'حتى',
     gh9: 'المدفوعات', gp9: 'حين يخبرك طالب أنه دفع، افتح «المراجعة» ثم «المدفوعات». تحقق من حسابك ثم اضغط «تأكيد +شهر». ويمكنك أيضًا إضافة شهر لأي طالب بنفسك. عند انتهاء الشهر يُغلق الموقع على الطالب حتى تؤكد الدفعة التالية.',
     welcomeTitle: 'أهلًا بك! إليك طريقة العمل', w1: 'افتح سورة واستمع إلى التلاوة.', w2: 'اقرأ من حفظك وسجّل تلاوتك.', w3: 'يستمع معلمك إلى تسجيلك ويضعه باللون الأخضر عند إتقان الحفظ.', welcomeClose: 'فهمت', navGuide: 'دليل المعلم', guideTitle: 'دليل المعلم', guideIntro: 'دليل مختصر لمراجعة تسجيلات طلابك.',
@@ -205,6 +205,7 @@ let profile = null;
 let surahs = [];                 // list of 114
 const surahCache = {};           // number -> {ar:[], en:[]}
 let coveredAt = {};             // surah -> {ayah: last approval time (ms)}
+let revMap = {};                  // surah -> { status: 'ok' | 'again', at } set by the teacher after a call
 let coveredSpans = {};            // surah -> [[from,to], ...] of approved recordings (to know when a whole surah was recited in one go)
 let covered = {};                // surah -> Set(ayah) approved for this student
 
@@ -348,8 +349,12 @@ async function loadProfile() {
 }
 
 async function loadCovered() {
-  covered = {}; coveredAt = {}; coveredSpans = {};
+  covered = {}; coveredAt = {}; coveredSpans = {}; revMap = {};
   if (!session) return;
+  try {
+    const rv = await db.from('surah_revisions').select('surah_number,status,updated_at').eq('student_id', session.user.id);
+    (rv.data || []).forEach((x) => { revMap[x.surah_number] = { status: x.status, at: new Date(x.updated_at).getTime() }; });
+  } catch (e) { /* the table is optional until add-revision.sql is run */ }
   const base = () => db.from('recordings').select('surah_number,from_ayah,to_ayah,reviewed_at,created_at')
     .eq('student_id', session.user.id).eq('status', 'approved');
   let { data, error } = await base().eq('riwaya', riwaya);
@@ -378,8 +383,14 @@ function freshness(n) {
   const m = coveredAt[n];
   if (!m) return { state: 'none', days: 0, due: [] };
   const now = Date.now();
-  const days = (a) => Math.floor((now - m[a]) / DAY);
+  const rv = revMap[n];
   const ayahs = Object.keys(m).map(Number);
+  const newest = Math.max(...ayahs.map((a) => m[a]));
+  if (rv && rv.status === 'again' && rv.at > newest) {   // the teacher said: revise again, until a newer approved recording arrives
+    return { state: 'due', days: Math.floor((now - newest) / DAY), due: ayahs.sort((x, y) => x - y), again: true };
+  }
+  const at = (a) => (rv && rv.status === 'ok' ? Math.max(m[a], rv.at) : m[a]);   // "revised" with the teacher counts like a fresh approval
+  const days = (a) => Math.floor((now - at(a)) / DAY);
   const oldest = Math.max(...ayahs.map(days));
   const due = ayahs.filter((a) => days(a) >= CONFIG.AGING_DAYS).sort((x, y) => x - y);
   const state = oldest >= CONFIG.DUE_DAYS ? 'due' : oldest >= CONFIG.AGING_DAYS ? 'aging' : 'fresh';
@@ -1334,7 +1345,7 @@ function viewMap() {
       <span><i class="dot due"></i>${t('legDue')}</span>
     </div>
     ${!total ? `<div class="card center muted">${t('mapEmpty')}</div>`
-      : `<div class="card center mapsum">${due ? esc(t('dueCount').replace('{n}', due)) : t('allFresh')}</div>`}
+      : `<div class="card center mapsum">${due ? esc(t('dueCount').replace('{n}', due)) : t('allFresh')}${due ? `<div class="muted small" style="margin-top:.4rem">${t('mapReviseHint')}</div>` : ''}</div>`}
     <div class="tiles">${tiles}</div>`;
 }
 
@@ -2270,7 +2281,7 @@ async function viewSurah(n) {
   let rf = defR ? defR[0] : 1, rt = defR ? defR[1] : total;
   { const qa = parseInt(qp.get('from'), 10), qb = parseInt(qp.get('to'), 10); if (qa >= 1 && qb >= qa && qb <= total && (!student || okRange(qa, qb))) { rf = qa; rt = qb; } }
   const rangesText = () => { const l = [...allowed].sort((x, y) => x - y), out = []; let i = 0; while (i < l.length) { let j = i; while (l[j + 1] === l[j] + 1) j++; out.push(l[i] === l[j] ? l[i] : `${l[i]}\u2013${l[j]}`); i = j + 1; } return out.join(', '); };
-  const dueBanner = dueFrom ? `<div class="duebanner">${esc(t('dueBanner').replace('{a}', dueFrom).replace('{b}', dueTo).replace('{d}', fr.days))}</div>` : '';
+  const dueBanner = dueFrom ? `<div class="duebanner">${esc(fr.again ? t('againBanner') : t('dueBanner').replace('{a}', dueFrom).replace('{b}', dueTo).replace('{d}', fr.days))}</div>` : '';
 
   const recPanel = session && isTeacher() ? '' : student && !allowed.size ? `
     <div class="card recpanel locked" id="recpanel">
@@ -2411,10 +2422,13 @@ function setupRecorder(n, total, allowed) {
       const path = `${session.user.id}/${Date.now()}.${ext}`;
       const up = await db.storage.from('recordings').upload(path, blob, { contentType: blob.type || 'audio/webm' });
       if (up.error) throw up.error;
-      const ins = await db.from('recordings').insert({
+      const row = {
         student_id: session.user.id, surah_number: n, from_ayah: from, to_ayah: to, audio_path: path,
         ...(riwaya === 'warsh' ? { riwaya: 'warsh' } : {}),
-      });
+      };
+      let isRev = true; for (let k = from; k <= to; k++) if (!(covered[n] && covered[n].has(k))) { isRev = false; break; }   // already approved before = a revision
+      let ins = await db.from('recordings').insert(isRev ? { ...row, is_revision: true } : row);
+      if (ins.error && isRev) ins = await db.from('recordings').insert(row);   // before add-revision.sql was run
       if (ins.error) throw ins.error;
       result.innerHTML = `<div class="msg ok">${t('submitted')} <a href="/mine">${t('mine')}</a></div>`;
       btn.textContent = t('record');
@@ -2838,7 +2852,7 @@ async function viewMine() {
 
 /* ---- teacher: review queue + students dashboard ---- */
 let reviewTab = 'pending';
-let stuTab = 'ov', stuFilter = 'all', stuQuery = '';   // the students page: open tab, filter chip, search text
+let stuTab = 'ov', stuFilter = 'all', stuQuery = '', stuSel = 0;   // the students page: open tab, filter chip, search text
 let reviewStudent = null;   // student id when looking at one student
 
 /* if this recording is part of a goal step, the full range of that step (so one click can mark all of it) */
@@ -2973,7 +2987,7 @@ function recCard(r, showStudent) {
   return `
     <div class="card rec" data-id="${r.id}" data-stu="${r.student_id}">
       <div class="row"><h3 class="grow">${esc(surahName(r.surah_number))} · ${t('ayahRange')} ${r.from_ayah}–${r.to_ayah}</h3>
-        ${rwBadge(r)}${statusBadge(r.status)}</div>
+        ${rwBadge(r)}${r.is_revision ? `<span class="badge rev">${t('revBadge')}</span> ` : ''}${statusBadge(r.status)}</div>
       <div class="muted small">${showStudent ? `${t('student')}: <b>${esc((r.student && r.student.full_name) || '—')}</b> · ` : ''}${fmtDate(r.created_at)}</div>
       <div class="quran-snip ${r.riwaya === 'warsh' ? 'warsh' : ''}${r.status === 'pending' ? ' marktext' : ''}" ${r.status === 'pending' ? 'data-pend="1" ' : ''}data-snip="${r.surah_number}:${r.from_ayah}:${r.to_ayah}:${r.riwaya === 'warsh' ? 'warsh' : 'hafs'}">…</div>
       <audio controls preload="none" data-path="${esc(r.audio_path)}"></audio>
@@ -3149,16 +3163,18 @@ async function viewReview() {
       return r;
     };
     const safe = async (p) => { try { const r = await p; return r.error ? { data: [] } : r; } catch (e) { return { data: [] }; } };
-    const [pr, rc, sb, cl, nt] = await Promise.all([
+    const [pr, rc, sb, cl, nt, rvr] = await Promise.all([
       getStudents(),
       db.from('recordings').select('*'),
       safe(db.from('subscriptions').select('*')),
       safe(db.from('call_log').select('student_id,delta')),
       safe(db.from('teacher_notes').select('student_id,note')),
+      safe(db.from('surah_revisions').select('student_id,surah_number,status,updated_at')),
     ]);
     if (pr.error) throw pr.error;
     if (rc.error) throw rc.error;
-    const subOf = {}, callsOf = {}, noteOf = {};
+    const subOf = {}, callsOf = {}, noteOf = {}, revOf = {};
+    (rvr.data || []).forEach((x) => { (revOf[x.student_id] = revOf[x.student_id] || {})[x.surah_number] = { status: x.status, at: new Date(x.updated_at).getTime() }; });
     (sb.data || []).forEach((x) => { subOf[x.student_id] = x; });
     (cl.data || []).forEach((x) => { callsOf[x.student_id] = (callsOf[x.student_id] || 0) + (x.delta || 0); });
     (nt.data || []).forEach((x) => { noteOf[x.student_id] = x.note || ''; });
@@ -3185,10 +3201,19 @@ async function viewReview() {
       if (!st.last || r.created_at > st.last) st.last = r.created_at;
     });
     Object.values(stats).forEach((st) => {
-      const oldest = {};   // for each surah, the oldest "latest approval" of its ayahs
+      const oldest = {}, newest = {};   // per surah: the oldest and the newest "latest approval" of its ayahs
       Object.entries(st.appr).forEach(([k, ts]) => {
         const sn = Math.floor((k % 1000000) / 1000);
         if (!(oldest[sn] < ts)) oldest[sn] = ts;
+        if (!(newest[sn] > ts)) newest[sn] = ts;
+      });
+      st.again = {};
+      const rvs = revOf[st.p.id] || {};
+      Object.keys(oldest).forEach((sn) => {   // what the teacher decided after a call counts too
+        const rv = rvs[sn];
+        if (!rv) return;
+        if (rv.status === 'ok') oldest[sn] = Math.max(oldest[sn], rv.at);
+        else if (rv.at > newest[sn]) { oldest[sn] = 0; st.again[sn] = true; }
       });
       st.sn = oldest;
       st.due = Object.values(oldest).filter((ts) => (Date.now() - ts) / DAY >= CONFIG.DUE_DAYS).length;
@@ -3225,15 +3250,18 @@ async function viewReview() {
         const tiles = Object.entries(st.sn).sort((a, b) => b[0] - a[0]).map(([n, ts]) => {
           const days = Math.floor((Date.now() - ts) / DAY), state = days >= CONFIG.DUE_DAYS ? 'due' : days >= CONFIG.AGING_DAYS ? 'aging' : 'fresh';
           const sr = surahs[n - 1];
-          return `<div class="tile ${state}" title="${esc(String(days))}">
+          return `<button class="tile ${state}${stuSel === +n ? ' sel' : ''}" data-rvs="${n}" title="${esc(String(days))}">
             <span class="tnum">${n}</span>
             <span class="tname"><bdi>${esc(sr ? (lang === 'ar' ? sr.name.replace('\u0633\u064F\u0648\u0631\u064E\u0629\u064F ', '').replace('\u0633\u0648\u0631\u0629 ', '') : sr.englishName) : n)}</bdi></span>
-            <span class="tbar"><i style="width:100%"></i></span></div>`;
+            <span class="tbar"><i style="width:100%"></i></span></button>`;
         }).join('');
+        const selSr = stuSel && st.sn[stuSel] !== undefined ? surahs[stuSel - 1] : null;
+        const rvBar = selSr ? `<div class="rvbar"><b>${esc(surahName(stuSel))}</b>${st.again[stuSel] ? ` <span class="muted small">${t('rvAgain')}</span>` : ''}
+            <div class="row" style="margin-top:.5rem"><button class="primary" data-rv="ok">${t('rvOk')}</button><button class="ghost" data-rv="again">${t('rvAgain')}</button><span id="rvmsg" class="muted small"></span></div></div>` : `<p class="muted small">${t('rvPick')}</p>`;
         const recent = st.recent.slice(0, 5).map((r) => `<div class="stevt"><span class="grow">${esc(surahName(r.surah_number))} \u00b7 ${r.from_ayah}\u2013${r.to_ayah}</span>${statusBadge(r.status)}<small class="muted">${fmtDate(r.created_at)}</small></div>`).join('');
         body = `<div class="card"><h3>${t('stuMapTitle')}</h3>
             <div class="legend"><span><i class="dot fresh"></i>${t('legFresh')}</span><span><i class="dot aging"></i>${t('legAging')}</span><span><i class="dot due"></i>${t('legDue')}</span></div>
-            ${tiles ? `<div class="tiles">${tiles}</div>` : `<p class="muted">${t('stuMapEmpty')}</p>`}</div>
+            ${tiles ? `<div class="tiles">${tiles}</div>${rvBar}` : `<p class="muted">${t('stuMapEmpty')}</p>`}</div>
           <div class="card"><h3>${t('stuRecent')}</h3>${recent || `<p class="muted">${t('stNone')}</p>`}</div>`;
       } else if (stuTab === 'plan') {
         body = `<div class="card"><h3>${t('stuTabPlan')}</h3>
@@ -3257,6 +3285,13 @@ async function viewReview() {
       $('#backstu').onclick = (e) => { e.preventDefault(); reviewStudent = null; viewReview(); };
       $$('[data-stt]').forEach((b) => { b.onclick = () => { stuTab = b.dataset.stt; viewReview(); }; });
       if (stuTab === 'rec') wireRecCards();
+      $$('[data-rvs]').forEach((b) => { b.onclick = () => { stuSel = +b.dataset.rvs; viewReview(); }; });
+      $$('[data-rv]').forEach((b) => { b.onclick = async () => {
+        b.disabled = true;
+        const { error } = await db.from('surah_revisions').upsert({ student_id: id, surah_number: stuSel, status: b.dataset.rv, updated_at: new Date().toISOString() });
+        if (error) { console.error(error); $('#rvmsg').textContent = t('rvMissing'); b.disabled = false; return; }
+        viewReview();
+      }; });
       const sv = $('#stnotesave');
       if (sv) sv.onclick = async () => {
         sv.disabled = true;
@@ -3299,7 +3334,7 @@ async function viewReview() {
         <div class="chips">${filters.map((f) => `<button class="chip ${stuFilter === f[0] ? 'active' : ''}" data-sf="${f[0]}">${esc(f[1])}</button>`).join('')}</div></div>
       ${rows.length ? `<div class="stulist">${rows.map(card).join('')}</div>` : `<div class="card center muted">${Object.keys(stats).length ? t('stuNoMatch') : t('noStudents')}</div>`}`;
     wireTabs();
-    $$('[data-stu]').forEach((b) => { b.onclick = () => { reviewStudent = b.dataset.stu; stuTab = 'ov'; viewReview(); }; });
+    $$('[data-stu]').forEach((b) => { b.onclick = () => { reviewStudent = b.dataset.stu; stuTab = 'ov'; stuSel = 0; viewReview(); }; });
     $$('[data-sf]').forEach((b) => { b.onclick = () => { stuFilter = b.dataset.sf; viewReview(); }; });
     const qi = $('#stq');
     qi.oninput = () => { stuQuery = qi.value; clearTimeout(qi._t); qi._t = setTimeout(() => { viewReview().then(() => { const n = $('#stq'); if (n) { n.focus(); n.setSelectionRange(n.value.length, n.value.length); } }); }, 250); };
