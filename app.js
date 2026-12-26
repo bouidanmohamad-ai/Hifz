@@ -885,7 +885,7 @@ function markNav() {   // highlight the menu link of the page you are on
 const closeNav = () => document.body.classList.remove('navopen');
 
 /* logo: an eight-pointed star (the hizb marker of the mushaf) around a brain */
-const LOGO = '<svg class="logo" width="40" height="40" viewBox="0 0 100 100" fill="none" aria-hidden="true"><rect class="lstar" x="20" y="20" width="60" height="60" stroke-width="5"/><rect class="lstar" x="20" y="20" width="60" height="60" stroke-width="5" transform="rotate(45 50 50)"/><g class="tick" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M50 37C43 32 32 32 25 35V65C32 62 43 62 50 67Z"/><path d="M50 37C57 32 68 32 75 35V65C68 62 57 62 50 67Z"/><path d="M50 37V67"/><path d="M31 42C35 41 40 41 44 43M31 49C35 48 40 48 44 50M56 43C60 41 65 41 69 42M56 50C60 48 65 48 69 49" stroke-width="3"/></g></svg>';
+const LOGO = '<svg class="logo" width="40" height="40" viewBox="0 0 100 100" fill="none" aria-hidden="true"><g class="lstar" stroke-width="3"><rect x="41" y="11" width="18" height="18"/><rect x="41" y="11" width="18" height="18" transform="rotate(45 50 20)"/></g><circle class="ldot" cx="50" cy="20" r="2.6"/><path class="lbook" d="M48 38C41 34 31 34 23 37V58C31 55 41 55 48 60Z"/><path class="lbook" d="M52 38C59 34 69 34 77 37V58C69 55 59 55 52 60Z"/><g class="lstand" stroke-width="6.5" stroke-linecap="round"><path d="M28 92L72 66"/><path d="M72 92L28 66"/></g></svg>';
 
 const badgeSeen = {}, badgeNext = {};   // badge numbers from the last draw, to animate only when one goes up
 function renderHeader() {
