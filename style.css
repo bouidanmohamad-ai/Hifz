@@ -1756,3 +1756,12 @@ header#top { min-height: 3.9rem; }
 .emailbtn:hover { background: #eef6f2; }
 .btnsvg { display: inline-flex; }
 .btnsvg svg { width: 1.3em; height: 1.3em; }
+
+/* New logo: rehal (Quran stand) with open book and eight-point star */
+.logo .lbook { fill: var(--primary); stroke: none; }
+.logo .ldot { fill: var(--gold); }
+.logo .lstand { stroke: var(--gold); fill: none; }
+#side .logo .lbook, .authside .logo .lbook { fill: #fff; }
+#side .logo .lstand, #side .logo .ldot { stroke: var(--hero-gold); }
+#side .logo .ldot { fill: var(--hero-gold); stroke: none; }
+.authside .logo .lstand { stroke: #d9b45a; } .authside .logo .ldot { fill: #d9b45a; stroke: none; }
