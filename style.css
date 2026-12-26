@@ -1682,3 +1682,32 @@ details.recfold[open] > summary .gchev { transform: rotate(180deg); background: 
   @keyframes ckring { 0% { box-shadow: 0 0 0 0 rgba(217, 180, 90, .7); } 100% { box-shadow: 0 0 0 26px rgba(217, 180, 90, 0); } }
   .celeb-badge { animation: pop .5s cubic-bezier(.3, 1.5, .5, 1) both, ckring 1.2s .35s ease-out 2; }
 }
+
+/* students: list and profile */
+.stav { width: 2.8rem; height: 2.8rem; font-size: 1.15rem; }
+.stfilter { margin-top: .5rem; }
+.stfilter input[type=search] { width: 100%; }
+.stfilter .chips { margin-top: .6rem; }
+.stbar { height: 5px; margin-top: .45rem; border-radius: 99px; background: var(--line); overflow: hidden; max-width: 14rem; }
+.stbar i { display: block; height: 100%; border-radius: inherit; background: var(--primary); }
+.stuname .plantag { margin-inline-start: .5rem; vertical-align: middle; }
+.sthead { margin-top: .5rem; }
+.stwho { display: flex; align-items: center; gap: 1rem; }
+.stwho h2 { margin: 0 0 .2rem; font-size: 1.35rem; }
+.stwho .plantag { vertical-align: middle; }
+.stbtns { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .9rem; }
+.stnums { display: grid; grid-template-columns: repeat(5, 1fr); gap: .4rem; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.stnums .stunum { min-width: 0; }
+.stsub { margin-top: 1rem; }
+.stevt { display: flex; align-items: center; gap: .6rem; padding: .5rem 0; border-top: 1px solid var(--line); flex-wrap: wrap; }
+.stevt:first-of-type { border-top: 0; }
+.stline { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .45rem 0; }
+#stnote { width: 100%; }
+@media (max-width: 520px) { .stnums { grid-template-columns: repeat(3, 1fr); row-gap: .8rem; } }
+
+/* revision */
+button.tile { font: inherit; cursor: pointer; text-align: inherit; }
+.tile.sel { outline: 2px solid var(--primary); outline-offset: 2px; }
+.rvbar { margin-top: 1rem; padding: .9rem 1rem; border: 1px solid var(--line); border-radius: 14px; background: var(--surface-2, rgba(0,0,0,.03)); }
+.badge.rev { background: #e7eefc; color: #234a94; }
+:root[data-theme="dark"] .badge.rev { background: rgba(120, 160, 240, .18); color: #bcd0ff; }
