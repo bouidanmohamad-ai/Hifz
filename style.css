@@ -1711,3 +1711,4 @@ button.tile { font: inherit; cursor: pointer; text-align: inherit; }
 .rvbar { margin-top: 1rem; padding: .9rem 1rem; border: 1px solid var(--line); border-radius: 14px; background: var(--surface-2, rgba(0,0,0,.03)); }
 .badge.rev { background: #e7eefc; color: #234a94; }
 :root[data-theme="dark"] .badge.rev { background: rgba(120, 160, 240, .18); color: #bcd0ff; }
+.lg.red b { background: var(--due-bd, #c8433a); border-color: var(--due-bd, #c8433a); }
