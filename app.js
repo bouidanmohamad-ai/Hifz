@@ -736,6 +736,7 @@ const closeNav = () => document.body.classList.remove('navopen');
 /* logo: an eight-pointed star (the hizb marker of the mushaf) around a brain */
 const LOGO = '<svg class="logo" width="40" height="40" viewBox="0 0 100 100" fill="none" aria-hidden="true"><rect class="lstar" x="20" y="20" width="60" height="60" stroke-width="5"/><rect class="lstar" x="20" y="20" width="60" height="60" stroke-width="5" transform="rotate(45 50 50)"/><g class="tick" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M50 37C43 32 32 32 25 35V65C32 62 43 62 50 67Z"/><path d="M50 37C57 32 68 32 75 35V65C68 62 57 62 50 67Z"/><path d="M50 37V67"/><path d="M31 42C35 41 40 41 44 43M31 49C35 48 40 48 44 50M56 43C60 41 65 41 69 42M56 50C60 48 65 48 69 49" stroke-width="3"/></g></svg>';
 
+const badgeSeen = {}, badgeNext = {};   // badge numbers from the last draw, to animate only when one goes up
 function renderHeader() {
   if (subBusy) return;   // refreshAuth draws the header again as soon as the plan is known
   const full = !!session && hasAccess();   // search and recitation switch only for people who have paid (and the teacher)
@@ -746,7 +747,9 @@ function renderHeader() {
     : session
     ? [['/', 'home', t('navHome')], ['/goals', 'flag', t('navGoals')], ['/map', 'grid', t('navMap')], ['/mine', 'wave', t('mine')], ['/surahs', 'book', t('surahs')], ...(sub && sub.plan === 'gold' ? [['/calls', 'headset', t('navCalls')]] : [])]
     : [['/', 'home', t('navHome')], ['/how-it-works', 'list', t('navHow')], ['/plans', 'money', t('navPlans')], ['/questions', 'help', t('faqTitle')]];
-  const nb = (it) => { const n = session && !isTeacher() ? (it[0] === '/mine' ? myNew : it[0] === '/calls' ? myCallNew : 0) : !(session && isTeacher()) ? 0 : it[0] === '/review' ? todo.rec + todo.goal : it[0] === '/payments' ? todo.pay : it[0] === '/calltimes' ? todo.call : 0; return n ? `<em class="nbadge">${n}</em>` : ''; };
+  const nb = (it) => { const n = session && !isTeacher() ? (it[0] === '/mine' ? myNew : it[0] === '/calls' ? myCallNew : 0) : !(session && isTeacher()) ? 0 : it[0] === '/review' ? todo.rec + todo.goal : it[0] === '/payments' ? todo.pay : it[0] === '/calltimes' ? todo.call : 0; const prev = badgeSeen[it[0]], bump = prev !== undefined && n > prev;   // a number that just went up pops once
+    badgeNext[it[0]] = n; setTimeout(() => { Object.assign(badgeSeen, badgeNext); }, 0);
+    return n ? `<em class="nbadge${bump ? ' bump' : ''}">${n}</em>` : ''; };
   const link = (it, cls = '') => `<a class="${cls}" href="${it[0]}"${it[3] ? ` data-scroll="${it[3]}"` : ''}>${ICONS[it[1]]}<span>${esc(it[2])}</span>${nb(it)}</a>`;
   const slink = (it, i) => `<a style="--i:${i}" href="${it[0]}"${it[3] ? ` data-scroll="${it[3]}"` : ''}><i class="ico ic-${it[1]}">${ICONS[it[1]]}</i><span>${esc(it[2])}</span>${nb(it)}</a>`;
   const who = (profile && profile.full_name) || (session && session.user && session.user.email) || '';
