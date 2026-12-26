@@ -5,8 +5,9 @@
 const CONFIG = {
   SUPABASE_URL: 'https://jlrabnjzvouaywdngyfl.supabase.co',
   SUPABASE_KEY: 'sb_publishable_9UXn7lVrsU-TZLQeyd8z3g_zKyZdJo5',
-  AGING_DAYS: 14,                       // after this many days an approved surah turns gold (revise soon)
-  DUE_DAYS: 30,                         // after this many days it turns amber (due for revision)
+  // revision gaps grow with each good revision: [turns gold after, turns red after] in days, by stage
+  STAGES: [[4, 7], [10, 14], [21, 30], [45, 60]],
+  MAX_RED: 5,                           // a student never sees more than this many red surahs at once (the rest stay gold)
   // Reciters: 'folder' is the folder name on everyayah.com. 'warsh' marks recitations in Warsh (the text on screen is Hafs).
   RECITERS: [
     { id: 'alafasy', folder: 'Alafasy_128kbps', en: 'Mishary Alafasy', ar: 'مشاري العفاسي' },
@@ -205,6 +206,8 @@ let profile = null;
 let surahs = [];                 // list of 114
 const surahCache = {};           // number -> {ar:[], en:[]}
 let coveredAt = {};             // surah -> {ayah: last approval time (ms)}
+let revCount = {};                // surah -> how many different days it was revised with an approved revision recording
+let redCache = null;
 let revMap = {};                  // surah -> { status: 'ok' | 'again', at } set by the teacher after a call
 let coveredSpans = {};            // surah -> [[from,to], ...] of approved recordings (to know when a whole surah was recited in one go)
 let covered = {};                // surah -> Set(ayah) approved for this student
@@ -349,18 +352,23 @@ async function loadProfile() {
 }
 
 async function loadCovered() {
-  covered = {}; coveredAt = {}; coveredSpans = {}; revMap = {};
+  covered = {}; coveredAt = {}; coveredSpans = {}; revMap = {}; revCount = {};
   if (!session) return;
   try {
-    const rv = await db.from('surah_revisions').select('surah_number,status,updated_at').eq('student_id', session.user.id);
-    (rv.data || []).forEach((x) => { revMap[x.surah_number] = { status: x.status, at: new Date(x.updated_at).getTime() }; });
+    let rv = await db.from('surah_revisions').select('surah_number,status,updated_at,level').eq('student_id', session.user.id);
+    if (rv.error) rv = await db.from('surah_revisions').select('surah_number,status,updated_at').eq('student_id', session.user.id);
+    (rv.data || []).forEach((x) => { revMap[x.surah_number] = { status: x.status, at: new Date(x.updated_at).getTime(), level: x.level || 0 }; });
   } catch (e) { /* the table is optional until add-revision.sql is run */ }
-  const base = () => db.from('recordings').select('surah_number,from_ayah,to_ayah,reviewed_at,created_at')
+  const base = (cols) => db.from('recordings').select(cols)
     .eq('student_id', session.user.id).eq('status', 'approved');
-  let { data, error } = await base().eq('riwaya', riwaya);
-  if (error && riwaya === 'hafs') ({ data } = await base());   // before the database has the riwaya column
+  const C1 = 'surah_number,from_ayah,to_ayah,reviewed_at,created_at', C2 = C1 + ',is_revision';
+  let { data, error } = await base(C2).eq('riwaya', riwaya);
+  if (error) ({ data, error } = await base(C1).eq('riwaya', riwaya));   // before add-revision.sql
+  if (error && riwaya === 'hafs') ({ data } = await base(C1));   // before the database has the riwaya column
+  const revDays = {};   // surah -> distinct days with an approved revision recording
   (data || []).forEach((r) => {
     const ts = new Date(r.reviewed_at || r.created_at).getTime();
+    if (r.is_revision) (revDays[r.surah_number] = revDays[r.surah_number] || new Set()).add(new Date(ts).toDateString());
     covered[r.surah_number] = covered[r.surah_number] || new Set();
     (coveredSpans[r.surah_number] = coveredSpans[r.surah_number] || []).push([r.from_ayah, r.to_ayah]);
     coveredAt[r.surah_number] = coveredAt[r.surah_number] || {};
@@ -369,6 +377,8 @@ async function loadCovered() {
       if (!(coveredAt[r.surah_number][a] > ts)) coveredAt[r.surah_number][a] = ts;
     }
   });
+  Object.keys(revDays).forEach((n) => { revCount[n] = revDays[n].size; });
+  redCache = null;
 }
 
 /* freshness: how long ago was the OLDEST approved ayah of this surah last approved? */
@@ -379,11 +389,13 @@ const JUZ_START = [[1,1],[2,142],[2,253],[3,93],[4,24],[4,148],[5,82],[6,111],[7
 const HIZB_START = [[1,1],[2,75],[2,142],[2,203],[2,253],[3,15],[3,93],[3,171],[4,24],[4,88],[4,148],[5,27],[5,82],[6,36],[6,111],[7,1],[7,88],[7,171],[8,41],[9,34],[9,93],[10,26],[11,6],[11,84],[12,53],[13,19],[15,1],[16,51],[17,1],[17,99],[18,75],[20,1],[21,1],[22,1],[23,1],[24,21],[25,21],[26,111],[27,56],[28,51],[29,46],[31,22],[33,31],[34,24],[36,28],[37,145],[39,32],[40,41],[41,47],[43,24],[46,1],[48,18],[51,31],[55,1],[58,1],[62,1],[67,1],[72,1],[78,1],[87,1]];
 const juzOf = (sn, an) => { let j = 1; JUZ_START.forEach((x, i) => { if (x[0] < sn || (x[0] === sn && x[1] <= an)) j = i + 1; }); return j; };
 const orderedSurahs = () => [surahs[0], ...surahs.slice(1).reverse()];
-function freshness(n) {
+const stageOf = (count, level) => Math.max(0, Math.min(CONFIG.STAGES.length - 1, (count || 0) + (level || 0)));   // good revisions so far, minus the times the teacher sent it back
+function rawFreshness(n) {
   const m = coveredAt[n];
   if (!m) return { state: 'none', days: 0, due: [] };
   const now = Date.now();
   const rv = revMap[n];
+  const [gold, red] = CONFIG.STAGES[stageOf(revCount[n], rv && rv.level)];
   const ayahs = Object.keys(m).map(Number);
   const newest = Math.max(...ayahs.map((a) => m[a]));
   if (rv && rv.status === 'again' && rv.at > newest) {   // the teacher said: revise again, until a newer approved recording arrives
@@ -392,9 +404,21 @@ function freshness(n) {
   const at = (a) => (rv && rv.status === 'ok' ? Math.max(m[a], rv.at) : m[a]);   // "revised" with the teacher counts like a fresh approval
   const days = (a) => Math.floor((now - at(a)) / DAY);
   const oldest = Math.max(...ayahs.map(days));
-  const due = ayahs.filter((a) => days(a) >= CONFIG.AGING_DAYS).sort((x, y) => x - y);
-  const state = oldest >= CONFIG.DUE_DAYS ? 'due' : oldest >= CONFIG.AGING_DAYS ? 'aging' : 'fresh';
+  const due = ayahs.filter((a) => days(a) >= gold).sort((x, y) => x - y);
+  const state = oldest >= red ? 'due' : oldest >= gold ? 'aging' : 'fresh';
   return { state, days: oldest, due };
+}
+// a student sees at most MAX_RED red surahs: the ones waiting longest (or sent back by the teacher); the rest stay gold
+function redSet() {
+  if (redCache) return redCache;
+  const all = Object.keys(covered).map(Number).map((n) => [n, rawFreshness(n)]).filter((x) => x[1].state === 'due')
+    .sort((a, b) => (b[1].again ? 1 : 0) - (a[1].again ? 1 : 0) || b[1].days - a[1].days);
+  redCache = new Set(all.slice(0, CONFIG.MAX_RED).map((x) => x[0]));
+  return redCache;
+}
+function freshness(n) {
+  const f = rawFreshness(n);
+  return f.state === 'due' && !redSet().has(n) ? { ...f, state: 'aging' } : f;
 }
 function dueSurahs() {
   return Object.keys(covered).map(Number).filter((n) => freshness(n).state === 'due');
@@ -3169,12 +3193,12 @@ async function viewReview() {
       safe(db.from('subscriptions').select('*')),
       safe(db.from('call_log').select('student_id,delta')),
       safe(db.from('teacher_notes').select('student_id,note')),
-      safe(db.from('surah_revisions').select('student_id,surah_number,status,updated_at')),
+      safe(db.from('surah_revisions').select('student_id,surah_number,status,updated_at,level')),
     ]);
     if (pr.error) throw pr.error;
     if (rc.error) throw rc.error;
     const subOf = {}, callsOf = {}, noteOf = {}, revOf = {};
-    (rvr.data || []).forEach((x) => { (revOf[x.student_id] = revOf[x.student_id] || {})[x.surah_number] = { status: x.status, at: new Date(x.updated_at).getTime() }; });
+    (rvr.data || []).forEach((x) => { (revOf[x.student_id] = revOf[x.student_id] || {})[x.surah_number] = { status: x.status, at: new Date(x.updated_at).getTime(), level: x.level || 0 }; });
     (sb.data || []).forEach((x) => { subOf[x.student_id] = x; });
     (cl.data || []).forEach((x) => { callsOf[x.student_id] = (callsOf[x.student_id] || 0) + (x.delta || 0); });
     (nt.data || []).forEach((x) => { noteOf[x.student_id] = x.note || ''; });
@@ -3209,6 +3233,9 @@ async function viewReview() {
       });
       st.again = {};
       const rvs = revOf[st.p.id] || {};
+      st.revN = {};
+      const seenRev = {};
+      st.recent.forEach((r) => { if (r.is_revision && r.status === 'approved') { const k = `${r.surah_number}|${new Date(r.reviewed_at || r.created_at).toDateString()}`; if (!seenRev[k]) { seenRev[k] = 1; st.revN[r.surah_number] = (st.revN[r.surah_number] || 0) + 1; } } });
       Object.keys(oldest).forEach((sn) => {   // what the teacher decided after a call counts too
         const rv = rvs[sn];
         if (!rv) return;
@@ -3216,7 +3243,9 @@ async function viewReview() {
         else if (rv.at > newest[sn]) { oldest[sn] = 0; st.again[sn] = true; }
       });
       st.sn = oldest;
-      st.due = Object.values(oldest).filter((ts) => (Date.now() - ts) / DAY >= CONFIG.DUE_DAYS).length;
+      st.stage = {};
+      Object.keys(oldest).forEach((sn) => { st.stage[sn] = stageOf(st.revN[sn], rvs[sn] && rvs[sn].level); });
+      st.due = Object.keys(oldest).filter((sn) => (Date.now() - oldest[sn]) / DAY >= CONFIG.STAGES[st.stage[sn]][1]).length;
       st.recent.sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)));
       let streak = 0, d = new Date();
       if (!st.days.has(dayKey(d))) d = new Date(d.getFullYear(), d.getMonth(), d.getDate() - 1);
@@ -3248,7 +3277,7 @@ async function viewReview() {
       let body = '';
       if (stuTab === 'ov') {
         const tiles = Object.entries(st.sn).sort((a, b) => b[0] - a[0]).map(([n, ts]) => {
-          const days = Math.floor((Date.now() - ts) / DAY), state = days >= CONFIG.DUE_DAYS ? 'due' : days >= CONFIG.AGING_DAYS ? 'aging' : 'fresh';
+          const days = Math.floor((Date.now() - ts) / DAY), stg = CONFIG.STAGES[st.stage[n]], state = days >= stg[1] ? 'due' : days >= stg[0] ? 'aging' : 'fresh';
           const sr = surahs[n - 1];
           return `<button class="tile ${state}${stuSel === +n ? ' sel' : ''}" data-rvs="${n}" title="${esc(String(days))}">
             <span class="tnum">${n}</span>
@@ -3288,7 +3317,10 @@ async function viewReview() {
       $$('[data-rvs]').forEach((b) => { b.onclick = () => { stuSel = +b.dataset.rvs; viewReview(); }; });
       $$('[data-rv]').forEach((b) => { b.onclick = async () => {
         b.disabled = true;
-        const { error } = await db.from('surah_revisions').upsert({ student_id: id, surah_number: stuSel, status: b.dataset.rv, updated_at: new Date().toISOString() });
+        const prev = ((revOf[id] || {})[stuSel] || {}).level || 0;
+        const level = b.dataset.rv === 'ok' ? Math.min(prev + 1, 3) : Math.max(prev - 1, -3);
+        let { error } = await db.from('surah_revisions').upsert({ student_id: id, surah_number: stuSel, status: b.dataset.rv, level, updated_at: new Date().toISOString() });
+        if (error) ({ error } = await db.from('surah_revisions').upsert({ student_id: id, surah_number: stuSel, status: b.dataset.rv, updated_at: new Date().toISOString() }));   // before the level column exists
         if (error) { console.error(error); $('#rvmsg').textContent = t('rvMissing'); b.disabled = false; return; }
         viewReview();
       }; });
