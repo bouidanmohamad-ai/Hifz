@@ -1203,7 +1203,7 @@ function viewContact() {
     <section class="plansintro center"><h1>${t('contactTitle')}</h1><p class="muted">${t('contactSub')}</p></section>
     <div class="contactbtns">
       ${wa ? `<a class="btn wabtn" href="${wa}" target="_blank" rel="noopener">${waLabel(t('cWhats'))}</a>` : ''}
-      <a class="btn" href="mailto:${CONFIG.CONTACT_EMAIL}">${t('cEmail')}</a>
+      <a class="btn emailbtn" href="mailto:${CONFIG.CONTACT_EMAIL}"><span class="btnsvg" aria-hidden="true">${ICONS.mail}</span>${t('cEmail')}</a>
       ${CONFIG.INSTAGRAM ? `<a class="btn instabtn" href="${esc(CONFIG.INSTAGRAM)}" target="_blank" rel="noopener">${instaLabel(t('cInsta'))}</a>` : ''}
     </div>
     <form class="card contactform" id="cform" novalidate>
