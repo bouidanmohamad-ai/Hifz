@@ -1643,3 +1643,28 @@ details.recfold[open] > summary .gchev { transform: rotate(180deg); background: 
 .bookedcard { border-color: var(--fresh-bd); }
 .ctslot { padding-inline-end: 2.1rem; }
 .ctslot b { padding-inline-end: .2rem; }
+
+/* compact sidebar: everything fits without a scroll bar on normal screens */
+#side { gap: .55rem; padding: .8rem .8rem .9rem; scrollbar-width: thin; }
+#side .side-top { padding-bottom: .5rem; }
+#side nav { gap: .08rem; }
+#side nav a { padding: .3rem .6rem; }
+#side .ico { width: 30px; height: 30px; border-radius: 10px; }
+#side .ico svg { width: 17px !important; height: 17px !important; }
+#side .side-tools { padding-top: .5rem; gap: .05rem; }
+#side .toolrow { padding: .25rem .6rem; }
+#side .seglabel { margin: .4rem .7rem .2rem; }
+#side .seg button { padding: .28rem 0; }
+#side .side-bottom { padding: .6rem .2rem 1.2rem; gap: .4rem; }
+@media (max-height: 760px) {
+  #side { gap: .35rem; padding-top: .6rem; }
+  #side nav a { padding: .2rem .55rem; }
+  #side .ico { width: 27px; height: 27px; }
+  #side .brand { font-size: 1.25rem; }
+  #side .toolrow { padding: .15rem .6rem; }
+}
+@media (min-height: 820px) {
+  #side nav a { padding: .45rem .65rem; }
+  #side .ico { width: 32px; height: 32px; }
+  #side { gap: .8rem; }
+}
