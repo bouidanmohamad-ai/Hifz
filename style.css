@@ -1744,3 +1744,6 @@ header#top { min-height: 3.9rem; }
 .plantag.fam { background: color-mix(in srgb, var(--green) 14%, var(--surface)); color: var(--green); }
 .famrow .grow { min-width: 0; }
 .famrow .badge, .famrow button { white-space: nowrap; flex: none; }
+.instabtn { display: inline-flex; align-items: center; gap: .45rem; }
+.instafoot { display: inline-flex; align-items: center; gap: .4rem; }
+.instafoot .btnlogo { height: 1.1em; }
