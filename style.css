@@ -1712,3 +1712,6 @@ button.tile { font: inherit; cursor: pointer; text-align: inherit; }
 .badge.rev { background: #e7eefc; color: #234a94; }
 :root[data-theme="dark"] .badge.rev { background: rgba(120, 160, 240, .18); color: #bcd0ff; }
 .lg.red b { background: var(--due-bd, #c8433a); border-color: var(--due-bd, #c8433a); }
+
+/* Reserve the header height so the page does not jump while it loads. */
+header#top { min-height: 3.9rem; }
