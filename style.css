@@ -1751,3 +1751,8 @@ header#top { min-height: 3.9rem; }
 .instabtn, .instabtn:hover { background: #fff; border: 2px solid #dd2a7b; color: #6b1240; font-weight: 700; }
 .instabtn:hover { background: #fff1f7; }
 .instabtn .btnlogo { height: 1.35em; }
+/* Email button: ring in the site's green, with a plain envelope (not a company logo) */
+.emailbtn, .emailbtn:hover { background: #fff; border: 2px solid #0f4c3a; color: #0f4c3a; font-weight: 700; display: inline-flex; align-items: center; gap: .45rem; }
+.emailbtn:hover { background: #eef6f2; }
+.btnsvg { display: inline-flex; }
+.btnsvg svg { width: 1.3em; height: 1.3em; }
