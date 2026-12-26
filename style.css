@@ -1670,3 +1670,15 @@ details.recfold[open] > summary .gchev { transform: rotate(180deg); background: 
 }
 .gbfinal { display: flex; align-items: center; gap: .4rem; flex-basis: 100%; margin-top: .35rem; font-size: .85rem; color: var(--muted); }
 .gbfinal input { width: auto; margin: 0; }
+
+/* gentle motion (only when the device allows motion) */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes recpulse { 0% { box-shadow: 0 0 0 0 rgba(200, 60, 50, .55); } 70% { box-shadow: 0 0 0 16px rgba(200, 60, 50, 0); } 100% { box-shadow: 0 0 0 0 rgba(200, 60, 50, 0); } }
+  #recbtn.recording { animation: recpulse 1.5s ease-out infinite; }
+  @keyframes badgepop { 0% { transform: scale(.4); } 55% { transform: scale(1.45); } 100% { transform: scale(1); } }
+  .nbadge.bump { animation: badgepop .55s cubic-bezier(.3, 1.6, .5, 1); }
+  @keyframes flicker { 0%, 100% { transform: scale(1) rotate(0); } 30% { transform: scale(1.12, 1.18) rotate(-4deg); } 60% { transform: scale(.95, 1.08) rotate(3deg); } }
+  .streak svg { transform-origin: 50% 90%; animation: flicker 1.6s ease-in-out infinite; }
+  @keyframes ckring { 0% { box-shadow: 0 0 0 0 rgba(217, 180, 90, .7); } 100% { box-shadow: 0 0 0 26px rgba(217, 180, 90, 0); } }
+  .celeb-badge { animation: pop .5s cubic-bezier(.3, 1.5, .5, 1) both, ckring 1.2s .35s ease-out 2; }
+}
