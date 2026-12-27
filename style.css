@@ -1922,3 +1922,13 @@ details.tips[open] > summary::after { transform: rotate(-90deg); }
 
 .rangeline { margin: .8rem 0 .2rem; font-size: 1.02rem; }
 .rangeline .linkbtn { margin-inline-start: .6rem; font-size: .9rem; }
+
+/* ---- launch review: contrast and small screens ---- */
+.card .btn.ghost, .card button.ghost { border-color: var(--line); color: var(--ink); }                 /* was white text on a white card */
+.card .btn.ghost:hover, .card button.ghost:hover { background: var(--surface-2); }
+.ptag { color: #14261f; background: #e5c46b; }
+.nexttag { color: var(--primary-ink); }
+.shpills .pill.mk, .aend { color: var(--aging-ink); }
+:root[data-theme="dark"] .stile.done { background: var(--fresh-bg); }                                  /* was light text on a light tile */
+:root[data-theme="dark"] .stile.prog { background: var(--aging-bg); }
+@media (max-width: 345px) { .hdrtools .loginlink { display: none; } }                                  /* the log-in link stays in the side menu */
