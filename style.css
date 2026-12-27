@@ -1892,3 +1892,22 @@ details.tips[open] > summary::after { transform: rotate(-90deg); }
   details.tips[open] .tip:nth-child(5) { animation-delay: .2s; }
   @keyframes tipin { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 }
+
+/* surah name plate: like a Mushaf surah banner */
+.surahhead.cmp h1.sname {
+  position: relative; display: inline-flex; align-items: center; gap: .75rem; margin: .1rem 0 0; font-weight: 400;
+  padding: .3rem 1.7rem .3rem .35rem; border-radius: 14px; color: #f7edd0;
+  background: linear-gradient(135deg, #0c3f31, #14604a); border: 1.5px solid var(--gold);
+  box-shadow: inset 0 0 0 3px #0f4c3a, inset 0 0 0 4px rgba(224,184,90,.55);
+}
+[dir="rtl"] .surahhead.cmp h1.sname { padding: .3rem .35rem .3rem 1.7rem; }
+.surahhead.cmp h1.sname::after { content: ""; position: absolute; inset-inline-end: -7px; top: 50%; width: 11px; height: 11px; background: var(--gold); transform: translateY(-50%) rotate(45deg); border-radius: 2px; }
+.sname .snum { position: relative; flex: none; width: 48px; height: 48px; display: grid; place-items: center; }
+.sname .snum::before, .sname .snum::after { content: ""; position: absolute; inset: 7px; background: linear-gradient(135deg, #f0cf7a, #d9a93e); border-radius: 3px; }
+.sname .snum::after { transform: rotate(45deg); }
+.sname .snum b { position: relative; z-index: 1; color: #0c3f31; font: 800 .88rem/1 var(--font-ui, inherit); }
+.sname .stxt { display: flex; flex-direction: column; line-height: 1.15; }
+.sname .stxt b { font-size: 1.45rem; font-weight: 700; letter-spacing: .01em; }
+.sname .stxt small { font-size: .78rem; font-weight: 400; color: #cfe0d6; margin-top: .15rem; }
+[lang="ar"] .sname .stxt b, [dir="rtl"] .sname .stxt b { font-family: 'Amiri', var(--font-quran), serif; font-size: 1.85rem; line-height: 1.25; letter-spacing: 0; }
+@media (prefers-reduced-motion: no-preference) { .sname .snum::after { transition: transform .6s; } .sname:hover .snum::after { transform: rotate(135deg); } }
