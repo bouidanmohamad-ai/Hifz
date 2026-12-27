@@ -1765,3 +1765,10 @@ header#top { min-height: 3.9rem; }
 #side .logo .lstand, #side .logo .ldot { stroke: var(--hero-gold); }
 #side .logo .ldot { fill: var(--hero-gold); stroke: none; }
 .authside .logo .lstand { stroke: #d9b45a; } .authside .logo .ldot { fill: #d9b45a; stroke: none; }
+
+/* goals builder: insert position and inline ayah range */
+.gbrange { flex-basis: 100%; display: flex; gap: .6rem; align-items: end; flex-wrap: wrap; padding: .4rem 0 .2rem; }
+.gbrange[hidden] { display: none; }
+.gbrange label { display: grid; gap: .2rem; font-size: .85rem; }
+.gbrange input { width: 6rem; }
+.gbpick label { align-self: center; }
