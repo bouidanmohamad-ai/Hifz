@@ -1772,3 +1772,6 @@ header#top { min-height: 3.9rem; }
 .gbrange label { display: grid; gap: .2rem; font-size: .85rem; }
 .gbrange input { width: 6rem; }
 .gbpick label { align-self: center; }
+
+.gbstep.joined { margin-inline-start: 1.6rem; border-top-style: dashed; }
+.gbstep.joined .gbn { background: var(--gold-soft, #f6ecc8); }
