@@ -2501,6 +2501,10 @@ async function viewGoalsMine() {
   };
 }
 
+/* surah names in the reader's language only; Arabic shown without diacritics so it never clips */
+const arPlain = (x) => String(x).replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]/g, '').replace(/\u0671/g, '\u0627');
+const surahTitle = (x) => (lang === 'ar' ? arPlain(x.name).replace(/^\u0633\u0648\u0631\u0629\s*/, '') : x.englishName);
+const ayN = (n) => (lang !== 'ar' ? `${n} ${n === 1 ? 'ayah' : 'ayahs'}` : n === 1 ? '\u0622\u064a\u0629 \u0648\u0627\u062d\u062f\u0629' : n === 2 ? '\u0622\u064a\u062a\u0627\u0646' : n <= 10 ? `${n} \u0622\u064a\u0627\u062a` : `${n} \u0622\u064a\u0629`);
 async function viewSurahs() {
   const app = $('#app');
   if (session && !isTeacher()) await loadMyGoals();
@@ -2552,14 +2556,14 @@ async function viewSurahs() {
       const ttl = t(sel.kind === 'juz' ? 'juzN' : 'hizbN').replace('{n}', sel.n);
       $('#grid').innerHTML = `<div class="drillhead"><button class="chipbtn" id="drillback">${t('backTo')}</button><h3>${esc(ttl)}</h3></div>` +
         spanOf(sel.kind, sel.n).map((x, i) => `<a class="surah ${surahs[x.sn - 1].revelationType === 'Medinan' ? 'md' : 'mk'}" style="--i:${i}" href="/surah/${x.sn}#ayah-${x.a}">
-          <span class="num">${x.sn}</span><span class="names"><div class="ar">${esc(surahs[x.sn - 1].name)}</div>
-          <div class="en"><bdi>${esc(surahs[x.sn - 1].englishName)}</bdi> \u00b7 ${t('ayahsRange').replace('{a}', x.a).replace('{b}', x.b)}</div></span></a>`).join('');
+          <span class="num">${x.sn}</span><span class="names"><div class="ar ${lang === 'ar' ? '' : 'lat'}">${esc(surahTitle(surahs[x.sn - 1]))}</div>
+          <div class="en">${t('ayahsRange').replace('{a}', x.a).replace('{b}', x.b)}</div></span></a>`).join('');
       $('#drillback').onclick = () => { sel = null; draw(query); };
       return;
     }
     if (view === 'surah') {
       const stat = (x) => { const got = covered[x.number] ? covered[x.number].size : 0; return got >= ayahCount(x.number) ? 'done' : got ? 'prog' : 'new'; };
-      const hit = (x) => !query || String(x.number) === query || x.englishName.toLowerCase().includes(query) || x.name.includes(query) || x.englishNameTranslation.toLowerCase().includes(query);
+      const hit = (x) => !query || String(x.number) === query || x.englishName.toLowerCase().includes(query) || arPlain(x.name).includes(arPlain(query)) || x.englishNameTranslation.toLowerCase().includes(query);
       const card = (x, i) => {
         const got = covered[x.number] ? covered[x.number].size : 0;
         const done = got >= ayahCount(x.number);
@@ -2567,10 +2571,11 @@ async function viewSurahs() {
         const mark = done ? `<span class="check" title="${esc(t('completed'))}">\u2713</span>` : got ? `<span class="progress">${got}/${ayahCount(x.number)}</span>` : '';
         const bar = got && !done ? `<span class="bar"><i style="width:${pct}%"></i></span>` : '';
         const place = x.revelationType === 'Medinan' ? 'md' : 'mk';
+        const sub = lang === 'ar' ? `${t(place === 'md' ? 'medinan' : 'meccan')} \u00b7 ${ayN(ayahCount(x.number))}` : `${x.englishNameTranslation} \u00b7 ${ayN(ayahCount(x.number))}`;
         return `<a class="surah ${place} ${done ? 'done' : ''}" style="--i:${Math.min(i, 14)}" href="/surah/${x.number}">
           <span class="num">${x.number}</span>
-          <span class="names"><div class="ar">${esc(x.name)}</div>
-            <div class="en"><bdi>${esc(x.englishName)}</bdi> \u00b7 ${ayahCount(x.number)} ${t('ayahs')}</div>${bar}</span>${mark}</a>`;
+          <span class="names"><div class="ar ${lang === 'ar' ? '' : 'lat'}">${esc(surahTitle(x))}</div>
+            <div class="en"><bdi>${esc(sub)}</bdi></div>${bar}</span>${mark}</a>`;
       };
       if (chip === 'mine') {
         const seen = new Set();
@@ -2699,7 +2704,7 @@ async function viewSurah(n) {
           <span class="stxt"><b>${esc(lang === 'ar' ? s.name.replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]/g, '').replace(/\u0671/g, '\u0627') : s.englishName)}</b>${lang === 'ar' ? '' : `<small>${esc(s.englishNameTranslation)}</small>`}</span></h1>
         <div class="shpills">
           ${s.revelationType ? `<span class="pill ${s.revelationType === 'Medinan' ? 'md' : 'mk'}">${t(s.revelationType === 'Medinan' ? 'medinan' : 'meccan')}</span>` : ''}
-          <span class="pill">${total} ${t('ayahs')}</span>
+          <span class="pill">${ayN(total)}</span>
           <span class="pill">${esc(t('inJuzN').replace('{n}', juzOf(n, 1) === juzOf(n, s.numberOfAyahs) ? juzOf(n, 1) : juzOf(n, 1) + '\u2013' + juzOf(n, s.numberOfAyahs)))}</span>
         </div>
       </div>
