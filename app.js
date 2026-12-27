@@ -79,6 +79,7 @@ const I18N = {
     tip3h: 'A little each day', tip3: '3 to 5 ayahs you keep beat a page you forget.',
     tip4h: 'Understand it', tip4: 'Knowing what the ayahs mean helps them stick.',
     tip5h: 'Write it down', tip5: 'Write from memory, then check it against the Mushaf.',
+    sessionGone: 'Your login has expired. Please log in again (your recording is kept on this page).',
     recordTitle: 'Record your memorization', recordHelp: 'Recite the ayahs on this page from memory, record yourself, then send it to your teacher.',
     pending: 'Waiting for review', approved: 'Approved ✓', retry: 'Try again',
     askGoalHead: 'Choose a surah', askGoalHelp: 'Pick the surah you would like to memorize. Your teacher will choose which ayahs to start with, and it will appear in your own surahs.', askGoalBtn: 'Ask my teacher', goalWaitTitle: 'Waiting for your teacher', goalWaitItem: 'Your teacher will choose the ayahs', goalReqTitle: 'Surah requests', goalReqSet: 'Set the ayahs', ayahsInSurah: 'Ayahs: {n}', goalReqInvalid: 'Please check the ayah numbers.', mkAyah: 'Ayah {a}', mkHint: 'To mark a mistake, tap a word. Tap a second word to mark a few words together.', mkRec: 'Record voice note', mkStop: 'Stop', mkAgain: 'Record again', mkAdd: 'Add mark', mkCancel: 'Cancel', mkList: 'Marked places: {n}', mkNoVoice: 'No voice note', mkTitle: 'Marked words', newTag: 'New review', mkHint3: 'Your teacher marked these words. Practise them again.', mkErr: 'The voice note could not be played. Please try again in a moment.', mkHint2: 'Words with a speaker icon have a voice note from your teacher. Tap one to listen.', mkHome: 'Your teacher marked {n} place(s) and left voice notes. Tap to listen.', recLockedTitle: 'Recording opens with your path', recLockedText: 'You can read and listen to every surah. To record this one, ask your teacher to add it to your path.', recAsk: 'Ask my teacher to add it', recAsked: 'Request sent. Your teacher will choose the ayahs for you.', recWaiting: 'Waiting for your teacher to choose the ayahs.', recAllowed: 'Ayahs open for recording: {r}', recNotOpen: 'These ayahs are not open for recording yet. Choose ayahs from the list above.', recLimit: 'You already have {n} recordings waiting for your teacher. Please wait for a review before sending more.', navCalls: 'My calls', callsRemain: 'calls remaining', callsNext: 'Next call', callsNextNone: 'No time set yet. Your teacher will arrange it with you.', callsHistory: 'History', callsUsed: 'Call done', callsAdded: '{n} calls added', callsNoHist: 'Nothing yet.', callsSave: 'Save call time', navCallTimes: 'Call times', ctLinkBad: 'The link must start with https://', ctMissing: 'Please run add-call-booking.sql in Supabase first.', ctZoom: 'Meeting link (Zoom, Google Meet\u2026)', ctZoomHelp: 'Students see this link only after they book a call.', ctSave: 'Save', ctAddHead: 'Add free times', ctAddHelp: 'Each call is 30 minutes. For example 17:00 to 19:00 makes 4 times. Use "Repeat" to add the same times for the next weeks.', ctDate: 'Date', ctFrom: 'From', ctTo: 'To', ctWeeks: 'Repeat for weeks', ctAdd: 'Add times', ctList: 'Upcoming times', ctOpen: 'Open', ctBookedBy: 'Booked by {n}', ctDel: 'Remove', ctConfirmDel: 'Remove this time? A booking on it will be cancelled.', ctNone: 'No times yet.', ctBad: 'Please check the date and the times.', bkHead: 'Book a call', bkHelp: 'Choose a free time. Times are shown in your own time zone. Each call is 30 minutes, online.', bkNone: 'No free times right now. Your teacher will add more soon.', bkConfirm: 'Book {t}?', bkTaken: 'That time was just taken. Please choose another.', bkYours: 'Your booked call', bkJoin: 'Join the call', bkCancel: 'Cancel booking', bkCancelConfirm: 'Cancel this booking?', bkLate: 'The call is less than 12 hours away. Please message your teacher to change it.', bkZoomNote: 'The call is online. Press the button at the time of the call.', bkNoCalls: 'You have no calls left, so booking is closed.', bkNoLink: 'Your teacher has not added the meeting link yet. Please message them.', submitted: 'Sent! Your teacher will review it soon.', teacherNote: "Teacher's note",
@@ -147,6 +148,7 @@ const I18N = {
     tip3h: 'قليلًا كل يوم', tip3: 'ثلاث إلى خمس آيات تثبت خير من صفحة تُنسى.',
     tip4h: 'افهم المعنى', tip4: 'فهم الآيات يعينك على ثباتها في الذاكرة.',
     tip5h: 'اكتب ما حفظت', tip5: 'اكتب من ذاكرتك، ثم صحّح من المصحف.',
+    sessionGone: 'انتهت جلسة الدخول، سجّل الدخول من جديد (تسجيلك ما زال محفوظًا في هذه الصفحة).',
     recordTitle: 'سجّل حفظك', recordHelp: 'اقرأ الآيات الموجودة في هذه الصفحة من حفظك، وسجّل تلاوتك، ثم أرسلها إلى معلمك.',
     pending: 'بانتظار المراجعة', approved: 'معتمدة ✓', retry: 'تحتاج إلى إعادة',
     askGoalHead: 'اختر سورة', askGoalHelp: 'اختر السورة التي تريد حفظها. سيحدّد لك معلمك الآيات التي تبدأ بها، ثم تظهر في سورك الخاصة.', askGoalBtn: 'اطلب من معلّمي', goalWaitTitle: 'بانتظار معلّمك', goalWaitItem: 'سيحدّد معلمك الآيات', goalReqTitle: 'طلبات السور', goalReqSet: 'تحديد الآيات', ayahsInSurah: 'عدد الآيات: {n}', goalReqInvalid: 'تأكد من أرقام الآيات.', mkAyah: 'الآية {a}', mkHint: 'لتعليم خطأ، اضغط على الكلمة. واضغط على كلمة أخرى لتعليم عدّة كلمات معًا.', mkRec: 'سجّل ملاحظة صوتية', mkStop: 'إيقاف', mkAgain: 'سجّل من جديد', mkAdd: 'أضف التعليم', mkCancel: 'إلغاء', mkList: 'المواضع المعلَّمة: {n}', mkNoVoice: 'بلا ملاحظة صوتية', mkTitle: 'الكلمات المعلَّمة', newTag: 'مراجعة جديدة', mkHint3: 'علّم لك معلمك هذه الكلمات. أعد التدرّب عليها.', mkErr: 'تعذّر تشغيل الملاحظة الصوتية. حاول مرة أخرى بعد قليل.', mkHint2: 'الكلمات التي بجانبها رمز السماعة عليها ملاحظة صوتية من معلمك. اضغط عليها لتسمعها.', mkHome: 'علّم معلمك مواضع في تلاوتك وترك لك ملاحظات صوتية: {n}. اضغط للاستماع.', recLockedTitle: 'التسجيل يفتح مع مسارك', recLockedText: 'يمكنك قراءة كل سورة والاستماع إليها. وإذا أردت تسجيل هذه السورة فاطلب من معلمك إضافتها إلى مسارك.', recAsk: 'اطلب من معلّمي إضافتها', recAsked: 'وصل طلبك. سيحدّد لك معلمك الآيات.', recWaiting: 'بانتظار أن يحدّد معلمك الآيات.', recAllowed: 'الآيات المفتوحة للتسجيل: {r}', recNotOpen: 'هذه الآيات غير مفتوحة للتسجيل بعد. اختر آيات من القائمة أعلاه.', recLimit: 'لديك تسجيلات تنتظر معلمك: {n}. انتظر المراجعة قبل إرسال المزيد.', navCalls: 'مكالماتي', callsRemain: 'مكالمات متبقية', callsNext: 'المكالمة القادمة', callsNextNone: 'لم يُحدَّد موعد بعد. سيتفق معك معلمك على الوقت.', callsHistory: 'السجل', callsUsed: 'تمّت مكالمة', callsAdded: 'عدد المكالمات المضافة: {n}', callsNoHist: 'لا شيء بعد.', callsSave: 'حفظ موعد المكالمة', navCallTimes: 'مواعيد المكالمات', ctLinkBad: 'يجب أن يبدأ الرابط بـ https://', ctMissing: 'شغّل ملف add-call-booking.sql في Supabase أولًا.', ctZoom: 'رابط الاجتماع (Zoom أو Google Meet…)', ctZoomHelp: 'لا يرى الطلاب هذا الرابط إلا بعد حجز مكالمة.', ctSave: 'حفظ', ctAddHead: 'أضف أوقاتًا متاحة', ctAddHelp: 'مدة كل مكالمة 30 دقيقة. مثلًا من 17:00 إلى 19:00 تعطي 4 مواعيد. استخدم «التكرار» لإضافة الأوقات نفسها للأسابيع القادمة.', ctDate: 'التاريخ', ctFrom: 'من', ctTo: 'إلى', ctWeeks: 'التكرار (عدد الأسابيع)', ctAdd: 'أضف المواعيد', ctList: 'المواعيد القادمة', ctOpen: 'متاح', ctBookedBy: 'حجزه {n}', ctDel: 'حذف', ctConfirmDel: 'حذف هذا الموعد؟ إن كان محجوزًا فسيُلغى الحجز.', ctNone: 'لا مواعيد بعد.', ctBad: 'تأكد من التاريخ والوقت.', bkHead: 'احجز مكالمة', bkHelp: 'اختر وقتًا متاحًا. تظهر الأوقات حسب توقيتك. مدة كل مكالمة 30 دقيقة عبر الإنترنت.', bkNone: 'لا توجد أوقات متاحة الآن. سيضيف معلمك المزيد قريبًا.', bkConfirm: 'حجز {t}؟', bkTaken: 'سبقك أحد إلى هذا الوقت. اختر وقتًا آخر.', bkYours: 'مكالمتك المحجوزة', bkJoin: 'انضم إلى المكالمة', bkCancel: 'إلغاء الحجز', bkCancelConfirm: 'إلغاء هذا الحجز؟', bkLate: 'بقي على المكالمة أقل من 12 ساعة. راسل معلمك لتغييرها.', bkZoomNote: 'المكالمة عبر الإنترنت. اضغط على الزر في وقت المكالمة.', bkNoCalls: 'لا تبقى لديك مكالمات، لذلك الحجز مغلق.', bkNoLink: 'لم يضف معلمك رابط الاجتماع بعد. راسله من فضلك.', submitted: 'وصل تسجيلك! سيستمع إليه معلمك قريبًا.', teacherNote: 'ملاحظة المعلم',
@@ -2872,6 +2874,20 @@ async function viewSurah(n) {
   if (session) setupRecorder(n, total, student ? allowed : null);
 }
 
+/* a tab left open overnight can hold an expired login token: refresh it before saving, and retry once */
+async function freshAuth() {
+  try {
+    const { data } = await db.auth.getSession();
+    const exp = data && data.session ? data.session.expires_at * 1000 : 0;
+    if (!exp || exp - Date.now() < 90000) await db.auth.refreshSession();
+  } catch (e) { /* the retry below handles it */ }
+}
+async function authRetry(fn) {
+  let r = await fn();
+  if (r && r.error) { try { await db.auth.refreshSession(); } catch (e) { /* ignore */ } await new Promise((ok) => setTimeout(ok, 600)); r = await fn(); }
+  return r;
+}
+
 /* ---- recorder ---- */
 function setupRecorder(n, total, allowed) {
   if (!$("#recbtn")) return;   // teachers and visitors have no recording panel
@@ -2927,20 +2943,21 @@ function setupRecorder(n, total, allowed) {
     }
     sb.disabled = true; sb.textContent = t('sending');
     try {
+      await freshAuth();
       if (allowed) {   // a student can have only a few recordings waiting at once
         const w = await db.from('recordings').select('id', { count: 'exact', head: true }).eq('student_id', session.user.id).eq('status', 'pending');
         if ((w.count || 0) >= CONFIG.MAX_PENDING) { sb.disabled = false; sb.textContent = t('submit'); msg.innerHTML = `<div class="msg err">${t('recLimit').replace('{n}', CONFIG.MAX_PENDING)}</div>`; return; }
       }
       const ext = (blob.type || '').includes('mp4') ? 'm4a' : 'webm';
       const path = `${session.user.id}/${Date.now()}.${ext}`;
-      const up = await db.storage.from('recordings').upload(path, blob, { contentType: blob.type || 'audio/webm' });
+      const up = await authRetry(() => db.storage.from('recordings').upload(path, blob, { contentType: blob.type || 'audio/webm' }));
       if (up.error) throw up.error;
       const row = {
         student_id: session.user.id, surah_number: n, from_ayah: from, to_ayah: to, audio_path: path,
         ...(riwaya === 'warsh' ? { riwaya: 'warsh' } : {}),
       };
       let isRev = true; for (let k = from; k <= to; k++) if (!(covered[n] && covered[n].has(k))) { isRev = false; break; }   // already approved before = a revision
-      let ins = await db.from('recordings').insert(isRev ? { ...row, is_revision: true } : row);
+      let ins = await authRetry(() => db.from('recordings').insert(isRev ? { ...row, is_revision: true } : row));
       if (ins.error && isRev) ins = await db.from('recordings').insert(row);   // before add-revision.sql was run
       if (ins.error) throw ins.error;
       result.innerHTML = `<div class="msg ok">${t('submitted')} <a href="/mine">${t('mine')}</a></div>`;
@@ -2949,7 +2966,9 @@ function setupRecorder(n, total, allowed) {
     } catch (e) {
       console.error(e);
       sb.disabled = false; sb.textContent = t('submit');
-      msg.innerHTML = `<div class="msg err">${t('errGeneric')}</div>`;
+      const why = String((e && (e.message || e.error_description)) || e || '');
+      const authBad = (e && (e.status === 401 || e.statusCode === '401' || e.statusCode === 401)) || /jwt|token|expired|not authenticated|row-level security/i.test(why);
+      msg.innerHTML = `<div class="msg err">${authBad ? `${t('sessionGone')} <a href="/login" target="_blank" rel="noopener">${t('login')}</a>` : t('errGeneric')}<br><small>${esc(why.slice(0, 140))}</small></div>`;
     }
   }
 }
