@@ -73,6 +73,12 @@ const I18N = {
     search: 'Search a surah by name or number…', ayahs: 'ayahs', playAll: '▶ Play surah', stop: '■ Stop',
     play: '▶', record: '🎙 Start recording', stopRec: '■ Stop recording', rerecord: 'Record again',
     submit: 'Send to teacher', sending: 'Sending…', fromAyah: 'From ayah', toAyah: 'To ayah',
+    recGo: 'Record', tipsTitle: 'Tips for memorizing',
+    tip1h: 'Listen first', tip1: 'Hear the ayahs many times before you start memorizing.',
+    tip2h: 'Use a Mushaf', tip2: 'Read from the same Mushaf every time.',
+    tip3h: 'A little each day', tip3: '3 to 5 ayahs you keep beat a page you forget.',
+    tip4h: 'Understand it', tip4: 'Knowing what the ayahs mean helps them stick.',
+    tip5h: 'Write it down', tip5: 'Write from memory, then check it against the Mushaf.',
     recordTitle: 'Record your memorization', recordHelp: 'Recite the ayahs on this page from memory, record yourself, then send it to your teacher.',
     pending: 'Waiting for review', approved: 'Approved ✓', retry: 'Try again',
     askGoalHead: 'Choose a surah', askGoalHelp: 'Pick the surah you would like to memorize. Your teacher will choose which ayahs to start with, and it will appear in your own surahs.', askGoalBtn: 'Ask my teacher', goalWaitTitle: 'Waiting for your teacher', goalWaitItem: 'Your teacher will choose the ayahs', goalReqTitle: 'Surah requests', goalReqSet: 'Set the ayahs', ayahsInSurah: 'Ayahs: {n}', goalReqInvalid: 'Please check the ayah numbers.', mkAyah: 'Ayah {a}', mkHint: 'To mark a mistake, tap a word. Tap a second word to mark a few words together.', mkRec: 'Record voice note', mkStop: 'Stop', mkAgain: 'Record again', mkAdd: 'Add mark', mkCancel: 'Cancel', mkList: 'Marked places: {n}', mkNoVoice: 'No voice note', mkTitle: 'Marked words', newTag: 'New review', mkHint3: 'Your teacher marked these words. Practise them again.', mkErr: 'The voice note could not be played. Please try again in a moment.', mkHint2: 'Words with a speaker icon have a voice note from your teacher. Tap one to listen.', mkHome: 'Your teacher marked {n} place(s) and left voice notes. Tap to listen.', recLockedTitle: 'Recording opens with your path', recLockedText: 'You can read and listen to every surah. To record this one, ask your teacher to add it to your path.', recAsk: 'Ask my teacher to add it', recAsked: 'Request sent. Your teacher will choose the ayahs for you.', recWaiting: 'Waiting for your teacher to choose the ayahs.', recAllowed: 'Ayahs open for recording: {r}', recNotOpen: 'These ayahs are not open for recording yet. Choose ayahs from the list above.', recLimit: 'You already have {n} recordings waiting for your teacher. Please wait for a review before sending more.', navCalls: 'My calls', callsRemain: 'calls remaining', callsNext: 'Next call', callsNextNone: 'No time set yet. Your teacher will arrange it with you.', callsHistory: 'History', callsUsed: 'Call done', callsAdded: '{n} calls added', callsNoHist: 'Nothing yet.', callsSave: 'Save call time', navCallTimes: 'Call times', ctLinkBad: 'The link must start with https://', ctMissing: 'Please run add-call-booking.sql in Supabase first.', ctZoom: 'Meeting link (Zoom, Google Meet\u2026)', ctZoomHelp: 'Students see this link only after they book a call.', ctSave: 'Save', ctAddHead: 'Add free times', ctAddHelp: 'Each call is 30 minutes. For example 17:00 to 19:00 makes 4 times. Use "Repeat" to add the same times for the next weeks.', ctDate: 'Date', ctFrom: 'From', ctTo: 'To', ctWeeks: 'Repeat for weeks', ctAdd: 'Add times', ctList: 'Upcoming times', ctOpen: 'Open', ctBookedBy: 'Booked by {n}', ctDel: 'Remove', ctConfirmDel: 'Remove this time? A booking on it will be cancelled.', ctNone: 'No times yet.', ctBad: 'Please check the date and the times.', bkHead: 'Book a call', bkHelp: 'Choose a free time. Times are shown in your own time zone. Each call is 30 minutes, online.', bkNone: 'No free times right now. Your teacher will add more soon.', bkConfirm: 'Book {t}?', bkTaken: 'That time was just taken. Please choose another.', bkYours: 'Your booked call', bkJoin: 'Join the call', bkCancel: 'Cancel booking', bkCancelConfirm: 'Cancel this booking?', bkLate: 'The call is less than 12 hours away. Please message your teacher to change it.', bkZoomNote: 'The call is online. Press the button at the time of the call.', bkNoCalls: 'You have no calls left, so booking is closed.', bkNoLink: 'Your teacher has not added the meeting link yet. Please message them.', submitted: 'Sent! Your teacher will review it soon.', teacherNote: "Teacher's note",
@@ -135,6 +141,12 @@ const I18N = {
     search: 'ابحث عن سورة بالاسم أو الرقم…', ayahs: 'آية', playAll: '▶ استماع للسورة', stop: '■ إيقاف',
     play: '▶', record: '🎙 ابدأ التسجيل', stopRec: '■ إيقاف التسجيل', rerecord: 'إعادة التسجيل',
     submit: 'إرسال إلى المعلم', sending: 'جارٍ الإرسال…', fromAyah: 'من الآية', toAyah: 'إلى الآية',
+    recGo: 'سجّل', tipsTitle: 'نصائح للحفظ',
+    tip1h: 'استمع أولًا', tip1: 'اسمع الآيات مرات كثيرة قبل أن تبدأ الحفظ.',
+    tip2h: 'اقرأ من المصحف', tip2: 'والأفضل أن يكون المصحف نفسه في كل مرة.',
+    tip3h: 'قليلًا كل يوم', tip3: 'ثلاث إلى خمس آيات تثبت خير من صفحة تُنسى.',
+    tip4h: 'افهم المعنى', tip4: 'فهم الآيات يعينك على ثباتها في الذاكرة.',
+    tip5h: 'اكتب ما حفظت', tip5: 'اكتب من ذاكرتك، ثم صحّح من المصحف.',
     recordTitle: 'سجّل حفظك', recordHelp: 'اقرأ الآيات الموجودة في هذه الصفحة من حفظك، وسجّل تلاوتك، ثم أرسلها إلى معلمك.',
     pending: 'بانتظار المراجعة', approved: 'معتمدة ✓', retry: 'تحتاج إلى إعادة',
     askGoalHead: 'اختر سورة', askGoalHelp: 'اختر السورة التي تريد حفظها. سيحدّد لك معلمك الآيات التي تبدأ بها، ثم تظهر في سورك الخاصة.', askGoalBtn: 'اطلب من معلّمي', goalWaitTitle: 'بانتظار معلّمك', goalWaitItem: 'سيحدّد معلمك الآيات', goalReqTitle: 'طلبات السور', goalReqSet: 'تحديد الآيات', ayahsInSurah: 'عدد الآيات: {n}', goalReqInvalid: 'تأكد من أرقام الآيات.', mkAyah: 'الآية {a}', mkHint: 'لتعليم خطأ، اضغط على الكلمة. واضغط على كلمة أخرى لتعليم عدّة كلمات معًا.', mkRec: 'سجّل ملاحظة صوتية', mkStop: 'إيقاف', mkAgain: 'سجّل من جديد', mkAdd: 'أضف التعليم', mkCancel: 'إلغاء', mkList: 'المواضع المعلَّمة: {n}', mkNoVoice: 'بلا ملاحظة صوتية', mkTitle: 'الكلمات المعلَّمة', newTag: 'مراجعة جديدة', mkHint3: 'علّم لك معلمك هذه الكلمات. أعد التدرّب عليها.', mkErr: 'تعذّر تشغيل الملاحظة الصوتية. حاول مرة أخرى بعد قليل.', mkHint2: 'الكلمات التي بجانبها رمز السماعة عليها ملاحظة صوتية من معلمك. اضغط عليها لتسمعها.', mkHome: 'علّم معلمك مواضع في تلاوتك وترك لك ملاحظات صوتية: {n}. اضغط للاستماع.', recLockedTitle: 'التسجيل يفتح مع مسارك', recLockedText: 'يمكنك قراءة كل سورة والاستماع إليها. وإذا أردت تسجيل هذه السورة فاطلب من معلمك إضافتها إلى مسارك.', recAsk: 'اطلب من معلّمي إضافتها', recAsked: 'وصل طلبك. سيحدّد لك معلمك الآيات.', recWaiting: 'بانتظار أن يحدّد معلمك الآيات.', recAllowed: 'الآيات المفتوحة للتسجيل: {r}', recNotOpen: 'هذه الآيات غير مفتوحة للتسجيل بعد. اختر آيات من القائمة أعلاه.', recLimit: 'لديك تسجيلات تنتظر معلمك: {n}. انتظر المراجعة قبل إرسال المزيد.', navCalls: 'مكالماتي', callsRemain: 'مكالمات متبقية', callsNext: 'المكالمة القادمة', callsNextNone: 'لم يُحدَّد موعد بعد. سيتفق معك معلمك على الوقت.', callsHistory: 'السجل', callsUsed: 'تمّت مكالمة', callsAdded: 'عدد المكالمات المضافة: {n}', callsNoHist: 'لا شيء بعد.', callsSave: 'حفظ موعد المكالمة', navCallTimes: 'مواعيد المكالمات', ctLinkBad: 'يجب أن يبدأ الرابط بـ https://', ctMissing: 'شغّل ملف add-call-booking.sql في Supabase أولًا.', ctZoom: 'رابط الاجتماع (Zoom أو Google Meet…)', ctZoomHelp: 'لا يرى الطلاب هذا الرابط إلا بعد حجز مكالمة.', ctSave: 'حفظ', ctAddHead: 'أضف أوقاتًا متاحة', ctAddHelp: 'مدة كل مكالمة 30 دقيقة. مثلًا من 17:00 إلى 19:00 تعطي 4 مواعيد. استخدم «التكرار» لإضافة الأوقات نفسها للأسابيع القادمة.', ctDate: 'التاريخ', ctFrom: 'من', ctTo: 'إلى', ctWeeks: 'التكرار (عدد الأسابيع)', ctAdd: 'أضف المواعيد', ctList: 'المواعيد القادمة', ctOpen: 'متاح', ctBookedBy: 'حجزه {n}', ctDel: 'حذف', ctConfirmDel: 'حذف هذا الموعد؟ إن كان محجوزًا فسيُلغى الحجز.', ctNone: 'لا مواعيد بعد.', ctBad: 'تأكد من التاريخ والوقت.', bkHead: 'احجز مكالمة', bkHelp: 'اختر وقتًا متاحًا. تظهر الأوقات حسب توقيتك. مدة كل مكالمة 30 دقيقة عبر الإنترنت.', bkNone: 'لا توجد أوقات متاحة الآن. سيضيف معلمك المزيد قريبًا.', bkConfirm: 'حجز {t}؟', bkTaken: 'سبقك أحد إلى هذا الوقت. اختر وقتًا آخر.', bkYours: 'مكالمتك المحجوزة', bkJoin: 'انضم إلى المكالمة', bkCancel: 'إلغاء الحجز', bkCancelConfirm: 'إلغاء هذا الحجز؟', bkLate: 'بقي على المكالمة أقل من 12 ساعة. راسل معلمك لتغييرها.', bkZoomNote: 'المكالمة عبر الإنترنت. اضغط على الزر في وقت المكالمة.', bkNoCalls: 'لا تبقى لديك مكالمات، لذلك الحجز مغلق.', bkNoLink: 'لم يضف معلمك رابط الاجتماع بعد. راسله من فضلك.', submitted: 'وصل تسجيلك! سيستمع إليه معلمك قريبًا.', teacherNote: 'ملاحظة المعلم',
@@ -860,6 +872,9 @@ const ICONS = {
   flame: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 3.5-1 5-2.500 7C8.300 10.600 8 12 8.500 13.500 7 12.800 6.300 11.500 6.300 10 4.500 12 4 14 4 15.500 4 19 7.600 22 12 22s8-3 8-6.500c0-4-3-6-4-9-1 1.500-1.800 2.200-3 2.500C13.500 7 13.500 4 12 2z"/></svg>',
   clock: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
   user: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>',
+  pen: svgi('<path d="M4 20l4-1 11-11a2.1 2.1 0 00-3-3L5 16l-1 4z"/><path d="M14 7l3 3"/>'),
+  bulb: svgi('<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0012 3z"/>'),
+  sprout: svgi('<path d="M12 21v-9"/><path d="M12 12C12 8 9.500 6 5 6c0 4 2.500 6 7 6z"/><path d="M12 14c0-3 2-5 6-5 0 3-2 5-6 5z"/>'),
   star: svgi('<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>'),
   money: svgi('<circle cx="12" cy="12" r="9"/><path d="M14.8 9.3c-.4-1-1.5-1.7-2.8-1.7-1.6 0-2.8.9-2.8 2.1 0 3 5.8 1.4 5.8 4.4 0 1.2-1.2 2.1-2.9 2.1-1.4 0-2.5-.7-2.9-1.7M12 5.8v1.8M12 16.4v1.8"/>'),
   shield: svgi('<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>'),
@@ -2673,31 +2688,31 @@ async function viewSurah(n) {
     </div>` : `<div class="card center"><p>${t('loginToRecord')}</p>
       <a class="btn primary" href="/login">${t('login')}</a></div>`;
 
-  const foldTitle = session && !isTeacher() && student && !allowed.size ? `${ICONS.lock} ${t('recLockedTitle')}` : `\ud83c\udf99 ${t('recordTitle')}`;
-  const recFold = recPanel && session && !isTeacher() ? `<details class="recfold" id="recfold" ${qp.get('from') ? 'open' : ''}><summary>${foldTitle}</summary>${recPanel}</details>` : recPanel;
+  const qOpen = !!qp.get('from');
+  const tipsHtml = session && isTeacher() ? '' : `<details class="tips"><summary><span class="tipsic">${ICONS.bulb}</span>${t('tipsTitle')}</summary>
+      <div class="tipgrid">${[['headphones', 1], ['book', 2], ['sprout', 3], ['bulb', 4], ['pen', 5]].map(([ic, k]) => `<div class="tip"><i>${ICONS[ic]}</i><div><b>${t('tip' + k + 'h')}</b><span>${t('tip' + k)}</span></div></div>`).join('')}</div></details>`;
   app.innerHTML = `
     <p><a class="backlink" href="/">${t('back')}</a></p>
-    <div class="readgrid">
-    <aside class="readside">
-    <div class="surahhead">
-      <h1>${esc(s.name)}</h1>
-      <div class="meta"><bdi>${esc(s.englishName)} \u2014 ${esc(s.englishNameTranslation)}</bdi></div>
-      <div class="shpills">
-        ${s.revelationType ? `<span class="pill ${s.revelationType === 'Medinan' ? 'md' : 'mk'}">${t(s.revelationType === 'Medinan' ? 'medinan' : 'meccan')}</span>` : ''}
-        <span class="pill">${total} ${t('ayahs')}</span>
-        <span class="pill">${esc(t('inJuzN').replace('{n}', juzOf(n, 1) === juzOf(n, s.numberOfAyahs) ? juzOf(n, 1) : juzOf(n, 1) + '\u2013' + juzOf(n, s.numberOfAyahs)))}</span>
+    <div class="surahhead cmp">
+      <div class="shtitle">
+        <h1>${esc(s.name)}</h1>
+        <div class="meta"><bdi>${esc(s.englishName)} \u2014 ${esc(s.englishNameTranslation)}</bdi></div>
+        <div class="shpills">
+          ${s.revelationType ? `<span class="pill ${s.revelationType === 'Medinan' ? 'md' : 'mk'}">${t(s.revelationType === 'Medinan' ? 'medinan' : 'meccan')}</span>` : ''}
+          <span class="pill">${total} ${t('ayahs')}</span>
+          <span class="pill">${esc(t('inJuzN').replace('{n}', juzOf(n, 1) === juzOf(n, s.numberOfAyahs) ? juzOf(n, 1) : juzOf(n, 1) + '\u2013' + juzOf(n, s.numberOfAyahs)))}</span>
+        </div>
       </div>
-      <p class="actions2"><button class="primary" id="playall">${t('playAll')}</button>
-        ${student ? `<button class="chipbtn" id="goalbtn" ${mine || waiting ? 'disabled' : ''}>${mine ? t('inMyGoals') : waiting ? t('goalWaitTitle') : t('addToGoals')}</button>` : ''}</p>
-      <div class="reciterbox">
-        <label for="reciter">${t('reciterLabel')}</label>
-        <select id="reciter">${recitersFor().map((r) => `<option value="${r.id}" ${r.id === currentReciter().id ? 'selected' : ''}>${esc(r[lang])}</option>`).join('')}</select>
+      <div class="shactions">
+        <button class="primary" id="playall">${t('playAll')}</button>
+        ${student ? `<button class="chipbtn" id="goalbtn" ${mine || waiting ? 'disabled' : ''}>${mine ? t('inMyGoals') : waiting ? t('goalWaitTitle') : t('addToGoals')}</button>` : ''}
+        ${recPanel ? `<button class="recgo ${qOpen ? 'on' : ''}" id="recgo" aria-expanded="${qOpen}" aria-controls="recpanelwrap">${ICONS.mic}<span>${t('recGo')}</span></button>` : ''}
+        <span class="recsel">${ICONS.headphones}<select id="reciter" aria-label="${esc(t('reciterLabel'))}">${recitersFor().map((r) => `<option value="${r.id}" ${r.id === currentReciter().id ? 'selected' : ''}>${esc(r[lang])}</option>`).join('')}</select></span>
         <div class="muted small" id="playmsg"></div>
       </div>
     </div>
-    ${recFold}
-    </aside>
-    <div class="readmain">
+    ${tipsHtml}
+    ${recPanel ? `<div id="recpanelwrap" ${qOpen ? '' : 'hidden'}>${recPanel}</div>` : ''}
     ${riwaya === 'warsh'
       ? (n !== 9 ? '<div class="basmala warsh">بِسْمِ اِ۬للهِ اِ۬لرَّحْمَٰنِ اِ۬لرَّحِيمِ</div>' : '')
       : (n !== 1 && n !== 9 ? '<div class="basmala">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>' : '')}
@@ -2709,8 +2724,8 @@ async function viewSurah(n) {
       return `<nav class="surahnav">${pv ? `<a class="snav prev" href="/surah/${pv.number}"><span class="arr">\u2039</span><span><small>${t('prevS')}</small><b>${nmS(pv)}</b></span></a>` : '<span></span>'}
         ${nx ? `<a class="snav next" href="/surah/${nx.number}"><span><small>${t('nextS')}</small><b>${nmS(nx)}</b></span><span class="arr">\u203a</span></a>` : '<span></span>'}</nav>`;
     })()}
-    </div></div>`;
-  { const fold = $('#recfold'); if (fold) { const mq = window.matchMedia('(min-width: 1200px)'); const sync = () => { if (fold.isConnected && mq.matches) fold.open = true; }; sync(); mq.onchange = sync; } }
+`;
+  { const go = $('#recgo'), wrap = $('#recpanelwrap'); if (go && wrap) go.onclick = () => { const o = wrap.hidden; wrap.hidden = !o; go.classList.toggle('on', o); go.setAttribute('aria-expanded', String(o)); if (o) wrap.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }; }
   if (location.hash.startsWith('#ayah-')) setTimeout(() => { const el = document.querySelector(location.hash); if (el) { el.scrollIntoView({ block: 'center' }); el.classList.add('flash'); } }, 120);
 
   if ($('#goalbtn')) $('#goalbtn').onclick = async () => { $('#goalbtn').disabled = true; await askGoal(n); $('#goalbtn').textContent = t('goalWaitTitle'); };
