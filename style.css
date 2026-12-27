@@ -1846,3 +1846,41 @@ details.gbj .gbrange { margin-bottom: .6rem; }
 }
 
 details.jrn > summary .goalbar { background: rgba(15,76,58,.12); }
+
+/* ---------- reading page: teacher/controls beside the text on wide screens, compact on small ones ---------- */
+.readgrid { display: block; }
+.readside .surahhead { padding: 1rem .8rem .8rem; margin: .2rem 0 .8rem; }
+.readside .surahhead h1 { font-size: clamp(1.9rem, 6vw, 2.4rem); }
+.readside .shpills { margin-top: .4rem; }
+.readside .actions2 { margin: .7rem 0 .5rem; }
+.readside .reciterbox { margin-bottom: .2rem; display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; max-width: 420px; }
+.readside .reciterbox label { margin: 0; white-space: nowrap; }
+.readside .reciterbox select { flex: 1; min-width: 160px; }
+.readside .reciterbox .small { flex-basis: 100%; margin: 0; min-height: 0; }
+.readside .basmala, .readmain .basmala { margin-top: .2rem; }
+details.recfold { margin: 0 0 .8rem; }
+details.recfold > summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; gap: .5rem; font-weight: 700; font-size: 1.05rem;
+  padding: .75rem 1rem; border: 1px solid var(--gold); border-radius: 14px; background: var(--gold-soft); color: var(--ink);
+}
+details.recfold > summary::-webkit-details-marker { display: none; }
+details.recfold > summary::after { content: "\203A"; margin-inline-start: auto; font-size: 1.4rem; line-height: 1; transition: transform .2s; transform: rotate(90deg); }
+details.recfold[open] > summary::after { transform: rotate(-90deg); }
+details.recfold[open] > summary { border-end-start-radius: 0; border-end-end-radius: 0; }
+details.recfold .recpanel { margin-top: 0; border-start-start-radius: 0; border-start-end-radius: 0; border-top: 0; }
+details.recfold .recpanel > h3 { display: none; }
+.readside .recpanel { padding: 1rem 1.1rem; }
+@media (min-width: 1200px) {
+  .readgrid { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 1.4rem; align-items: start; }
+  .readside { grid-column: 2; grid-row: 1; position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow-y: auto; padding: 2px; scrollbar-width: thin; }
+  .readmain { grid-column: 1; grid-row: 1; min-width: 0; }
+  details.recfold > summary { display: none; }
+  details.recfold .recpanel { border-radius: 18px; border-top: 1px solid var(--gold); }
+  details.recfold .recpanel > h3 { display: block; }
+  .readside .recpanel { margin: 0; }
+  .readside .recsteps { margin: .4rem 0; padding-inline-start: 1.1rem; font-size: .92rem; }
+  .readside .recpanel .muted { font-size: .88rem; }
+  .readside .reciterbox { display: block; }
+  .readside .reciterbox label { display: block; margin-bottom: .25rem; }
+  .readside .reciterbox select { width: 100%; }
+}
