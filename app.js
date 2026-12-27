@@ -2673,8 +2673,12 @@ async function viewSurah(n) {
     </div>` : `<div class="card center"><p>${t('loginToRecord')}</p>
       <a class="btn primary" href="/login">${t('login')}</a></div>`;
 
+  const foldTitle = session && !isTeacher() && student && !allowed.size ? `${ICONS.lock} ${t('recLockedTitle')}` : `\ud83c\udf99 ${t('recordTitle')}`;
+  const recFold = recPanel && session && !isTeacher() ? `<details class="recfold" id="recfold" ${qp.get('from') ? 'open' : ''}><summary>${foldTitle}</summary>${recPanel}</details>` : recPanel;
   app.innerHTML = `
     <p><a class="backlink" href="/">${t('back')}</a></p>
+    <div class="readgrid">
+    <aside class="readside">
     <div class="surahhead">
       <h1>${esc(s.name)}</h1>
       <div class="meta"><bdi>${esc(s.englishName)} \u2014 ${esc(s.englishNameTranslation)}</bdi></div>
@@ -2691,7 +2695,9 @@ async function viewSurah(n) {
         <div class="muted small" id="playmsg"></div>
       </div>
     </div>
-    ${recPanel}
+    ${recFold}
+    </aside>
+    <div class="readmain">
     ${riwaya === 'warsh'
       ? (n !== 9 ? '<div class="basmala warsh">بِسْمِ اِ۬للهِ اِ۬لرَّحْمَٰنِ اِ۬لرَّحِيمِ</div>' : '')
       : (n !== 1 && n !== 9 ? '<div class="basmala">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>' : '')}
@@ -2702,7 +2708,9 @@ async function viewSurah(n) {
       const nmS = (x) => esc(lang === 'ar' ? x.name : x.englishName);
       return `<nav class="surahnav">${pv ? `<a class="snav prev" href="/surah/${pv.number}"><span class="arr">\u2039</span><span><small>${t('prevS')}</small><b>${nmS(pv)}</b></span></a>` : '<span></span>'}
         ${nx ? `<a class="snav next" href="/surah/${nx.number}"><span><small>${t('nextS')}</small><b>${nmS(nx)}</b></span><span class="arr">\u203a</span></a>` : '<span></span>'}</nav>`;
-    })()}`;
+    })()}
+    </div></div>`;
+  { const fold = $('#recfold'); if (fold) { const mq = window.matchMedia('(min-width: 1200px)'); const sync = () => { if (fold.isConnected && mq.matches) fold.open = true; }; sync(); mq.onchange = sync; } }
   if (location.hash.startsWith('#ayah-')) setTimeout(() => { const el = document.querySelector(location.hash); if (el) { el.scrollIntoView({ block: 'center' }); el.classList.add('flash'); } }, 120);
 
   if ($('#goalbtn')) $('#goalbtn').onclick = async () => { $('#goalbtn').disabled = true; await askGoal(n); $('#goalbtn').textContent = t('goalWaitTitle'); };
