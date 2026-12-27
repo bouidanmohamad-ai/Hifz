@@ -2695,8 +2695,8 @@ async function viewSurah(n) {
     <p><a class="backlink" href="/">${t('back')}</a></p>
     <div class="surahhead cmp">
       <div class="shtitle">
-        <h1>${esc(s.name)}</h1>
-        <div class="meta"><bdi>${esc(s.englishName)} \u2014 ${esc(s.englishNameTranslation)}</bdi></div>
+        <h1 class="sname"><span class="snum" aria-hidden="true"><b>${n}</b></span>
+          <span class="stxt"><b>${esc(lang === 'ar' ? s.name.replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]/g, '').replace(/\u0671/g, '\u0627') : s.englishName)}</b>${lang === 'ar' ? '' : `<small>${esc(s.englishNameTranslation)}</small>`}</span></h1>
         <div class="shpills">
           ${s.revelationType ? `<span class="pill ${s.revelationType === 'Medinan' ? 'md' : 'mk'}">${t(s.revelationType === 'Medinan' ? 'medinan' : 'meccan')}</span>` : ''}
           <span class="pill">${total} ${t('ayahs')}</span>
