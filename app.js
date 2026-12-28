@@ -251,17 +251,15 @@ Object.assign(I18N.ar, {
 
 /* ---- words for the map and the "surahs I already know" page ---- */
 Object.assign(I18N.en, {
-  mpSub: 'Everything you have memorized, and what needs your attention.', mpSurahs: 'surahs', mpAyahs: 'ayahs', mpTodoN: 'to do',
-  mpTodo: 'To do now', mpNothing: 'Nothing to do here. Everything is strong, Masha\u2019Allah!', mpMine: 'My surahs', mpAdd: 'I already know more surahs',
-  mpFix1: '1 ayah to fix', mpFixN: '{n} ayahs to fix', mpRevise: 'Time to revise', mpAgain: 'Memorize again', mpShow: 'See the mistakes', mpHide: 'Hide the mistakes', mpRec: 'Record', mpOpen: 'Open',
-  mpStrong: 'Strong', mpSoon: 'Revise soon', mpNow: 'Revise now', mpPart: '{a} of {b} ayahs', mpWait: 'Waiting to be heard on your call: {n}', mpBegin: 'Your first surah will appear here after your teacher approves it.',
+  mpKnown: '{a} of 114 surahs', mpTap: 'Tap a surah to see it.', mpAdd: 'I already know more surahs', mpClose: 'Close',
+  mpFix1: '1 ayah to fix', mpFixN: '{n} ayahs to fix', mpAgain: 'Your teacher asked you to memorize it again', mpStrong: 'Strong', mpSoon: 'Revise soon', mpNow: 'Revise now', mpNot: 'Not yet', mpNotL: 'Not memorized yet',
+  mpPart: '{a} of {b} ayahs memorized', mpWaitS: 'On your call', mpWaitL: 'Waiting to be heard on your call', mpFixBtn: 'Fix it now', mpRevBtn: 'Revise', mpOpen: 'Open',
   knS1: 'Tick your surahs', knS2: 'Book a call', knS3: 'Recite, and they turn green', knMore: 'Show more hizbs', knPick: 'Which surahs do you know?', knOf: '{a} of {b}',
 });
 Object.assign(I18N.ar, {
-  mpSub: 'كل ما حفظته، وما يحتاج إلى عنايتك الآن.', mpSurahs: 'السور', mpAyahs: 'الآيات', mpTodoN: 'المطلوب',
-  mpTodo: 'المطلوب الآن', mpNothing: 'لا شيء مطلوب الآن. حفظك ثابت، ما شاء الله!', mpMine: 'سوري', mpAdd: 'أحفظ سورًا أخرى',
-  mpFix1: 'آية واحدة للتصحيح', mpFixN: 'آيات للتصحيح: {n}', mpRevise: 'حان وقت المراجعة', mpAgain: 'احفظها من جديد', mpShow: 'اعرض الأخطاء', mpHide: 'أخفِ الأخطاء', mpRec: 'سجّل', mpOpen: 'افتح',
-  mpStrong: 'ثابتة', mpSoon: 'راجعها قريبًا', mpNow: 'راجعها الآن', mpPart: '{a} من {b} آيات', mpWait: 'سور تنتظر الاستماع إليها في المكالمة: {n}', mpBegin: 'ستظهر أول سورة هنا بعد أن يعتمدها معلمك.',
+  mpKnown: 'السور: {a} من 114', mpTap: 'اضغط على سورة لترى حالتها.', mpAdd: 'أحفظ سورًا أخرى', mpClose: 'إغلاق',
+  mpFix1: 'آية واحدة للتصحيح', mpFixN: 'آيات للتصحيح: {n}', mpAgain: 'طلب منك معلمك أن تحفظها من جديد', mpStrong: 'ثابتة', mpSoon: 'راجعها قريبًا', mpNow: 'راجعها الآن', mpNot: 'ليس بعد', mpNotL: 'لم تحفظها بعد',
+  mpPart: 'حفظت {a} من {b} آيات', mpWaitS: 'في المكالمة', mpWaitL: 'تنتظر الاستماع إليها في المكالمة', mpFixBtn: 'صحّحها الآن', mpRevBtn: 'راجعها', mpOpen: 'افتح',
   knS1: 'اختر سورك', knS2: 'احجز مكالمة', knS3: 'اقرأها فتُعتمد لك', knMore: 'اعرض أحزابًا أخرى', knPick: 'ما السور التي تحفظها؟', knOf: '{a} من {b}',
 });
 
@@ -1184,7 +1182,7 @@ function markNav() {   // highlight the menu link of the page you are on
   document.body.classList.toggle('onwho', here === '/who');   // the student picker is a screen of its own: no menu, only the choice
   document.body.classList.toggle('nosearch', !(here === '/' || here === '/surahs'));   // the search bar belongs to the home page and the surahs only
   $$('#side nav a, #tabbar a').forEach((a) => a.classList.toggle('active', !a.dataset.scroll && a.getAttribute('href') === here));
-  document.body.classList.toggle('nohelp', path() === '/known' || path().startsWith('/session/'));
+  document.body.classList.toggle('nohelp', ['/known', '/map'].includes(path()) || path().startsWith('/session/'));
   movePill();
 }
 
@@ -1807,46 +1805,55 @@ function homePreview() {
   return `<section class="preview" id="preview"><h2>${t('previewTitle')}</h2><div class="vframe">${inner}</div></section>`;
 }
 
+/* the whole Quran as one map: all 114 surahs always have their place, and the memorized ones light up */
 async function viewMap() {
   const app = $('#app');
   if (!session) { location.assign('/login'); return; }
-  const claims = await loadClaims(session.user.id, riwaya), wait = waitingClaims(claims, myChecks);
-  const order = orderedSurahs().map((s) => s.number), nm = (n) => esc(surahTitle(surahs[n - 1]));
-  const have = order.filter((n) => covered[n] && covered[n].size);
-  const ayahs = have.reduce((m, n) => m + covered[n].size, 0);
-  // 1. one list of what to do, each surah once: mistakes from the call first, then revision
-  const due = have.filter((n) => freshness(n).state === 'due');
-  const todoL = order.filter((n) => fixes[n]).concat(due.filter((n) => !fixes[n]));
-  const row = (n, i) => {
-    const l = fixAyahs(n), ok = l.filter((a) => fixes[n][a].ok).length, again = l.length > ok, isDue = due.includes(n);
-    const tags = [again ? `<em class="mptag red">${t('mpAgain')}</em>` : l.length ? `<em class="mptag red">${esc(t(l.length === 1 ? 'mpFix1' : 'mpFixN').replace('{n}', l.length))}</em>` : '', isDue && !again ? `<em class="mptag gold">${t('mpRevise')}</em>` : ''].join('');
-    return `<div class="mprow" style="--i:${Math.min(i, 8)}"><span class="mpnum">${n}</span><div class="mpname"><b>${nm(n)}</b><div>${tags}</div></div>
-      <div class="mpact">${l.length ? `<button class="mpsee" data-see="${n}" aria-expanded="false">${t('mpShow')}</button>` : ''}<a class="btn small primary" href="${l.length && !again ? fixLink(n) : `/surah/${n}`}">${t(again ? 'mpOpen' : 'mpRec')}</a></div>
-      ${l.length ? `<div class="mpfix" hidden><div class="fixtext ${riwaya === 'warsh' ? 'warsh' : ''}" data-fix="${n}">\u2026</div></div>` : ''}</div>`;
+  const claims = await loadClaims(session.user.id, riwaya), wait = new Set(waitingClaims(claims, myChecks));
+  const order = orderedSurahs().map((s) => s.number), nm = (n) => surahTitle(surahs[n - 1]);
+  const got = (n) => (covered[n] ? covered[n].size : 0);
+  const stOf = (n) => (got(n) ? freshness(n).state : wait.has(n) ? 'wait' : 'none');
+  const have = order.filter(got);
+  const say = (n) => {   // how this surah is doing, in one line
+    const l = fixAyahs(n), st = stOf(n), out = [];
+    if (l.some((a) => !fixes[n][a].ok)) out.push(t('mpAgain'));
+    else {
+      if (l.length) out.push(t(l.length === 1 ? 'mpFix1' : 'mpFixN').replace('{n}', l.length));
+      if (got(n) && got(n) + l.length < ayahCount(n)) out.push(t('mpPart').replace('{a}', got(n)).replace('{b}', ayahCount(n)));
+      if (st === 'due' || st === 'aging' || !out.length) out.push(t({ due: 'mpNow', aging: 'mpSoon', wait: 'mpWaitL', none: 'mpNotL' }[st] || 'mpStrong'));
+    }
+    return out.join(' \u00b7 ');
   };
-  // 2. the memorized surahs, hizb by hizb
-  const jp = juzProgress(), groups = [];
-  have.forEach((n) => { const h = hizbOf(n, 1); let g = groups.find((x) => x.h === h); if (!g) groups.push(g = { h, l: [] }); g.l.push(n); });
-  groups.sort((a, b) => b.h - a.h);
+  // surahs that became green since the last visit light up
+  const key = `mapseen_${session.user.id}_${riwaya}`;
+  let seen = []; try { seen = JSON.parse(store.get(key) || '[]'); } catch (e) { /* ignore */ }
+  const fresh = have.filter((n) => !seen.includes(n));
+  store.set(key, JSON.stringify(have));
   const tile = (n) => {
-    const got = covered[n].size, all = ayahCount(n), st = freshness(n).state;
-    const label = got < all ? t('mpPart').replace('{a}', got).replace('{b}', all) : t({ due: 'mpNow', aging: 'mpSoon' }[st] || 'mpStrong');
-    return `<a class="mptile ${st}" href="/surah/${n}"><span class="mpnum">${n}</span><span><b>${nm(n)}</b><small>${esc(label)}</small></span></a>`;
+    const f = fixAyahs(n).length, part = got(n) && got(n) < ayahCount(n), k = fresh.indexOf(n);
+    return `<button type="button" class="mt ${stOf(n)}${k >= 0 ? ' lit' : ''}" ${k >= 0 ? `style="--i:${Math.min(k, 20)}"` : ''} data-m="${n}" aria-pressed="false" aria-label="${esc(`${n}. ${nm(n)}. ${say(n)}`)}"><b>${n}</b><span>${esc(nm(n))}</span>${f ? `<em class="fixn">${f}</em>` : ''}${part ? `<u style="--p:${Math.round(got(n) / ayahCount(n) * 100)}%"></u>` : ''}</button>`;
   };
-  app.innerHTML = `<section class="hero2 orn dash mphero"><div class="hero2-text"><h1>${t('navMap')}</h1><p>${t('mpSub')}</p>
-      ${claims ? `<a class="btn gold small knshine" href="/known">${t('mpAdd')}</a>` : ''}</div>
-      <div class="mpstats"><div><b data-count="${have.length}">${have.length}</b><span>${t('mpSurahs')}</span></div><div><b data-count="${ayahs}">${ayahs.toLocaleString('en')}</b><span>${t('mpAyahs')}</span></div><div class="${todoL.length ? 'hot' : ''}"><b data-count="${todoL.length}">${todoL.length}</b><span>${t('mpTodoN')}</span></div></div></section>
-    ${wait.length ? `<a class="mpwait" href="/known">${ICONS.headset}<span>${esc(t('mpWait').replace('{n}', wait.length))}</span><b>${t('khSee')}</b></a>` : ''}
-    ${have.length || todoL.length ? `<section class="card mpcard"><h2>${t('mpTodo')}</h2>${todoL.length ? todoL.map(row).join('') : `<p class="mpgood">${ICONS.check}<span>${t('mpNothing')}</span></p>`}</section>` : ''}
-    <section class="card mpcard"><h2>${t('mpMine')}</h2>
-      ${groups.map((g) => { const p = jp[g.h - 1]; return `<div class="mpgroup"><div class="mphead"><b>${esc(t('hizbN').replace('{n}', g.h))}</b><span class="mpbar"><i style="width:${p.got ? Math.max(2, p.pct) : 0}%"></i></span><small>${p.pct}%</small></div><div class="mpgrid">${g.l.map(tile).join('')}</div></div>`; }).join('') || `<p class="muted">${t('mpBegin')}</p>`}</section>`;
-  $$('[data-see]').forEach((b) => { b.onclick = async () => {
-    const n = +b.dataset.see, box = $('.mpfix', b.closest('.mprow')), el = $('[data-fix]', box);
-    box.hidden = !box.hidden;
-    b.setAttribute('aria-expanded', String(!box.hidden)); b.textContent = t(box.hidden ? 'mpShow' : 'mpHide');
-    if (box.hidden || el.dataset.ok) return;
-    try { const txt = await loadAyahs(n, riwaya); el.innerHTML = markedAyahs(txt.ar, 1, ayahCount(n), fixMarks(n), { only: true }); el.dataset.ok = '1'; } catch (e) { el.textContent = fixAyahs(n).map((a) => t('mkAyah').replace('{a}', a)).join(' \u00b7 '); }
-  }; });
+  const leg = (c, k) => `<span><i class="mdot ${c}"></i>${t(k)}</span>`;
+  app.innerHTML = `<div class="maphead"><h1>${t('navMap')}</h1><b>${esc(t('mpKnown').replace('{a}', have.length))}</b>${claims ? `<a class="chipbtn" href="/known">${t('mpAdd')}</a>` : ''}</div>
+    <div class="legend">${leg('fresh', 'mpStrong')}${leg('aging', 'mpSoon')}${leg('due', 'mpNow')}${wait.size ? leg('wait', 'mpWaitS') : ''}${leg('none', 'mpNot')}${Object.keys(fixes).length ? `<span><em class="fixn still">1</em>${t('legFix')}</span>` : ''}</div>
+    <div class="qmap">${order.map(tile).join('')}</div>
+    <div class="mbox" id="mbox" aria-live="polite"><p class="muted">${t('mpTap')}</p></div>`;
+  const box = $('#mbox');
+  let cur = 0;
+  const pick = (n) => {
+    cur = n;
+    $$('[data-m]').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.m === n)));
+    box.classList.toggle('on', !!n);
+    if (!n) { box.innerHTML = `<p class="muted">${t('mpTap')}</p>`; return; }
+    const l = fixAyahs(n), again = l.some((a) => !fixes[n][a].ok), st = stOf(n);
+    const [href, lab] = l.length && !again ? [fixLink(n), 'mpFixBtn'] : again || !got(n) ? [st === 'wait' ? '/known' : `/surah/${n}`, st === 'wait' ? 'khSee' : 'mpOpen'] : [`/surah/${n}`, st === 'fresh' ? 'mpOpen' : 'mpRevBtn'];
+    box.innerHTML = `<div class="mbrow"><i class="mdot ${st}"></i><div class="grow"><b>${n}. ${esc(nm(n))}</b><small>${esc(say(n))}</small></div><a class="btn small primary" href="${href}">${t(lab)}</a><button type="button" class="xbtn" id="mbx" aria-label="${esc(t('mpClose'))}">\u00d7</button></div>
+      ${l.length ? `<div class="fixtext ${riwaya === 'warsh' ? 'warsh' : ''}" id="mbt">\u2026</div>` : ''}`;
+    $('#mbx').onclick = () => { const b = $(`[data-m="${n}"]`); pick(0); if (b) b.focus({ preventScroll: true }); };
+    if (l.length) loadAyahs(n, riwaya).then((txt) => markedAyahs(txt.ar, 1, ayahCount(n), fixMarks(n), { only: true }), () => esc(l.map((a) => t('mkAyah').replace('{a}', a)).join(' \u00b7 ')))
+      .then((h) => { if (cur === n && $('#mbt')) $('#mbt').innerHTML = h; });
+  };
+  $$('[data-m]').forEach((b) => { b.onclick = () => pick(cur === +b.dataset.m ? 0 : +b.dataset.m); });
 }
 
 async function homeFeedback() {
