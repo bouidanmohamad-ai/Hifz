@@ -12,11 +12,21 @@
   <link rel="apple-touch-icon" href="/huffaz-icon-180.png">
   <meta name="apple-mobile-web-app-title" content="Huffaz">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%20fill='none'%3E%3Crect%20width='100'%20height='100'%20rx='20'%20fill='%230f4c3a'/%3E%3Cg%20stroke='%23e5c46b'%20stroke-width='3.5'%3E%3Crect%20x='41'%20y='13'%20width='18'%20height='18'/%3E%3Crect%20x='41'%20y='13'%20width='18'%20height='18'%20transform='rotate%2845%2050%2022%29'/%3E%3C/g%3E%3Cpath%20d='M48%2040C41%2036%2031%2036%2023%2039V59C31%2056%2041%2056%2048%2061Z'%20fill='%23fbf7ea'/%3E%3Cpath%20d='M52%2040C59%2036%2069%2036%2077%2039V59C69%2056%2059%2056%2052%2061Z'%20fill='%23fbf7ea'/%3E%3Cg%20stroke='%23e5c46b'%20stroke-width='7'%20stroke-linecap='round'%3E%3Cpath%20d='M28%2090L72%2066'/%3E%3Cpath%20d='M72%2090L28%2066'/%3E%3C/g%3E%3C/svg%3E">
-  <script src="/theme.js"></script>
+  <script>
+    /* Set the theme before the page paints, so there is no flash. */
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t) t = (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Cairo:wght@600;700;800&family=Tajawal:wght@400;500;700&family=Scheherazade+New:wght@700&display=swap">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Cairo:wght@600;700;800&family=Tajawal:wght@400;500;700&family=Scheherazade+New:wght@700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Cairo:wght@600;700;800&family=Tajawal:wght@400;500;700&family=Scheherazade+New:wght@700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Cairo:wght@600;700;800&family=Tajawal:wght@400;500;700&family=Scheherazade+New:wght@700&display=swap"></noscript>
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
@@ -32,7 +42,29 @@
   </div>
   <nav id="tabbar" class="tabbar" aria-label="Quick menu"></nav>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
+  <script src="/supabase-lib.js"></script>
+  <script>if (!window.supabase) document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"><\/script>');</script>
+  <script>if (!window.supabase) document.write('<script src="https://unpkg.com/@supabase/supabase-js@2"><\/script>');</script>
+  <script>
+    /* If the site cannot start, say why on the page itself, so a screenshot is enough to find the cause. */
+    (function () {
+      var shown = false;
+      function stuck() { var a = document.getElementById('app'); var f = a && a.firstElementChild; return !!(f && f.tagName === 'P' && /^\s*(…|\.\.\.)\s*$/.test(f.textContent)); }
+      function show(why) {
+        if (shown || !stuck()) return; shown = true;
+        var a = document.getElementById('app');
+        a.innerHTML = '<div style="max-width:520px;margin:2rem auto;padding:1.2rem;border:1px solid #c9a24d;border-radius:14px;background:#fffaf0;color:#222;font:16px/1.6 sans-serif;text-align:center">' +
+          '<p><b>The page could not start.</b> Please reload. If it happens again, send a screenshot of this box.</p>' +
+          '<p dir="rtl"><b>تعذّر تشغيل الصفحة.</b> أعد تحميلها، وإن تكرّر الأمر أرسل لقطة شاشة لهذا المربع.</p>' +
+          '<p style="font:13px monospace;word-break:break-word;color:#8a3b12" id="whybox"></p>' +
+          '<button onclick="location.reload()" style="padding:.5rem 1.2rem;border-radius:999px;border:0;background:#0f4c3a;color:#fff;font-size:1rem;cursor:pointer">Reload / أعد التحميل</button></div>';
+        document.getElementById('whybox').textContent = why + ' | library: ' + (window.supabase ? 'loaded' : 'NOT loaded');
+      }
+      window.addEventListener('error', function (e) { setTimeout(function () { show((e.message || 'error') + ' (' + String(e.filename || '').split('/').pop() + ':' + (e.lineno || '?') + ')'); }, 300); });
+      window.addEventListener('unhandledrejection', function (e) { setTimeout(function () { show('promise: ' + String(e.reason && (e.reason.message || e.reason)).slice(0, 160)); }, 300); });
+      setTimeout(function () { show('still loading after 15 seconds'); }, 15000);
+    })();
+  </script>
   <script src="/app.js"></script>
 </body>
 </html>
