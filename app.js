@@ -211,6 +211,44 @@ const I18N = {
   },
 };
 
+/* ---- words for the memorization check (call page, "surahs I know", places to fix) ---- */
+Object.assign(I18N.en, {
+  knTitle: 'Surahs I already know', knIntro: 'Tick what you have already memorized. Your teacher will listen to you on a call and turn those surahs green, so you do not start from zero.',
+  knPart: 'If you know only part of a surah, tick it anyway. Your teacher will check the part you know.',
+  knAll: 'Tick all', knNone: 'Untick all', knSave: 'Save my list', knSaved: 'Your list is saved.', knCount: '{n} ticked', knGreen: 'Already green', knErr: 'This could not be saved. Please try again in a moment.',
+  knBookHead: 'Book your check call', knBookHelp: 'This call is included in your plan and does not use up any other calls. Choose a time, shown in your own time zone.',
+  knFirst: 'Tick your surahs and save the list first. Then you can choose a time.', knYours: 'Your check call', knDone: 'You have used your check call.', knStill: 'Surahs still waiting to be heard: {n}. Your teacher can open another call for you.',
+  knBookOff: 'Booking is not available right now. Please message your teacher.', knSlotGone: 'That time could not be booked. Please choose another.', knLate: 'The call is less than 12 hours away. Please message your teacher to change it.',
+  khTitle: 'Have you already memorized some of the Quran?', khText: 'You do not have to start from zero. Tick the surahs you know and recite them to your teacher on a call.', khBtn: 'Yes, choose my surahs', khNo: 'No, I am starting fresh',
+  khBook: 'Your list is saved. Now book your check call.', khBookBtn: 'Choose a time', khSee: 'See details', knLink: 'I already know more surahs',
+  fxTitle: 'Places to fix', fxIntro: 'Your teacher marked these words on the call. Practise them, then send a recording. They do not stop you from moving forward.', fxBtn: 'Practise and record', fxN: '{n} to fix', fxCard: 'Your teacher marked words here on the call', fxAgain: 'Your teacher asked you to memorize this surah again.',
+  wtTitle: 'Waiting for your call', legFix: 'Places to fix',
+  csBtn: 'Start call session', csTitle: 'Call session', csBack: 'Student page', csMap: 'Tap the surah they are reciting', csWait: 'Not heard yet', csOther: 'Another surah\u2026', csEmpty: 'This student has no surahs on the map yet. Choose one from the list.',
+  csHint: 'Tap a word to mark a mistake. Tap it again to remove the mark. Tap an ayah number to mark the whole ayah.', csPrev: 'Dotted words were marked last time.', csMarks: 'Marked ayahs: {n}',
+  csGood: 'Good', csGoodS: 'All green', csFix: 'Good except mistakes', csFixS: 'Marked ayahs to fix', csNo: 'Not memorized', csNoS: 'Learn it again',
+  csSaved: 'Saved: {s}', csUndo: 'Undo the last result', csUndoQ: 'Remove the last result for {s}?', csLast: 'Last call result: {r}, {d}', csAllHeard: 'You have heard every surah on their list.', csAyahs: 'Ayahs heard', csRange: 'Please check the ayah numbers.',
+  csMissing: 'This page needs a small database update first. Run add-call-checks.sql in Supabase.', csMore: 'Allow another check call', csMoreOk: 'The student can now book another check call.', ctCheck: 'check call', ctOpenMap: 'Open their map',
+  gh13: 'Checking surahs on a call', gp13: 'A student who already knows some surahs ticks them and books one check call, included in every plan. During the call, open Students, choose the student and press Start call session (or press Open their map in Call times). Tap a surah, tap the words they get wrong, then choose Good, Good except mistakes, or Not memorized. The student sees the marked words on My map and sends you a recording of those ayahs. You can use the same page in your normal Gold calls.',
+});
+Object.assign(I18N.ar, {
+  knTitle: 'سور أحفظها من قبل', knIntro: 'اختر السور التي تحفظها. سيستمع إليك معلمك في مكالمة ويعتمدها لك، فلا تبدأ من الصفر.',
+  knPart: 'إن كنت تحفظ جزءًا من السورة فقط فاخترها أيضًا، وسيستمع معلمك إلى الجزء الذي تحفظه.',
+  knAll: 'اختر الكل', knNone: 'ألغِ الكل', knSave: 'احفظ قائمتي', knSaved: 'حُفظت قائمتك.', knCount: 'السور المختارة: {n}', knGreen: 'معتمدة', knErr: 'تعذّر الحفظ. حاول مرة أخرى بعد قليل.',
+  knBookHead: 'احجز مكالمة الاستماع', knBookHelp: 'هذه المكالمة ضمن باقتك ولا تُخصم من مكالماتك الأخرى. اختر وقتًا، والأوقات حسب توقيتك.',
+  knFirst: 'اختر سورك واحفظ القائمة أولًا، ثم اختر الوقت.', knYours: 'موعد مكالمة الاستماع', knDone: 'لقد استعملت مكالمة الاستماع.', knStill: 'سور لم يُستمع إليها بعد: {n}. يمكن لمعلمك أن يفتح لك مكالمة أخرى.',
+  knBookOff: 'الحجز غير متاح الآن. راسل معلمك من فضلك.', knSlotGone: 'تعذّر حجز هذا الوقت. اختر وقتًا آخر.', knLate: 'بقي على المكالمة أقل من 12 ساعة. راسل معلمك لتغييرها.',
+  khTitle: 'هل تحفظ شيئًا من القرآن من قبل؟', khText: 'لا حاجة إلى أن تبدأ من الصفر. اختر السور التي تحفظها واقرأها على معلمك في مكالمة.', khBtn: 'نعم، أختار سوري', khNo: 'لا، سأبدأ من البداية',
+  khBook: 'حُفظت قائمتك. احجز الآن مكالمة الاستماع.', khBookBtn: 'اختر وقتًا', khSee: 'التفاصيل', knLink: 'أحفظ سورًا أخرى',
+  fxTitle: 'مواضع تحتاج إلى تصحيح', fxIntro: 'وضع معلمك علامة على هذه الكلمات في المكالمة. تدرّب عليها ثم أرسل تسجيلًا. وهي لا تمنعك من متابعة الحفظ.', fxBtn: 'تدرّب وسجّل', fxN: 'للتصحيح: {n}', fxCard: 'وضع معلمك علامات هنا في المكالمة', fxAgain: 'طلب منك معلمك أن تحفظ هذه السورة من جديد.',
+  wtTitle: 'في انتظار المكالمة', legFix: 'فيها مواضع للتصحيح',
+  csBtn: 'ابدأ جلسة المكالمة', csTitle: 'جلسة المكالمة', csBack: 'صفحة الطالب', csMap: 'اضغط على السورة التي يقرؤها الطالب', csWait: 'لم يُستمع إليها بعد', csOther: 'سورة أخرى\u2026', csEmpty: 'لا توجد سور في خريطة هذا الطالب بعد. اختر سورة من القائمة.',
+  csHint: 'اضغط على الكلمة لتضع عليها علامة خطأ، واضغط عليها مرة ثانية لإزالتها. واضغط على رقم الآية لتشمل العلامة الآية كلها.', csPrev: 'الكلمات المنقّطة عليها علامة من المرة الماضية.', csMarks: 'الآيات التي عليها علامة: {n}',
+  csGood: 'متقنة', csGoodS: 'تُعتمد كلها', csFix: 'متقنة إلا الأخطاء', csFixS: 'تبقى الآيات المعلَّمة للتصحيح', csNo: 'غير محفوظة', csNoS: 'يحفظها من جديد',
+  csSaved: 'تم الحفظ: {s}', csUndo: 'تراجع عن آخر نتيجة', csUndoQ: 'هل تريد حذف آخر نتيجة لسورة {s}؟', csLast: 'نتيجة آخر مكالمة: {r}، {d}', csAllHeard: 'استمعت إلى كل السور في قائمة الطالب.', csAyahs: 'الآيات المسموعة', csRange: 'تحقق من أرقام الآيات.',
+  csMissing: 'تحتاج هذه الصفحة إلى تحديث صغير لقاعدة البيانات أولًا. شغّل الملف add-call-checks.sql في Supabase.', csMore: 'اسمح بمكالمة استماع أخرى', csMoreOk: 'يمكن للطالب الآن حجز مكالمة استماع أخرى.', ctCheck: 'مكالمة استماع', ctOpenMap: 'افتح خريطته',
+  gh13: 'الاستماع إلى السور في المكالمة', gp13: 'الطالب الذي يحفظ سورًا من قبل يختارها ويحجز مكالمة استماع واحدة، وهي ضمن كل الباقات. أثناء المكالمة افتح صفحة الطلاب واختر الطالب واضغط على «ابدأ جلسة المكالمة» (أو «افتح خريطته» في صفحة المواعيد). اضغط على السورة، ثم على الكلمات التي يخطئ فيها، ثم اختر: متقنة، أو متقنة إلا الأخطاء، أو غير محفوظة. يرى الطالب الكلمات المعلَّمة في خريطة حفظه ويرسل لك تسجيلًا لتلك الآيات. ويمكنك استعمال الصفحة نفسها في مكالمات الباقة الذهبية.',
+});
+
 /* ---------------- state ---------------- */
 const store = {   // browser memory for small preferences; never crashes if the browser blocks it
   get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
@@ -624,33 +662,83 @@ function viewWho() {
   $('#whoout').onclick = async () => { await fullSignOut(); location.assign('/'); };
 }
 
+/* everything known about one student's memorization: approved recordings + what the teacher decided on calls */
+let fixes = {};      // surah -> { ayah: { marks, ok, at } }  words marked on a call and not corrected yet (ok = the rest of the surah was good)
+let myChecks = [];   // call results of this student, oldest first
+function buildMemo(recs, revs, checks) {
+  const M = { covered: {}, coveredAt: {}, coveredSpans: {}, revMap: {}, revCount: {}, fixes: {} };
+  (revs || []).forEach((x) => { M.revMap[x.surah_number] = { status: x.status, at: new Date(x.updated_at).getTime(), level: x.level || 0 }; });
+  const cover = (n, a, ts) => {
+    (M.covered[n] = M.covered[n] || new Set()).add(a);
+    M.coveredAt[n] = M.coveredAt[n] || {};
+    if (!(M.coveredAt[n][a] > ts)) M.coveredAt[n][a] = ts;
+  };
+  const span = (n, a, b) => { (M.coveredSpans[n] = M.coveredSpans[n] || []).push([a, b]); };
+  const revDays = {};   // surah -> distinct days with an approved revision recording
+  (recs || []).forEach((r) => {
+    const ts = new Date(r.reviewed_at || r.created_at).getTime();
+    if (r.is_revision) (revDays[r.surah_number] = revDays[r.surah_number] || new Set()).add(new Date(ts).toDateString());
+    span(r.surah_number, r.from_ayah, r.to_ayah);
+    for (let a = r.from_ayah; a <= r.to_ayah; a++) cover(r.surah_number, a, ts);
+  });
+  Object.keys(revDays).forEach((n) => { M.revCount[n] = revDays[n].size; });
+  sortChecks(checks).forEach((c) => {
+    const n = c.surah_number, ts = new Date(c.created_at).getTime(), bad = {};
+    (c.marks || []).forEach((m) => { (bad[m.a] = bad[m.a] || []).push(m); });
+    if (c.result !== 'no') span(n, c.from_ayah, c.to_ayah);
+    for (let a = c.from_ayah; a <= c.to_ayah; a++) {
+      if (M.fixes[n]) delete M.fixes[n][a];
+      if (bad[a]) (M.fixes[n] = M.fixes[n] || {})[a] = { marks: bad[a], ok: c.result === 'mistakes', at: ts };
+      else if (c.result !== 'no') cover(n, a, ts);
+    }
+  });
+  addCheckLevels(M.revMap, checks);
+  (recs || []).forEach((r) => {   // a recording sent after the call and approved = corrected
+    const f = M.fixes[r.surah_number], sent = new Date(r.created_at).getTime();
+    if (f) for (let a = r.from_ayah; a <= r.to_ayah; a++) if (f[a] && sent > f[a].at) delete f[a];
+  });
+  Object.keys(M.fixes).forEach((n) => { if (!Object.keys(M.fixes[n]).length) delete M.fixes[n]; });
+  return M;
+}
+const sortChecks = (l) => [...(l || [])].sort((a, b) => new Date(a.created_at) - new Date(b.created_at));
+/* call results move the revision timing: a surah the student already knew starts at the long gaps (21 and 30 days) */
+function addCheckLevels(map, checks) {
+  sortChecks(checks).forEach((c) => {
+    const n = c.surah_number, ts = new Date(c.created_at).getTime();
+    const x = map[n] = map[n] || { status: null, at: 0, level: 0 };
+    const step = c.result === 'good' ? (c.is_first ? 2 : 1) : c.result === 'mistakes' ? (c.is_first ? 1 : 0) : (c.is_first ? 0 : -1);
+    x.level = Math.max(-3, Math.min(3, x.level + step));
+    if (c.result === 'no' && ts > x.at) { x.status = 'again'; x.at = ts; }
+  });
+}
+const fixAyahs = (n, f = fixes) => Object.keys(f[n] || {}).map(Number).sort((a, b) => a - b);
+const fixMarks = (n, f = fixes) => fixAyahs(n, f).flatMap((a) => f[n][a].marks);
+function fixLink(n) {   // opens the recorder on the first group of marked ayahs
+  const l = fixAyahs(n); let b = l[0];
+  while (l.includes(b + 1)) b++;
+  return `/surah/${n}?from=${l[0]}&to=${b}`;
+}
+
 async function loadCovered() {
-  covered = {}; coveredAt = {}; coveredSpans = {}; revMap = {}; revCount = {};
+  covered = {}; coveredAt = {}; coveredSpans = {}; revMap = {}; revCount = {}; fixes = {}; myChecks = []; redCache = null;
   if (!session) return;
+  let revs = [];
   try {
     let rv = await db.from('surah_revisions').select('surah_number,status,updated_at,level').eq('student_id', session.user.id);
     if (rv.error) rv = await db.from('surah_revisions').select('surah_number,status,updated_at').eq('student_id', session.user.id);
-    (rv.data || []).forEach((x) => { revMap[x.surah_number] = { status: x.status, at: new Date(x.updated_at).getTime(), level: x.level || 0 }; });
+    revs = rv.data || [];
   } catch (e) { /* the table is optional until add-revision.sql is run */ }
+  try {
+    const ck = await db.from('call_checks').select('*').eq('student_id', session.user.id).eq('riwaya', riwaya);
+    if (!ck.error) myChecks = sortChecks(ck.data);
+  } catch (e) { /* the table is optional until add-call-checks.sql is run */ }
   const base = (cols) => db.from('recordings').select(cols)
     .eq('student_id', session.user.id).eq('status', 'approved');
   const C1 = 'surah_number,from_ayah,to_ayah,reviewed_at,created_at', C2 = C1 + ',is_revision';
   let { data, error } = await base(C2).eq('riwaya', riwaya);
   if (error) ({ data, error } = await base(C1).eq('riwaya', riwaya));   // before add-revision.sql
   if (error && riwaya === 'hafs') ({ data } = await base(C1));   // before the database has the riwaya column
-  const revDays = {};   // surah -> distinct days with an approved revision recording
-  (data || []).forEach((r) => {
-    const ts = new Date(r.reviewed_at || r.created_at).getTime();
-    if (r.is_revision) (revDays[r.surah_number] = revDays[r.surah_number] || new Set()).add(new Date(ts).toDateString());
-    covered[r.surah_number] = covered[r.surah_number] || new Set();
-    (coveredSpans[r.surah_number] = coveredSpans[r.surah_number] || []).push([r.from_ayah, r.to_ayah]);
-    coveredAt[r.surah_number] = coveredAt[r.surah_number] || {};
-    for (let a = r.from_ayah; a <= r.to_ayah; a++) {
-      covered[r.surah_number].add(a);
-      if (!(coveredAt[r.surah_number][a] > ts)) coveredAt[r.surah_number][a] = ts;
-    }
-  });
-  Object.keys(revDays).forEach((n) => { revCount[n] = revDays[n].size; });
+  ({ covered, coveredAt, coveredSpans, revMap, revCount, fixes } = buildMemo(data, revs, myChecks));
   redCache = null;
 }
 
@@ -663,12 +751,12 @@ const HIZB_START = [[1,1],[2,75],[2,142],[2,203],[2,253],[3,15],[3,93],[3,171],[
 const juzOf = (sn, an) => { let j = 1; JUZ_START.forEach((x, i) => { if (x[0] < sn || (x[0] === sn && x[1] <= an)) j = i + 1; }); return j; };
 const orderedSurahs = () => [surahs[0], ...surahs.slice(1).reverse()];
 const stageOf = (count, level) => Math.max(0, Math.min(CONFIG.STAGES.length - 1, (count || 0) + (level || 0)));   // good revisions so far, minus the times the teacher sent it back
-function rawFreshness(n) {
-  const m = coveredAt[n];
+function rawFreshness(n, M = { coveredAt, revMap, revCount }) {   // M: another student's data (call session)
+  const m = M.coveredAt[n];
   if (!m) return { state: 'none', days: 0, due: [] };
   const now = Date.now();
-  const rv = revMap[n];
-  const [gold, red] = CONFIG.STAGES[stageOf(revCount[n], rv && rv.level)];
+  const rv = M.revMap[n];
+  const [gold, red] = CONFIG.STAGES[stageOf(M.revCount[n], rv && rv.level)];
   const ayahs = Object.keys(m).map(Number);
   const newest = Math.max(...ayahs.map((a) => m[a]));
   if (rv && rv.status === 'again' && rv.at > newest) {   // the teacher said: revise again, until a newer approved recording arrives
@@ -817,10 +905,12 @@ function goalSteps(g) {
     const s = it[0], n = ayahCount(s), a = it[1] || 1, b = Math.min(it[2] || n, n);
     if (a > n) return null;
     const whole = a === 1 && b === n;
-    const got = covered[s] ? [...covered[s]].filter((x) => x >= a && x <= b).length : 0;
+    const fx = fixAyahs(s).filter((x) => x >= a && x <= b && fixes[s][x].ok);   // marked on a call: still to fix, but it does not block the path
+    const have = new Set([...(covered[s] || []), ...fx]);
+    const got = [...have].filter((x) => x >= a && x <= b).length;
     const total = b - a + 1;
-    const missing = covered[s] ? (() => { for (let x = a; x <= b; x++) if (!covered[s].has(x)) return x; return a; })() : a;
-    return { s, a, b, whole, got, total, missing, skipFinal: it[3] === 'x', grp: it[4] || null, state: got >= total ? 'done' : got ? 'prog' : 'new' };
+    const missing = (() => { for (let x = a; x <= b; x++) if (!have.has(x)) return x; return a; })();
+    return { s, a, b, whole, got, total, missing, skipFinal: it[3] === 'x', grp: it[4] || null, fix: fx.length, state: got >= total ? 'done' : got ? 'prog' : 'new' };
   }).filter(Boolean);
   if (!g.id) return mergeGroups(out);   // the student's own goals do not get this
   // A surah split into several steps ends with one "whole surah" step, so the parts are joined into one recitation
@@ -852,7 +942,7 @@ function mergeGroups(list) {
     const cur = x.parts.find((q) => q.state !== 'done') || x.parts[0];
     const got = x.parts.reduce((m, q) => m + q.got, 0), total = x.parts.reduce((m, q) => m + q.total, 0);
     const all = x.parts.every((q) => q.state === 'done'), any = x.parts.some((q) => q.state !== 'new');
-    return { s: cur.s, a: cur.a, b: cur.b, whole: cur.whole, missing: cur.missing, skipFinal: true, grp: x.grp, parts: x.parts, got, total, state: all ? 'done' : any ? 'prog' : 'new' };
+    return { s: cur.s, a: cur.a, b: cur.b, whole: cur.whole, missing: cur.missing, skipFinal: true, grp: x.grp, parts: x.parts, fix: x.parts.reduce((m, q) => m + (q.fix || 0), 0), got, total, state: all ? 'done' : any ? 'prog' : 'new' };
   });
 }
 const stepTitle = (st) => (st.parts ? st.parts.map((q) => surahName(q.s)).join(' + ') : surahName(st.s));
@@ -1060,11 +1150,12 @@ function movePill() {   // the gold highlight slides from the old menu item to t
 }
 
 function markNav() {   // highlight the menu link of the page you are on
-  const here = path().startsWith('/surah/') ? '/surahs' : path().startsWith('/goals') ? '/goals' : path();
+  const here = path().startsWith('/surah/') ? '/surahs' : path().startsWith('/goals') ? '/goals' : path().startsWith('/session/') ? '/students' : path() === '/known' ? '/map' : path();
   document.body.classList.toggle('onauth', here === '/login' || here === '/signup');   // the page already has its own form, so the header buttons are hidden
   document.body.classList.toggle('onwho', here === '/who');   // the student picker is a screen of its own: no menu, only the choice
   document.body.classList.toggle('nosearch', !(here === '/' || here === '/surahs'));   // the search bar belongs to the home page and the surahs only
   $$('#side nav a, #tabbar a').forEach((a) => a.classList.toggle('active', !a.dataset.scroll && a.getAttribute('href') === here));
+  document.body.classList.toggle('nohelp', path() === '/known' || path().startsWith('/session/'));
   movePill();
 }
 
@@ -1084,7 +1175,7 @@ function renderHeader() {
     : session
     ? [['/', 'home', t('navHome')], ['/goals', 'flag', t('navGoals')], ['/map', 'grid', t('navMap')], ['/mine', 'wave', t('mine')], ['/surahs', 'book', t('surahs')], ...(sub && sub.plan === 'gold' ? [['/calls', 'headset', t('navCalls')]] : []), ['/how-it-works', 'list', t('navHow')]]
     : [['/', 'home', t('navHome')], ['/how-it-works', 'list', t('navHow')], ['/plans', 'money', t('navPlans')], ['/questions', 'help', t('faqTitle')]];
-  const nb = (it) => { const n = session && !isTeacher() ? (it[0] === '/mine' ? myNew : it[0] === '/calls' ? myCallNew : 0) : !(session && isTeacher()) ? 0 : it[0] === '/review' ? todo.rec + todo.goal : it[0] === '/payments' ? todo.pay : it[0] === '/calltimes' ? todo.call : 0; const prev = badgeSeen[it[0]], bump = prev !== undefined && n > prev;   // a number that just went up pops once
+  const nb = (it) => { const n = session && !isTeacher() ? (it[0] === '/map' ? Object.keys(fixes).length : it[0] === '/mine' ? myNew : it[0] === '/calls' ? myCallNew : 0) : !(session && isTeacher()) ? 0 : it[0] === '/review' ? todo.rec + todo.goal : it[0] === '/payments' ? todo.pay : it[0] === '/calltimes' ? todo.call : 0; const prev = badgeSeen[it[0]], bump = prev !== undefined && n > prev;   // a number that just went up pops once
     badgeNext[it[0]] = n; setTimeout(() => { Object.assign(badgeSeen, badgeNext); }, 0);
     return n ? `<em class="nbadge${bump ? ' bump' : ''}">${n}</em>` : ''; };
   const link = (it, cls = '') => `<a class="${cls}" href="${it[0]}"${it[3] ? ` data-scroll="${it[3]}"` : ''}>${ICONS[it[1]]}<span>${esc(it[2])}</span>${nb(it)}</a>`;
@@ -1254,6 +1345,8 @@ function seoFor(h) {
   if (h === '/goals-builder') return setMeta(`${t('gbTitle')} | ${app}`, `${t('gbTitle')} | ${app}`, false);
   if (h === '/calltimes') return setMeta(`${t('navCallTimes')} | ${app}`, `${t('navCallTimes')} | ${app}`, false);
   if (h === '/calls') return setMeta(`${t('navCalls')} | ${app}`, `${t('navCalls')} | ${app}`, false);
+  if (h === '/known') return setMeta(`${t('knTitle')} | ${app}`, t('knIntro'), false);
+  if (h.startsWith('/session/')) return setMeta(`${t('csTitle')} | ${app}`, t('csTitle'), false);
   if (h === '/profile') return setMeta(`${t('profTitle')} | ${app}`, `${t('profTitle')} | ${app}`, false);
   if (h === '/confirmed') return setMeta(`${t('confTitle')} | ${app}`, `${t('confTitle')} | ${app}`, false);
   if (h === '/credits') return setMeta(`${t('creditsLink')} | ${app}`, `${t('creditsLink')} | ${app}`, true);
@@ -1312,7 +1405,9 @@ async function routeInner() {
     if (h === '/goals') return viewGoals();
     if (h === '/goals/teacher') return viewGoalsTeacher();
     if (h === '/goals/mine') return viewGoalsMine();
-    if (h === '/map') return viewMap();
+    if (h === '/map') return await viewMap();
+    if (h === '/known') return session && !isTeacher() ? await viewKnown() : (location.replace(session ? '/' : '/login'), undefined);
+    if (h.startsWith('/session/')) return session && isTeacher() ? await viewSession(h.split('/')[2]) : (location.replace('/'), undefined);
     if (h === '/mine') return await viewMine();
     if (h === '/calltimes') return session && isTeacher() ? await viewCallTimes() : (location.replace('/'), undefined);
     if (h === '/calls') return session && !isTeacher() ? await viewCalls() : (location.replace('/'), undefined);
@@ -1674,9 +1769,11 @@ function homePreview() {
   return `<section class="preview" id="preview"><h2>${t('previewTitle')}</h2><div class="vframe">${inner}</div></section>`;
 }
 
-function viewMap() {
+async function viewMap() {
   const app = $('#app');
   if (!session) { location.assign('/login'); return; }
+  const claims = await loadClaims(session.user.id, riwaya), wait = waitingClaims(claims, myChecks);
+  const fixN = orderedSurahs().map((s) => s.number).filter((n) => fixes[n]);
   const total = Object.keys(covered).length;
   const due = dueSurahs().length;
   const tiles = orderedSurahs().filter((s) => covered[s.number] && covered[s.number].size).map((s) => {   // only what the student has memorized
@@ -1686,6 +1783,7 @@ function viewMap() {
     return `<a class="tile ${f.state}" href="/surah/${s.number}" title="${esc(lang === 'ar' ? s.name : s.englishName)}">
       <span class="tnum">${s.number}</span>
       <span class="tname"><bdi>${esc(lang === 'ar' ? s.name.replace('سُورَةُ ', '').replace('سورة ', '') : s.englishName)}</bdi></span>
+      ${fixes[s.number] ? `<em class="fixn">${fixAyahs(s.number).length}</em>` : ''}
       <span class="tbar"><i style="width:${pct}%"></i></span>
     </a>`;
   }).join('');
@@ -1696,10 +1794,20 @@ function viewMap() {
       <span><i class="dot fresh"></i>${t('legFresh')}</span>
       <span><i class="dot aging"></i>${t('legAging')}</span>
       <span><i class="dot due"></i>${t('legDue')}</span>
+      ${fixN.length ? `<span><em class="fixn still">1</em>${t('legFix')}</span>` : ''}
     </div>
     ${!total ? `<div class="card center muted">${t('mapEmpty')}</div>`
       : `<div class="card center mapsum">${due ? esc(t('dueCount').replace('{n}', due)) : t('allFresh')}${due ? `<div class="muted small" style="margin-top:.4rem">${t('mapReviseHint')}</div>` : ''}</div>`}
-    <div class="tiles">${tiles}</div>`;
+    <div class="tiles">${tiles}</div>
+    ${fixN.length ? `<section class="card" id="fix"><h3>${t('fxTitle')}</h3><p class="muted">${t('fxIntro')}</p>
+      ${fixN.map((n) => `<div class="fixrow"><h4>${esc(surahName(n))}</h4>${fixAyahs(n).some((a) => !fixes[n][a].ok) ? `<p class="muted small">${t('fxAgain')}</p>` : ''}
+        <div class="fixtext ${riwaya === 'warsh' ? 'warsh' : ''}" data-fix="${n}">\u2026</div><a class="btn small primary" href="${fixLink(n)}">${t('fxBtn')}</a></div>`).join('')}</section>` : ''}
+    ${wait.length ? `<section class="card"><h3>${t('wtTitle')}</h3><div class="waitlist">${wait.map((n) => `<span>${esc(surahName(n))}</span>`).join('')}</div><a class="btn small primary" href="/known">${t('khSee')}</a></section>`
+      : claims ? `<p class="center"><a class="more" href="/known">${t('knLink')}</a></p>` : ''}`;
+  $$('[data-fix]').forEach(async (el) => {
+    const n = +el.dataset.fix;
+    try { const txt = await loadAyahs(n, riwaya); el.innerHTML = markedAyahs(txt.ar, 1, ayahCount(n), fixMarks(n), { only: true }); } catch (e) { el.textContent = fixAyahs(n).map((a) => t('mkAyah').replace('{a}', a)).join(' \u00b7 '); }
+  });
 }
 
 async function homeFeedback() {
@@ -1903,14 +2011,16 @@ async function viewPay() {
 
 function viewGuide() {
   if (!session || !isTeacher()) { location.replace('/'); return; }
-  const secs = [1, 2, 3, 10, 4, 5, 6, 7, 8, 11, 12, 9].map((k, i) => `<section class="card guidecard"><h3><span class="gnum">${i + 1}</span>${t('gh' + k)}</h3><p>${t('gp' + k)}</p></section>`).join('');
+  const secs = [1, 2, 3, 10, 4, 5, 6, 7, 13, 8, 11, 12, 9].map((k, i) => `<section class="card guidecard"><h3><span class="gnum">${i + 1}</span>${t('gh' + k)}</h3><p>${t('gp' + k)}</p></section>`).join('');
   $('#app').innerHTML = `<h1>${t('guideTitle')}</h1><p class="muted">${t('guideIntro')}</p>${secs}`;
 }
 
 /* ---- teacher: free call times, and who booked them ---- */
 async function viewCallTimes() {
   const app = $('#app');
-  const { data: sl, error } = await db.from('call_slots').select('id,starts_at,student_id,booked_at').gt('starts_at', new Date(Date.now() - 24 * 3600000).toISOString()).order('starts_at');
+  const ask = (c) => db.from('call_slots').select(c).gt('starts_at', new Date(Date.now() - 24 * 3600000).toISOString()).order('starts_at');
+  let { data: sl, error } = await ask('id,starts_at,student_id,booked_at,kind');
+  if (error) ({ data: sl, error } = await ask('id,starts_at,student_id,booked_at'));   // before add-call-checks.sql
   if (error) { app.innerHTML = `<div class="card center muted">${t('ctMissing')}</div>`; return; }
   const ids = [...new Set((sl || []).filter((x) => x.student_id).map((x) => x.student_id))];
   const nm = {};
@@ -1937,9 +2047,10 @@ async function viewCallTimes() {
     <section class="card"><h3>${t('ctList')}</h3>
       ${(sl || []).length ? Object.keys(groups).map((d) => `<div class="ctday"><b>${esc(d)}</b>
         <div class="ctslots">${groups[d].map((x) => `<span class="ctslot ${x.student_id ? 'booked' : ''}"><b>${hm(x.starts_at)}</b>
-          <small>${x.student_id ? esc(t('ctBookedBy').replace('{n}', nm[x.student_id] || '\u2014')) : t('ctOpen')}</small>
-          ${x.student_id ? `<button class="chipbtn" data-slotdone="${x.id}" data-sid="${x.student_id}">${t('callDone')}</button>` : ''}
-          <button class="xbtn" data-slotdel="${x.id}" data-sid="${x.student_id || ''}" aria-label="${esc(t('ctDel'))}" title="${esc(t('ctDel'))}">\u00d7</button></span>`).join('')}</div></div>`).join('') : `<p class="muted">${t('ctNone')}</p>`}
+          <small>${x.student_id ? esc(t('ctBookedBy').replace('{n}', nm[x.student_id] || '\u2014')) : t('ctOpen')}${x.kind === 'placement' && x.student_id ? ` \u00b7 ${t('ctCheck')}` : ''}</small>
+          ${x.student_id ? `<a class="small" href="/session/${x.student_id}">${t('ctOpenMap')}</a>` : ''}
+          ${x.student_id ? `<button class="chipbtn" data-slotdone="${x.id}" data-kind="${esc(x.kind || '')}" data-sid="${x.student_id}">${t('callDone')}</button>` : ''}
+          <button class="xbtn" data-slotdel="${x.id}" data-kind="${esc(x.kind || '')}" data-sid="${x.student_id || ''}" aria-label="${esc(t('ctDel'))}" title="${esc(t('ctDel'))}">\u00d7</button></span>`).join('')}</div></div>`).join('') : `<p class="muted">${t('ctNone')}</p>`}
     </section>`;
   $('#ctlinksave').onclick = async () => {
     const v = $('#ctlink').value.trim();
@@ -1962,9 +2073,11 @@ async function viewCallTimes() {
   $$('[data-slotdone]').forEach((b) => {
     b.onclick = async () => {
       b.disabled = true;
-      const { error: e4 } = await db.from('call_log').insert({ student_id: b.dataset.sid, delta: -1, reason: 'call done' });
+      const pl = b.dataset.kind === 'placement';   // the check call is included: no Gold call is used up
+      const { error: e4 } = pl ? await db.from('placement_calls').update({ done: true }).eq('student_id', b.dataset.sid)
+        : await db.from('call_log').insert({ student_id: b.dataset.sid, delta: -1, reason: 'call done' });
       if (e4) { console.error(e4); alert(t('errGeneric')); b.disabled = false; return; }
-      await db.from('subscriptions').update({ next_call: null }).eq('student_id', b.dataset.sid);
+      if (!pl) await db.from('subscriptions').update({ next_call: null }).eq('student_id', b.dataset.sid);
       await db.from('call_slots').delete().eq('id', b.dataset.slotdone);
       viewCallTimes();
     };
@@ -1972,9 +2085,11 @@ async function viewCallTimes() {
   $$('[data-slotdel]').forEach((b) => {
     b.onclick = async () => {
       if (b.dataset.sid && !confirm(t('ctConfirmDel'))) return;
-      if (b.dataset.sid) await db.from('subscriptions').update({ next_call: null }).eq('student_id', b.dataset.sid);
+      const pl = b.dataset.kind === 'placement';
+      if (b.dataset.sid && !pl) await db.from('subscriptions').update({ next_call: null }).eq('student_id', b.dataset.sid);
       const { error: e3 } = await db.from('call_slots').delete().eq('id', b.dataset.slotdel);
       if (e3) { console.error(e3); alert(t('errGeneric')); return; }
+      if (pl) await db.from('placement_calls').delete().eq('student_id', b.dataset.sid);   // the student can book again
       viewCallTimes();
     };
   });
@@ -2005,13 +2120,16 @@ let _paySent = false;
 async function bookingHtml(left, nc, wa) {
   let slots = [];
   try {
-    const r = await db.from('call_slots').select('id,starts_at,student_id').gt('starts_at', new Date().toISOString()).order('starts_at');
+    const ask = (c) => db.from('call_slots').select(c).gt('starts_at', new Date().toISOString()).order('starts_at');
+    let r = await ask('id,starts_at,student_id,kind');
+    if (r.error) r = await ask('id,starts_at,student_id');   // before add-call-checks.sql
     if (r.error) return '';
     slots = r.data || [];
   } catch (e) { return ''; }
   _slotsCache = slots;
   const mine = slots.find((x) => x.student_id === session.user.id);
   const loc = lang === 'ar' ? 'ar-u-nu-latn' : 'en-GB';
+  if (mine && mine.kind === 'placement') return `<section class="card bookedcard"><h3>${t('knYours')}</h3><p class="nctime">${esc(fmtCall(mine.starts_at))}</p><a class="btn small primary" href="/known">${t('khSee')}</a></section>`;
   if (mine) {
     const late = new Date(mine.starts_at).getTime() - Date.now() < 12 * 3600000;
     return `<section class="card bookedcard"><h3>${t('bkYours')}</h3>
@@ -2147,6 +2265,7 @@ async function viewHome() {
   if (student) await loadMyGoals();
   const dash = '';   // the "Latest from your teacher" card was removed from the student home page
   const callsHtml = student ? await callsCard() : '';
+  const knownHtml = student ? await knownCard() : '';
   if (student) homeS = await homeStats();
   let pending = 0;
   if (session && isTeacher()) {
@@ -2154,6 +2273,7 @@ async function viewHome() {
   }
   app.innerHTML = `
     ${homeHero(dash, pending)}
+    ${knownHtml}
     ${callsHtml}
     ${homeWhy()}
     ${homeFeatures()}
@@ -2161,6 +2281,7 @@ async function viewHome() {
     ${homeFaq()}
     ${homeCta()}`;
   if ($('#gopay')) $('#gopay').addEventListener('click', () => { reviewTab = 'payments'; });
+  if ($('#khno')) $('#khno').onclick = () => { store.set('fresh_' + session.user.id, '1'); $('.knowncard').remove(); };
   if (student) checkCelebrate();
   if (location.hash.length > 1) setTimeout(() => scrollToId(location.hash.slice(1)), 60);   // e.g. /#faq
 }
@@ -2193,6 +2314,7 @@ function stile(st, extra = '', isNext = false, locked = false, i = 0) {
       <b>${esc(stepTitle(st))}</b>
       ${stepSub(st)}
       ${isNext ? `<em class="nexttag">${esc(t(st.state === 'prog' ? 'tgContinue' : 'tgNext'))}</em>` : label ? `<small class="stlabel">${esc(label)}</small>` : ''}
+      ${st.fix ? `<small class="stfix">${esc(t('fxN').replace('{n}', st.fix))}</small>` : ''}
     </a>${extra}</div>`;
 }
 
@@ -2808,7 +2930,7 @@ async function viewSurah(n) {
     return `<div class="ayah ${cov.has(num) ? 'ok' : ''}" id="ayah-${num}">
       <div class="tools"><span class="n">${num}</span>
         <button data-play="${num}" aria-label="${esc(t('playAyah').replace('{a}', num))}">${t('play')}</button></div>
-      <div class="body"><div class="quran ${riwaya === 'warsh' ? 'warsh' : ''}">${esc(a)}</div>
+      <div class="body"><div class="quran ${riwaya === 'warsh' ? 'warsh' : ''}">${fixes[n] && fixes[n][num] ? markedWords(a, fixes[n][num].marks) : esc(a)}</div>
         ${lang === 'en' && riwaya === 'hafs' ? `<div class="trans">${esc(txt.en[i])}</div>` : ''}</div></div>`;
   }).join('');
 
@@ -2828,6 +2950,9 @@ async function viewSurah(n) {
     gs.list.forEach((g) => g.steps.forEach((st) => { if (st.s === n && st.state === 'done') add(st.a, st.b); }));
     if (open && open.s === n) { add(open.a, open.b); defR = [open.missing, open.b]; }
     myGoals.forEach((g) => { if (g.it[0] === n) { const a = g.it[1] || 1, b = g.it[2] || total; add(a, b); if (!defR) defR = [a, b]; } });
+    const fx = fixAyahs(n);
+    fx.filter((a) => fixes[n][a].ok).forEach((a) => allowed.add(a));
+    if (!defR && fx.length && allowed.has(fx[0])) { let b = fx[0]; while (fx.includes(b + 1) && allowed.has(b + 1)) b++; defR = [fx[0], b]; }
     [...cov].forEach((k) => allowed.add(k));
     if (!defR && allowed.size) { const l = [...allowed]; defR = dueFrom ? [dueFrom, dueTo] : [Math.min(...l), Math.max(...l)]; }
   }
@@ -2886,6 +3011,7 @@ async function viewSurah(n) {
         <div class="muted small" id="playmsg"></div>
       </div>
     </div>
+    ${student && fixes[n] ? `<div class="card" id="fixcard"><b>${t('fxCard')}</b>: ${fixAyahs(n).map((a) => `<a href="#ayah-${a}">${esc(t('mkAyah').replace('{a}', a))}</a>`).join(' \u00b7 ')}</div>` : ''}
     ${tipsHtml}
     ${recPanel ? `<div id="recpanelwrap" ${qOpen ? '' : 'hidden'}>${recPanel}</div>` : ''}
     ${riwaya === 'warsh'
@@ -3274,7 +3400,7 @@ function viewProfile() {
   };
   $('#plang').onclick = () => $('#langbtn').click();
   $('#ptheme').onclick = () => toggleTheme();
-  const bkpKey = { subscriptions: ['student_id'], teacher_notes: ['student_id'], surah_revisions: ['student_id', 'surah_number'], app_settings: ['key'] };
+  const bkpKey = { subscriptions: ['student_id'], teacher_notes: ['student_id'], surah_revisions: ['student_id', 'surah_number'], memorized_claims: ['student_id', 'riwaya', 'surah_number'], placement_calls: ['student_id'], app_settings: ['key'] };
   const bkpFetch = async (table) => {   // a fixed order, so no row is skipped or saved twice
     const { data, error } = await fetchAll(() => (bkpKey[table] || ['id']).reduce((x, k) => x.order(k), db.from(table).select('*')));
     if (error) throw new Error(table + ': ' + error.message);
@@ -3295,9 +3421,9 @@ function viewProfile() {
   };
   const stamp = () => new Date().toISOString().slice(0, 10);
   if ($('#bkpbtn')) $('#bkpbtn').onclick = (ev) => bkpRun(ev.currentTarget, async () => {
-    const tables = ['profiles', 'subscriptions', 'payment_requests', 'recordings', 'call_log', 'call_slots', 'goal_sets', 'goal_journeys', 'my_goals', 'teacher_notes', 'surah_revisions', 'contact_messages', 'app_settings'];
+    const tables = ['profiles', 'subscriptions', 'payment_requests', 'recordings', 'call_log', 'call_slots', 'goal_sets', 'goal_journeys', 'my_goals', 'teacher_notes', 'surah_revisions', 'memorized_claims', 'call_checks', 'placement_calls', 'contact_messages', 'app_settings'];
     const out = { exported_at: new Date().toISOString(), site: 'hifzreview.com' }, problems = [];
-    for (const tb of tables) { try { out[tb] = await bkpFetch(tb); } catch (e) { if (tb !== 'goal_journeys') problems.push(tb); out[tb] = []; } }   // goal_journeys exists only after add-journeys.sql
+    for (const tb of tables) { try { out[tb] = await bkpFetch(tb); } catch (e) { if (!['goal_journeys', 'memorized_claims', 'call_checks', 'placement_calls'].includes(tb)) problems.push(tb); out[tb] = []; } }   // goal_journeys exists only after add-journeys.sql, the call tables after add-call-checks.sql
     bkpSave('huffaz-backup-' + stamp() + '.json', JSON.stringify(out, null, 1), 'application/json');
     return problems;
   });
@@ -3577,6 +3703,264 @@ async function viewMine() {
   });
 }
 
+/* ---- surahs the student already knows: the list, and the one check call that is included in every plan ---- */
+async function loadClaims(id, rw) {   // [{ surah_number, created_at }], or null before add-call-checks.sql is run
+  try {
+    const { data, error } = await db.from('memorized_claims').select('surah_number,riwaya,created_at').eq('student_id', id).eq('riwaya', rw);
+    return error ? null : data || [];
+  } catch (e) { return null; }
+}
+/* claimed, and not heard on a call since */
+const waitingClaims = (claims, checks) => (claims || []).filter((c) => !(checks || []).some((k) => k.surah_number === c.surah_number && new Date(k.created_at) > new Date(c.created_at)))
+  .map((c) => c.surah_number).sort((a, b) => (a === 1 ? -1 : b === 1 ? 1 : b - a));
+async function loadPlacement(id) {
+  try { const { data, error } = await db.from('placement_calls').select('*').eq('student_id', id).maybeSingle(); return error ? null : data; } catch (e) { return null; }
+}
+const placementOn = (p) => !!(p && !p.done && p.starts_at && new Date(p.starts_at).getTime() > Date.now() - 3600000);
+
+async function knownCard() {   // home page
+  if (!session || isTeacher() || !hasAccess()) return '';
+  const claims = await loadClaims(session.user.id, riwaya);
+  if (claims === null) return '';
+  const card = (title, text, btns) => `<section class="card knowncard"><i class="ico ic-check">${ICONS.check}</i><div class="grow"><h3>${esc(title)}</h3><p class="muted">${esc(text)}</p><div class="row">${btns}</div></div></section>`;
+  if (claims.length) {
+    if (!waitingClaims(claims, myChecks).length) return '';
+    const p = await loadPlacement(session.user.id);
+    if (placementOn(p)) return card(t('knYours'), fmtCall(p.starts_at), `<a class="btn small primary" href="/known">${t('khSee')}</a>`);
+    if (p) return '';
+    return card(t('knBookHead'), t('khBook'), `<a class="btn small primary" href="/known">${t('khBookBtn')}</a>`);
+  }
+  if (myChecks.length || Object.keys(covered).length > 3 || store.get('fresh_' + session.user.id)) return '';
+  return card(t('khTitle'), t('khText'), `<a class="btn small primary" href="/known">${t('khBtn')}</a><button class="chipbtn" id="khno">${t('khNo')}</button>`);
+}
+
+async function viewKnown() {
+  const app = $('#app'), id = session.user.id;
+  const claims = await loadClaims(id, riwaya);
+  if (claims === null) { app.innerHTML = `<div class="card center muted">${t('knBookOff')}</div>`; return; }
+  const wait = new Set(waitingClaims(claims, myChecks));
+  const picked = new Set(wait);
+  const green = (n) => covered[n] && covered[n].size >= ayahCount(n);
+  const groups = [];   // Al-Fatiha, then hizb 60 back to hizb 1; every surah is listed once, in the hizb where it begins
+  orderedSurahs().slice(1).forEach((s) => {
+    const h = hizbOf(s.number, 1), g = groups[groups.length - 1];
+    if (g && g.h === h) g.l.push(s.number); else groups.push({ h, l: [s.number] });
+  });
+  const box = (n) => `<label class="knbox${green(n) ? ' green' : ''}"><input type="checkbox" data-kn="${n}" ${green(n) ? 'checked disabled' : picked.has(n) ? 'checked' : ''}><span>${n}. ${esc(surahTitle(surahs[n - 1]))}</span>${green(n) ? `<small>${t('knGreen')}</small>` : ''}</label>`;
+  app.innerHTML = `<a class="backlink" href="/map">${t('navMap')}</a><h1 class="ptitle">${t('knTitle')}</h1>
+    <p class="muted">${t('knIntro')}</p>
+    <div id="knbook"></div>
+    <section class="card"><p class="muted small">${t('knPart')}</p>
+      <div class="kngrid">${box(1)}</div>
+      ${groups.map((g, i) => `<details class="kngroup" ${i < 3 || g.l.some((n) => picked.has(n)) ? 'open' : ''}><summary><b>${esc(t('hizbN').replace('{n}', g.h))}</b>
+        <button type="button" class="chipbtn small" data-knall="${g.l.join(',')}">${t('knAll')}</button></summary><div class="kngrid">${g.l.map(box).join('')}</div></details>`).join('')}
+      <div class="knsave"><b id="kncount"></b><button class="primary" id="knsave">${t('knSave')}</button></div><div id="knmsg" aria-live="polite"></div></section>`;
+  const open = (l) => l.filter((n) => !green(n));
+  const paint = () => {
+    $('#kncount').textContent = t('knCount').replace('{n}', picked.size);
+    $$('[data-kn]').forEach((c) => { if (!c.disabled) c.checked = picked.has(+c.dataset.kn); });
+    $$('[data-knall]').forEach((b) => { const l = open(b.dataset.knall.split(',').map(Number)); b.hidden = !l.length; b.textContent = t(l.every((n) => picked.has(n)) ? 'knNone' : 'knAll'); });
+  };
+  $$('[data-kn]').forEach((c) => { c.onchange = () => { const n = +c.dataset.kn; if (c.checked) picked.add(n); else picked.delete(n); $('#knmsg').innerHTML = ''; paint(); }; });
+  $$('[data-knall]').forEach((b) => { b.onclick = (e) => {
+    e.preventDefault();
+    const l = open(b.dataset.knall.split(',').map(Number)), all = l.every((n) => picked.has(n));
+    l.forEach((n) => (all ? picked.delete(n) : picked.add(n)));
+    $('#knmsg').innerHTML = ''; paint();
+  }; });
+  $('#knsave').onclick = async () => {
+    const btn = $('#knsave'); btn.disabled = true;
+    const add = [...picked].filter((n) => !wait.has(n)), gone = [...wait].filter((n) => !picked.has(n));
+    let err = null;
+    if (add.length || gone.length) ({ error: err } = await db.from('memorized_claims').delete().eq('student_id', id).eq('riwaya', riwaya).in('surah_number', add.concat(gone)));
+    if (!err && add.length) ({ error: err } = await db.from('memorized_claims').insert(add.map((n) => ({ student_id: id, surah_number: n, riwaya }))));
+    btn.disabled = false;
+    if (err) { console.error(err); $('#knmsg').innerHTML = `<div class="msg err">${t('knErr')}</div>`; return; }
+    wait.clear(); picked.forEach((n) => wait.add(n));
+    $('#knmsg').innerHTML = `<div class="msg ok">${t('knSaved')}</div>`;
+    await book();
+    if (add.length) $('#knbook').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
+  const book = async () => {
+    const el = $('#knbook'), loc = lang === 'ar' ? 'ar-u-nu-latn' : 'en-GB';
+    const wa = waLink(t('callsMsg')), waBtn = wa ? `<a class="btn small ghost wabtn" href="${wa}" target="_blank" rel="noopener">${t('callsBook')}</a>` : '';
+    const p = await loadPlacement(id);
+    if (placementOn(p)) {
+      const late = new Date(p.starts_at).getTime() - Date.now() < 12 * 3600000;
+      el.innerHTML = `<section class="card bookedcard"><h3>${t('knYours')}</h3><p class="nctime">${esc(fmtCall(p.starts_at))}</p><p class="muted small">${t('bkZoomNote')}</p>
+        <div class="row"><button class="primary" id="knjoin">${t('bkJoin')}</button>${late ? '' : `<button class="danger" id="kncancel">${t('bkCancel')}</button>`}</div>${late ? `<p class="muted small">${t('knLate')}</p>` : ''}<div id="knbmsg"></div></section>`;
+      $('#knjoin').onclick = async () => {
+        const { data } = await db.rpc('placement_call_link');
+        if (data && /^https:\/\//i.test(data)) window.open(data, '_blank', 'noopener'); else $('#knbmsg').innerHTML = `<div class="msg err">${t('bkNoLink')}</div>`;
+      };
+      if ($('#kncancel')) $('#kncancel').onclick = async () => {
+        if (!confirm(t('bkCancelConfirm'))) return;
+        const { data, error } = await db.rpc('cancel_placement_call');
+        if (error || !data) { $('#knbmsg').innerHTML = `<div class="msg err">${t('knLate')}</div>`; return; }
+        book();
+      };
+      return;
+    }
+    if (p) { el.innerHTML = `<section class="card"><p>${t('knDone')}${wait.size ? ` ${esc(t('knStill').replace('{n}', wait.size))}` : ''}</p>${wait.size ? waBtn : ''}</section>`; return; }
+    if (!wait.size) { el.innerHTML = `<section class="card"><h3>${t('knBookHead')}</h3><p class="muted">${t('knFirst')}</p></section>`; return; }
+    const { data: slots, error } = await db.rpc('placement_slots');
+    if (error) { el.innerHTML = `<section class="card"><h3>${t('knBookHead')}</h3><p class="muted">${t('knBookOff')}</p>${waBtn}</section>`; return; }
+    const days = {};
+    (slots || []).forEach((x) => { const k = new Date(x.starts_at).toLocaleDateString(loc, { weekday: 'long', day: 'numeric', month: 'long' }); (days[k] = days[k] || []).push(x); });
+    el.innerHTML = `<section class="card"><h3>${t('knBookHead')}</h3><p class="muted small">${t('knBookHelp')}</p>
+      ${Object.keys(days).map((d) => `<div class="ctday"><b>${esc(d)}</b><div class="ctslots">${days[d].map((x) => `<button class="slotbtn" data-pbook="${esc(x.id)}" data-at="${esc(x.starts_at)}">${new Date(x.starts_at).toLocaleTimeString(loc, { hour: '2-digit', minute: '2-digit' })}</button>`).join('')}</div></div>`).join('') || `<p class="muted">${t('bkNone')}</p>${waBtn}`}<div id="knbmsg"></div></section>`;
+    $$('[data-pbook]').forEach((b) => { b.onclick = async () => {
+      if (!confirm(t('bkConfirm').replace('{t}', fmtCall(b.dataset.at)))) return;
+      $$('[data-pbook]').forEach((x) => (x.disabled = true));
+      const r = await db.rpc('book_placement_call', { p_slot: b.dataset.pbook });
+      if (r.error || !r.data) { $('#knbmsg').innerHTML = `<div class="msg err">${t('knSlotGone')}</div>`; setTimeout(book, 1800); return; }
+      book();
+    }; });
+  };
+  paint();
+  await book();
+}
+
+/* ---- teacher: the call session. The student's map in front of you: tap a surah, mark mistakes, give the result ---- */
+let csRw = null;
+async function viewSession(id) {
+  const app = $('#app');
+  const all = async (make) => { const r = await fetchAll(make); if (r.error) throw r.error; return r.data; };
+  const pr = await db.from('profiles').select('id,full_name').eq('id', id).maybeSingle();
+  if (pr.error || !pr.data) { viewNotFound(); return; }
+  const test = await db.from('call_checks').select('id').limit(1);
+  if (test.error) { app.innerHTML = `<div class="card center">${t('csMissing')}</div>`; return; }
+  const [recsAll, claimsH, claimsW, rv, place] = await Promise.all([
+    all(() => db.from('recordings').select('*').eq('student_id', id).eq('status', 'approved').order('id')),
+    loadClaims(id, 'hafs'), loadClaims(id, 'warsh'),
+    db.from('surah_revisions').select('*').eq('student_id', id), loadPlacement(id)]);
+  if (!csRw) {   // the recitation this student uses
+    const last = [...recsAll].sort((a, b) => new Date(b.created_at) - new Date(a.created_at))[0];
+    csRw = (claimsW || []).length > (claimsH || []).length || (!(claimsH || []).length && last && last.riwaya === 'warsh') ? 'warsh' : 'hafs';
+  }
+  const rw = csRw;
+  if (rw === 'warsh') await ensureWarsh();
+  const total = (n) => (rw === 'warsh' ? warshData.counts[n] : surahs[n - 1].numberOfAyahs);
+  const recs = recsAll.filter((r) => (r.riwaya === 'warsh' ? 'warsh' : 'hafs') === rw), claims = rw === 'warsh' ? claimsW : claimsH;
+  let checks = [], M = null, wait = [], cur = null, busy = false;
+  const load = async () => {
+    checks = sortChecks(await all(() => db.from('call_checks').select('*').eq('student_id', id).eq('riwaya', rw).order('id')));
+    M = buildMemo(recs, rv.data || [], checks);
+    wait = waitingClaims(claims, checks);
+  };
+  await load();
+  app.innerHTML = `<a class="backlink" href="/students" id="csback">${t('csBack')}</a>
+    <div class="cshead"><div class="grow"><h1 class="ptitle">${esc(pr.data.full_name || '\u2014')}</h1><p class="muted">${t('csTitle')}</p></div>
+      <div class="chips" role="group" aria-label="${esc(t('riwayaTitle'))}"><button class="chip ${rw === 'hafs' ? 'active' : ''}" data-csrw="hafs">${t('riwayaHafs')}</button><button class="chip ${rw === 'warsh' ? 'active' : ''}" data-csrw="warsh">${t('riwayaWarsh')}</button></div></div>
+    <section class="card" id="csmap"></section><div id="cspanel"></div>`;
+  $('#csback').onclick = (e) => { e.preventDefault(); history.pushState(null, '', '/students'); reviewTab = 'students'; reviewStudent = id; stuTab = 'ov'; stuSel = 0; markNav(); viewReview(); };
+  $$('[data-csrw]').forEach((b) => { b.onclick = () => { if (b.dataset.csrw !== rw) { csRw = b.dataset.csrw; viewSession(id); } }; });
+
+  const drawMap = (msg) => {
+    const tile = (n, cls, extra) => `<button class="tile ${cls}${cur === n ? ' sel' : ''}" data-cs="${n}"><span class="tnum">${n}</span><span class="tname"><bdi>${esc(surahTitle(surahs[n - 1]))}</bdi></span>${extra || ''}</button>`;
+    const have = orderedSurahs().map((s) => s.number).filter((n) => !wait.includes(n) && (M.covered[n] || M.fixes[n]));
+    const badge = (n) => (M.fixes[n] ? `<em class="fixn">${fixAyahs(n, M.fixes).length}</em>` : '');
+    $('#csmap').innerHTML = `<h3>${t('csMap')}</h3>${msg ? `<div class="msg ok" role="status">${esc(msg)}</div>` : ''}
+      <div class="legend"><span><i class="dot claim"></i>${t('csWait')}</span><span><i class="dot fresh"></i>${t('legFresh')}</span><span><i class="dot aging"></i>${t('legAging')}</span><span><i class="dot due"></i>${t('legDue')}</span><span><em class="fixn still">1</em>${t('legFix')}</span></div>
+      ${wait.length || have.length ? `<div class="tiles">${wait.map((n) => tile(n, 'claim')).join('')}${have.map((n) => {
+        const pct = Math.round((M.covered[n] ? M.covered[n].size : 0) / total(n) * 100);
+        return tile(n, rawFreshness(n, M).state, `${badge(n)}<span class="tbar"><i style="width:${pct}%"></i></span>`);
+      }).join('')}</div>` : `<p class="muted">${t('csEmpty')}</p>`}
+      ${claims && claims.length && !wait.length ? `<p class="muted">${t('csAllHeard')}</p>` : ''}
+      <div class="row csmore"><select id="csother" aria-label="${esc(t('csOther'))}"><option value="">${t('csOther')}</option>${orderedSurahs().map((s) => `<option value="${s.number}">${s.number}. ${esc(surahTitle(s))}</option>`).join('')}</select>
+        ${place && !placementOn(place) ? `<button class="chipbtn" id="csagain">${t('csMore')}</button>` : ''}</div>`;
+    $$('[data-cs]').forEach((b) => { b.onclick = () => openSurah(+b.dataset.cs); });
+    $('#csother').onchange = (e) => { if (e.target.value) openSurah(+e.target.value); };
+    if ($('#csagain')) $('#csagain').onclick = async () => {
+      $('#csagain').disabled = true;
+      const { error } = await db.from('placement_calls').delete().eq('student_id', id);
+      if (error) { console.error(error); alert(t('errGeneric')); $('#csagain').disabled = false; return; }
+      $('#csagain').outerHTML = `<span class="muted small">${t('csMoreOk')}</span>`;
+    };
+  };
+
+  const openSurah = async (n, quiet) => {
+    if (busy) return;
+    cur = n;
+    $$('[data-cs]').forEach((b) => b.classList.toggle('sel', +b.dataset.cs === n));
+    const panel = $('#cspanel'), max = total(n), key = `calldraft_${id}_${rw}_${n}`;
+    const txt = await loadAyahs(n, rw);
+    if (cur !== n || !document.body.contains(panel)) return;
+    const got = M.covered[n] && !wait.includes(n) ? [...M.covered[n], ...fixAyahs(n, M.fixes)] : [];
+    let from = got.length ? Math.min(...got) : 1, to = got.length ? Math.max(...got) : max;
+    let bad = new Set();   // "ayah:word"
+    try { const d = JSON.parse(localStorage.getItem(key) || 'null'); if (d) { bad = new Set(d.w); from = d.f; to = d.t; } } catch (e) { /* ignore */ }
+    const keep = () => { try { if (bad.size) localStorage.setItem(key, JSON.stringify({ w: [...bad], f: from, t: to })); else localStorage.removeItem(key); } catch (e) { /* ignore */ } };
+    const words = (a) => wordList(txt.ar[a - 1]).length;
+    const inRange = () => [...bad].map((x) => x.split(':').map(Number)).filter(([a]) => a >= from && a <= to).sort((x, y) => x[0] - y[0] || x[1] - y[1]);
+    const last = checks.filter((c) => c.surah_number === n).pop();
+    const old = fixMarks(n, M.fixes);
+    const resName = { good: 'csGood', mistakes: 'csFix', no: 'csNo' };
+    panel.innerHTML = `<section class="card cspanel"><div class="row"><h2 class="grow">${n}. ${esc(surahTitle(surahs[n - 1]))}</h2>
+        <span class="csrange"><small class="muted">${t('csAyahs')}</small> <input type="number" id="csf" min="1" max="${max}" value="${from}" aria-label="${esc(t('fromAyah'))}">\u2013<input type="number" id="cst" min="1" max="${max}" value="${to}" aria-label="${esc(t('toAyah'))}"></span></div>
+      ${last ? `<p class="muted small">${esc(t('csLast').replace('{r}', t(resName[last.result])).replace('{d}', fmtDate(last.created_at)))} <button class="linkbtn" id="csundo">${t('csUndo')}</button></p>` : ''}
+      <p class="muted small">${t('csHint')}${old.length ? ` ${t('csPrev')}` : ''}</p>
+      <div class="quran-snip marktext cstext ${rw === 'warsh' ? 'warsh' : ''}" id="cstext"></div>
+      <div class="csbar"><span class="csn" id="csn" aria-live="polite"></span>
+        <button class="primary" data-res="good"><b>${t('csGood')}</b><small>${t('csGoodS')}</small></button>
+        <button class="warn" data-res="mistakes"><b>${t('csFix')}</b><small>${t('csFixS')}</small></button>
+        <button class="csno" data-res="no"><b>${t('csNo')}</b><small>${t('csNoS')}</small></button></div><div id="csmsg"></div></section>`;
+    const paint = () => {
+      $$('#cstext .mw').forEach((w) => w.classList.toggle('hit', bad.has(w.dataset.a + ':' + w.dataset.i)));
+      const k = new Set(inRange().map((x) => x[0])).size;
+      $('#csn').textContent = k ? t('csMarks').replace('{n}', k) : '';
+      $('[data-res="good"]').disabled = !!k; $('[data-res="mistakes"]').disabled = !k;
+    };
+    const text = () => {
+      $('#cstext').innerHTML = markedAyahs(txt.ar, from, to, []);
+      old.forEach((m) => { for (let i = m.f; i <= m.t; i++) { const w = $(`#cstext .mw[data-a="${m.a}"][data-i="${i}"]`); if (w) w.classList.add('was'); } });
+      paint();
+    };
+    text();
+    $('#cstext').onclick = (e) => {
+      const w = e.target.closest('.mw'), end = e.target.closest('.aend');
+      if (busy || (!w && !end)) return;
+      if (w) { const k = w.dataset.a + ':' + w.dataset.i; if (bad.has(k)) bad.delete(k); else bad.add(k); }
+      else {
+        const a = +end.dataset.e, ks = Array.from({ length: words(a) }, (_, i) => a + ':' + i), full = ks.every((k) => bad.has(k));
+        ks.forEach((k) => (full ? bad.delete(k) : bad.add(k)));
+      }
+      keep(); paint();
+    };
+    const valid = () => { const a = parseInt($('#csf').value, 10), b = parseInt($('#cst').value, 10); return a >= 1 && b >= a && b <= max ? [a, b] : null; };
+    $('#csf').onchange = $('#cst').onchange = () => { const r = valid(); $('#csmsg').innerHTML = r ? '' : `<div class="msg err">${t('csRange')}</div>`; if (r) { [from, to] = r; keep(); text(); } };
+    if ($('#csundo')) $('#csundo').onclick = async () => {
+      if (!confirm(t('csUndoQ').replace('{s}', surahName(n)))) return;
+      const { error } = await db.from('call_checks').delete().eq('id', last.id);
+      if (error) { console.error(error); alert(t('errGeneric')); return; }
+      await load(); drawMap(); openSurah(n, true);
+    };
+    $$('[data-res]').forEach((b) => { b.onclick = async () => {
+      if (busy) return;
+      const r = valid(); if (!r) { $('#csmsg').innerHTML = `<div class="msg err">${t('csRange')}</div>`; return; }
+      [from, to] = r;
+      const marks = [];   // neighbouring words become one mark
+      inRange().forEach(([a, i]) => { const p = marks[marks.length - 1]; if (p && p.a === a && p.t === i - 1) p.t = i; else marks.push({ a, f: i, t: i, p: null }); });
+      if ((b.dataset.res === 'good') === !!marks.length && b.dataset.res !== 'no') return;
+      busy = true;
+      const lock = $$('.cspanel button,.cspanel input'); lock.forEach((x) => (x.disabled = true));
+      let err = null;
+      try {
+        ({ error: err } = await authRetry(() => db.from('call_checks').insert({ student_id: id, surah_number: n, riwaya: rw, from_ayah: from, to_ayah: to, result: b.dataset.res, marks,
+          is_first: !(M.covered[n] && M.covered[n].size), teacher_id: session.user.id })));
+        if (!err) { try { localStorage.removeItem(key); } catch (e) { /* ignore */ } await load(); }
+      } catch (e) { err = err || e; }
+      busy = false;
+      if (err) { console.error(err); lock.forEach((x) => (x.disabled = false)); paint(); $('#csmsg').innerHTML = `<div class="msg err">${t('knErr')}</div>`; return; }
+      cur = null; panel.innerHTML = '';
+      drawMap(t('csSaved').replace('{s}', surahName(n)));
+      if (wait.length) openSurah(wait[0]); else $('#csmap').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }; });
+    if (!quiet) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  drawMap();
+}
+
 /* ---- teacher: review queue + students dashboard ---- */
 let reviewTab = 'pending';
 let stuTab = 'ov', stuFilter = 'all', stuQuery = '', stuSel = 0;   // the students page: open tab, filter chip, search text
@@ -3613,12 +3997,13 @@ function markedAyahs(ar, f, to, marks, o = {}) {
       const sel = o.sel && o.sel.a === a && i >= o.sel.f && i <= o.sel.t;
       return `<span class="mw${m ? ' hit' : ''}${m && (m.p || m.blob) ? ' vo' : ''}${sel ? ' sel' : ''}" data-a="${a}" data-i="${i}"${m ? ` data-m="${k}"` : ''}${m && m.p ? ` data-p="${esc(m.p)}"` : ''}>${esc(x)}${m && (m.p || m.blob) && i === m.t ? '<svg class="spk" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>' : ''}</span>`;
     }).join(' ');
-    return `${w} <span class="aend">\ufd3f${a}\ufd3e</span>`;
+    return `${w} <span class="aend" data-e="${a}">\ufd3f${a}\ufd3e</span>`;
   };
   return o.only
     ? list.map((a) => `<p class="mline"><small class="muted">${t('mkAyah').replace('{a}', a)}</small>${one(a)}</p>`).join('')
     : list.map(one).join(' ');
 }
+const markedWords = (txt, marks) => wordList(txt).map((w, i) => (marks.some((m) => i >= m.f && i <= m.t) ? `<span class="mw hit">${esc(w)}</span>` : esc(w))).join(' ');
 let notePlayer = null;
 async function fillMarkBox(el, r) {
   const marks = r.marks || [];
@@ -3893,13 +4278,14 @@ async function viewReview() {
       return r;
     };
     const safe = async (p) => { try { const r = await p; return r.error ? { data: [] } : r; } catch (e) { return { data: [] }; } };
-    const [pr, rc, sb, cl, nt, rvr] = await Promise.all([
+    const [pr, rc, sb, cl, nt, rvr, ckr] = await Promise.all([
       getStudents(),
       fetchAll(() => db.from('recordings').select('*').order('id')),
       safe(db.from('subscriptions').select('*')),
       safe(fetchAll(() => db.from('call_log').select('student_id,delta').order('id'))),
       safe(db.from('teacher_notes').select('student_id,note')),
       safe(fetchAll(() => db.from('surah_revisions').select('student_id,surah_number,status,updated_at,level').order('student_id').order('surah_number'))),
+      safe(fetchAll(() => db.from('call_checks').select('*').order('id'))),
     ]);
     if (pr.error) throw pr.error;
     if (rc.error) throw rc.error;
@@ -3911,6 +4297,9 @@ async function viewReview() {
     const famTagHtml = (p) => (p.fam ? `<em class="plantag fam">${t('famTag')}</em>` : '');
     const subOf = {}, callsOf = {}, noteOf = {}, revOf = {};
     (rvr.data || []).forEach((x) => { (revOf[x.student_id] = revOf[x.student_id] || {})[x.surah_number] = { status: x.status, at: new Date(x.updated_at).getTime(), level: x.level || 0 }; });
+    const checksOf = {};
+    (ckr.data || []).forEach((c) => { (checksOf[c.student_id] = checksOf[c.student_id] || []).push(c); });
+    Object.keys(checksOf).forEach((k) => addCheckLevels(revOf[k] = revOf[k] || {}, checksOf[k]));
     (sb.data || []).forEach((x) => { subOf[x.student_id] = x; });
     (cl.data || []).forEach((x) => { callsOf[x.student_id] = (callsOf[x.student_id] || 0) + (x.delta || 0); });
     (nt.data || []).forEach((x) => { noteOf[x.student_id] = x.note || ''; });
@@ -3935,6 +4324,15 @@ async function viewReview() {
       }
       if (r.status === 'pending') st.pending++;
       if (!st.last || r.created_at > st.last) st.last = r.created_at;
+    });
+    (ckr.data || []).forEach((c) => {   // surahs heard on a call
+      const st = stats[c.student_id]; if (!st || c.result === 'no') return;
+      const bad = new Set((c.marks || []).map((m) => m.a)), ts = new Date(c.created_at).getTime();
+      for (let a = c.from_ayah; a <= c.to_ayah; a++) if (!bad.has(a)) {
+        const k = (c.riwaya === 'warsh' ? 1000000 : 0) + c.surah_number * 1000 + a;
+        st.ayahs.add(k);
+        if (!(st.appr[k] > ts)) st.appr[k] = ts;
+      }
     });
     Object.values(stats).forEach((st) => {
       const oldest = {}, newest = {};   // per surah: the oldest and the newest "latest approval" of its ayahs
@@ -3983,7 +4381,7 @@ async function viewReview() {
             ${st.p.phone ? `<div class="muted small"><bdi dir="ltr">${esc(st.p.phone)}</bdi></div>` : ''}
             <div class="muted small">${st.p.created_at ? `${t('stuJoined')} ${fmtDate(st.p.created_at)}` : ''}${st.p.created_at && st.last ? ' \u00b7 ' : ''}${st.last ? ` \u00b7 ${t('stLast')}: ${fmtDate(st.last)}` : ''}</div>
           </div></div>
-          <div class="stbtns">${st.p.phone ? `<a class="btn small wabtn" href="https://wa.me/${waNum(st.p.phone)}" target="_blank" rel="noopener">${waLabel()}</a>` : ''}${st.p.email ? `<a class="btn small ghost" href="mailto:${esc(st.p.email)}">${t('stuEmail')}</a>` : ''}</div>
+          <div class="stbtns"><a class="btn small primary" href="/session/${id}">${t('csBtn')}</a>${st.p.phone ? `<a class="btn small wabtn" href="https://wa.me/${waNum(st.p.phone)}" target="_blank" rel="noopener">${waLabel()}</a>` : ''}${st.p.email ? `<a class="btn small ghost" href="mailto:${esc(st.p.email)}">${t('stuEmail')}</a>` : ''}</div>
           <div class="stnums">${numbers}</div></div>`;
       const stTabs = [['ov', t('stuTabOv')], ['rec', t('stuTabRec')], ['plan', t('stuTabPlan')]].map((x) => `<button class="${stuTab === x[0] ? 'active' : ''}" data-stt="${x[0]}">${esc(x[1])}</button>`).join('');
       let body = '';
@@ -4029,7 +4427,7 @@ async function viewReview() {
       $$('[data-rvs]').forEach((b) => { b.onclick = () => { stuSel = +b.dataset.rvs; viewReview(); }; });
       $$('[data-rv]').forEach((b) => { b.onclick = async () => {
         b.disabled = true;
-        const prev = ((revOf[id] || {})[stuSel] || {}).level || 0;
+        const prev = ((rvr.data || []).find((x) => x.student_id === id && x.surah_number === stuSel) || {}).level || 0;
         const level = b.dataset.rv === 'ok' ? Math.min(prev + 1, 3) : Math.max(prev - 1, -3);
         let { error } = await db.from('surah_revisions').upsert({ student_id: id, surah_number: stuSel, status: b.dataset.rv, level, updated_at: new Date().toISOString() });
         if (error) ({ error } = await db.from('surah_revisions').upsert({ student_id: id, surah_number: stuSel, status: b.dataset.rv, updated_at: new Date().toISOString() }));   // before the level column exists
