@@ -1085,7 +1085,7 @@ function applyLang() {
   $('#foot').innerHTML = `
     <div class="foot">
       <div class="foot-brand">
-        <a class="brand" href="/">${LOGO}<span>${esc(CONFIG.APP_NAME[lang])}</span></a>
+        <a class="brand" href="/">${LOGO}${LOGONAME}</a>
         <p>${t('footTagline')}</p>
       </div>
       <div><p class="fh">${t('footExplore')}</p>
@@ -1189,7 +1189,19 @@ function markNav() {   // highlight the menu link of the page you are on
 const closeNav = () => document.body.classList.remove('navopen');
 
 /* logo: an eight-pointed star (the hizb marker of the mushaf) around a brain */
-const LOGO = '<svg class="logo" width="40" height="40" viewBox="0 0 100 100" fill="none" aria-hidden="true"><g class="lstar" stroke-width="3"><rect x="41" y="11" width="18" height="18"/><rect x="41" y="11" width="18" height="18" transform="rotate(45 50 20)"/></g><circle class="ldot" cx="50" cy="20" r="2.6"/><path class="lbook" d="M48 38C41 34 31 34 23 37V58C31 55 41 55 48 60Z"/><path class="lbook" d="M52 38C59 34 69 34 77 37V58C69 55 59 55 52 60Z"/><g class="lstand" stroke-width="6.5" stroke-linecap="round"><path d="M28 92L72 66"/><path d="M72 92L28 66"/></g></svg>';
+/* the logo: an open book that is also a check mark, with a voice wave and a hilal. Each copy gets its own colour ids, so a hidden copy cannot break a visible one */
+let logoNo = 0;
+const LOGO = { toString: () => `<svg class="logo nlogo" width="44" height="44" viewBox="7 3 87 87" fill="none" aria-hidden="true">${'<defs><linearGradient id="ID-a" x1="1" y1="0" x2="0" y2="0"><stop stop-color="#c98f2b"/><stop offset=".55" stop-color="#ecc05e"/><stop offset="1" stop-color="#f4d27e"/></linearGradient><linearGradient id="ID-b"><stop class="p1" stop-color="#dfe9d8"/><stop class="p2" offset=".3" stop-color="#fffaf0"/><stop class="p3" offset="1" stop-color="#fff"/></linearGradient></defs><g class="lm" transform="translate(29 18.5) rotate(-28)"><path fill="#f4d27e" d="M4.28 -8.46A9.5 9.5 0 1 0 4.28 8.46A8.84 8.84 0 0 1 4.28 -8.46Z"/></g><path class="lb1" d="M40 60C47 37 61 18 82 5.5L86 22L40 74Z" fill="#35b884"/><path class="lb2" d="M40 60C34 47 27 39.5 16 35.5L13 50L40 74Z" fill="#a8741d"/><path class="lp2" d="M40 60C33 50 23 44 10 42V68C23 70 33 76 40 88Z" fill="url(#ID-a)"/><path class="lp1" d="M40 60C50 40 67 23 91 13V40C68 49 51 65 40 88Z" fill="url(#ID-b)"/><g class="lw" stroke="#138a5e" stroke-width="3" stroke-linecap="round"><path d="M50.9 54.2v5"/><path d="M55.8 46.0v10"/><path d="M61.3 38.1v15"/><path d="M66.7 36.8v8.5"/><path d="M71.9 28.7v17"/><path d="M77.4 28.1v11"/><path d="M83.0 27.5v6"/></g>'.replace(/ID-/g, `lg${++logoNo}-`)}</svg>` };
+const LOGONAME = '<span class="lname" dir="ltr"><svg viewBox="4.0 -120.7 148.0 122.8" role="img" aria-label="\u062d\u0641\u0627\u0638"><path fill="currentColor" d="M47.3 -54.4Q46.9 -54.4 46.5 -54.5Q46 -54.5 45.5 -54.6Q41.5 -55.7 39.5 -58Q37.6 -60.2 37.6 -62.3Q37.6 -64.1 38.5 -65.5Q39.5 -67 40.2 -67.9L43.9 -72.7H44.4Q45.9 -70.1 48 -68.5Q50.1 -66.9 53.4 -66.2Q55.2 -65.9 55.2 -64.7Q55.2 -64 54.4 -62.9L49.4 -55.6Q48.9 -54.9 48.5 -54.6Q48 -54.4 47.3 -54.4ZM30.1 -0.5Q25.5 0.8 19.5 1Q13.5 1.2 5.3 0.7L5 -1.4Q11.5 -3.3 18 -5.7Q19.6 -9.5 21.1 -12.4Q22.6 -15.4 24.4 -19.2Q24.5 -21.8 24.6 -24.9Q24.6 -28 24.6 -31.5V-50.3Q24.6 -54.8 25 -58.1Q25.4 -61.3 26.6 -64.4Q27.8 -67.4 30.1 -71.2L31.7 -70.7Q31.6 -68.1 31.5 -64.7Q31.4 -61.2 31.3 -57L31.1 -39.6Q31.1 -36.5 30.7 -33.4Q30.2 -30.3 29.6 -27.5Q32.7 -32.4 37.2 -36Q41.6 -39.6 46.2 -39.6Q48.9 -39.6 51.3 -37.5Q53.7 -35.4 53.7 -31.3Q53.7 -23.1 45.9 -12.7Q42.2 -7.8 38.5 -4.9Q34.7 -1.9 30.1 -0.5ZM42.6 -30Q38.6 -30 32.7 -24.2Q26.8 -18.5 21.5 -7.1Q27.6 -9.5 33.1 -12.2Q38.6 -15 42.9 -17.9Q47.2 -20.7 49.5 -23.5Q49.3 -26.3 48.1 -27.7Q46.9 -29.1 45.4 -29.6Q43.9 -30 42.6 -30ZM76.3 0H76.1Q71.8 0 69.4 -3.8Q67 -7.5 66.2 -14.6Q65.6 -19.9 65.7 -26.4Q65.7 -32.9 66 -40.1Q66.3 -45.9 66.5 -49.3Q66.6 -52.7 66.9 -55Q67.2 -57.2 67.9 -59.5L71.3 -71L73 -70.7L71.9 -31Q71.8 -25.9 72.2 -22Q72.7 -18 74.7 -15.8Q76.6 -13.5 80.8 -13.5H81Q81.3 -11.5 80.8 -8.8Q80.3 -6 79.2 -3.5Q78.1 -1.1 76.3 0ZM87.7 -85.8Q85.5 -85.8 84.5 -87.5Q83.4 -89.2 83.4 -91.7Q83.4 -94.8 84.4 -97.6Q85.4 -100.4 86.1 -101.9L88.2 -101.1Q87.5 -99.4 87.1 -98Q86.6 -96.6 86.6 -95.3Q86.6 -93 88.7 -92.5Q90.7 -92.1 92.5 -93.6L91.7 -100.2L93.1 -102.7H95L94.6 -93.9Q95.7 -92.9 97.2 -93.1Q98.8 -93.3 99.7 -94.3L98.7 -100.7L100.4 -104.7H101.7Q102 -102.6 102.2 -100.7Q102.5 -98.7 102.5 -97.3Q102.5 -92.4 100.5 -89.7Q98.4 -86.9 96.1 -86.9Q93.9 -86.9 92.7 -88.7Q91.9 -87.7 90.7 -86.8Q89.4 -85.8 87.7 -85.8ZM80.2 -103 79.4 -103.9Q80.8 -106.5 82 -108Q83.1 -109.4 85.9 -110.7L105 -119.7L105.8 -118.8L104.6 -116.5Q103.3 -114 102.1 -112.8Q100.9 -111.7 98.6 -110.7ZM94.6 -56.9Q94.2 -56.9 93.8 -57Q93.3 -57 92.8 -57.1Q88.8 -58.2 86.9 -60.5Q84.9 -62.7 84.9 -64.8Q84.9 -66.6 85.9 -68Q86.8 -69.5 87.5 -70.4L91.2 -75.2H91.7Q93.2 -72.6 95.3 -71Q97.4 -69.4 100.7 -68.7Q102.5 -68.4 102.5 -67.2Q102.5 -66.5 101.7 -65.4L96.7 -58.1Q96.2 -57.4 95.8 -57.1Q95.3 -56.9 94.6 -56.9ZM76.3 0Q76.5 -1.9 77.3 -4.7Q78.1 -7.5 79.2 -10Q80.2 -12.5 81 -13.5H81.2Q83 -13.5 84.8 -13.8Q83.3 -15.2 82.7 -16.8Q82.1 -18.4 82.1 -20.3Q82.1 -22.9 83.6 -26.5Q85.1 -30.1 87.6 -33.5Q90.1 -37 93 -39.4Q96 -41.7 99 -41.7Q102.9 -41.7 104.7 -39.5Q106.4 -37.2 106.5 -33.7Q106.6 -31.2 105.8 -28.2Q104.9 -25.3 103.3 -22.5Q101.5 -19.3 98.9 -16.7Q93.1 -8.3 87 -4.2Q80.9 0 76.5 0ZM86.5 -25.2Q86.8 -23.4 88.8 -21.1Q90.9 -18.8 95.4 -18.3Q97.3 -19.5 98.9 -21.1Q100.5 -22.7 101.2 -24.1Q101.2 -25.2 100.8 -26.8Q100.3 -28.4 99.2 -29.7Q98 -31 95.8 -31.1Q93.4 -31.3 90.6 -29.8Q87.7 -28.3 86.5 -25.2ZM110.7 -57.8 109.7 -60.6Q114.8 -62.8 118.8 -65.2Q122.7 -67.5 125.7 -70.5Q123.7 -71.1 122.8 -72.4Q121.8 -73.7 121.8 -75.3Q121.8 -76.9 123.1 -79Q124.4 -81.1 126.4 -82.7Q128.3 -84.3 130.1 -84.3Q131.5 -84.3 132.7 -83.2Q133.9 -82.1 133.9 -79.3Q133.9 -73.3 128.8 -67.9Q124.8 -63.9 120.2 -61.6Q115.5 -59.2 110.7 -57.8ZM129.6 -74.4Q130.2 -76.1 129.8 -77.7Q129.3 -79.2 127.8 -79.2Q127.2 -79.2 126.5 -78.9Q125.7 -78.6 125.1 -77.8Q125.1 -76.8 126.4 -75.8Q127.6 -74.8 129.6 -74.4ZM98.7 -9.5Q91.4 -9.5 86.7 -12.6L95.7 -18.3Q98.3 -17.3 101.8 -17.3Q108.9 -17.3 116.8 -22Q124.7 -26.6 133.1 -34.8Q130.4 -36.5 127.5 -38.4Q124.6 -40.2 121.4 -40.2Q119.4 -40.2 118 -39.2Q116.5 -38.3 113.6 -35L111.3 -36.7Q114.2 -42 116.6 -44.6Q118.9 -47.2 121 -48.1Q123.1 -48.9 125.2 -48.9Q127.8 -48.9 130.1 -47.8Q132.4 -46.6 134.6 -45.1Q136.8 -43.6 139.1 -42.5Q141.3 -41.3 143.6 -41.3Q146.2 -41.3 149.2 -43.3L151 -41.3L146.9 -36.6Q144.9 -34.3 143 -33.5Q141.1 -32.6 138.9 -32.6Q138.5 -32.6 138.2 -32.6Q131.7 -26 125.5 -20.8Q119.4 -15.6 112.9 -12.6Q106.3 -9.5 98.7 -9.5Z"/></svg><b>Huffaz</b></span>';
+/* the opening animation: once per visit, and only where the logo can be seen */
+function playLogo() {
+  let done = null; try { done = sessionStorage.getItem('logoplayed'); } catch (e) { /* ignore */ }
+  if (done) return;
+  const l = $$('#side .nlogo, .authside .nlogo').filter((x) => { const r = x.getBoundingClientRect(); return r.width && r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.bottom <= innerHeight; });
+  if (!l.length) return;
+  l.forEach((x) => { x.classList.add('play'); setTimeout(() => x.classList.remove('play'), 3200); });
+  try { sessionStorage.setItem('logoplayed', '1'); } catch (e) { /* ignore */ }
+}
 
 const badgeSeen = {}, badgeNext = {};   // badge numbers from the last draw, to animate only when one goes up
 function renderHeader() {
@@ -1215,7 +1227,7 @@ function renderHeader() {
     : `<a class="sidebtn only-s" href="/login">${t('login')}</a>`;
   $('#side').innerHTML = `
     <div class="side-top">
-      <a class="brand" href="/">${LOGO}<span>${esc(CONFIG.APP_NAME[lang])}</span></a>
+      <a class="brand" href="/">${LOGO}${LOGONAME}</a>
       <button class="iconbtn sideclose" id="sideclose" aria-label="${esc(t('closeLabel'))}">${ICONS.close}</button>
     </div>
     <nav><span class="navpill" aria-hidden="true"></span>${items.map((it, i) => slink(it, i)).join('')}</nav>
@@ -3240,12 +3252,12 @@ function viewAuth(mode) {
   app.innerHTML = `
     <div class="authwrap">
       <aside class="authside">
-        <a class="authlogo" href="/">${LOGO}<span>${esc(CONFIG.APP_NAME[lang])}</span></a>
+        <a class="authlogo" href="/">${LOGO}${LOGONAME}</a>
         <div class="authverse"><p class="av-ar">وَرَتِّلِ ٱلْقُرْءَانَ تَرْتِيلًا</p>${lang === 'en' ? `<p class="av-tr">${t('authVerseTr')}</p>` : ''}<p class="av-ref">${t('authVerseRef')}</p></div>
         <ul class="authpts"><li>${t('authPt1')}</li><li>${t('authPt2')}</li><li>${t('authPt3')}</li></ul>
       </aside>
       <div class="card authbox">
-        <a class="authlogo" href="/">${LOGO}<span>${esc(CONFIG.APP_NAME[lang])}</span></a>
+        <a class="authlogo" href="/">${LOGO}${LOGONAME}</a>
         <h1 class="authh">${signup ? t('signup') : t('login')}</h1>
         ${CONFIG.GOOGLE_LOGIN ? `<button type="button" class="googlebtn" id="gbtn"><svg class="gicon" version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"></path><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"></path><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"></path><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"></path><path fill="none" d="M0 0h48v48H0z"></path></svg>${t('authGoogle')}</button><div class="author"><span>${t('authOr')}</span></div>` : ''}
         <form id="authform" novalidate>
@@ -4626,6 +4638,7 @@ window.addEventListener('beforeunload', (e) => { if (unsentRec) { e.preventDefau
   const done = refreshAuth(sess).catch((e) => console.error(e));
   const r2 = await slow(done, 10000);
   booting = false;
+  setTimeout(playLogo, 700);
   if (bootSess !== undefined && ((bootSess && bootSess.user.id) || null) !== ((session && session.user.id) || null)) await refreshAuth(bootSess);   // logged in or out while the site was opening
   route();
   if (r2 === 'timeout') done.then(() => { if (!unsentRec) route(true); });
