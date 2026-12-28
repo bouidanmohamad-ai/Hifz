@@ -13,7 +13,9 @@
     document.getElementById('whybox').textContent = why + ' | library: ' + (window.supabase ? 'loaded' : 'NOT loaded');
     document.getElementById('whyreload').addEventListener('click', function () { location.reload(); });
   }
-  window.addEventListener('error', function (e) { setTimeout(function () { show((e.message || 'error') + ' (' + String(e.filename || '').split('/').pop() + ':' + (e.lineno || '?') + ')'); }, 300); });
-  window.addEventListener('unhandledrejection', function (e) { setTimeout(function () { show('promise: ' + String(e.reason && (e.reason.message || e.reason)).slice(0, 160)); }, 300); });
-  setTimeout(function () { show('still loading after 15 seconds'); }, 15000);
+  // A small problem while loading is often solved by itself a moment later. So wait, and speak up only if the page is really stuck.
+  function later(why) { setTimeout(function () { show(why); }, window.supabase ? 10000 : 1500); }
+  window.addEventListener('error', function (e) { later((e.message || 'error') + ' (' + String(e.filename || '').split('/').pop() + ':' + (e.lineno || '?') + ')'); });
+  window.addEventListener('unhandledrejection', function (e) { later('promise: ' + String(e.reason && (e.reason.message || e.reason)).slice(0, 160)); });
+  setTimeout(function () { show('still loading after 25 seconds'); }, 25000);
 })();
