@@ -249,6 +249,22 @@ Object.assign(I18N.ar, {
   gh13: 'الاستماع إلى السور في المكالمة', gp13: 'الطالب الذي يحفظ سورًا من قبل يختارها ويحجز مكالمة استماع واحدة، وهي ضمن كل الباقات. أثناء المكالمة افتح صفحة الطلاب واختر الطالب واضغط على «ابدأ جلسة المكالمة» (أو «افتح خريطته» في صفحة المواعيد). اضغط على السورة، ثم على الكلمات التي يخطئ فيها، ثم اختر: متقنة، أو متقنة إلا الأخطاء، أو غير محفوظة. يرى الطالب الكلمات المعلَّمة في خريطة حفظه ويرسل لك تسجيلًا لتلك الآيات. ويمكنك استعمال الصفحة نفسها في مكالمات الباقة الذهبية.',
 });
 
+/* ---- words for the map and the "surahs I already know" page ---- */
+Object.assign(I18N.en, {
+  mpSub: 'Everything you have memorized, and what needs your attention.', mpSurahs: 'surahs', mpAyahs: 'ayahs', mpTodoN: 'to do',
+  mpTodo: 'To do now', mpNothing: 'Nothing to do here. Everything is strong, Masha\u2019Allah!', mpMine: 'My surahs', mpAdd: 'I already know more surahs',
+  mpFix1: '1 ayah to fix', mpFixN: '{n} ayahs to fix', mpRevise: 'Time to revise', mpAgain: 'Memorize again', mpShow: 'See the mistakes', mpHide: 'Hide the mistakes', mpRec: 'Record', mpOpen: 'Open',
+  mpStrong: 'Strong', mpSoon: 'Revise soon', mpNow: 'Revise now', mpPart: '{a} of {b} ayahs', mpWait: 'Waiting to be heard on your call: {n}', mpBegin: 'Your first surah will appear here after your teacher approves it.',
+  knS1: 'Tick your surahs', knS2: 'Book a call', knS3: 'Recite, and they turn green', knMore: 'Show more hizbs', knPick: 'Which surahs do you know?', knOf: '{a} of {b}',
+});
+Object.assign(I18N.ar, {
+  mpSub: 'كل ما حفظته، وما يحتاج إلى عنايتك الآن.', mpSurahs: 'السور', mpAyahs: 'الآيات', mpTodoN: 'المطلوب',
+  mpTodo: 'المطلوب الآن', mpNothing: 'لا شيء مطلوب الآن. حفظك ثابت، ما شاء الله!', mpMine: 'سوري', mpAdd: 'أحفظ سورًا أخرى',
+  mpFix1: 'آية واحدة للتصحيح', mpFixN: 'آيات للتصحيح: {n}', mpRevise: 'حان وقت المراجعة', mpAgain: 'احفظها من جديد', mpShow: 'اعرض الأخطاء', mpHide: 'أخفِ الأخطاء', mpRec: 'سجّل', mpOpen: 'افتح',
+  mpStrong: 'ثابتة', mpSoon: 'راجعها قريبًا', mpNow: 'راجعها الآن', mpPart: '{a} من {b} آيات', mpWait: 'سور تنتظر الاستماع إليها في المكالمة: {n}', mpBegin: 'ستظهر أول سورة هنا بعد أن يعتمدها معلمك.',
+  knS1: 'اختر سورك', knS2: 'احجز مكالمة', knS3: 'اقرأها فتُعتمد لك', knMore: 'اعرض أحزابًا أخرى', knPick: 'ما السور التي تحفظها؟', knOf: '{a} من {b}',
+});
+
 /* ---------------- state ---------------- */
 const store = {   // browser memory for small preferences; never crashes if the browser blocks it
   get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
@@ -1143,9 +1159,17 @@ const ICONS = {
 const PEN = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg>';
 const ICON_SHARE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.7l7.4-4.3M8.3 13.3l7.4 4.3"/></svg>';
 let pillTop = null;
+const pillWatch = window.ResizeObserver ? new ResizeObserver(() => {
+  const pill = $('#side .navpill'), a = $('#side nav a.active');
+  if (!pill || !a || (Math.abs(a.offsetTop - pillTop) < 1 && pill.style.height === a.offsetHeight + 'px')) return;
+  pillTop = a.offsetTop;
+  pill.style.transition = 'none'; pill.style.height = a.offsetHeight + 'px'; pill.style.transform = `translateY(${pillTop}px)`;
+  void pill.offsetWidth; pill.style.transition = '';
+}) : null;
 function movePill() {   // the gold highlight slides from the old menu item to the new one
   const pill = $('#side .navpill'), a = $('#side nav a.active');
   if (!pill) return;
+  if (pillWatch) { pillWatch.disconnect(); $$('#side nav, #side nav a').forEach((x) => pillWatch.observe(x)); }
   if (!a) { pill.style.opacity = 0; return; }
   pill.style.height = a.offsetHeight + 'px';
   if (pillTop !== null) { pill.style.transition = 'none'; pill.style.transform = `translateY(${pillTop}px)`; void pill.offsetWidth; pill.style.transition = ''; }
@@ -1295,16 +1319,20 @@ async function endProgress(started) {
   if (wait) await new Promise((r) => setTimeout(r, wait));
   const bar = $('#progress'); if (bar) bar.className = 'done';
 }
+let routeNo = 0;   // if a newer drawing of the page has started, an older one must not touch it any more
 async function route(keepScroll) {
+  const my = ++routeNo;
   const started = Date.now();
   startProgress();
   if (keepScroll !== true && !location.hash) window.scrollTo(0, 0);
-  const sk = setTimeout(() => { const a = $('#app'); if (a) a.innerHTML = SKELETON; }, 220);   // only if the page is slow
+  let inner = false;
+  const sk = setTimeout(() => { const a = $('#app'); if (a && my === routeNo && (!inner || $('[data-loading]', a))) a.innerHTML = SKELETON; }, 220);   // only if the page is slow, and never over a page that is already drawn
   try { if (session) {
     const badges = loadTodo();
     await loadGoalsDb();
     if (isTeacher() || ['/mine', '/calls'].includes(path())) await badges;   // other pages do not wait for the small red numbers
-  } await routeInner(); } catch (e) {
+  } inner = true; if (my === routeNo) await routeInner(my); } catch (e) {
+    if (my !== routeNo) return;
     console.error(e);
     const a = $('#app'); if (a) a.innerHTML = `<div class="card center" style="max-width:480px;margin:2rem auto"><p>${t('errGeneric')}</p><p><button class="primary" id="reloadbtn">${t('reloadNow')}</button></p></div>`;
     const rb = $('#reloadbtn'); if (rb) rb.onclick = () => location.reload();
@@ -1369,14 +1397,14 @@ function viewNotFound() {
     <a class="btn primary" href="/">${t('navHome')}</a></div>`;
 }
 
-async function routeInner() {
+async function routeInner(my) {
   unsentRec = false;   // the page is being redrawn
   stopPlayback();
   const app = $('#app');
   const h = path();
   markNav();
   closeNav();
-  app.innerHTML = `<p class="muted center">${t('loading')}</p>`;
+  app.innerHTML = `<p class="muted center" data-loading>${t('loading')}</p>`;
   try {
     try {
       const need = (async () => { await loadSurahList(); if (riwaya === 'warsh') await ensureWarsh(); })();
@@ -1428,6 +1456,7 @@ async function routeInner() {
     if (h === '/') return await viewHome();
     return viewNotFound();
   } catch (e) {
+    if (my !== routeNo) return;
     console.error(e);
     app.innerHTML = `<div class="msg err">${t('errGeneric')}</div>`;
   }
@@ -1782,41 +1811,42 @@ async function viewMap() {
   const app = $('#app');
   if (!session) { location.assign('/login'); return; }
   const claims = await loadClaims(session.user.id, riwaya), wait = waitingClaims(claims, myChecks);
-  const fixN = orderedSurahs().map((s) => s.number).filter((n) => fixes[n]);
-  const total = Object.keys(covered).length;
-  const due = dueSurahs().length;
-  const tiles = orderedSurahs().filter((s) => covered[s.number] && covered[s.number].size).map((s) => {   // only what the student has memorized
-    const f = freshness(s.number);
-    const got = covered[s.number] ? covered[s.number].size : 0;
-    const pct = Math.round((got / ayahCount(s.number)) * 100);
-    return `<a class="tile ${f.state}" href="/surah/${s.number}" title="${esc(lang === 'ar' ? s.name : s.englishName)}">
-      <span class="tnum">${s.number}</span>
-      <span class="tname"><bdi>${esc(lang === 'ar' ? s.name.replace('سُورَةُ ', '').replace('سورة ', '') : s.englishName)}</bdi></span>
-      ${fixes[s.number] ? `<em class="fixn">${fixAyahs(s.number).length}</em>` : ''}
-      <span class="tbar"><i style="width:${pct}%"></i></span>
-    </a>`;
-  }).join('');
-  app.innerHTML = `
-    <div class="sectionhead"><h2>${t('mapTitle')}</h2></div>
-    <p class="muted">${t('mapIntro')}</p>
-    <div class="legend">
-      <span><i class="dot fresh"></i>${t('legFresh')}</span>
-      <span><i class="dot aging"></i>${t('legAging')}</span>
-      <span><i class="dot due"></i>${t('legDue')}</span>
-      ${fixN.length ? `<span><em class="fixn still">1</em>${t('legFix')}</span>` : ''}
-    </div>
-    ${!total ? `<div class="card center muted">${t('mapEmpty')}</div>`
-      : `<div class="card center mapsum">${due ? esc(t('dueCount').replace('{n}', due)) : t('allFresh')}${due ? `<div class="muted small" style="margin-top:.4rem">${t('mapReviseHint')}</div>` : ''}</div>`}
-    <div class="tiles">${tiles}</div>
-    ${fixN.length ? `<section class="card" id="fix"><h3>${t('fxTitle')}</h3><p class="muted">${t('fxIntro')}</p>
-      ${fixN.map((n) => `<div class="fixrow"><h4>${esc(surahName(n))}</h4>${fixAyahs(n).some((a) => !fixes[n][a].ok) ? `<p class="muted small">${t('fxAgain')}</p>` : ''}
-        <div class="fixtext ${riwaya === 'warsh' ? 'warsh' : ''}" data-fix="${n}">\u2026</div><a class="btn small primary" href="${fixLink(n)}">${t('fxBtn')}</a></div>`).join('')}</section>` : ''}
-    ${wait.length ? `<section class="card"><h3>${t('wtTitle')}</h3><div class="waitlist">${wait.map((n) => `<span>${esc(surahName(n))}</span>`).join('')}</div><a class="btn small primary" href="/known">${t('khSee')}</a></section>`
-      : claims ? `<p class="center"><a class="more" href="/known">${t('knLink')}</a></p>` : ''}`;
-  $$('[data-fix]').forEach(async (el) => {
-    const n = +el.dataset.fix;
-    try { const txt = await loadAyahs(n, riwaya); el.innerHTML = markedAyahs(txt.ar, 1, ayahCount(n), fixMarks(n), { only: true }); } catch (e) { el.textContent = fixAyahs(n).map((a) => t('mkAyah').replace('{a}', a)).join(' \u00b7 '); }
-  });
+  const order = orderedSurahs().map((s) => s.number), nm = (n) => esc(surahTitle(surahs[n - 1]));
+  const have = order.filter((n) => covered[n] && covered[n].size);
+  const ayahs = have.reduce((m, n) => m + covered[n].size, 0);
+  // 1. one list of what to do, each surah once: mistakes from the call first, then revision
+  const due = have.filter((n) => freshness(n).state === 'due');
+  const todoL = order.filter((n) => fixes[n]).concat(due.filter((n) => !fixes[n]));
+  const row = (n, i) => {
+    const l = fixAyahs(n), ok = l.filter((a) => fixes[n][a].ok).length, again = l.length > ok, isDue = due.includes(n);
+    const tags = [again ? `<em class="mptag red">${t('mpAgain')}</em>` : l.length ? `<em class="mptag red">${esc(t(l.length === 1 ? 'mpFix1' : 'mpFixN').replace('{n}', l.length))}</em>` : '', isDue && !again ? `<em class="mptag gold">${t('mpRevise')}</em>` : ''].join('');
+    return `<div class="mprow" style="--i:${Math.min(i, 8)}"><span class="mpnum">${n}</span><div class="mpname"><b>${nm(n)}</b><div>${tags}</div></div>
+      <div class="mpact">${l.length ? `<button class="mpsee" data-see="${n}" aria-expanded="false">${t('mpShow')}</button>` : ''}<a class="btn small primary" href="${l.length && !again ? fixLink(n) : `/surah/${n}`}">${t(again ? 'mpOpen' : 'mpRec')}</a></div>
+      ${l.length ? `<div class="mpfix" hidden><div class="fixtext ${riwaya === 'warsh' ? 'warsh' : ''}" data-fix="${n}">\u2026</div></div>` : ''}</div>`;
+  };
+  // 2. the memorized surahs, hizb by hizb
+  const jp = juzProgress(), groups = [];
+  have.forEach((n) => { const h = hizbOf(n, 1); let g = groups.find((x) => x.h === h); if (!g) groups.push(g = { h, l: [] }); g.l.push(n); });
+  groups.sort((a, b) => b.h - a.h);
+  const tile = (n) => {
+    const got = covered[n].size, all = ayahCount(n), st = freshness(n).state;
+    const label = got < all ? t('mpPart').replace('{a}', got).replace('{b}', all) : t({ due: 'mpNow', aging: 'mpSoon' }[st] || 'mpStrong');
+    return `<a class="mptile ${st}" href="/surah/${n}"><span class="mpnum">${n}</span><span><b>${nm(n)}</b><small>${esc(label)}</small></span></a>`;
+  };
+  app.innerHTML = `<section class="hero2 orn dash mphero"><div class="hero2-text"><h1>${t('navMap')}</h1><p>${t('mpSub')}</p>
+      ${claims ? `<a class="btn gold small knshine" href="/known">${t('mpAdd')}</a>` : ''}</div>
+      <div class="mpstats"><div><b data-count="${have.length}">${have.length}</b><span>${t('mpSurahs')}</span></div><div><b data-count="${ayahs}">${ayahs.toLocaleString('en')}</b><span>${t('mpAyahs')}</span></div><div class="${todoL.length ? 'hot' : ''}"><b data-count="${todoL.length}">${todoL.length}</b><span>${t('mpTodoN')}</span></div></div></section>
+    ${wait.length ? `<a class="mpwait" href="/known">${ICONS.headset}<span>${esc(t('mpWait').replace('{n}', wait.length))}</span><b>${t('khSee')}</b></a>` : ''}
+    ${have.length || todoL.length ? `<section class="card mpcard"><h2>${t('mpTodo')}</h2>${todoL.length ? todoL.map(row).join('') : `<p class="mpgood">${ICONS.check}<span>${t('mpNothing')}</span></p>`}</section>` : ''}
+    <section class="card mpcard"><h2>${t('mpMine')}</h2>
+      ${groups.map((g) => { const p = jp[g.h - 1]; return `<div class="mpgroup"><div class="mphead"><b>${esc(t('hizbN').replace('{n}', g.h))}</b><span class="mpbar"><i style="width:${p.got ? Math.max(2, p.pct) : 0}%"></i></span><small>${p.pct}%</small></div><div class="mpgrid">${g.l.map(tile).join('')}</div></div>`; }).join('') || `<p class="muted">${t('mpBegin')}</p>`}</section>`;
+  $$('[data-see]').forEach((b) => { b.onclick = async () => {
+    const n = +b.dataset.see, box = $('.mpfix', b.closest('.mprow')), el = $('[data-fix]', box);
+    box.hidden = !box.hidden;
+    b.setAttribute('aria-expanded', String(!box.hidden)); b.textContent = t(box.hidden ? 'mpShow' : 'mpHide');
+    if (box.hidden || el.dataset.ok) return;
+    try { const txt = await loadAyahs(n, riwaya); el.innerHTML = markedAyahs(txt.ar, 1, ayahCount(n), fixMarks(n), { only: true }); el.dataset.ok = '1'; } catch (e) { el.textContent = fixAyahs(n).map((a) => t('mkAyah').replace('{a}', a)).join(' \u00b7 '); }
+  }; });
 }
 
 async function homeFeedback() {
@@ -3726,13 +3756,13 @@ async function loadPlacement(id) {
 }
 const placementOn = (p) => !!(p && !p.done && p.starts_at && new Date(p.starts_at).getTime() > Date.now() - 3600000);
 
+// small tiles that turn green one after the other, like the map after the call
+const knArt = () => `<div class="knart" aria-hidden="true">${[114, 113, 112, 111, 110, 109].map((n, i) => `<i style="--i:${i}"><b>${n}</b>${ICONS.check}</i>`).join('')}</div>`;
 async function knownCard() {   // home page and My path
   if (!session || isTeacher() || !hasAccess()) return '';
   const [claims, p] = await Promise.all([loadClaims(session.user.id, riwaya), loadPlacement(session.user.id)]);
   if (claims === null) return '';
-  // small tiles that turn green one after the other, like the map after the call
-  const art = `<div class="knart" aria-hidden="true">${[114, 113, 112, 111, 110, 109].map((n, i) => `<i style="--i:${i}"><b>${n}</b>${ICONS.check}</i>`).join('')}</div>`;
-  const card = (title, text, btns) => `<section class="knowncard">${art}<div class="kntext"><h2>${esc(title)}</h2><p>${esc(text)}</p><div class="row">${btns}</div></div></section>`;
+  const card = (title, text, btns) => `<section class="knowncard">${knArt()}<div class="kntext"><h2>${esc(title)}</h2><p>${esc(text)}</p><div class="row">${btns}</div></div></section>`;
   if (claims.length) {
     if (!waitingClaims(claims, myChecks).length) return '';
     if (placementOn(p)) return card(t('knYours'), fmtCall(p.starts_at), `<a class="btn gold" href="/known">${t('khSee')}</a>`);
@@ -3758,15 +3788,20 @@ async function viewKnown() {
     const h = hizbOf(s.number, 1), g = groups[groups.length - 1];
     if (g && g.h === h) g.l.push(s.number); else groups.push({ h, l: [s.number] });
   });
-  const box = (n) => `<label class="knbox${green(n) ? ' green' : ''}"><input type="checkbox" data-kn="${n}" ${green(n) ? 'checked disabled' : picked.has(n) ? 'checked' : ''}><span>${n}. ${esc(surahTitle(surahs[n - 1]))}</span>${green(n) ? `<small>${t('knGreen')}</small>` : ''}</label>`;
-  app.innerHTML = `<a class="backlink" href="/map">${t('navMap')}</a><h1 class="ptitle">${t('knTitle')}</h1>
-    <p class="muted">${t('knIntro')}</p>
+  const box = (n) => `<label class="knbox${green(n) ? ' green' : ''}"><input type="checkbox" data-kn="${n}" ${green(n) ? 'checked disabled' : picked.has(n) ? 'checked' : ''}><i class="kntick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span><b>${esc(surahTitle(surahs[n - 1]))}</b><small>${green(n) ? t('knGreen') : ayN(ayahCount(n))}</small></span></label>`;
+  const SHOW = 4;
+  app.innerHTML = `<a class="backlink" href="/map">${t('navMap')}</a>
+    <section class="knowncard knhero">${knArt()}<div class="kntext"><h1>${t('knTitle')}</h1><p>${t('knIntro')}</p>
+      <ol class="knsteps" id="knsteps">${[1, 2, 3].map((k) => `<li><i>${k}</i><span>${t('knS' + k)}</span></li>`).join('')}</ol></div></section>
     <div id="knbook"></div>
-    <section class="card"><p class="muted small">${t('knPart')}</p>
+    <section class="knpick"><h2>${t('knPick')}</h2><p class="muted small">${t('knPart')}</p>
       <div class="kngrid">${box(1)}</div>
-      ${groups.map((g, i) => `<details class="kngroup" ${i < 3 || g.l.some((n) => picked.has(n)) ? 'open' : ''}><summary><b>${esc(t('hizbN').replace('{n}', g.h))}</b>
-        <button type="button" class="chipbtn small" data-knall="${g.l.join(',')}">${t('knAll')}</button></summary><div class="kngrid">${g.l.map(box).join('')}</div></details>`).join('')}
+      ${groups.map((g, i) => `<details class="kngroup card" style="--i:${Math.min(i, 5)}" ${i < 3 || g.l.some((n) => picked.has(n)) ? 'open' : i >= SHOW ? 'hidden' : ''}><summary><i class="gchev" aria-hidden="true"></i><b>${esc(t('hizbN').replace('{n}', g.h))}</b><small class="muted" data-knn="${g.l.join(',')}"></small>
+        <button type="button" class="chipbtn" data-knall="${g.l.join(',')}">${t('knAll')}</button></summary><div class="kngrid">${g.l.map(box).join('')}</div></details>`).join('')}
+      <p class="center"><button class="chipbtn" id="knmore">${t('knMore')}</button></p>
       <div class="knsave" id="knbar"><b id="kncount" aria-live="polite"></b><button class="primary" id="knsave">${t('knSave')}</button><div id="knmsg" role="alert"></div></div></section>`;
+  $('#knmore').onclick = () => { const l = $$('.kngroup[hidden]'); l.slice(0, 8).forEach((x) => { x.hidden = false; }); if (l.length <= 8) $('#knmore').parentNode.remove(); };
+  const steps = (k) => $$('#knsteps li').forEach((x, i) => { x.className = i + 1 < k ? 'past' : i + 1 === k ? 'now' : ''; });
   const open = (l) => l.filter((n) => !green(n));
   let saving = false, barTimer = null;
   const changed = () => picked.size !== wait.size || [...picked].some((n) => !wait.has(n));
@@ -3780,6 +3815,7 @@ async function viewKnown() {
     bar();
     $('#kncount').textContent = t('knCount').replace('{n}', picked.size);
     $$('[data-kn]').forEach((c) => { if (!c.disabled) c.checked = picked.has(+c.dataset.kn); });
+    $$('[data-knn]').forEach((x) => { const l = x.dataset.knn.split(',').map(Number); x.textContent = t('knOf').replace('{a}', l.filter((n) => green(n) || picked.has(n)).length).replace('{b}', l.length); });
     $$('[data-knall]').forEach((b) => { const l = open(b.dataset.knall.split(',').map(Number)); b.hidden = !l.length; b.textContent = t(l.every((n) => picked.has(n)) ? 'knNone' : 'knAll'); });
   };
   $$('[data-kn]').forEach((c) => { c.onchange = () => { const n = +c.dataset.kn; if (c.checked) picked.add(n); else picked.delete(n); $('#knmsg').innerHTML = ''; paint(); }; });
@@ -3811,9 +3847,11 @@ async function viewKnown() {
     const el = $('#knbook'), loc = lang === 'ar' ? 'ar-u-nu-latn' : 'en-GB';
     const wa = waLink(t('callsMsg')), waBtn = wa ? `<a class="btn small ghost wabtn" href="${wa}" target="_blank" rel="noopener">${t('callsBook')}</a>` : '';
     const p = await loadPlacement(id);
+    if (!el || !el.isConnected) return;   // the page was changed meanwhile
+    steps(placementOn(p) || p ? 3 : wait.size ? 2 : 1);
     if (placementOn(p)) {
       const late = new Date(p.starts_at).getTime() - Date.now() < 12 * 3600000;
-      el.innerHTML = `<section class="card bookedcard"><h3>${t('knYours')}</h3><p class="nctime">${esc(fmtCall(p.starts_at))}</p><p class="muted small">${t('bkZoomNote')}</p>
+      el.innerHTML = `<section class="card knbookc"><h3>${t('knYours')}</h3><p class="nctime">${esc(fmtCall(p.starts_at))}</p><p class="muted small">${t('bkZoomNote')}</p>
         <div class="row"><button class="primary" id="knjoin">${t('bkJoin')}</button>${late ? '' : `<button class="danger" id="kncancel">${t('bkCancel')}</button>`}</div>${late ? `<p class="muted small">${t('knLate')}</p>` : ''}<div id="knbmsg"></div></section>`;
       $('#knjoin').onclick = async () => {
         const { data } = await db.rpc('placement_call_link');
@@ -3827,13 +3865,14 @@ async function viewKnown() {
       };
       return;
     }
-    if (p) { el.innerHTML = `<section class="card"><p>${t('knDone')}${wait.size ? ` ${esc(t('knStill').replace('{n}', wait.size))}` : ''}</p>${wait.size ? waBtn : ''}</section>`; return; }
-    if (!wait.size) { el.innerHTML = `<section class="card"><h3>${t('knBookHead')}</h3><p class="muted">${t('knFirst')}</p></section>`; return; }
+    if (p) { el.innerHTML = `<section class="card knbookc"><p>${t('knDone')}${wait.size ? ` ${esc(t('knStill').replace('{n}', wait.size))}` : ''}</p>${wait.size ? waBtn : ''}</section>`; return; }
+    if (!wait.size) { el.innerHTML = ''; return; }
     const { data: slots, error } = await db.rpc('placement_slots');
-    if (error) { el.innerHTML = `<section class="card"><h3>${t('knBookHead')}</h3><p class="muted">${t('knBookOff')}</p>${waBtn}</section>`; return; }
+    if (!el.isConnected) return;
+    if (error) { el.innerHTML = `<section class="card knbookc"><h3>${t('knBookHead')}</h3><p class="muted">${t('knBookOff')}</p>${waBtn}</section>`; return; }
     const days = {};
     (slots || []).forEach((x) => { const k = new Date(x.starts_at).toLocaleDateString(loc, { weekday: 'long', day: 'numeric', month: 'long' }); (days[k] = days[k] || []).push(x); });
-    el.innerHTML = `<section class="card"><h3>${t('knBookHead')}</h3><p class="muted small">${t('knBookHelp')}</p>
+    el.innerHTML = `<section class="card knbookc"><h3>${t('knBookHead')}</h3><p class="muted small">${t('knBookHelp')}</p>
       ${Object.keys(days).map((d) => `<div class="ctday"><b>${esc(d)}</b><div class="ctslots">${days[d].map((x) => `<button class="slotbtn" data-pbook="${esc(x.id)}" data-at="${esc(x.starts_at)}">${new Date(x.starts_at).toLocaleTimeString(loc, { hour: '2-digit', minute: '2-digit' })}</button>`).join('')}</div></div>`).join('') || `<p class="muted">${t('bkNone')}</p>${waBtn}`}<div id="knbmsg"></div></section>`;
     $$('[data-pbook]').forEach((b) => { b.onclick = async () => {
       if (!confirm(t('bkConfirm').replace('{t}', fmtCall(b.dataset.at)))) return;
@@ -3844,7 +3883,7 @@ async function viewKnown() {
     }; });
   };
   paint();
-  await book();
+  book().catch((e) => console.error(e));   // the list can be used while the call times are loading
 }
 
 /* ---- teacher: the call session. The student's map in front of you: tap a surah, mark mistakes, give the result ---- */
@@ -4534,6 +4573,7 @@ async function refreshAuth(s) {
   renderHeader();
 }
 
+let booting = true, bootSess;
 db.auth.onAuthStateChange((event, s) => {
   if (event === 'PASSWORD_RECOVERY') {
     // The person clicked the reset link in their email: show the "new password" page.
@@ -4545,6 +4585,7 @@ db.auth.onAuthStateChange((event, s) => {
   }
   if (unsentRec) { if (s && session && s.user.id === session.user.id) session = s; return; }   // keep the page and the recording
   if (famBusy) return;   // switching student or logging out: the page reloads by itself
+  if (booting) { bootSess = s; return; }   // the site is still opening: init() below draws the page, once
   if (event === 'SIGNED_IN' || event === 'SIGNED_OUT') {
     // Supabase also fires SIGNED_IN every time the tab regains focus.
     // Only redraw the page when the person really changed (log in / log out).
@@ -4571,8 +4612,12 @@ window.addEventListener('beforeunload', (e) => { if (unsentRec) { e.preventDefau
   const slow = (p, ms) => Promise.race([p, new Promise((ok) => setTimeout(() => ok('timeout'), ms))]);
   let sess = null;
   try { const r = await slow(db.auth.getSession(), 8000); if (r && r !== 'timeout' && r.data) sess = r.data.session; } catch (e) { console.error(e); }
+  if (!sess && bootSess) sess = bootSess;   // the login check was slow, but the answer has arrived meanwhile
+  bootSess = undefined;
   const done = refreshAuth(sess).catch((e) => console.error(e));
   const r2 = await slow(done, 10000);
+  booting = false;
+  if (bootSess !== undefined && ((bootSess && bootSess.user.id) || null) !== ((session && session.user.id) || null)) await refreshAuth(bootSess);   // logged in or out while the site was opening
   route();
   if (r2 === 'timeout') done.then(() => { if (!unsentRec) route(true); });
 })();
