@@ -1998,7 +1998,7 @@ body.nohelp #helper { display: none; }                                  /* the r
 @media (max-width: 560px) { .csbar button small { display: none; } .csbar button { min-height: 52px; padding: .4rem .2rem; } }
 
 /* ---- My map: all 114 surahs, small tiles; the chosen one is described in the box ---- */
-.maphead { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; margin: .6rem 0 0; } .maphead h1 { margin: 0; font-size: 1.7rem; } .maphead b { color: var(--muted); font-weight: 600; } .maphead .chipbtn { margin-inline-start: auto; padding: .4rem 1rem; text-decoration: none; }
+.maphead { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; margin: .6rem 0 0; } .maphead h1 { margin: 0; font-size: 1.7rem; } .maphead b { color: var(--muted); font-weight: 600; }
 .mdot { flex: none; display: inline-block; width: .85rem; height: .85rem; border-radius: 4px; border: 1.5px solid var(--line); background: var(--surface); }
 .mdot.fresh, .mt.fresh { background: var(--fresh-bg); border-color: var(--fresh-bd); color: var(--fresh-ink); }
 .mdot.aging, .mt.aging { background: var(--aging-bg); border-color: var(--aging-bd); color: var(--aging-ink); }
@@ -2016,7 +2016,7 @@ body.nohelp #helper { display: none; }                                  /* the r
 .mbrow { display: flex; align-items: center; gap: .8rem; } .mbrow .grow { flex: 1; min-width: 0; } .mbrow b, .mbrow small { display: block; line-height: 1.45; } .mbrow small { color: var(--muted); font-size: .9rem; } .mbrow .btn { flex: none; }
 .mbox .fixtext { max-height: 9.5rem; overflow: auto; margin: .6rem 0 0; padding: .2rem .9rem; border-radius: 10px; background: var(--surface-2); font-size: 1.3rem; line-height: 1.9; }
 @media (max-width: 860px) { body.hastab .mbox { bottom: calc(4.9rem + env(safe-area-inset-bottom)); } }
-@media (max-width: 640px) { .qmap { grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 5px; } .qmap .mt { height: 42px; padding: 0; } .mt span { display: none; } .mt b { font-size: .88rem; } .maphead h1 { font-size: 1.45rem; } .maphead .chipbtn { margin-inline-start: 0; } }
+@media (max-width: 640px) { .qmap { grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 5px; } .qmap .mt { height: 42px; padding: 0; } .mt span { display: none; } .mt b { font-size: .88rem; } .maphead h1 { font-size: 1.45rem; } }
 @media (prefers-reduced-motion: no-preference) {
   .mt { transition: border-color .15s, transform .15s; } .mt:hover { transform: translateY(-2px); }
   .mt.lit { animation: mtlit .8s ease calc(.25s + var(--i) * .07s) both; } .mbox.on { animation: rise .25s ease both; }
@@ -2046,3 +2046,6 @@ body.nohelp #helper { display: none; }                                  /* the r
   @keyframes kntick { from { transform: scale(.5); } to { transform: none; } }
   @keyframes knnow { 0%, 100% { box-shadow: 0 0 0 0 rgba(229,196,107,.6); } 50% { box-shadow: 0 0 0 9px rgba(229,196,107,0); } }
 }
+
+.mbox:not(.on) { display: none; }
+.gchoose .gknow { grid-column: 1 / -1; border-color: var(--gold); }
