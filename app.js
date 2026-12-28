@@ -1276,7 +1276,12 @@ async function routeInner() {
   closeNav();
   app.innerHTML = `<p class="muted center">${t('loading')}</p>`;
   try {
-    try { await loadSurahList(); if (riwaya === 'warsh') await ensureWarsh(); } catch (e) {   // the Quran text service is down
+    try {
+      const need = (async () => { await loadSurahList(); if (riwaya === 'warsh') await ensureWarsh(); })();
+      const pub = ['/login', '/signup', '/forgot', '/reset', '/confirmed', '/plans', '/questions', '/contact', '/how-it-works', '/privacy', '/terms', '/credits'];
+      if (pub.includes(h) || (h === '/' && !session)) { need.catch(() => {}); await Promise.race([need, new Promise((ok) => setTimeout(ok, 2500))]); }   // these pages do not need the Quran list: never wait long for it
+      else await need;
+    } catch (e) {   // the Quran text service is down
       const plain = ['/login', '/signup', '/forgot', '/reset', '/confirmed', '/pay', '/plans', '/questions', '/contact', '/how-it-works', '/privacy', '/terms', '/credits', '/profile', '/who', '/payments', '/calltimes', '/calls'];
       if (!plain.includes(h) && !(h === '/' && !session)) throw e;
     }
@@ -1661,6 +1666,7 @@ function viewHow() {
 
 function homePreview() {
   const v = CONFIG.PREVIEW_VIDEO;
+  if (!v) return '';   // no video yet: show nothing
   let inner;
   if (v && /\.(mp4|webm)$/i.test(v)) inner = `<video controls playsinline preload="metadata" src="${esc(v)}"></video>`;
   else if (v) inner = `<iframe src="${esc(v)}" title="${esc(t('previewTitle'))}" loading="lazy" allowfullscreen allow="encrypted-media; picture-in-picture"></iframe>`;
@@ -3432,7 +3438,7 @@ const TERMS = {
       { h: 'الباقات والدفع', list: [
         'توجد باقتان شهريتان: الفضية والذهبية. وتظهر الأسعار في صفحة الباقات.',
         'تدفع بإحدى الطرق المذكورة في صفحة الدفع، ويُفتح حسابك عند تأكيد الدفع.',
-        'لا يتجدد شيء تلقائيًا. وإن لم تدفع للشهر التالي توقف وصولك مؤقتًا، وتبقى تسجيلاتك وتقدّمك محفوظة، ويعود كل شيء عندما تدفع من جديد.',
+        'لا يتجدد شيء تلقائيًا. وإن لم تدفع للشهر التالي توقف اشتراكك مؤقتًا، وتبقى تسجيلاتك وتقدّمك محفوظة، ويعود كل شيء عندما تدفع من جديد.',
         'يمكن لعدة أطفال استخدام حساب واحد. ولكل طفل ملفه وباقته ودفعته، فطفلان يعنيان دفعتين.',
         'أي تغيير في الأسعار يسري من دفعتك التالية، ولا يمسّ شهرًا دفعت ثمنه.',
       ] },
@@ -4144,5 +4150,5 @@ window.addEventListener('beforeunload', (e) => { if (unsentRec) { e.preventDefau
   const done = refreshAuth(sess).catch((e) => console.error(e));
   const r2 = await slow(done, 10000);
   route();
-  if (r2 === 'timeout') done.then(() => route(true));
+  if (r2 === 'timeout') done.then(() => { if (!unsentRec) route(true); });
 })();
