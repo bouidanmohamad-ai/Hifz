@@ -35,7 +35,7 @@ const CONFIG = {
   CONTACT_EMAIL: 'contact@hifzreview.com',
   // Official logo files (optional). Upload each file to your GitHub repo, then write its path here, for example
   //   whatsapp: '/whatsapp.png'. Empty = the site shows a simple icon instead. A list [a, b] shows several logos.
-  LOGOS: { instagram: '/logos/instagram.png.png', whatsapp: '/logos/whatsapp.png', paypal: '/logos/paypal.jpg', wu: ['/logos/western-union-dark.png', '/logos/moneygram.png'], remitly: '/logos/remitly.jpg', bank: '/logos/attijariwafa.jpg' },
+  LOGOS: { instagram: '/instagram.png', whatsapp: '/logos/whatsapp.png', paypal: '/logos/paypal.jpg', wu: ['/logos/western-union-dark.png', '/logos/moneygram.png'], remitly: '/logos/remitly.jpg', bank: '/logos/attijariwafa.jpg' },
   GOOGLE_LOGIN: true,     // set to true after Google sign-in is set up in Supabase (shows the 'Continue with Google' button)
   INSTAGRAM: 'https://www.instagram.com/hifzreview/',          // your Instagram link, for example 'https://instagram.com/yourname' (empty = hidden)
   // Preview video on the home page. When your video is ready, paste its link here between the quotes:
@@ -215,7 +215,7 @@ const I18N = {
 Object.assign(I18N.en, {
   knTitle: 'Surahs I already know', knIntro: 'Tick what you have already memorized. Your teacher will listen to you on a call and turn those surahs green, so you do not start from zero.',
   knPart: 'If you know only part of a surah, tick it anyway. Your teacher will check the part you know.',
-  knAll: 'Tick all', knNone: 'Untick all', knSave: 'Save my list', knSaved: 'Your list is saved.', knCount: '{n} ticked', knGreen: 'Already green', knErr: 'This could not be saved. Please try again in a moment.',
+  knAll: 'Tick all', knNone: 'Untick all', knSave: 'Save my list', knSaving: 'Saving\u2026', knSavedB: 'Saved', knCount: '{n} ticked', knGreen: 'Already green', knErr: 'This could not be saved. Please try again in a moment.',
   knBookHead: 'Book your check call', knBookHelp: 'This call is included in your plan and does not use up any other calls. Choose a time, shown in your own time zone.',
   knFirst: 'Tick your surahs and save the list first. Then you can choose a time.', knYours: 'Your check call', knDone: 'You have used your check call.', knStill: 'Surahs still waiting to be heard: {n}. Your teacher can open another call for you.',
   knBookOff: 'Booking is not available right now. Please message your teacher.', knSlotGone: 'That time could not be booked. Please choose another.', knLate: 'The call is less than 12 hours away. Please message your teacher to change it.',
@@ -233,7 +233,7 @@ Object.assign(I18N.en, {
 Object.assign(I18N.ar, {
   knTitle: 'سور أحفظها من قبل', knIntro: 'اختر السور التي تحفظها. سيستمع إليك معلمك في مكالمة ويعتمدها لك، فلا تبدأ من الصفر.',
   knPart: 'إن كنت تحفظ جزءًا من السورة فقط فاخترها أيضًا، وسيستمع معلمك إلى الجزء الذي تحفظه.',
-  knAll: 'اختر الكل', knNone: 'ألغِ الكل', knSave: 'احفظ قائمتي', knSaved: 'حُفظت قائمتك.', knCount: 'السور المختارة: {n}', knGreen: 'معتمدة', knErr: 'تعذّر الحفظ. حاول مرة أخرى بعد قليل.',
+  knAll: 'اختر الكل', knNone: 'ألغِ الكل', knSave: 'احفظ قائمتي', knSaving: 'جارٍ الحفظ\u2026', knSavedB: 'تم الحفظ', knCount: 'السور المختارة: {n}', knGreen: 'معتمدة', knErr: 'تعذّر الحفظ. حاول مرة أخرى بعد قليل.',
   knBookHead: 'احجز مكالمة الاستماع', knBookHelp: 'هذه المكالمة ضمن باقتك ولا تُخصم من مكالماتك الأخرى. اختر وقتًا، والأوقات حسب توقيتك.',
   knFirst: 'اختر سورك واحفظ القائمة أولًا، ثم اختر الوقت.', knYours: 'موعد مكالمة الاستماع', knDone: 'لقد استعملت مكالمة الاستماع.', knStill: 'سور لم يُستمع إليها بعد: {n}. يمكن لمعلمك أن يفتح لك مكالمة أخرى.',
   knBookOff: 'الحجز غير متاح الآن. راسل معلمك من فضلك.', knSlotGone: 'تعذّر حجز هذا الوقت. اختر وقتًا آخر.', knLate: 'بقي على المكالمة أقل من 12 ساعة. راسل معلمك لتغييرها.',
@@ -722,22 +722,27 @@ function fixLink(n) {   // opens the recorder on the first group of marked ayahs
 async function loadCovered() {
   covered = {}; coveredAt = {}; coveredSpans = {}; revMap = {}; revCount = {}; fixes = {}; myChecks = []; redCache = null;
   if (!session) return;
-  let revs = [];
-  try {
-    let rv = await db.from('surah_revisions').select('surah_number,status,updated_at,level').eq('student_id', session.user.id);
-    if (rv.error) rv = await db.from('surah_revisions').select('surah_number,status,updated_at').eq('student_id', session.user.id);
-    revs = rv.data || [];
-  } catch (e) { /* the table is optional until add-revision.sql is run */ }
-  try {
-    const ck = await db.from('call_checks').select('*').eq('student_id', session.user.id).eq('riwaya', riwaya);
-    if (!ck.error) myChecks = sortChecks(ck.data);
-  } catch (e) { /* the table is optional until add-call-checks.sql is run */ }
-  const base = (cols) => db.from('recordings').select(cols)
-    .eq('student_id', session.user.id).eq('status', 'approved');
-  const C1 = 'surah_number,from_ayah,to_ayah,reviewed_at,created_at', C2 = C1 + ',is_revision';
-  let { data, error } = await base(C2).eq('riwaya', riwaya);
-  if (error) ({ data, error } = await base(C1).eq('riwaya', riwaya));   // before add-revision.sql
-  if (error && riwaya === 'hafs') ({ data } = await base(C1));   // before the database has the riwaya column
+  const id = session.user.id, rw = riwaya;
+  const getRevs = async () => {   // the table is optional until add-revision.sql is run
+    try {
+      let rv = await db.from('surah_revisions').select('surah_number,status,updated_at,level').eq('student_id', id);
+      if (rv.error) rv = await db.from('surah_revisions').select('surah_number,status,updated_at').eq('student_id', id);
+      return rv.data || [];
+    } catch (e) { return []; }
+  };
+  const getChecks = async () => {   // the table is optional until add-call-checks.sql is run
+    try { const ck = await db.from('call_checks').select('*').eq('student_id', id).eq('riwaya', rw); return ck.error ? [] : sortChecks(ck.data); } catch (e) { return []; }
+  };
+  const getRecs = async () => {
+    const base = (cols) => db.from('recordings').select(cols).eq('student_id', id).eq('status', 'approved');
+    const C1 = 'surah_number,from_ayah,to_ayah,reviewed_at,created_at', C2 = C1 + ',is_revision';
+    let { data, error } = await base(C2).eq('riwaya', rw);
+    if (error) ({ data, error } = await base(C1).eq('riwaya', rw));   // before add-revision.sql
+    if (error && rw === 'hafs') ({ data } = await base(C1));   // before the database has the riwaya column
+    return data;
+  };
+  const [revs, checks, data] = await Promise.all([getRevs(), getChecks(), getRecs()]);
+  myChecks = checks;
   ({ covered, coveredAt, coveredSpans, revMap, revCount, fixes } = buildMemo(data, revs, myChecks));
   redCache = null;
 }
@@ -1295,7 +1300,11 @@ async function route(keepScroll) {
   startProgress();
   if (keepScroll !== true && !location.hash) window.scrollTo(0, 0);
   const sk = setTimeout(() => { const a = $('#app'); if (a) a.innerHTML = SKELETON; }, 220);   // only if the page is slow
-  try { if (session) await loadGoalsDb(); if (session) await loadTodo(); await routeInner(); } catch (e) {
+  try { if (session) {
+    const badges = loadTodo();
+    await loadGoalsDb();
+    if (isTeacher() || ['/mine', '/calls'].includes(path())) await badges;   // other pages do not wait for the small red numbers
+  } await routeInner(); } catch (e) {
     console.error(e);
     const a = $('#app'); if (a) a.innerHTML = `<div class="card center" style="max-width:480px;margin:2rem auto"><p>${t('errGeneric')}</p><p><button class="primary" id="reloadbtn">${t('reloadNow')}</button></p></div>`;
     const rb = $('#reloadbtn'); if (rb) rb.onclick = () => location.reload();
@@ -2206,7 +2215,7 @@ async function viewCalls() {
 
 async function callsCard() {
   if (!session || isTeacher()) return '';
-  await loadSub();
+  if (!subKnown) await loadSub();
   if (!sub || sub.plan !== 'gold' || !hasAccess()) return '';
   const { data, error } = await db.from('call_log').select('delta,created_at').eq('student_id', session.user.id);
   if (error) return '';
@@ -2262,18 +2271,16 @@ async function homeStats() {
 async function viewHome() {
   const app = $('#app');
   const student = session && !isTeacher();
-  if (student) await loadMyGoals();
+  let callsHtml = '', knownHtml = '';
+  if (student) [callsHtml, knownHtml, homeS] = await Promise.all([callsCard(), knownCard(), homeStats(), loadMyGoals()]);
   const dash = '';   // the "Latest from your teacher" card was removed from the student home page
-  const callsHtml = student ? await callsCard() : '';
-  const knownHtml = student ? await knownCard() : '';
-  if (student) homeS = await homeStats();
   let pending = 0;
   if (session && isTeacher()) {
     try { const { data } = await db.from('recordings').select('id').eq('status', 'pending'); pending = (data || []).length; } catch (e) { /* ignore */ }
   }
   app.innerHTML = `
-    ${homeHero(dash, pending)}
     ${knownHtml}
+    ${homeHero(dash, pending)}
     ${callsHtml}
     ${homeWhy()}
     ${homeFeatures()}
@@ -2281,7 +2288,7 @@ async function viewHome() {
     ${homeFaq()}
     ${homeCta()}`;
   if ($('#gopay')) $('#gopay').addEventListener('click', () => { reviewTab = 'payments'; });
-  if ($('#khno')) $('#khno').onclick = () => { store.set('fresh_' + session.user.id, '1'); $('.knowncard').remove(); };
+  wireKnownCard();
   if (student) checkCelebrate();
   if (location.hash.length > 1) setTimeout(() => scrollToId(location.hash.slice(1)), 60);   // e.g. /#faq
 }
@@ -2336,9 +2343,9 @@ async function loadGoalsDb(force) {
   if (!goalsBuiltin) goalsBuiltin = JSON.parse(JSON.stringify(CONFIG.GOALS));
   if (!force && Date.now() - goalsDbAt < 30000) return;
   try {
-    const { data, error } = await db.from('goal_sets').select('*').order('position').order('created_at');
-    if (error) throw error;
-    const jr = await db.from('goal_journeys').select('*').order('position').order('created_at');   // optional until add-journeys.sql is run
+    const [{ data, error }, jr] = await Promise.all([db.from('goal_sets').select('*').order('position').order('created_at'),
+      db.from('goal_journeys').select('*').order('position').order('created_at')]);
+    if (error) throw error;   // optional until add-journeys.sql is run
     journeysState = jr.error ? 'missing' : 'ok';
     journeyRows = jr.error ? [] : (jr.data || []);
     const jpos = new Map(journeyRows.map((j, k) => [j.id, k]));
@@ -2675,7 +2682,7 @@ function gbEdit() {
 
 async function viewGoals() {
   if (!session) { location.assign('/login'); return; }
-  await loadMyGoals();
+  const [knownHtml] = await Promise.all([knownCard(), loadMyGoals()]);
   const gs = goalsState();
   const cur = gs.cur >= 0 ? gs.list[gs.cur] : null;
   const nx = cur ? nextOf(cur.steps) : null;
@@ -2695,7 +2702,7 @@ async function viewGoals() {
         <circle cx="70" cy="70" r="${R}" fill="none" stroke="var(--hero-gold)" stroke-width="11" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" style="--c:${C.toFixed(1)}" transform="rotate(-90 70 70)"/></svg>
       <div class="ringtxt"><b data-count="${pct}" data-dec="${dec}" data-suf="%">${pct}%</b><span>${esc(t('hizbN').replace('{n}', jn))}</span></div></div>`;
   const mineN = myGoals.length;
-  $('#app').innerHTML = `<section class="hero2 orn dash goalshero">
+  $('#app').innerHTML = `${knownHtml}<section class="hero2 orn dash goalshero">
       <div class="hero2-text"><h1>${t('navGoals')}</h1><p>${esc(t('goalsHeroSub').replace('{n}', jn))}</p></div>
       ${ring}
     </section>
@@ -2707,6 +2714,7 @@ async function viewGoals() {
         <div><h2>${t('gcMineT')}</h2><p>${t('gcMineP')}</p>
         <span class="gmeta">${esc(mineN ? t('gcMineN').replace('{n}', mineN) : t('gcMineNone'))}</span></div><b class="go" aria-hidden="true"></b></a>
     </div>`;
+  wireKnownCard();
   checkCelebrate();
 }
 
@@ -3718,20 +3726,24 @@ async function loadPlacement(id) {
 }
 const placementOn = (p) => !!(p && !p.done && p.starts_at && new Date(p.starts_at).getTime() > Date.now() - 3600000);
 
-async function knownCard() {   // home page
+async function knownCard() {   // home page and My path
   if (!session || isTeacher() || !hasAccess()) return '';
-  const claims = await loadClaims(session.user.id, riwaya);
+  const [claims, p] = await Promise.all([loadClaims(session.user.id, riwaya), loadPlacement(session.user.id)]);
   if (claims === null) return '';
-  const card = (title, text, btns) => `<section class="card knowncard"><i class="ico ic-check">${ICONS.check}</i><div class="grow"><h3>${esc(title)}</h3><p class="muted">${esc(text)}</p><div class="row">${btns}</div></div></section>`;
+  // small tiles that turn green one after the other, like the map after the call
+  const art = `<div class="knart" aria-hidden="true">${[114, 113, 112, 111, 110, 109].map((n, i) => `<i style="--i:${i}"><b>${n}</b>${ICONS.check}</i>`).join('')}</div>`;
+  const card = (title, text, btns) => `<section class="knowncard">${art}<div class="kntext"><h2>${esc(title)}</h2><p>${esc(text)}</p><div class="row">${btns}</div></div></section>`;
   if (claims.length) {
     if (!waitingClaims(claims, myChecks).length) return '';
-    const p = await loadPlacement(session.user.id);
-    if (placementOn(p)) return card(t('knYours'), fmtCall(p.starts_at), `<a class="btn small primary" href="/known">${t('khSee')}</a>`);
+    if (placementOn(p)) return card(t('knYours'), fmtCall(p.starts_at), `<a class="btn gold" href="/known">${t('khSee')}</a>`);
     if (p) return '';
-    return card(t('knBookHead'), t('khBook'), `<a class="btn small primary" href="/known">${t('khBookBtn')}</a>`);
+    return card(t('knBookHead'), t('khBook'), `<a class="btn gold knshine" href="/known">${t('khBookBtn')}</a>`);
   }
   if (myChecks.length || Object.keys(covered).length > 3 || store.get('fresh_' + session.user.id)) return '';
-  return card(t('khTitle'), t('khText'), `<a class="btn small primary" href="/known">${t('khBtn')}</a><button class="chipbtn" id="khno">${t('khNo')}</button>`);
+  return card(t('khTitle'), t('khText'), `<a class="btn gold knshine" href="/known">${t('khBtn')}</a><button class="knno" id="khno">${t('khNo')}</button>`);
+}
+function wireKnownCard() {
+  if ($('#khno')) $('#khno').onclick = () => { store.set('fresh_' + session.user.id, '1'); const c = $('.knowncard'); c.classList.add('bye'); setTimeout(() => c.remove(), 320); };
 }
 
 async function viewKnown() {
@@ -3754,9 +3766,18 @@ async function viewKnown() {
       <div class="kngrid">${box(1)}</div>
       ${groups.map((g, i) => `<details class="kngroup" ${i < 3 || g.l.some((n) => picked.has(n)) ? 'open' : ''}><summary><b>${esc(t('hizbN').replace('{n}', g.h))}</b>
         <button type="button" class="chipbtn small" data-knall="${g.l.join(',')}">${t('knAll')}</button></summary><div class="kngrid">${g.l.map(box).join('')}</div></details>`).join('')}
-      <div class="knsave"><b id="kncount"></b><button class="primary" id="knsave">${t('knSave')}</button></div><div id="knmsg" aria-live="polite"></div></section>`;
+      <div class="knsave" id="knbar"><b id="kncount" aria-live="polite"></b><button class="primary" id="knsave">${t('knSave')}</button><div id="knmsg" role="alert"></div></div></section>`;
   const open = (l) => l.filter((n) => !green(n));
+  let saving = false, barTimer = null;
+  const changed = () => picked.size !== wait.size || [...picked].some((n) => !wait.has(n));
+  const bar = () => {   // slides in when there is something to save, and away again after "Saved"
+    clearTimeout(barTimer);
+    const b = $('#knsave');
+    b.classList.remove('okay'); b.disabled = saving; b.textContent = t(saving ? 'knSaving' : 'knSave');
+    $('#knbar').classList.toggle('gone', !saving && !changed());
+  };
   const paint = () => {
+    bar();
     $('#kncount').textContent = t('knCount').replace('{n}', picked.size);
     $$('[data-kn]').forEach((c) => { if (!c.disabled) c.checked = picked.has(+c.dataset.kn); });
     $$('[data-knall]').forEach((b) => { const l = open(b.dataset.knall.split(',').map(Number)); b.hidden = !l.length; b.textContent = t(l.every((n) => picked.has(n)) ? 'knNone' : 'knAll'); });
@@ -3769,17 +3790,22 @@ async function viewKnown() {
     $('#knmsg').innerHTML = ''; paint();
   }; });
   $('#knsave').onclick = async () => {
-    const btn = $('#knsave'); btn.disabled = true;
-    const add = [...picked].filter((n) => !wait.has(n)), gone = [...wait].filter((n) => !picked.has(n));
+    if (saving || !changed()) return;
+    saving = true; $('#knmsg').innerHTML = ''; bar();
+    const want = [...picked], add = want.filter((n) => !wait.has(n)), gone = [...wait].filter((n) => !picked.has(n));
     let err = null;
-    if (add.length || gone.length) ({ error: err } = await db.from('memorized_claims').delete().eq('student_id', id).eq('riwaya', riwaya).in('surah_number', add.concat(gone)));
-    if (!err && add.length) ({ error: err } = await db.from('memorized_claims').insert(add.map((n) => ({ student_id: id, surah_number: n, riwaya }))));
-    btn.disabled = false;
-    if (err) { console.error(err); $('#knmsg').innerHTML = `<div class="msg err">${t('knErr')}</div>`; return; }
-    wait.clear(); picked.forEach((n) => wait.add(n));
-    $('#knmsg').innerHTML = `<div class="msg ok">${t('knSaved')}</div>`;
-    await book();
-    if (add.length) $('#knbook').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    try {
+      ({ error: err } = await db.from('memorized_claims').delete().eq('student_id', id).eq('riwaya', riwaya).in('surah_number', add.concat(gone)));
+      if (!err && add.length) ({ error: err } = await db.from('memorized_claims').insert(add.map((n) => ({ student_id: id, surah_number: n, riwaya }))));
+    } catch (e) { err = e; }
+    saving = false;
+    const btn = $('#knsave'); if (!btn) return;   // the page was changed meanwhile
+    if (err) { console.error(err); bar(); $('#knmsg').innerHTML = `<div class="msg err">${t('knErr')}</div>`; return; }
+    wait.clear(); want.forEach((n) => wait.add(n));
+    book().then(() => { if (add.length && $('#knbook') && !changed()) setTimeout(() => { if ($('#knbook') && !changed()) $('#knbook').scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 1100); });
+    if (changed()) { bar(); return; }   // something was ticked while saving
+    btn.disabled = true; btn.classList.add('okay'); btn.innerHTML = `${ICONS.check}<span>${t('knSavedB')}</span>`;
+    barTimer = setTimeout(() => { if ($('#knbar')) $('#knbar').classList.add('gone'); }, 1600);
   };
   const book = async () => {
     const el = $('#knbook'), loc = lang === 'ar' ? 'ar-u-nu-latn' : 'en-GB';
@@ -4502,9 +4528,9 @@ async function viewReview() {
 /* ---------------- start ---------------- */
 async function refreshAuth(s) {
   session = s;
-  for (const f of [loadProfile, loadFamily, loadSub, loadCovered, loadTodo]) {
-    try { await f(); } catch (e) { console.error(f.name, e); }   // one failing request must not leave the page blank
-  }
+  const safely = async (f) => { try { await f(); } catch (e) { console.error(f.name, e); } };   // one failing request must not leave the page blank
+  await safely(loadProfile);   // the others need to know if this is a teacher or a student
+  await Promise.all((session ? [loadFamily, loadSub, loadCovered, loadGoalsDb] : [loadFamily, loadSub, loadCovered, loadTodo]).map((f) => safely(() => f())));   // the badges are counted by route()
   renderHeader();
 }
 
