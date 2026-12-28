@@ -1996,3 +1996,50 @@ body.nohelp #helper { display: none; }                                  /* the r
 .kngrid .knbox { margin: 0; }
 .csbar button { align-self: stretch; }
 @media (max-width: 560px) { .csbar button small { display: none; } .csbar button { min-height: 52px; padding: .4rem .2rem; } }
+
+/* ---- My map: a short summary, one to-do list, then the surahs hizb by hizb ---- */
+.mphero .btn { display: inline-block; }
+.mpstats { display: flex; gap: .7rem; } .mpstats div { min-width: 92px; padding: .9rem .8rem; border-radius: 16px; text-align: center; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.16); }
+.mpstats b { display: block; font-size: 1.9rem; line-height: 1.2; color: #fff; } .mpstats span { font-size: .88rem; color: var(--hero-muted); }
+.mpstats .hot { background: #e5c46b; border-color: #e5c46b; } .mpstats .hot b, .mpstats .hot span { color: #2b2208; }
+.mpwait { display: flex; align-items: center; gap: .7rem; padding: .8rem 1.2rem; margin: .9rem 0; border-radius: 14px; border: 1.5px dashed var(--gold); background: var(--surface); color: var(--ink); text-decoration: none; } .mpwait span { flex: 1; } .mpwait b { color: var(--primary); text-decoration: underline; }
+.mpcard { padding: 1.3rem 1.4rem; } .mpcard h2 { margin: 0 0 .6rem; font-size: 1.35rem; }
+.mpnum { flex: none; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--surface-2); color: var(--ink); font-weight: 700; font-size: .9rem; }
+.mprow { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem; padding: .85rem 0; border-top: 1px solid var(--line); } h2 + .mprow { border-top: 0; }
+.mpname { flex: 1 1 150px; } .mpname b { font-size: 1.1rem; } .mpname div { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .15rem; }
+.mptag { font-style: normal; font-size: .84rem; font-weight: 600; padding: .05rem .65rem; border-radius: 99px; } .mptag.red { background: var(--red-soft); color: var(--red); } .mptag.gold { background: var(--gold-soft); color: var(--gold-ink); }
+.mpact { display: flex; align-items: center; gap: .9rem; } .mpact .btn { display: inline-block; } .mpsee { background: none; border: 0; padding: .4rem .2rem; color: var(--primary); text-decoration: underline; text-underline-offset: .2em; font-size: .95rem; } .mpsee:hover { background: none; }
+.mpfix { flex: 1 0 100%; padding: .4rem 1rem; border-radius: 12px; background: var(--surface-2); } .mpfix[hidden] { display: none; }
+.mpgood { display: flex; align-items: center; gap: .6rem; margin: 0; color: var(--green); font-weight: 600; }
+.mpgroup + .mpgroup { margin-top: 1.4rem; } .mphead { display: flex; align-items: center; gap: .8rem; margin-bottom: .6rem; } .mphead small { color: var(--muted); }
+.mpbar { flex: 1; max-width: 220px; height: 7px; border-radius: 9px; background: var(--surface-2); overflow: hidden; } .mpbar i { display: block; height: 100%; border-radius: inherit; background: var(--green); }
+.mpgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: .6rem; }
+.mptile { display: flex; align-items: center; gap: .7rem; padding: .6rem .8rem; border-radius: 14px; border: 1.5px solid var(--fresh-bd); background: var(--fresh-bg); color: var(--fresh-ink); text-decoration: none; transition: transform .18s, box-shadow .18s; }
+.mptile:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,.1); } .mptile b, .mptile small { display: block; line-height: 1.4; } .mptile small { font-size: .84rem; opacity: .9; } .mptile .mpnum { background: rgba(255,255,255,.65); color: #12352a; }
+.mptile.aging { border-color: var(--aging-bd); background: var(--aging-bg); color: var(--aging-ink); } .mptile.due { border-color: var(--due-bd); background: var(--due-bg); color: var(--due-ink); }
+@media (max-width: 700px) { .mphero.hero2.dash { grid-template-columns: 1fr; } .mpstats div { flex: 1; min-width: 0; padding: .6rem .3rem; } .mpstats b { font-size: 1.5rem; } .mpgrid { grid-template-columns: 1fr 1fr; } .mptile { padding: .5rem .55rem; gap: .5rem; } .mptile .mpnum { width: 2rem; height: 2rem; font-size: .8rem; } .mpact { flex: 1 0 100%; justify-content: space-between; } }
+
+/* ---- "Surahs I already know": three steps, then hizb cards ---- */
+.knhero h1 { margin: 0; color: #f3d88a; font-size: clamp(1.5rem, 3.4vw, 2.1rem); }
+.knsteps { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; margin: 0; padding: 0; } .knsteps li { display: flex; align-items: center; gap: .5rem; margin: 0; color: #d5e5dc; }
+.knsteps i { display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; border: 1.5px solid #e5c46b; color: #e5c46b; font-style: normal; font-weight: 700; }
+.knsteps .now { color: #fff; font-weight: 700; } .knsteps .now i { background: #e5c46b; color: #2b2208; } .knsteps .past i { background: #d9f3e5; border-color: #8fe0b8; color: #0f4c3a; }
+.knbookc { border: 2px solid var(--gold); border-radius: 18px; padding: 1.3rem 1.5rem; } .knbookc h3 { margin-top: 0; }
+.knpick h2 { margin: 1.4rem 0 .2rem; font-size: 1.35rem; } .knpick > p { margin-top: 0; }
+.kngroup.card { border: 1px solid var(--line); padding: .7rem 1.1rem; margin: .7rem 0; } .kngroup[hidden] { display: none; }
+.kngroup summary { list-style: none; justify-content: flex-start; gap: .7rem; } .kngroup summary::-webkit-details-marker { display: none; } .kngroup summary .chipbtn { margin-inline-start: auto; } .kngroup summary .gchev { position: static; flex: none; width: 1.7rem; height: 1.7rem; transition: transform .25s; } .kngroup[open] summary .gchev { transform: rotate(180deg); }
+.kngrid { grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: .55rem; margin: .7rem 0 .3rem; }
+.knbox { position: relative; min-height: 58px; border: 1.5px solid var(--line); border-radius: 14px; transition: background-color .2s, border-color .2s, transform .15s; } .knbox:hover { border-color: var(--gold); } .knbox:active { transform: scale(.97); }
+.knbox input { position: absolute; opacity: 0; width: 100%; height: 100%; inset: 0; margin: 0; cursor: inherit; } .knbox:has(input:focus-visible) { outline: 3px solid var(--gold); outline-offset: 2px; }
+.knbox b, .knbox small { display: block; line-height: 1.4; margin: 0; } .knbox small { font-weight: 400; font-size: .84rem; opacity: .85; }
+.kntick { flex: none; display: grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 50%; border: 2px solid var(--line); color: #fff; } .kntick svg { width: 1.05rem; height: 1.05rem; opacity: 0; }
+.knbox input:checked + .kntick { background: #1f8a5b; border-color: #1f8a5b; } .knbox input:checked + .kntick svg { opacity: 1; }
+@media (max-width: 640px) { .kngrid { grid-template-columns: 1fr 1fr; } .knbox { padding: .3rem .55rem; } .knsteps { flex-direction: column; text-align: start; } }
+@media (prefers-reduced-motion: no-preference) {
+  .knbox input:checked + .kntick { animation: kntick .35s cubic-bezier(.3,1.6,.5,1); } .kntick path { stroke-dasharray: 24; stroke-dashoffset: 24; transition: stroke-dashoffset .3s .08s; } .knbox input:checked + .kntick path { stroke-dashoffset: 0; }
+  .knsteps .now i { animation: knnow 2s ease-in-out 4; }
+  #app.enter .kngroup, #app.enter .mprow, #app.enter .mptile { animation: rise .45s cubic-bezier(.2,.7,.2,1) calc(var(--i, 1) * .07s) both; } .knbookc { animation: rise .45s ease both; }
+  #app.enter .mpbar i { animation: growx .8s ease both; transform-origin: left; } :root[dir="rtl"] #app.enter .mpbar i { transform-origin: right; }
+  @keyframes kntick { from { transform: scale(.5); } to { transform: none; } }
+  @keyframes knnow { 0%, 100% { box-shadow: 0 0 0 0 rgba(229,196,107,.6); } 50% { box-shadow: 0 0 0 9px rgba(229,196,107,0); } }
+}
