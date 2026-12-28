@@ -1177,7 +1177,7 @@ function movePill() {   // the gold highlight slides from the old menu item to t
 }
 
 function markNav() {   // highlight the menu link of the page you are on
-  const here = path().startsWith('/surah/') ? '/surahs' : path().startsWith('/goals') ? '/goals' : path().startsWith('/session/') ? '/students' : path() === '/known' ? '/map' : path();
+  const here = path().startsWith('/surah/') ? '/surahs' : path().startsWith('/goals') ? '/goals' : path().startsWith('/session/') ? '/students' : path() === '/known' ? '/goals' : path();
   document.body.classList.toggle('onauth', here === '/login' || here === '/signup');   // the page already has its own form, so the header buttons are hidden
   document.body.classList.toggle('onwho', here === '/who');   // the student picker is a screen of its own: no menu, only the choice
   document.body.classList.toggle('nosearch', !(here === '/' || here === '/surahs'));   // the search bar belongs to the home page and the surahs only
@@ -1834,17 +1834,17 @@ async function viewMap() {
     return `<button type="button" class="mt ${stOf(n)}${k >= 0 ? ' lit' : ''}" ${k >= 0 ? `style="--i:${Math.min(k, 20)}"` : ''} data-m="${n}" aria-pressed="false" aria-label="${esc(`${n}. ${nm(n)}. ${say(n)}`)}"><b>${n}</b><span>${esc(nm(n))}</span>${f ? `<em class="fixn">${f}</em>` : ''}${part ? `<u style="--p:${Math.round(got(n) / ayahCount(n) * 100)}%"></u>` : ''}</button>`;
   };
   const leg = (c, k) => `<span><i class="mdot ${c}"></i>${t(k)}</span>`;
-  app.innerHTML = `<div class="maphead"><h1>${t('navMap')}</h1><b>${esc(t('mpKnown').replace('{a}', have.length))}</b>${claims ? `<a class="chipbtn" href="/known">${t('mpAdd')}</a>` : ''}</div>
+  app.innerHTML = `<div class="maphead"><h1>${t('navMap')}</h1><b>${esc(t('mpKnown').replace('{a}', have.length))}</b><span class="muted">${t('mpTap')}</span></div>
     <div class="legend">${leg('fresh', 'mpStrong')}${leg('aging', 'mpSoon')}${leg('due', 'mpNow')}${wait.size ? leg('wait', 'mpWaitS') : ''}${leg('none', 'mpNot')}${Object.keys(fixes).length ? `<span><em class="fixn still">1</em>${t('legFix')}</span>` : ''}</div>
     <div class="qmap">${order.map(tile).join('')}</div>
-    <div class="mbox" id="mbox" aria-live="polite"><p class="muted">${t('mpTap')}</p></div>`;
+    <div class="mbox" id="mbox" aria-live="polite"></div>`;
   const box = $('#mbox');
   let cur = 0;
   const pick = (n) => {
     cur = n;
     $$('[data-m]').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.m === n)));
     box.classList.toggle('on', !!n);
-    if (!n) { box.innerHTML = `<p class="muted">${t('mpTap')}</p>`; return; }
+    if (!n) { box.innerHTML = ''; return; }
     const l = fixAyahs(n), again = l.some((a) => !fixes[n][a].ok), st = stOf(n);
     const [href, lab] = l.length && !again ? [fixLink(n), 'mpFixBtn'] : again || !got(n) ? [st === 'wait' ? '/known' : `/surah/${n}`, st === 'wait' ? 'khSee' : 'mpOpen'] : [`/surah/${n}`, st === 'fresh' ? 'mpOpen' : 'mpRevBtn'];
     box.innerHTML = `<div class="mbrow"><i class="mdot ${st}"></i><div class="grow"><b>${n}. ${esc(nm(n))}</b><small>${esc(say(n))}</small></div><a class="btn small primary" href="${href}">${t(lab)}</a><button type="button" class="xbtn" id="mbx" aria-label="${esc(t('mpClose'))}">\u00d7</button></div>
@@ -2750,6 +2750,8 @@ async function viewGoals() {
       <a class="gchoice" href="/goals/mine"><i class="ico ic-user">${ICONS.user}</i>
         <div><h2>${t('gcMineT')}</h2><p>${t('gcMineP')}</p>
         <span class="gmeta">${esc(mineN ? t('gcMineN').replace('{n}', mineN) : t('gcMineNone'))}</span></div><b class="go" aria-hidden="true"></b></a>
+      ${knownHtml ? '' : `<a class="gchoice gknow" href="/known"><i class="ico ic-check">${ICONS.check}</i>
+        <div><h2>${t('mpAdd')}</h2><p>${t('khText')}</p></div><b class="go" aria-hidden="true"></b></a>`}
     </div>`;
   wireKnownCard();
   checkCelebrate();
@@ -3797,7 +3799,7 @@ async function viewKnown() {
   });
   const box = (n) => `<label class="knbox${green(n) ? ' green' : ''}"><input type="checkbox" data-kn="${n}" ${green(n) ? 'checked disabled' : picked.has(n) ? 'checked' : ''}><i class="kntick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span><b>${esc(surahTitle(surahs[n - 1]))}</b><small>${green(n) ? t('knGreen') : ayN(ayahCount(n))}</small></span></label>`;
   const SHOW = 4;
-  app.innerHTML = `<a class="backlink" href="/map">${t('navMap')}</a>
+  app.innerHTML = `<a class="backlink" href="/goals">${t('navGoals')}</a>
     <section class="knowncard knhero">${knArt()}<div class="kntext"><h1>${t('knTitle')}</h1><p>${t('knIntro')}</p>
       <ol class="knsteps" id="knsteps">${[1, 2, 3].map((k) => `<li><i>${k}</i><span>${t('knS' + k)}</span></li>`).join('')}</ol></div></section>
     <div id="knbook"></div>
