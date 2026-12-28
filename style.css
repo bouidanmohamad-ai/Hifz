@@ -1934,8 +1934,28 @@ details.tips[open] > summary::after { transform: rotate(-90deg); }
 @media (max-width: 345px) { .hdrtools .loginlink { display: none; } }                                  /* the log-in link stays in the side menu */
 
 /* memorization check: the call page, "surahs I already know", places to fix */
-.knowncard { display: flex; gap: 1rem; align-items: flex-start; border-color: var(--gold); }
-.knowncard h3 { margin: 0; } .knowncard p { margin: .3rem 0 .8rem; }
+.knowncard { position: relative; overflow: hidden; display: flex; align-items: center; gap: 1.8rem; margin: .9rem 0 1.2rem; padding: 1.6rem 1.8rem; border-radius: 20px; border: 2px solid #e5c46b; color: #fbf7ea; background: linear-gradient(120deg, #0f4c3a, #17664e 55%, #0c3d2f); box-shadow: 0 10px 30px rgba(15,76,58,.28); }
+.knowncard h2 { margin: 0; color: #f3d88a; font-size: 1.55rem; line-height: 1.35; } .knowncard p { margin: .4rem 0 1rem; color: #fbf7ea; }
+.knowncard .kntext { flex: 1 1 auto; min-width: 0; }
+.knart { flex: none; display: grid; grid-template-columns: repeat(3, 52px); gap: 8px; }
+.knart i { position: relative; display: grid; place-items: center; height: 52px; border-radius: 12px; border: 1.5px solid #8fe0b8; background: #d9f3e5; color: #0f4c3a; font-style: normal; }
+.knart i b { position: absolute; opacity: 0; font-size: .95rem; } .knart i svg { width: 26px; height: 26px; }
+.knno { background: transparent; border: 0; color: #fbf7ea; text-decoration: underline; text-underline-offset: .25em; } .knno:hover { background: rgba(255,255,255,.1); }
+.knshine { position: relative; overflow: hidden; }
+.knowncard.bye { opacity: 0; transform: scale(.97); transition: opacity .3s, transform .3s; }
+@media (prefers-reduced-motion: no-preference) {
+  .knowncard { animation: knin .6s cubic-bezier(.2,.8,.3,1.15) both; }
+  .knart i { animation: kntile 5s ease calc(.5s + var(--i) * .28s) 3 both; }
+  .knart i b { animation: knnum 5s ease calc(.5s + var(--i) * .28s) 3 both; }
+  .knart i svg { animation: kncheck 5s ease calc(.5s + var(--i) * .28s) 3 both; }
+  .knshine::after { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 35%, rgba(255,255,255,.75) 50%, transparent 65%); transform: translateX(-110%); animation: knshine 3.4s ease 1.6s 5; }
+  @keyframes knin { from { opacity: 0; transform: translateY(-14px) scale(.97); } to { opacity: 1; transform: none; } }
+  @keyframes kntile { 0%, 8% { background: transparent; border-color: rgba(243,216,138,.6); transform: none; } 14% { transform: scale(1.14); } 20%, 100% { background: #d9f3e5; border-color: #8fe0b8; transform: none; } }
+  @keyframes knnum { 0%, 9% { opacity: 1; color: #f3d88a; } 14%, 100% { opacity: 0; } }
+  @keyframes kncheck { 0%, 9% { opacity: 0; } 16%, 100% { opacity: 1; } }
+  @keyframes knshine { 0% { transform: translateX(-110%); } 35%, 100% { transform: translateX(110%); } }
+}
+@media (max-width: 640px) { .knowncard { flex-direction: column; align-items: stretch; gap: 1rem; padding: 1.2rem; text-align: center; } .knart { grid-template-columns: repeat(6, 1fr); gap: 6px; } .knart i { height: 44px; } .knowncard .row { justify-content: center; } .knowncard h2 { font-size: 1.3rem; } }
 .kngroup { border-top: 1px solid var(--line); padding: .5rem 0; }
 .kngroup summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; cursor: pointer; padding: .3rem 0; }
 .kngroup summary .chipbtn { padding: .3rem .9rem; }
@@ -1945,7 +1965,9 @@ details.tips[open] > summary::after { transform: rotate(-90deg); }
 .knbox:has(input:checked) { border-color: var(--fresh-bd); background: var(--fresh-bg); color: var(--fresh-ink); }
 .knbox.green { cursor: default; } .knbox small { margin-inline-start: auto; }
 .knsave, .csbar { position: sticky; bottom: .5rem; z-index: 5; display: flex; align-items: center; gap: .6rem; padding: .6rem .8rem; margin-top: .8rem; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 4px 18px rgba(0,0,0,.12); }
-.knsave { justify-content: space-between; }
+.knsave { flex-wrap: wrap; justify-content: space-between; transition: opacity .3s, transform .3s, visibility .3s; } .knsave.gone { opacity: 0; transform: translateY(20px); visibility: hidden; }
+#knmsg { flex: 1 0 100%; } #knmsg:empty { display: none; } #knmsg .msg { margin: 0; }
+#knsave { min-width: 9rem; display: inline-flex; align-items: center; justify-content: center; gap: .4rem; } #knsave.okay { background: #1f8a5b; border-color: #1f8a5b; color: #fff; opacity: 1; } #knsave.okay svg { width: 20px; height: 20px; }
 .fixn { position: absolute; top: 4px; inset-inline-end: 5px; min-width: 1.25rem; padding: 0 .3rem; border-radius: 99px; background: var(--red); color: var(--on-red); font: 700 .75rem/1.25rem var(--font-ui, inherit); font-style: normal; text-align: center; }
 .fixn.still { position: static; }
 .tile.claim, .dot.claim { border: 1.5px dashed var(--gold); }
