@@ -1932,3 +1932,45 @@ details.tips[open] > summary::after { transform: rotate(-90deg); }
 :root[data-theme="dark"] .stile.done { background: var(--fresh-bg); }                                  /* was light text on a light tile */
 :root[data-theme="dark"] .stile.prog { background: var(--aging-bg); }
 @media (max-width: 345px) { .hdrtools .loginlink { display: none; } }                                  /* the log-in link stays in the side menu */
+
+/* memorization check: the call page, "surahs I already know", places to fix */
+.knowncard { display: flex; gap: 1rem; align-items: flex-start; border-color: var(--gold); }
+.knowncard h3 { margin: 0; } .knowncard p { margin: .3rem 0 .8rem; }
+.kngroup { border-top: 1px solid var(--line); padding: .5rem 0; }
+.kngroup summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; cursor: pointer; padding: .3rem 0; }
+.kngroup summary .chipbtn { padding: .3rem .9rem; }
+.kngrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: .4rem; margin: .5rem 0; }
+.knbox { display: flex; align-items: center; gap: .6rem; min-height: 44px; padding: .3rem .8rem; border: 1px solid var(--line); border-radius: 10px; cursor: pointer; }
+.knbox input { width: 1.15rem; height: 1.15rem; flex: none; accent-color: var(--primary); }
+.knbox:has(input:checked) { border-color: var(--fresh-bd); background: var(--fresh-bg); color: var(--fresh-ink); }
+.knbox.green { cursor: default; } .knbox small { margin-inline-start: auto; }
+.knsave, .csbar { position: sticky; bottom: .5rem; z-index: 5; display: flex; align-items: center; gap: .6rem; padding: .6rem .8rem; margin-top: .8rem; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 4px 18px rgba(0,0,0,.12); }
+.knsave { justify-content: space-between; }
+.fixn { position: absolute; top: 4px; inset-inline-end: 5px; min-width: 1.25rem; padding: 0 .3rem; border-radius: 99px; background: var(--red); color: var(--on-red); font: 700 .75rem/1.25rem var(--font-ui, inherit); font-style: normal; text-align: center; }
+.fixn.still { position: static; }
+.tile.claim, .dot.claim { border: 1.5px dashed var(--gold); }
+.tile.claim { color: var(--ink); }
+.fixrow { padding: .8rem 0; border-top: 1px solid var(--line); }
+.fixrow h4 { margin: 0; font-size: 1.1rem; }
+.fixtext { font-family: var(--font-quran); direction: rtl; text-align: right; font-size: 1.45rem; line-height: 2.1; margin: .3rem 0 .6rem; }
+.fixtext.warsh { font-family: 'warsh10', var(--font-quran); }
+.fixrow .btn { display: inline-block; }
+.stfix { color: var(--red); font-weight: 700; }
+.waitlist { display: flex; flex-wrap: wrap; gap: .4rem; margin: .5rem 0; }
+.waitlist span { border: 1.5px dashed var(--gold); border-radius: 99px; padding: .2rem .9rem; }
+.cshead { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; } .cshead .grow { flex: 1 1 200px; } .cshead p { margin: 0; }
+.csmore { margin-top: 1rem; }
+.cspanel h2 { margin: 0; } .cspanel { scroll-margin-top: 80px; }
+#cspanel { scroll-margin-top: 80px; }
+.csrange { white-space: nowrap; } .csrange input { width: 4.6rem; }
+.cstext { font-family: var(--font-quran); direction: rtl; text-align: right; font-size: 1.75rem; line-height: 2.3; background: var(--surface-2); border-radius: 10px; padding: .5rem .9rem; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+.cstext .mw, .cstext .aend { cursor: pointer; } .cstext .mw.hit { cursor: pointer; }
+.cstext .mw.was:not(.hit) { text-decoration: underline dotted var(--red); text-underline-offset: .35em; }
+.csbar { flex-wrap: wrap; } .csbar button { flex: 1 1 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .1rem; border-radius: 12px; padding: .5rem .4rem; line-height: 1.25; }
+.csbar button small { font-size: .78rem; font-weight: 400; } .csbar button:disabled { opacity: .4; }
+.csbar .csno { border-color: var(--red); color: var(--red); } .csbar .csn { flex: 1 0 100%; font-weight: 700; color: var(--red); } .csbar .csn:empty { display: none; }
+@media (max-width: 860px) { body.hastab .knsave, body.hastab .csbar { bottom: calc(4.9rem + env(safe-area-inset-bottom)); } }
+body.nohelp #helper { display: none; }                                  /* the round help button would cover the result buttons */
+.kngrid .knbox { margin: 0; }
+.csbar button { align-self: stretch; }
+@media (max-width: 560px) { .csbar button small { display: none; } .csbar button { min-height: 52px; padding: .4rem .2rem; } }
