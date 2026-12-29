@@ -2077,3 +2077,18 @@ body.nohelp #helper { display: none; }                                  /* the r
   .qmap .mt span { display: block; white-space: normal; font-size: .72rem; line-height: 1.2; } [dir="rtl"] .qmap .mt span { font-size: .84rem; line-height: 1.35; }
 }
 @media (max-width: 350px) { .qmap { grid-template-columns: repeat(3, minmax(0, 1fr)); } [dir="rtl"] .qmap { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* ---- teacher: payments, one line per student ---- */
+.pmnone { display: flex; align-items: center; gap: .6rem; color: var(--green); font-weight: 600; margin: .4rem 0 1rem; }
+.pmreqs { border: 2px solid var(--gold); } .pmreqs h3 { margin: 0 0 .4rem; } .pmreq { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; padding: .8rem 0; border-top: 1px solid var(--line); } .pmreq .grow { flex: 1 1 200px; } .pmrej { color: var(--red); }
+.pmlist { padding: 1rem 1.2rem .4rem; } .pmtools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .7rem; padding-bottom: 1rem; } .pmtools input { flex: 0 1 240px; margin: 0; } .pmtools .chips { margin: 0; } .pmtools .chip span { opacity: .7; margin-inline-start: .2rem; }
+.pmrow { border-top: 1px solid var(--line); } .pmrow[hidden], .pmbody[hidden] { display: none; }
+.pmhead { width: 100%; display: flex; align-items: center; gap: .9rem; padding: .8rem .2rem; background: none; border: 0; border-radius: 10px; color: inherit; text-align: start; font-weight: 400; cursor: pointer; } .pmhead:hover { background: var(--surface-2); }
+.pmav { flex: none; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: #e5c46b; color: #12352a; font-weight: 700; font-size: 1.05rem; }
+.pmwho { flex: 1; min-width: 0; } .pmname { display: flex; flex-wrap: wrap; align-items: center; gap: .15rem .6rem; font-size: 1.06rem; } .pmwho small { display: block; color: var(--muted); font-size: .9rem; line-height: 1.5; } .pmwho small.soon { color: var(--red); font-weight: 600; }
+.pmb { font-size: .8rem; font-weight: 700; line-height: 1.6; padding: 0 .65rem; border-radius: 99px; } .pmb.gold { background: #e5c46b; color: #3a2a05; } .pmb.silver { background: #d3d6da; color: #2b3035; } .pmb.off { background: var(--red-soft); color: var(--red); }
+.pmgo { flex: none; display: inline-flex; align-items: center; gap: .3rem; color: var(--primary); font-weight: 600; font-size: .95rem; } .pmgo .gchev { position: static; width: 1.5rem; height: 1.5rem; transition: transform .2s; } .pmrow.open .pmgo .gchev { transform: rotate(180deg); }
+.pmbody { display: flex; flex-wrap: wrap; gap: 1rem 2.4rem; margin: 0 0 1rem; padding: 1rem 1.1rem; border-radius: 14px; background: var(--surface-2); } .pmsec h4 { margin: 0 0 .45rem; font-size: .95rem; } .pmsec .row { gap: .5rem; margin: 0; } .pmsec input { width: auto; max-width: 13.5rem; margin: 0; }
+.pmadd { font-weight: 700; border: 0; padding: .55rem 1.3rem; } .pmadd.gold { background: #e5c46b; color: #3a2a05; } .pmadd.silver { background: #d3d6da; color: #2b3035; }
+[dir="rtl"] .gchev::before { transform: translateY(-2px) rotate(-45deg); }   /* the small arrow points down in Arabic too */
+@media (max-width: 640px) { .pmlist { padding: .9rem .8rem .2rem; } .pmhead { gap: .7rem; } .pmtools input { flex: 1 1 100%; } .pmbody { flex-direction: column; } .pmgo { font-size: 0; } }
