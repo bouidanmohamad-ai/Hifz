@@ -123,7 +123,7 @@ const I18N = {
     payAfterT: 'After you pay', payAfter: 'Tell us here so your teacher can activate your plan.', payMethod: 'How did you pay?', payRef: 'Reference or sender name (optional)', payDone: 'I have paid', paySent: 'Thank you! Your teacher will activate your plan soon.', payHistory: 'Your payments',
     payWait: 'Waiting for confirmation', payOk: 'Confirmed', payNo: 'Not found', payContact: 'Questions? Contact us on WhatsApp', payThanks: 'Thank you! We received your payment notice and your screenshot. Your account opens as soon as the payment is confirmed. You will get an email.', waitCount: 'Please wait {n} seconds before trying again.', finalStep: 'Full recitation', gbFinal: 'Final step: the whole surah in one recording', tgMore: 'More stages appear here as you complete each one.', stuMapTitle: 'Memorization map', stuTabOv: 'Overview', stuTabRec: 'Recordings', stuTabPlan: 'Plan', stuSearch: 'Search by name, email or phone', fAll: 'All', fReview: 'Needs review', fDue: 'Due for revision', fGold: 'Gold', fSilver: 'Silver', fIdle: 'Inactive 7 days', stuSurahs: 'Surahs', stuStreak: 'Day streak', stuJoined: 'Joined', stuEmail: 'Email', stuRecent: 'Latest recordings', stuMapEmpty: 'No approved surahs yet.', stuPlanNone: 'No active plan.', stuCalls: 'Calls left', stuNextCall: 'Next call', stuNotes: 'Private notes', stuNotesHelp: 'Only teachers can see this. The student never does.', stuNotesSave: 'Save notes', stuSaved: 'Saved', stuNotesMissing: 'Could not save. Run add-student-notes.sql in Supabase first.', stuNoMatch: 'No student matches.', againBanner: 'Your teacher asked you to revise this whole surah again. Record it once more.', revBadge: 'Revision', rvTitle: 'Revision', rvPick: 'Tap a surah on the map to mark its revision.', rvOk: 'Revised \u2713', rvAgain: 'Needs more revision', rvNow: 'Marked revised', rvNowAgain: 'Marked as needing more revision', rvMissing: 'Could not save. Run add-revision.sql in Supabase first.', mapReviseHint: 'Tap a red or gold surah, then record it again to revise it.', hwMapT: 'Your memorization map', hwMapP: 'Every surah you have memorized appears on your map. It stays green while it is fresh, turns gold when it is time to revise, and red when it is overdue. Tap a gold or red surah and record it again to revise it, and your teacher approves it. Silver and Gold students revise the same way.', gh10: 'Marking words with a voice note', gp10: 'Before you decide, tap a word in the text where the student made a mistake. Tap a second word to mark a range. Press Record voice note, say how it should be read, then press Add mark. The student taps the marked word and hears you.', gh11: 'Call times (Gold)', gp11: 'Open Call times. Paste your meeting link once; it must start with https://. Then add free times: choose the day, the hours, and how many weeks to repeat. Students book from the site, and a red number shows new bookings. After a call, press Call done on that time, and one call is taken off the student.', gh12: 'Zoom waiting room', gp12: 'Turn on the waiting room in your Zoom settings, so only the student whose time it is can join.', payOnlyOne: 'You already have a payment waiting for confirmation.',
     tabPay: 'Payments', payReqs: 'Waiting for confirmation', payNoReqs: 'No payments waiting.', payAll: 'All students', payConfirm: 'Confirm +1 month', payReject: 'Reject', payExpired: 'Expired', payNoPlan: 'No plan', payPlus: '+1 month', payUntil: 'until',
-    gh9: 'Payments', gp9: 'When a student says they paid, open Review, then Payments. Check your account, then press Confirm +1 month. To add a month yourself, press Manage next to the student. The students at the top of the list need your attention: their plan ended or ends soon. When a month ends, the student is locked out until you confirm the next payment.',
+    gh9: 'Payments', gp9: 'When a student says they paid, open Review, then Payments. Check your account, then press Confirm +1 month. To add a month yourself, press Manage next to the student, choose the plan, and say how they paid (or Free). The students at the top of the list need your attention: their plan ended or ends soon. When a month ends, the student is locked out until you confirm the next payment.',
     welcomeTitle: 'Welcome! Here is how it works', w1: 'Open a surah and listen to the recitation.', w2: 'Recite from memory and record yourself.', w3: 'Your teacher listens and marks it green when it is memorized.', welcomeClose: 'Got it', navGuide: 'Teacher guide', guideTitle: 'Teacher guide', guideIntro: 'A short guide to reviewing your students.',
     gh1: 'Reviewing a recording', gp1: 'Open Review. Under “Waiting for review” you will see each new recording, and a red number on Review shows how many are waiting. Listen to it, then choose one button.',
     gh2: 'Approve', gp2: 'The ayahs the student recorded turn green for them. Use it when the recitation was correct.',
@@ -194,7 +194,7 @@ const I18N = {
     payAfterT: 'بعد الدفع', payAfter: 'أخبرنا هنا ليفعّل معلمك باقتك.', payMethod: 'كيف دفعت؟', payRef: 'المرجع أو اسم المرسل (اختياري)', payDone: 'لقد دفعت', paySent: 'شكرًا! سيفعّل معلمك باقتك قريبًا.', payHistory: 'مدفوعاتك',
     payWait: 'بانتظار التأكيد', payOk: 'تم التأكيد', payNo: 'لم نجد الدفعة', payContact: 'أسئلة؟ تواصل معنا على واتساب', payThanks: 'شكرًا لك! وصلنا إشعار الدفع وصورة الإثبات. سيُفتح حسابك فور تأكيد الدفعة، وسيصلك بريد إلكتروني.', waitCount: 'انتظر قليلًا ثم حاول مرة أخرى. الثواني المتبقية: {n}', finalStep: 'تلاوة كاملة', gbFinal: 'خطوة أخيرة: السورة كاملة في تسجيل واحد', tgMore: 'تظهر هنا مراحل أخرى كلما أتممت مرحلة.', stuMapTitle: 'خريطة الحفظ', stuTabOv: 'نظرة عامة', stuTabRec: 'التسجيلات', stuTabPlan: 'الباقة', stuSearch: 'ابحث بالاسم أو البريد أو الهاتف', fAll: 'الكل', fReview: 'لديهم تسجيل ينتظرك', fDue: 'عليهم مراجعة سور', fGold: 'الذهبية', fSilver: 'الفضية', fIdle: 'غير نشط منذ 7 أيام', stuSurahs: 'السور', stuStreak: 'أيام متتالية', stuJoined: 'انضم في', stuEmail: 'البريد', stuRecent: 'آخر التسجيلات', stuMapEmpty: 'لا توجد سور معتمدة بعد.', stuPlanNone: 'لا توجد باقة مفعّلة.', stuCalls: 'المكالمات المتبقية', stuNextCall: 'المكالمة القادمة', stuNotes: 'ملاحظات خاصة', stuNotesHelp: 'يراها المعلمون فقط ولا تظهر للطالب أبدًا.', stuNotesSave: 'حفظ الملاحظات', stuSaved: 'تم الحفظ', stuNotesMissing: 'تعذّر الحفظ. شغّل ملف add-student-notes.sql في Supabase أولًا.', stuNoMatch: 'لا يوجد طالب مطابق.', againBanner: 'طلب منك معلّمك مراجعة هذه السورة كاملة من جديد. سجّلها مرة أخرى.', revBadge: 'مراجعة', rvTitle: 'المراجعة', rvPick: 'اضغط على سورة في الخريطة لتسجيل مراجعتها.', rvOk: 'تمّت المراجعة \u2713', rvAgain: 'تحتاج مراجعة أكثر', rvNow: 'تم تسجيلها كمراجَعة', rvNowAgain: 'تم تسجيلها كسورة تحتاج مراجعة أكثر', rvMissing: 'تعذّر الحفظ. شغّل ملف add-revision.sql في Supabase أولًا.', mapReviseHint: 'اضغط على سورة حمراء أو ذهبية ثم سجّلها من جديد لمراجعتها.', hwMapT: 'خريطة حفظك', hwMapP: 'تظهر على خريطتك كل سورة حفظتها. تبقى خضراء ما دامت ثابتة، ثم تتحول إلى الذهبي إذا حان وقت مراجعتها، ثم إلى الأحمر إذا تأخرت. اضغط على سورة ذهبية أو حمراء وسجّلها من جديد لتراجعها، وسيعتمدها معلمك. ويراجع طلاب الباقتين الفضية والذهبية بالطريقة نفسها.', gh10: 'تحديد الكلمات بملاحظة صوتية', gp10: 'قبل أن تقرر، اضغط في النص على الكلمة التي أخطأ فيها الطالب. واضغط على كلمة ثانية لتشمل العلامة ما بينهما. ثم اضغط «سجّل ملاحظة صوتية» وانطق الكلمة كما يجب، ثم اضغط «أضف العلامة». يضغط الطالب على الكلمة فيسمعك.', gh11: 'مواعيد المكالمات (الذهبية)', gp11: 'افتح «مواعيد المكالمات». ألصق رابط الاجتماع مرة واحدة، ويجب أن يبدأ بـ https://. ثم أضف أوقاتك الحرة: اختر اليوم والساعات وعدد الأسابيع للتكرار. يحجز الطلاب من الموقع، ويظهر رقم أحمر عند كل حجز جديد. وبعد المكالمة اضغط «تمّت المكالمة» على ذلك الموعد، فتُخصم مكالمة واحدة من الطالب.', gh12: 'غرفة الانتظار في زوم', gp12: 'فعّل غرفة الانتظار في إعدادات زوم، حتى لا ينضم إلا الطالب صاحب الموعد.', payOnlyOne: 'لديك دفعة بانتظار التأكيد بالفعل.',
     tabPay: 'المدفوعات', payReqs: 'بانتظار التأكيد', payNoReqs: 'لا توجد مدفوعات بانتظار التأكيد.', payAll: 'كل الطلاب', payConfirm: 'تأكيد +شهر', payReject: 'رفض', payExpired: 'منتهي', payNoPlan: 'بدون باقة', payPlus: '+شهر', payUntil: 'حتى',
-    gh9: 'المدفوعات', gp9: 'حين يخبرك طالب أنه دفع، افتح «المراجعة» ثم «المدفوعات». تحقق من حسابك ثم اضغط «تأكيد +شهر». ولإضافة شهر بنفسك اضغط «إدارة» بجانب اسم الطالب. الطلاب في أعلى القائمة يحتاجون إلى متابعة: انتهى اشتراكهم أو يقترب من نهايته. عند انتهاء الشهر يُغلق الموقع على الطالب حتى تؤكد الدفعة التالية.',
+    gh9: 'المدفوعات', gp9: 'حين يخبرك طالب أنه دفع، افتح «المراجعة» ثم «المدفوعات». تحقق من حسابك ثم اضغط «تأكيد +شهر». ولإضافة شهر بنفسك اضغط «إدارة» بجانب اسم الطالب، ثم اختر الباقة وطريقة الدفع (أو «مجانًا»). الطلاب في أعلى القائمة يحتاجون إلى متابعة: انتهى اشتراكهم أو يقترب من نهايته. عند انتهاء الشهر يُغلق الموقع على الطالب حتى تؤكد الدفعة التالية.',
     welcomeTitle: 'أهلًا بك! إليك طريقة العمل', w1: 'افتح سورة واستمع إلى التلاوة.', w2: 'اقرأ من حفظك وسجّل تلاوتك.', w3: 'يستمع معلمك إلى تسجيلك، ويضع لك علامة خضراء إذا أتقنت.', welcomeClose: 'فهمت', navGuide: 'دليل المعلم', guideTitle: 'دليل المعلم', guideIntro: 'دليل مختصر لمراجعة تسجيلات طلابك.',
     gh1: 'مراجعة تسجيل', gp1: 'افتح صفحة المراجعة. تحت «بانتظار المراجعة» ستجد كل تسجيل جديد، ويُظهر رقم أحمر على «المراجعة» عدد التسجيلات المنتظرة. استمع إليه ثم اختر زرًّا واحدًا.',
     gh2: 'اعتماد', gp2: 'تتحول الآيات التي سجّلها الطالب إلى اللون الأخضر عنده. استخدمه إذا كانت التلاوة صحيحة.',
@@ -252,6 +252,9 @@ Object.assign(I18N.ar, {
 /* ---- words for the map and the "surahs I already know" page ---- */
 Object.assign(I18N.en, {
   audioBad: 'This recording could not be played on this device.', recSilent: 'We could not hear anything in this recording. Check that your microphone is on and is the right one, then record again.',
+  pyMonth: 'Received this month', pyFrom: '{n} payments', pyFrom1: '1 payment', pyActive: 'Active students', pyHist: 'Payment history', pyNoHist: 'No payments saved yet.', pyCash: 'Cash', pyFree: 'Free', pyBankS: 'Bank transfer', pyWuMg: 'Western Union / MoneyGram',
+  pyTitle: 'Add 1 month of {p}', pyHow: 'How did they pay?', pyAmount: 'Amount received', pyNew: 'New end date', pySave: 'Add the month', pyCancel: 'Cancel', pyNoTable: 'The month was added, but the payment method could not be saved. Run add-payments.sql in Supabase.', pyRemind: 'Remind on WhatsApp', pyHello: 'Write on WhatsApp',
+  pyMsgSoon: 'Salam {name}, your Huffaz plan ends on {d}. To keep going without a break, you can renew here: hifzreview.com/pay. Thank you!', pyMsgEnd: 'Salam {name}, your Huffaz plan ended on {d}. Your progress is saved. When you are ready to continue, you can renew here: hifzreview.com/pay', pyMsgNew: 'Salam {name}, welcome to Huffaz! Do you need any help choosing a plan or getting started?',
   pmAll: 'All', pmNeed: 'Needs attention', pmOn: 'Active', pmManage: 'Manage', pmClose: 'Close', pmLeft: '{n} days left', pmLast: 'Last day today', pmLeft1: '1 day left', pmEnded: 'Ended {d}', pmNever: 'Never had a plan', pmReqN: 'Payments to confirm', pmNoReq: 'No payments waiting for you to confirm.', pmAddH: 'Add one month', pmCallsH: 'Calls', pmCallsLeft: 'Calls left: {n}', pmNextH: 'Next call', pmFind: 'Search a student', pmNone: 'No students here.',
   pmAsk: 'Add 1 month of {p} to {name}? The new end date is {d}.', pmSwitch: 'This also changes the plan from {a} to {b}.', pmCallAsk: 'Mark one call with {name} as done? Calls left will go from {a} to {b}.', pmRejAsk: 'Reject the payment notice from {name}?',
   recBroken: 'This recording did not work on your device. Please press Record and try again.',
@@ -262,6 +265,9 @@ Object.assign(I18N.en, {
 });
 Object.assign(I18N.ar, {
   audioBad: 'تعذّر تشغيل هذا التسجيل على هذا الجهاز.', recSilent: 'لا يوجد صوت في هذا التسجيل. تأكد من أن الميكروفون يعمل وأنه الميكروفون الصحيح، ثم سجّل مرة أخرى.',
+  pyMonth: 'المبلغ المستلم هذا الشهر', pyFrom: 'عدد الدفعات: {n}', pyFrom1: 'دفعة واحدة', pyActive: 'الطلاب المشتركون', pyHist: 'سجل الدفعات', pyNoHist: 'لا توجد دفعات محفوظة بعد.', pyCash: 'نقدًا', pyFree: 'مجانًا', pyBankS: 'تحويل بنكي', pyWuMg: 'ويسترن يونيون / موني غرام',
+  pyTitle: 'إضافة شهر: الباقة {p}', pyHow: 'كيف دفع الطالب؟', pyAmount: 'المبلغ المستلم', pyNew: 'تاريخ الانتهاء الجديد', pySave: 'أضف الشهر', pyCancel: 'إلغاء', pyNoTable: 'أُضيف الشهر، لكن تعذّر حفظ طريقة الدفع. شغّل الملف add-payments.sql في Supabase.', pyRemind: 'ذكّره عبر واتساب', pyHello: 'راسله عبر واتساب',
+  pyMsgSoon: 'السلام عليكم {name}، ينتهي اشتراكك في حُفَّاظ يوم {d}. لتتابع الحفظ دون انقطاع يمكنك التجديد من هنا: hifzreview.com/pay وشكرًا لك.', pyMsgEnd: 'السلام عليكم {name}، انتهى اشتراكك في حُفَّاظ يوم {d}. تقدّمك محفوظ، ويمكنك التجديد متى شئت من هنا: hifzreview.com/pay', pyMsgNew: 'السلام عليكم {name}، أهلًا بك في حُفَّاظ. هل تحتاج إلى مساعدة في اختيار الباقة أو في البداية؟',
   pmAll: 'الكل', pmNeed: 'تحتاج إلى متابعة', pmOn: 'مفعّلة', pmManage: 'إدارة', pmClose: 'إغلاق', pmLeft: 'الأيام المتبقية: {n}', pmLast: 'اليوم هو الأخير', pmLeft1: 'بقي يوم واحد', pmEnded: 'انتهت في {d}', pmNever: 'لم يشترك بعد', pmReqN: 'دفعات تنتظر التأكيد', pmNoReq: 'لا توجد دفعات تنتظر تأكيدك.', pmAddH: 'أضف شهرًا', pmCallsH: 'المكالمات', pmCallsLeft: 'المكالمات المتبقية: {n}', pmNextH: 'المكالمة القادمة', pmFind: 'ابحث عن طالب', pmNone: 'لا يوجد طلاب هنا.',
   pmAsk: 'هل تريد إضافة شهر من الباقة {p} إلى {name}؟ تاريخ الانتهاء الجديد: {d}.', pmSwitch: 'سيتغير الاشتراك أيضًا من {a} إلى {b}.', pmCallAsk: 'هل تمت مكالمة مع {name}؟ سيتغير عدد المكالمات المتبقية من {a} إلى {b}.', pmRejAsk: 'هل تريد رفض إشعار الدفع من {name}؟',
   recBroken: 'لم ينجح هذا التسجيل على جهازك. اضغط على زر التسجيل وحاول مرة أخرى.',
@@ -1193,7 +1199,7 @@ function markNav() {   // highlight the menu link of the page you are on
   document.body.classList.toggle('onwho', here === '/who');   // the student picker is a screen of its own: no menu, only the choice
   document.body.classList.toggle('nosearch', !(here === '/' || here === '/surahs'));   // the search bar belongs to the home page and the surahs only
   $$('#side nav a, #tabbar a').forEach((a) => a.classList.toggle('active', !a.dataset.scroll && a.getAttribute('href') === here));
-  document.body.classList.toggle('nohelp', ['/known', '/map'].includes(path()) || path().startsWith('/session/'));
+  document.body.classList.toggle('nohelp', ['/known', '/map', '/payments'].includes(path()) || path().startsWith('/session/'));
   movePill();
 }
 
@@ -3552,9 +3558,9 @@ function viewProfile() {
   };
   const stamp = () => new Date().toISOString().slice(0, 10);
   if ($('#bkpbtn')) $('#bkpbtn').onclick = (ev) => bkpRun(ev.currentTarget, async () => {
-    const tables = ['profiles', 'subscriptions', 'payment_requests', 'recordings', 'call_log', 'call_slots', 'goal_sets', 'goal_journeys', 'my_goals', 'teacher_notes', 'surah_revisions', 'memorized_claims', 'call_checks', 'placement_calls', 'contact_messages', 'app_settings'];
+    const tables = ['profiles', 'subscriptions', 'payment_requests', 'recordings', 'call_log', 'call_slots', 'goal_sets', 'goal_journeys', 'my_goals', 'teacher_notes', 'surah_revisions', 'manual_payments', 'memorized_claims', 'call_checks', 'placement_calls', 'contact_messages', 'app_settings'];
     const out = { exported_at: new Date().toISOString(), site: 'hifzreview.com' }, problems = [];
-    for (const tb of tables) { try { out[tb] = await bkpFetch(tb); } catch (e) { if (!['goal_journeys', 'memorized_claims', 'call_checks', 'placement_calls'].includes(tb)) problems.push(tb); out[tb] = []; } }   // goal_journeys exists only after add-journeys.sql, the call tables after add-call-checks.sql
+    for (const tb of tables) { try { out[tb] = await bkpFetch(tb); } catch (e) { if (!['goal_journeys', 'manual_payments', 'memorized_claims', 'call_checks', 'placement_calls'].includes(tb)) problems.push(tb); out[tb] = []; } }   // goal_journeys exists only after add-journeys.sql, the call tables after add-call-checks.sql
     bkpSave('huffaz-backup-' + stamp() + '.json', JSON.stringify(out, null, 1), 'application/json');
     return problems;
   });
@@ -4355,6 +4361,16 @@ function wireGoalReqs() {
 }
 
 const localInput = (iso) => { const d = new Date(iso), p = (n) => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`; };
+/* the logo of a payment method. wu from a student's notice can be either of the two companies, so it shows both */
+const PAYWAY = { bank: 'pyBankS', paypal: 'PayPal', wu: 'Western Union', moneygram: 'MoneyGram', remitly: 'Remitly', cash: 'pyCash', free: 'pyFree', wumg: 'pyWuMg' };
+const payWayName = (k) => { const w = PAYWAY[k] || PAYWAY.bank; return w.startsWith('py') ? t(w) : w; };
+function payLogo(k) {
+  const wu = [].concat(CONFIG.LOGOS.wu || []), L = { bank: [CONFIG.LOGOS.bank], paypal: [CONFIG.LOGOS.paypal], remitly: [CONFIG.LOGOS.remitly], wu: [wu[0]], moneygram: [wu[1]], wumg: wu }[k];
+  const art = { cash: '<rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/>', free: '<path d="M4 11h16v9H4zM3 7.5h18V11H3zM12 7.5V20"/><path d="M12 7.5C9 7.5 7.5 6.300 7.500 4.900 7.500 3.700 8.400 3 9.400 3 11 3 12 5 12 7.500zM12 7.500c3 0 4.500-1.200 4.500-2.600 0-1.200-.9-1.900-1.900-1.900C13 3 12 5 12 7.500z"/>' }[k];
+  if (art) return `<span class="pylogo ${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${art}</svg></span>`;
+  return (L || []).filter(Boolean).map((u) => `<span class="pylogo${/-dark\./.test(u) ? ' dark' : ''}"><img src="${esc(u)}" alt=""></span>`).join('');
+}
+const money = (n) => '$' + Number(n || 0).toLocaleString('en', { maximumFractionDigits: 2 });
 let payOpen = null, payFilter = 'all', payQuery = '';   // payments page: the open student, the filter and the search text
 async function viewReview() {
   const app = $('#app');
@@ -4372,11 +4388,12 @@ async function viewReview() {
 
   /* ---- payments ---- */
   if (reviewTab === 'payments') {
-    let [pr, rq, sb, cl] = await Promise.all([
-      db.from('profiles').select('id,full_name,email,parent_id').eq('role', 'student').order('full_name'),
-      db.from('payment_requests').select('*').order('created_at', { ascending: false }).limit(100),
+    let [pr, rq, sb, cl, mp] = await Promise.all([
+      db.from('profiles').select('id,full_name,email,parent_id,phone').eq('role', 'student').order('full_name'),
+      db.from('payment_requests').select('*').order('created_at', { ascending: false }).limit(500),
       db.from('subscriptions').select('*'),
       fetchAll(() => db.from('call_log').select('student_id,delta').order('id')),
+      db.from('manual_payments').select('*').order('created_at', { ascending: false }).limit(1000),   // optional until add-payments.sql is run
     ]);
     if (pr.error) pr = await db.from('profiles').select('id,full_name,email').eq('role', 'student').order('full_name');   // before the family update
     const calls = {}; ((cl && cl.data) || []).forEach((x) => { calls[x.student_id] = (calls[x.student_id] || 0) + x.delta; });
@@ -4387,6 +4404,18 @@ async function viewReview() {
     const pend = (rq.data || []).filter((r) => r.status === 'pending');
     const famNote = (p) => (p && p.parent_id && names[p.parent_id] ? ` <span class="muted small">\u00b7 ${esc(t('famOf').replace('{name}', names[p.parent_id].full_name || '\u2014'))}</span>` : '');
     const nm = (id) => esc((names[id] && names[id].full_name) || '\u2014') + famNote(names[id]);
+    const canLog = !mp.error;
+    const paid = {};   // student -> payments, newest first
+    (rq.data || []).filter((r) => r.status === 'confirmed').map((r) => ({ sid: r.student_id, plan: r.plan, way: r.method === 'wu' ? 'wumg' : PAYWAY[r.method] ? r.method : 'bank', at: r.created_at, usd: ((CONFIG.PLANS[r.plan] || {}).usd || 0) * (isYearly(r) ? CONFIG.YEARLY_MONTHS : 1), proof: r.proof_path }))
+      .concat((mp.data || []).map((r) => ({ sid: r.student_id, plan: r.plan, way: r.method, at: r.created_at, usd: +r.amount })))
+      .sort((a, b) => new Date(b.at) - new Date(a.at)).forEach((x) => { (paid[x.sid] = paid[x.sid] || []).push(x); });
+    const nowD = new Date(), inMonth = Object.values(paid).flat().filter((x) => { const d = new Date(x.at); return x.usd > 0 && d.getMonth() === nowD.getMonth() && d.getFullYear() === nowD.getFullYear(); });
+    const waTo = (o) => {   // a ready WhatsApp message; a child is reached on the parent's number
+      const ph = o.p.phone || (names[o.p.parent_id] || {}).phone;
+      if (!ph) return '';
+      const msg = t(!o.x ? 'pyMsgNew' : o.on ? 'pyMsgSoon' : 'pyMsgEnd').replace('{name}', plain(o.p.id)).replace('{d}', o.x ? fmtDate(o.x.paid_until) : '');
+      return `https://wa.me/${waNum(ph)}?text=${encodeURIComponent(msg)}`;
+    };
     const plain = (id) => (names[id] && names[id].full_name) || '\u2014';
     // state of each student: end (days left, today = 0), on (active), need (no plan, ended, or 5 days or less left)
     const info = (p) => {
@@ -4399,22 +4428,27 @@ async function viewReview() {
     const list = Object.values(names).map(info).sort((a, b) => rank(a) - rank(b) || (a.on ? a.left - b.left : 0));
     const row = (o) => {
       const { p, x, on, left } = o, open = payOpen === p.id;
+      const hist = paid[p.id] || [], wa = o.need ? waTo(o) : '';
       const badge = on ? `<span class="pmb ${x.plan}">${t(x.plan)}</span>` : `<span class="pmb off">${t(x ? 'payExpired' : 'payNoPlan')}</span>`;
       const when = on ? `${esc(t(left === 0 ? 'pmLast' : left === 1 ? 'pmLeft1' : 'pmLeft').replace('{n}', left))} \u00b7 ${t('payUntil')} ${fmtDate(x.paid_until)}` : x ? esc(t('pmEnded').replace('{d}', fmtDate(x.paid_until))) : t('pmNever');
       return `<div class="pmrow${open ? ' open' : ''}" data-row="${p.id}" data-need="${o.need ? 1 : 0}" data-on="${on ? 1 : 0}" data-name="${esc((plain(p.id) + ' ' + (p.email || '')).toLowerCase())}">
-        <button type="button" class="pmhead" data-open="${p.id}" aria-expanded="${open}"><span class="pmav">${esc((p.full_name || '?').trim().charAt(0).toUpperCase())}</span>
-          <span class="pmwho"><span class="pmname"><b>${esc(p.full_name || '\u2014')}</b>${badge}</span><small class="${o.need && on ? 'soon' : ''}">${when}${famNote(p)}</small></span>
+        <div class="pmtop"><button type="button" class="pmhead" data-open="${p.id}" aria-expanded="${open}"><span class="pmav">${esc((p.full_name || '?').trim().charAt(0).toUpperCase())}</span>
+          <span class="pmwho"><span class="pmname"><b>${esc(p.full_name || '\u2014')}</b>${badge}${hist.length ? `<span class="pyway" title="${esc(payWayName(hist[0].way))}">${payLogo(hist[0].way)}<em>${esc(payWayName(hist[0].way))}</em></span>` : ''}</span><small class="${o.need && on ? 'soon' : ''}">${when}${famNote(p)}</small></span>
           <span class="pmgo">${t(open ? 'pmClose' : 'pmManage')}<i class="gchev" aria-hidden="true"></i></span></button>
+        ${wa ? `<a class="pywa" href="${wa}" target="_blank" rel="noopener" title="${esc(t(o.x ? 'pyRemind' : 'pyHello'))}" aria-label="${esc(t(o.x ? 'pyRemind' : 'pyHello') + ': ' + plain(p.id))}"><img src="${esc(CONFIG.LOGOS.whatsapp)}" alt=""></a>` : ''}</div>
         <div class="pmbody" ${open ? '' : 'hidden'}>
           <div class="pmsec"><h4>${t('pmAddH')}</h4><div class="row"><button class="pmadd silver" data-add="${p.id}" data-plan="silver">+ ${t('silver')}</button><button class="pmadd gold" data-add="${p.id}" data-plan="gold">+ ${t('gold')}</button></div></div>
           ${o.gold ? `<div class="pmsec"><h4>${esc(t('pmCallsLeft').replace('{n}', Math.max(0, calls[p.id] || 0)))}</h4><div class="row"><button class="chipbtn" data-call="-1" data-sid="${p.id}">${t('callDone')}</button><button class="chipbtn" data-call="1" data-sid="${p.id}">${t('callPlus')}</button></div></div>
           <div class="pmsec"><h4>${t('pmNextH')}</h4><div class="row"><input type="datetime-local" aria-label="${esc(t('callsNext'))}" data-nc="${p.id}" value="${x.next_call ? localInput(x.next_call) : ''}"><button class="chipbtn" data-ncs="${p.id}">${t('callsSave')}</button></div></div>` : ''}
+          <div class="pmsec pyhist"><h4>${t('pyHist')}</h4>${hist.length ? hist.map((h) => `<div class="pyline"><span class="pylogos">${payLogo(h.way)}</span><span class="grow"><b>${esc(payWayName(h.way))}</b><small>${fmtDate(h.at)} \u00b7 ${t(h.plan)}</small></span>${h.proof ? `<button class="chipbtn" data-proof="${esc(h.proof)}">${t('proofView')}</button>` : ''}<b class="pyusd${h.usd ? '' : ' zero'}"><bdi>${h.usd ? money(h.usd) : t('pyFree')}</bdi></b></div>`).join('') : `<p class="muted small">${t('pyNoHist')}</p>`}</div>
         </div></div>`;
     };
     const cnt = { all: list.length, need: list.filter((o) => o.need).length, on: list.filter((o) => o.on).length };
     app.innerHTML = `${tabs}
+      <div class="pystats"><div class="main"><small>${t('pyMonth')}</small><b><bdi>${money(inMonth.reduce((m, x) => m + x.usd, 0))}</bdi></b><span>${esc(t(inMonth.length === 1 ? 'pyFrom1' : 'pyFrom').replace('{n}', inMonth.length))}</span></div>
+        <div><small>${t('pyActive')}</small><b>${cnt.on}</b></div><div class="${cnt.need ? 'warnn' : ''}"><small>${t('pmNeed')}</small><b>${cnt.need}</b></div></div>
       ${pend.length ? `<section class="card pmreqs"><h3>${t('pmReqN')} <em class="nbadge">${pend.length}</em></h3>
-        ${pend.map((r) => `<div class="pmreq"><div class="grow"><b>${nm(r.student_id)}</b>
+        ${pend.map((r) => `<div class="pmreq"><span class="pylogos">${payLogo(r.method === 'wu' ? 'wumg' : PAYWAY[r.method] ? r.method : 'bank')}</span><div class="grow"><b>${nm(r.student_id)}</b>
           <div class="muted small">${t(r.plan)} \u00b7 ${t(({ bank: 'mBank', paypal: 'mPaypal', wu: 'mWu', remitly: 'mRemitly' })[r.method] || 'mBank')} \u00b7 ${fmtDate(r.created_at)}${r.reference ? ` \u00b7 <bdi>${esc(r.reference)}</bdi>` : ''}</div></div>
           ${r.proof_path ? `<button class="chipbtn" data-proof="${esc(r.proof_path)}">${t('proofView')}</button>` : ''}
           <button class="primary small" data-ok="${r.id}" data-sid="${r.student_id}" data-plan="${r.plan}" data-days="${isYearly(r) ? 365 : 30}">${isYearly(r) ? t('payYear') : t('payConfirm')}</button>
@@ -4454,10 +4488,37 @@ async function viewReview() {
       if (error) throw error;
     }, b); });
     $$('[data-add]').forEach((b) => { b.onclick = () => {   // say exactly what will happen: a wrong tap here gives a free month
-      const o = list.find((z) => z.p.id === b.dataset.add), from = o.on ? new Date(o.x.paid_until).getTime() : new Date(today).getTime();
-      let ask = t('pmAsk').replace('{p}', t(b.dataset.plan)).replace('{name}', plain(b.dataset.add)).replace('{d}', fmtDate(new Date(from + 30 * DAY).toISOString().slice(0, 10)));
-      if (o.on && o.x.plan !== b.dataset.plan) ask += '\n\n' + t('pmSwitch').replace('{a}', t(o.x.plan)).replace('{b}', t(b.dataset.plan));
-      if (confirm(ask)) done(() => extendSub(b.dataset.add, b.dataset.plan, null), b);
+      const id = b.dataset.add, plan = b.dataset.plan, o = list.find((z) => z.p.id === id), from = o.on ? new Date(o.x.paid_until).getTime() : new Date(today).getTime();
+      const until = fmtDate(new Date(from + 30 * DAY).toISOString().slice(0, 10)), sw = o.on && o.x.plan !== plan ? t('pmSwitch').replace('{a}', t(o.x.plan)).replace('{b}', t(plan)) : '';
+      if (!canLog) { if (confirm(t('pmAsk').replace('{p}', t(plan)).replace('{name}', plain(id)).replace('{d}', until) + (sw ? '\n\n' + sw : ''))) done(() => extendSub(id, plan, null), b); return; }
+      const price = CONFIG.PLANS[plan].usd, dlg = document.createElement('dialog');
+      dlg.className = 'pydlg';
+      dlg.innerHTML = `<form method="dialog"><div class="pydh"><span class="pmav">${esc(plain(id).trim().charAt(0).toUpperCase())}</span><div><h3>${esc(t('pyTitle').replace('{p}', t(plan)))}</h3><p>${esc(plain(id))}</p></div></div>
+        ${sw ? `<p class="pysw">${esc(sw)}</p>` : ''}
+        <fieldset><legend>${t('pyHow')}</legend><div class="pygrid">${['paypal', 'bank', 'wu', 'moneygram', 'remitly', 'cash', 'free'].map((k) => `<label><input type="radio" name="pyw" value="${k}">${payLogo(k)}<span>${esc(payWayName(k))}</span></label>`).join('')}</div></fieldset>
+        <div class="pyrow"><label for="pyamt">${t('pyAmount')}</label><span class="pyamt" dir="ltr">$<input id="pyamt" type="number" min="0" max="9999" step="0.01" value="${price}"></span></div>
+        <div class="pyrow"><span>${t('pyNew')}</span><b>${until}</b></div>
+        <div class="pybtns"><button type="button" class="chipbtn" data-x>${t('pyCancel')}</button><button type="button" class="primary" data-go disabled>${t('pySave')}</button></div></form>`;
+      document.body.appendChild(dlg);
+      const amt = $('#pyamt', dlg), go = $('[data-go]', dlg), way = () => (($('[name="pyw"]:checked', dlg) || {}).value);
+      const check = () => { go.disabled = !way() || (way() !== 'free' && !(amt.value !== '' && +amt.value > 0 && +amt.value <= 9999)); };
+      let typed = price;
+      $$('[name="pyw"]', dlg).forEach((r) => { r.onchange = () => { const f = way() === 'free'; amt.disabled = f; amt.value = f ? 0 : typed; check(); }; });
+      amt.oninput = () => { typed = amt.value; check(); };
+      dlg.addEventListener('close', () => { dlg.remove(); b.focus(); });
+      dlg.onclick = (e) => { if (e.target === dlg) dlg.close(); };
+      $('form', dlg).onsubmit = (e) => { e.preventDefault(); if (!go.disabled) go.click(); };
+      $('[data-x]', dlg).onclick = () => dlg.close();
+      go.onclick = () => {
+        const w = way(), usd = w === 'free' ? 0 : +amt.value;
+        go.disabled = true; dlg.close();
+        done(async () => {
+          await extendSub(id, plan, null);
+          const { error } = await db.from('manual_payments').insert({ student_id: id, plan, method: w, amount: usd });
+          if (error) { console.error(error); alert(t('pyNoTable')); }
+        }, b);
+      };
+      dlg.showModal();
     }; });
     return;
   }
