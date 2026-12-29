@@ -123,7 +123,7 @@ const I18N = {
     payAfterT: 'After you pay', payAfter: 'Tell us here so your teacher can activate your plan.', payMethod: 'How did you pay?', payRef: 'Reference or sender name (optional)', payDone: 'I have paid', paySent: 'Thank you! Your teacher will activate your plan soon.', payHistory: 'Your payments',
     payWait: 'Waiting for confirmation', payOk: 'Confirmed', payNo: 'Not found', payContact: 'Questions? Contact us on WhatsApp', payThanks: 'Thank you! We received your payment notice and your screenshot. Your account opens as soon as the payment is confirmed. You will get an email.', waitCount: 'Please wait {n} seconds before trying again.', finalStep: 'Full recitation', gbFinal: 'Final step: the whole surah in one recording', tgMore: 'More stages appear here as you complete each one.', stuMapTitle: 'Memorization map', stuTabOv: 'Overview', stuTabRec: 'Recordings', stuTabPlan: 'Plan', stuSearch: 'Search by name, email or phone', fAll: 'All', fReview: 'Needs review', fDue: 'Due for revision', fGold: 'Gold', fSilver: 'Silver', fIdle: 'Inactive 7 days', stuSurahs: 'Surahs', stuStreak: 'Day streak', stuJoined: 'Joined', stuEmail: 'Email', stuRecent: 'Latest recordings', stuMapEmpty: 'No approved surahs yet.', stuPlanNone: 'No active plan.', stuCalls: 'Calls left', stuNextCall: 'Next call', stuNotes: 'Private notes', stuNotesHelp: 'Only teachers can see this. The student never does.', stuNotesSave: 'Save notes', stuSaved: 'Saved', stuNotesMissing: 'Could not save. Run add-student-notes.sql in Supabase first.', stuNoMatch: 'No student matches.', againBanner: 'Your teacher asked you to revise this whole surah again. Record it once more.', revBadge: 'Revision', rvTitle: 'Revision', rvPick: 'Tap a surah on the map to mark its revision.', rvOk: 'Revised \u2713', rvAgain: 'Needs more revision', rvNow: 'Marked revised', rvNowAgain: 'Marked as needing more revision', rvMissing: 'Could not save. Run add-revision.sql in Supabase first.', mapReviseHint: 'Tap a red or gold surah, then record it again to revise it.', hwMapT: 'Your memorization map', hwMapP: 'Every surah you have memorized appears on your map. It stays green while it is fresh, turns gold when it is time to revise, and red when it is overdue. Tap a gold or red surah and record it again to revise it, and your teacher approves it. Silver and Gold students revise the same way.', gh10: 'Marking words with a voice note', gp10: 'Before you decide, tap a word in the text where the student made a mistake. Tap a second word to mark a range. Press Record voice note, say how it should be read, then press Add mark. The student taps the marked word and hears you.', gh11: 'Call times (Gold)', gp11: 'Open Call times. Paste your meeting link once; it must start with https://. Then add free times: choose the day, the hours, and how many weeks to repeat. Students book from the site, and a red number shows new bookings. After a call, press Call done on that time, and one call is taken off the student.', gh12: 'Zoom waiting room', gp12: 'Turn on the waiting room in your Zoom settings, so only the student whose time it is can join.', payOnlyOne: 'You already have a payment waiting for confirmation.',
     tabPay: 'Payments', payReqs: 'Waiting for confirmation', payNoReqs: 'No payments waiting.', payAll: 'All students', payConfirm: 'Confirm +1 month', payReject: 'Reject', payExpired: 'Expired', payNoPlan: 'No plan', payPlus: '+1 month', payUntil: 'until',
-    gh9: 'Payments', gp9: 'When a student says they paid, open Review, then Payments. Check your account, then press Confirm +1 month. You can also add a month to any student yourself. When a month ends, the student is locked out until you confirm the next payment.',
+    gh9: 'Payments', gp9: 'When a student says they paid, open Review, then Payments. Check your account, then press Confirm +1 month. To add a month yourself, press Manage next to the student. The students at the top of the list need your attention: their plan ended or ends soon. When a month ends, the student is locked out until you confirm the next payment.',
     welcomeTitle: 'Welcome! Here is how it works', w1: 'Open a surah and listen to the recitation.', w2: 'Recite from memory and record yourself.', w3: 'Your teacher listens and marks it green when it is memorized.', welcomeClose: 'Got it', navGuide: 'Teacher guide', guideTitle: 'Teacher guide', guideIntro: 'A short guide to reviewing your students.',
     gh1: 'Reviewing a recording', gp1: 'Open Review. Under “Waiting for review” you will see each new recording, and a red number on Review shows how many are waiting. Listen to it, then choose one button.',
     gh2: 'Approve', gp2: 'The ayahs the student recorded turn green for them. Use it when the recitation was correct.',
@@ -194,7 +194,7 @@ const I18N = {
     payAfterT: 'بعد الدفع', payAfter: 'أخبرنا هنا ليفعّل معلمك باقتك.', payMethod: 'كيف دفعت؟', payRef: 'المرجع أو اسم المرسل (اختياري)', payDone: 'لقد دفعت', paySent: 'شكرًا! سيفعّل معلمك باقتك قريبًا.', payHistory: 'مدفوعاتك',
     payWait: 'بانتظار التأكيد', payOk: 'تم التأكيد', payNo: 'لم نجد الدفعة', payContact: 'أسئلة؟ تواصل معنا على واتساب', payThanks: 'شكرًا لك! وصلنا إشعار الدفع وصورة الإثبات. سيُفتح حسابك فور تأكيد الدفعة، وسيصلك بريد إلكتروني.', waitCount: 'انتظر قليلًا ثم حاول مرة أخرى. الثواني المتبقية: {n}', finalStep: 'تلاوة كاملة', gbFinal: 'خطوة أخيرة: السورة كاملة في تسجيل واحد', tgMore: 'تظهر هنا مراحل أخرى كلما أتممت مرحلة.', stuMapTitle: 'خريطة الحفظ', stuTabOv: 'نظرة عامة', stuTabRec: 'التسجيلات', stuTabPlan: 'الباقة', stuSearch: 'ابحث بالاسم أو البريد أو الهاتف', fAll: 'الكل', fReview: 'لديهم تسجيل ينتظرك', fDue: 'عليهم مراجعة سور', fGold: 'الذهبية', fSilver: 'الفضية', fIdle: 'غير نشط منذ 7 أيام', stuSurahs: 'السور', stuStreak: 'أيام متتالية', stuJoined: 'انضم في', stuEmail: 'البريد', stuRecent: 'آخر التسجيلات', stuMapEmpty: 'لا توجد سور معتمدة بعد.', stuPlanNone: 'لا توجد باقة مفعّلة.', stuCalls: 'المكالمات المتبقية', stuNextCall: 'المكالمة القادمة', stuNotes: 'ملاحظات خاصة', stuNotesHelp: 'يراها المعلمون فقط ولا تظهر للطالب أبدًا.', stuNotesSave: 'حفظ الملاحظات', stuSaved: 'تم الحفظ', stuNotesMissing: 'تعذّر الحفظ. شغّل ملف add-student-notes.sql في Supabase أولًا.', stuNoMatch: 'لا يوجد طالب مطابق.', againBanner: 'طلب منك معلّمك مراجعة هذه السورة كاملة من جديد. سجّلها مرة أخرى.', revBadge: 'مراجعة', rvTitle: 'المراجعة', rvPick: 'اضغط على سورة في الخريطة لتسجيل مراجعتها.', rvOk: 'تمّت المراجعة \u2713', rvAgain: 'تحتاج مراجعة أكثر', rvNow: 'تم تسجيلها كمراجَعة', rvNowAgain: 'تم تسجيلها كسورة تحتاج مراجعة أكثر', rvMissing: 'تعذّر الحفظ. شغّل ملف add-revision.sql في Supabase أولًا.', mapReviseHint: 'اضغط على سورة حمراء أو ذهبية ثم سجّلها من جديد لمراجعتها.', hwMapT: 'خريطة حفظك', hwMapP: 'تظهر على خريطتك كل سورة حفظتها. تبقى خضراء ما دامت ثابتة، ثم تتحول إلى الذهبي إذا حان وقت مراجعتها، ثم إلى الأحمر إذا تأخرت. اضغط على سورة ذهبية أو حمراء وسجّلها من جديد لتراجعها، وسيعتمدها معلمك. ويراجع طلاب الباقتين الفضية والذهبية بالطريقة نفسها.', gh10: 'تحديد الكلمات بملاحظة صوتية', gp10: 'قبل أن تقرر، اضغط في النص على الكلمة التي أخطأ فيها الطالب. واضغط على كلمة ثانية لتشمل العلامة ما بينهما. ثم اضغط «سجّل ملاحظة صوتية» وانطق الكلمة كما يجب، ثم اضغط «أضف العلامة». يضغط الطالب على الكلمة فيسمعك.', gh11: 'مواعيد المكالمات (الذهبية)', gp11: 'افتح «مواعيد المكالمات». ألصق رابط الاجتماع مرة واحدة، ويجب أن يبدأ بـ https://. ثم أضف أوقاتك الحرة: اختر اليوم والساعات وعدد الأسابيع للتكرار. يحجز الطلاب من الموقع، ويظهر رقم أحمر عند كل حجز جديد. وبعد المكالمة اضغط «تمّت المكالمة» على ذلك الموعد، فتُخصم مكالمة واحدة من الطالب.', gh12: 'غرفة الانتظار في زوم', gp12: 'فعّل غرفة الانتظار في إعدادات زوم، حتى لا ينضم إلا الطالب صاحب الموعد.', payOnlyOne: 'لديك دفعة بانتظار التأكيد بالفعل.',
     tabPay: 'المدفوعات', payReqs: 'بانتظار التأكيد', payNoReqs: 'لا توجد مدفوعات بانتظار التأكيد.', payAll: 'كل الطلاب', payConfirm: 'تأكيد +شهر', payReject: 'رفض', payExpired: 'منتهي', payNoPlan: 'بدون باقة', payPlus: '+شهر', payUntil: 'حتى',
-    gh9: 'المدفوعات', gp9: 'حين يخبرك طالب أنه دفع، افتح «المراجعة» ثم «المدفوعات». تحقق من حسابك ثم اضغط «تأكيد +شهر». ويمكنك أيضًا إضافة شهر لأي طالب بنفسك. عند انتهاء الشهر يُغلق الموقع على الطالب حتى تؤكد الدفعة التالية.',
+    gh9: 'المدفوعات', gp9: 'حين يخبرك طالب أنه دفع، افتح «المراجعة» ثم «المدفوعات». تحقق من حسابك ثم اضغط «تأكيد +شهر». ولإضافة شهر بنفسك اضغط «إدارة» بجانب اسم الطالب. الطلاب في أعلى القائمة يحتاجون إلى متابعة: انتهى اشتراكهم أو يقترب من نهايته. عند انتهاء الشهر يُغلق الموقع على الطالب حتى تؤكد الدفعة التالية.',
     welcomeTitle: 'أهلًا بك! إليك طريقة العمل', w1: 'افتح سورة واستمع إلى التلاوة.', w2: 'اقرأ من حفظك وسجّل تلاوتك.', w3: 'يستمع معلمك إلى تسجيلك، ويضع لك علامة خضراء إذا أتقنت.', welcomeClose: 'فهمت', navGuide: 'دليل المعلم', guideTitle: 'دليل المعلم', guideIntro: 'دليل مختصر لمراجعة تسجيلات طلابك.',
     gh1: 'مراجعة تسجيل', gp1: 'افتح صفحة المراجعة. تحت «بانتظار المراجعة» ستجد كل تسجيل جديد، ويُظهر رقم أحمر على «المراجعة» عدد التسجيلات المنتظرة. استمع إليه ثم اختر زرًّا واحدًا.',
     gh2: 'اعتماد', gp2: 'تتحول الآيات التي سجّلها الطالب إلى اللون الأخضر عنده. استخدمه إذا كانت التلاوة صحيحة.',
@@ -252,6 +252,8 @@ Object.assign(I18N.ar, {
 /* ---- words for the map and the "surahs I already know" page ---- */
 Object.assign(I18N.en, {
   audioBad: 'This recording could not be played on this device.', recSilent: 'We could not hear anything in this recording. Check that your microphone is on and is the right one, then record again.',
+  pmAll: 'All', pmNeed: 'Needs attention', pmOn: 'Active', pmManage: 'Manage', pmClose: 'Close', pmLeft: '{n} days left', pmLast: 'Last day today', pmLeft1: '1 day left', pmEnded: 'Ended {d}', pmNever: 'Never had a plan', pmReqN: 'Payments to confirm', pmNoReq: 'No payments waiting for you to confirm.', pmAddH: 'Add one month', pmCallsH: 'Calls', pmCallsLeft: 'Calls left: {n}', pmNextH: 'Next call', pmFind: 'Search a student', pmNone: 'No students here.',
+  pmAsk: 'Add 1 month of {p} to {name}? The new end date is {d}.', pmSwitch: 'This also changes the plan from {a} to {b}.', pmCallAsk: 'Mark one call with {name} as done? Calls left will go from {a} to {b}.', pmRejAsk: 'Reject the payment notice from {name}?',
   recBroken: 'This recording did not work on your device. Please press Record and try again.',
   mpKnown: '{a} of 114 surahs', mpTap: 'Tap a surah to see it.', mpAdd: 'I already know more surahs', mpClose: 'Close',
   mpFix1: '1 ayah to fix', mpFixN: '{n} ayahs to fix', mpAgain: 'Your teacher asked you to memorize it again', mpStrong: 'Strong', mpSoon: 'Revise soon', mpNow: 'Revise now', mpNot: 'Not yet', mpNotL: 'Not memorized yet',
@@ -260,6 +262,8 @@ Object.assign(I18N.en, {
 });
 Object.assign(I18N.ar, {
   audioBad: 'تعذّر تشغيل هذا التسجيل على هذا الجهاز.', recSilent: 'لا يوجد صوت في هذا التسجيل. تأكد من أن الميكروفون يعمل وأنه الميكروفون الصحيح، ثم سجّل مرة أخرى.',
+  pmAll: 'الكل', pmNeed: 'تحتاج إلى متابعة', pmOn: 'مفعّلة', pmManage: 'إدارة', pmClose: 'إغلاق', pmLeft: 'الأيام المتبقية: {n}', pmLast: 'اليوم هو الأخير', pmLeft1: 'بقي يوم واحد', pmEnded: 'انتهت في {d}', pmNever: 'لم يشترك بعد', pmReqN: 'دفعات تنتظر التأكيد', pmNoReq: 'لا توجد دفعات تنتظر تأكيدك.', pmAddH: 'أضف شهرًا', pmCallsH: 'المكالمات', pmCallsLeft: 'المكالمات المتبقية: {n}', pmNextH: 'المكالمة القادمة', pmFind: 'ابحث عن طالب', pmNone: 'لا يوجد طلاب هنا.',
+  pmAsk: 'هل تريد إضافة شهر من الباقة {p} إلى {name}؟ تاريخ الانتهاء الجديد: {d}.', pmSwitch: 'سيتغير الاشتراك أيضًا من {a} إلى {b}.', pmCallAsk: 'هل تمت مكالمة مع {name}؟ سيتغير عدد المكالمات المتبقية من {a} إلى {b}.', pmRejAsk: 'هل تريد رفض إشعار الدفع من {name}؟',
   recBroken: 'لم ينجح هذا التسجيل على جهازك. اضغط على زر التسجيل وحاول مرة أخرى.',
   mpKnown: 'السور: {a} من 114', mpTap: 'اضغط على سورة لترى حالتها.', mpAdd: 'أحفظ سورًا أخرى', mpClose: 'إغلاق',
   mpFix1: 'آية واحدة للتصحيح', mpFixN: 'آيات للتصحيح: {n}', mpAgain: 'طلب منك معلمك أن تحفظها من جديد', mpStrong: 'ثابتة', mpSoon: 'راجعها قريبًا', mpNow: 'راجعها الآن', mpNot: 'ليس بعد', mpNotL: 'لم تحفظها بعد',
@@ -4351,6 +4355,7 @@ function wireGoalReqs() {
 }
 
 const localInput = (iso) => { const d = new Date(iso), p = (n) => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`; };
+let payOpen = null, payFilter = 'all', payQuery = '';   // payments page: the open student, the filter and the search text
 async function viewReview() {
   const app = $('#app');
   if (!session) { location.assign('/login'); return; }
@@ -4382,22 +4387,54 @@ async function viewReview() {
     const pend = (rq.data || []).filter((r) => r.status === 'pending');
     const famNote = (p) => (p && p.parent_id && names[p.parent_id] ? ` <span class="muted small">\u00b7 ${esc(t('famOf').replace('{name}', names[p.parent_id].full_name || '\u2014'))}</span>` : '');
     const nm = (id) => esc((names[id] && names[id].full_name) || '\u2014') + famNote(names[id]);
+    const plain = (id) => (names[id] && names[id].full_name) || '\u2014';
+    // state of each student: end (days left, today = 0), on (active), need (no plan, ended, or 5 days or less left)
+    const info = (p) => {
+      const x = subs[p.id], left = x ? Math.round((new Date(x.paid_until + 'T12:00:00Z') - new Date(today + 'T12:00:00Z')) / DAY) : null;
+      const on = left !== null && left >= 0;
+      return { p, x, on, left, need: !on || left <= 5, gold: on && x.plan === 'gold' };
+    };
+    // first those who need something (ending soon, ended, never had a plan), then the others by end date
+    const rank = (o) => (o.on ? (o.need ? 0 : 3) : o.x ? 1 : 2);
+    const list = Object.values(names).map(info).sort((a, b) => rank(a) - rank(b) || (a.on ? a.left - b.left : 0));
+    const row = (o) => {
+      const { p, x, on, left } = o, open = payOpen === p.id;
+      const badge = on ? `<span class="pmb ${x.plan}">${t(x.plan)}</span>` : `<span class="pmb off">${t(x ? 'payExpired' : 'payNoPlan')}</span>`;
+      const when = on ? `${esc(t(left === 0 ? 'pmLast' : left === 1 ? 'pmLeft1' : 'pmLeft').replace('{n}', left))} \u00b7 ${t('payUntil')} ${fmtDate(x.paid_until)}` : x ? esc(t('pmEnded').replace('{d}', fmtDate(x.paid_until))) : t('pmNever');
+      return `<div class="pmrow${open ? ' open' : ''}" data-row="${p.id}" data-need="${o.need ? 1 : 0}" data-on="${on ? 1 : 0}" data-name="${esc((plain(p.id) + ' ' + (p.email || '')).toLowerCase())}">
+        <button type="button" class="pmhead" data-open="${p.id}" aria-expanded="${open}"><span class="pmav">${esc((p.full_name || '?').trim().charAt(0).toUpperCase())}</span>
+          <span class="pmwho"><span class="pmname"><b>${esc(p.full_name || '\u2014')}</b>${badge}</span><small class="${o.need && on ? 'soon' : ''}">${when}${famNote(p)}</small></span>
+          <span class="pmgo">${t(open ? 'pmClose' : 'pmManage')}<i class="gchev" aria-hidden="true"></i></span></button>
+        <div class="pmbody" ${open ? '' : 'hidden'}>
+          <div class="pmsec"><h4>${t('pmAddH')}</h4><div class="row"><button class="pmadd silver" data-add="${p.id}" data-plan="silver">+ ${t('silver')}</button><button class="pmadd gold" data-add="${p.id}" data-plan="gold">+ ${t('gold')}</button></div></div>
+          ${o.gold ? `<div class="pmsec"><h4>${esc(t('pmCallsLeft').replace('{n}', Math.max(0, calls[p.id] || 0)))}</h4><div class="row"><button class="chipbtn" data-call="-1" data-sid="${p.id}">${t('callDone')}</button><button class="chipbtn" data-call="1" data-sid="${p.id}">${t('callPlus')}</button></div></div>
+          <div class="pmsec"><h4>${t('pmNextH')}</h4><div class="row"><input type="datetime-local" aria-label="${esc(t('callsNext'))}" data-nc="${p.id}" value="${x.next_call ? localInput(x.next_call) : ''}"><button class="chipbtn" data-ncs="${p.id}">${t('callsSave')}</button></div></div>` : ''}
+        </div></div>`;
+    };
+    const cnt = { all: list.length, need: list.filter((o) => o.need).length, on: list.filter((o) => o.on).length };
     app.innerHTML = `${tabs}
-      <h3>${t('payReqs')}</h3>
-      ${pend.length ? pend.map((r) => `<div class="card payreq"><div class="grow"><b>${nm(r.student_id)}</b>
+      ${pend.length ? `<section class="card pmreqs"><h3>${t('pmReqN')} <em class="nbadge">${pend.length}</em></h3>
+        ${pend.map((r) => `<div class="pmreq"><div class="grow"><b>${nm(r.student_id)}</b>
           <div class="muted small">${t(r.plan)} \u00b7 ${t(({ bank: 'mBank', paypal: 'mPaypal', wu: 'mWu', remitly: 'mRemitly' })[r.method] || 'mBank')} \u00b7 ${fmtDate(r.created_at)}${r.reference ? ` \u00b7 <bdi>${esc(r.reference)}</bdi>` : ''}</div></div>
           ${r.proof_path ? `<button class="chipbtn" data-proof="${esc(r.proof_path)}">${t('proofView')}</button>` : ''}
           <button class="primary small" data-ok="${r.id}" data-sid="${r.student_id}" data-plan="${r.plan}" data-days="${isYearly(r) ? 365 : 30}">${isYearly(r) ? t('payYear') : t('payConfirm')}</button>
-          <button class="danger small" data-no="${r.id}">${t('payReject')}</button></div>`).join('') : `<div class="card center muted">${t('payNoReqs')}</div>`}
-      <h3>${t('payAll')}</h3>
-      ${Object.values(names).map((p) => { const x = subs[p.id]; const on = x && x.paid_until >= today;
-        return `<div class="card payreq"><div class="grow"><b>${esc(p.full_name || '\u2014')}</b>${famNote(p)}
-          <div class="muted small">${x ? `${t(x.plan)} \u00b7 ${on ? t('payUntil') + ' ' + fmtDate(x.paid_until) : t('payExpired')}` : t('payNoPlan')}</div></div>
-          ${x && x.plan === 'gold' && on ? `<span class="callsn"><b>${esc(t('callsN').replace('{n}', Math.max(0, calls[p.id] || 0)))}</b>
-            <button class="chipbtn" data-call="-1" data-sid="${p.id}">${t('callDone')}</button><button class="chipbtn" data-call="1" data-sid="${p.id}">${t('callPlus')}</button></span>
-          <span class="callsn nextset"><label class="muted small">${t('callsNext')}</label><input type="datetime-local" aria-label="${esc(t('callsNext'))}" data-nc="${p.id}" value="${x.next_call ? localInput(x.next_call) : ''}"><button class="chipbtn" data-ncs="${p.id}">${t('callsSave')}</button></span>` : ''}
-          <button class="chipbtn" data-add="${p.id}" data-plan="silver">${t('silver')} ${t('payPlus')}</button>
-          <button class="chipbtn" data-add="${p.id}" data-plan="gold">${t('gold')} ${t('payPlus')}</button></div>`; }).join('')}`;
+          <button class="chipbtn pmrej" data-no="${r.id}" data-sid="${r.student_id}">${t('payReject')}</button></div>`).join('')}</section>` : `<p class="pmnone">${ICONS.check}<span>${t('pmNoReq')}</span></p>`}
+      <section class="card pmlist"><div class="pmtools"><div class="chips">${[['all', 'pmAll'], ['need', 'pmNeed'], ['on', 'pmOn']].map(([k, w]) => `<button class="chip ${payFilter === k ? 'active' : ''}" data-pf="${k}">${t(w)} <span>${cnt[k]}</span></button>`).join('')}</div>
+        ${list.length > 5 ? `<input type="search" id="pmq" placeholder="${esc(t('pmFind'))}" aria-label="${esc(t('pmFind'))}" value="${esc(payQuery)}">` : ''}</div>
+        ${list.map(row).join('')}<p class="muted center" id="pmempty" hidden>${t('pmNone')}</p></section>`;
+    const sift = () => {
+      let any = false; const q = payQuery.trim().toLowerCase();
+      $$('.pmrow').forEach((r) => { const ok = (payFilter === 'all' || r.dataset[payFilter] === '1') && r.dataset.name.includes(q); r.hidden = !ok; any = any || ok; });
+      $('#pmempty').hidden = any;
+      $$('[data-pf]').forEach((b) => b.classList.toggle('active', b.dataset.pf === payFilter));
+    };
+    $$('[data-pf]').forEach((b) => { b.onclick = () => { payFilter = b.dataset.pf; sift(); }; });
+    if ($('#pmq')) $('#pmq').oninput = (e) => { payQuery = e.target.value; sift(); }; else payQuery = '';
+    $$('[data-open]').forEach((b) => { b.onclick = () => {
+      payOpen = payOpen === b.dataset.open ? null : b.dataset.open;
+      $$('.pmrow').forEach((r) => { const o = r.dataset.row === payOpen; r.classList.toggle('open', o); $('.pmbody', r).hidden = !o; const h = $('.pmhead', r); h.setAttribute('aria-expanded', String(o)); $('.pmgo', h).firstChild.textContent = t(o ? 'pmClose' : 'pmManage'); });
+    }; });
+    sift();
     wireTabs();
     const done = async (fn, b) => { $$('button', app).forEach((x) => (x.disabled = true)); try { await fn(); } catch (e) { console.error(e); alert(t('errGeneric')); } viewReview(); };
     $$('[data-ok]').forEach((b) => { b.onclick = () => done(() => extendSub(b.dataset.sid, b.dataset.plan, b.dataset.ok, +b.dataset.days || 30), b); });
@@ -4405,8 +4442,8 @@ async function viewReview() {
       const { data } = await db.storage.from('proofs').createSignedUrl(b.dataset.proof, 600);
       if (data && data.signedUrl) window.open(data.signedUrl, '_blank', 'noopener');
     }; });
-    $$('[data-no]').forEach((b) => { b.onclick = () => done(async () => { const { error } = await db.from('payment_requests').update({ status: 'rejected' }).eq('id', b.dataset.no); if (error) throw error; }, b); });
-    $$('[data-call]').forEach((b) => { b.onclick = () => done(async () => {
+    $$('[data-no]').forEach((b) => { b.onclick = () => confirm(t('pmRejAsk').replace('{name}', plain(b.dataset.sid))) && done(async () => { const { error } = await db.from('payment_requests').update({ status: 'rejected' }).eq('id', b.dataset.no); if (error) throw error; }, b); });
+    $$('[data-call]').forEach((b) => { const n = Math.max(0, calls[b.dataset.sid] || 0); b.onclick = () => (+b.dataset.call > 0 || confirm(t('pmCallAsk').replace('{name}', plain(b.dataset.sid)).replace('{a}', n).replace('{b}', Math.max(0, n - 1)))) && done(async () => {
       const { error } = await db.from('call_log').insert({ student_id: b.dataset.sid, delta: +b.dataset.call, reason: +b.dataset.call < 0 ? 'call done' : 'gift' });
       if (error) throw error;
       if (+b.dataset.call < 0) await db.from('subscriptions').update({ next_call: null }).eq('student_id', b.dataset.sid);   // that call happened, so no next time is set
@@ -4416,7 +4453,12 @@ async function viewReview() {
       const { error } = await db.from('subscriptions').update({ next_call: v ? new Date(v).toISOString() : null }).eq('student_id', b.dataset.ncs);
       if (error) throw error;
     }, b); });
-    $$('[data-add]').forEach((b) => { b.onclick = () => done(() => extendSub(b.dataset.add, b.dataset.plan, null), b); });
+    $$('[data-add]').forEach((b) => { b.onclick = () => {   // say exactly what will happen: a wrong tap here gives a free month
+      const o = list.find((z) => z.p.id === b.dataset.add), from = o.on ? new Date(o.x.paid_until).getTime() : new Date(today).getTime();
+      let ask = t('pmAsk').replace('{p}', t(b.dataset.plan)).replace('{name}', plain(b.dataset.add)).replace('{d}', fmtDate(new Date(from + 30 * DAY).toISOString().slice(0, 10)));
+      if (o.on && o.x.plan !== b.dataset.plan) ask += '\n\n' + t('pmSwitch').replace('{a}', t(o.x.plan)).replace('{b}', t(b.dataset.plan));
+      if (confirm(ask)) done(() => extendSub(b.dataset.add, b.dataset.plan, null), b);
+    }; });
     return;
   }
 
