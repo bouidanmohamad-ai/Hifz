@@ -298,6 +298,9 @@ const surahName = (n) => { const s = surahs[n - 1]; return s ? (lang === 'ar' ? 
 const ayahCount = (n) => (riwaya === 'warsh' && warshData && warshData.counts[n]) || (surahs[n - 1] ? surahs[n - 1].numberOfAyahs : 0);
 const fmtDate = (d) => new Date(/^\d{4}-\d\d-\d\d$/.test(d) ? d + 'T12:00:00' : d).toLocaleDateString(lang === 'ar' ? 'ar-MA' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 
+/* date with the time, so two recordings of the same surah on the same day can be told apart */
+const fmtDateTime = (d) => `${fmtDate(d)}${lang === 'ar' ? '\u060c' : ','} <bdi>${new Date(d).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}</bdi>`;
+
 /* English meaning of each surah name (checked list, index 0 = surah 1) */
 const SURAH_MEANING = [
   'The Opening',
@@ -3803,7 +3806,7 @@ async function viewMine() {
   app.innerHTML = data.map((r) => `
     <details class="card rec recfold${isNew(r) ? ' isnew' : ''}">
       <summary><h3>${isNew(r) ? `<em class="newtag">${t('newTag')}</em>` : ''}${esc(surahName(r.surah_number))} \u00b7 ${t('ayahRange')} ${r.from_ayah}\u2013${r.to_ayah}</h3>
-        <div class="recmeta">${rwBadge(r)}${statusBadge(r.status)}<span class="muted small">${fmtDate(r.created_at)}</span></div><i class="gchev" aria-hidden="true"></i></summary>
+        <div class="recmeta">${rwBadge(r)}${statusBadge(r.status)}<span class="muted small">${fmtDateTime(r.created_at)}</span></div><i class="gchev" aria-hidden="true"></i></summary>
       <div class="recbody">
       <audio controls preload="none" data-path="${esc(r.audio_path)}"></audio>
       ${r.teacher_note ? `<div class="note"><b>${t('teacherNote')}:</b> ${esc(r.teacher_note)}</div>` : ''}
@@ -4249,7 +4252,7 @@ function recCard(r, showStudent) {
     <div class="card rec" data-id="${r.id}" data-stu="${r.student_id}">
       <div class="row"><h3 class="grow">${esc(surahName(r.surah_number))} · ${t('ayahRange')} ${r.from_ayah}–${r.to_ayah}</h3>
         ${rwBadge(r)}${r.is_revision ? `<span class="badge rev">${t('revBadge')}</span> ` : ''}${statusBadge(r.status)}</div>
-      <div class="muted small">${showStudent ? `${t('student')}: <b>${esc((r.student && r.student.full_name) || '—')}</b> · ` : ''}${fmtDate(r.created_at)}</div>
+      <div class="muted small">${showStudent ? `${t('student')}: <b>${esc((r.student && r.student.full_name) || '—')}</b> · ` : ''}${fmtDateTime(r.created_at)}</div>
       <div class="quran-snip ${r.riwaya === 'warsh' ? 'warsh' : ''}${r.status === 'pending' ? ' marktext' : ''}" ${r.status === 'pending' ? 'data-pend="1" ' : ''}data-snip="${r.surah_number}:${r.from_ayah}:${r.to_ayah}:${r.riwaya === 'warsh' ? 'warsh' : 'hafs'}">…</div>
       <audio controls preload="none" data-path="${esc(r.audio_path)}"></audio>
       ${r.status === 'pending' ? `
@@ -4634,7 +4637,7 @@ async function viewReview() {
 
   /* ---- review queue ---- */
   let q = db.from('recordings').select('*, student:profiles!student_id(full_name)');
-  q = reviewTab === 'pending' ? q.eq('status', 'pending').order('created_at', { ascending: true })
+  q = reviewTab === 'pending' ? q.eq('status', 'pending').order('created_at', { ascending: false })
     : q.neq('status', 'pending').order('reviewed_at', { ascending: false }).limit(50);
   const { data, error } = await q;
   if (error) throw error;
