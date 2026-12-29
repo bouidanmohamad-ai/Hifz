@@ -2109,3 +2109,8 @@ body.nohelp #helper { display: none; }                                  /* the r
 @media (max-width: 640px) { .pystats { grid-template-columns: 1fr 1fr; gap: .6rem; } .pystats .main { grid-column: 1 / -1; } .pystats div { padding: .8rem 1rem; } .pyway em { display: none; } .pydlg { padding: 1.1rem 1rem; } }
 @media (max-width: 380px) { .pygrid { grid-template-columns: repeat(3, 1fr); } }
 @media (prefers-reduced-motion: no-preference) { .pydlg[open] { animation: rise .25s ease both; } }
+
+/* ---- test accounts ---- */
+.tstag { display: inline-block; font-size: .78rem; font-weight: 700; line-height: 1.6; padding: 0 .6rem; margin-inline: .35rem 0; border-radius: 99px; border: 1.5px dashed var(--muted); color: var(--muted); vertical-align: middle; } .pmname .tstag { margin: 0; }
+.tssw { flex: 1 0 100%; display: flex; align-items: center; gap: .8rem; margin: 0; padding: .8rem 0 0; border-top: 1px solid var(--line); cursor: pointer; font-weight: 400; } .tssw.off { cursor: default; } .tssw b, .tssw small { display: block; line-height: 1.45; } .tssw small { color: var(--muted); }
+.tssw input { position: absolute; opacity: 0; width: 1px; height: 1px; } .tssw i { flex: none; position: relative; width: 3rem; height: 1.7rem; border-radius: 99px; background: #8a978f; transition: background-color .2s; } .tssw i::after { content: ''; position: absolute; top: .2rem; inset-inline-start: .2rem; width: 1.3rem; height: 1.3rem; border-radius: 50%; background: #fff; transition: inset-inline-start .2s; } .tssw :checked + i { background: #1f8a5b; } .tssw :checked + i::after { inset-inline-start: 1.5rem; } .tssw :disabled + i { opacity: .55; } .tssw :focus-visible + i { outline: 3px solid var(--gold); outline-offset: 2px; }
