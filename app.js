@@ -251,6 +251,7 @@ Object.assign(I18N.ar, {
 
 /* ---- words for the map and the "surahs I already know" page ---- */
 Object.assign(I18N.en, {
+  audioBad: 'This recording could not be played on this device.', recSilent: 'We could not hear anything in this recording. Check that your microphone is on and is the right one, then record again.',
   recBroken: 'This recording did not work on your device. Please press Record and try again.',
   mpKnown: '{a} of 114 surahs', mpTap: 'Tap a surah to see it.', mpAdd: 'I already know more surahs', mpClose: 'Close',
   mpFix1: '1 ayah to fix', mpFixN: '{n} ayahs to fix', mpAgain: 'Your teacher asked you to memorize it again', mpStrong: 'Strong', mpSoon: 'Revise soon', mpNow: 'Revise now', mpNot: 'Not yet', mpNotL: 'Not memorized yet',
@@ -258,6 +259,7 @@ Object.assign(I18N.en, {
   knS1: 'Tick your surahs', knS2: 'Book a call', knS3: 'Recite, and they turn green', knMore: 'Show more hizbs', knPick: 'Which surahs do you know?', knOf: '{a} of {b}',
 });
 Object.assign(I18N.ar, {
+  audioBad: 'تعذّر تشغيل هذا التسجيل على هذا الجهاز.', recSilent: 'لا يوجد صوت في هذا التسجيل. تأكد من أن الميكروفون يعمل وأنه الميكروفون الصحيح، ثم سجّل مرة أخرى.',
   recBroken: 'لم ينجح هذا التسجيل على جهازك. اضغط على زر التسجيل وحاول مرة أخرى.',
   mpKnown: 'السور: {a} من 114', mpTap: 'اضغط على سورة لترى حالتها.', mpAdd: 'أحفظ سورًا أخرى', mpClose: 'إغلاق',
   mpFix1: 'آية واحدة للتصحيح', mpFixN: 'آيات للتصحيح: {n}', mpAgain: 'طلب منك معلمك أن تحفظها من جديد', mpStrong: 'ثابتة', mpSoon: 'راجعها قريبًا', mpNow: 'راجعها الآن', mpNot: 'ليس بعد', mpNotL: 'لم تحفظها بعد',
@@ -3129,13 +3131,14 @@ async function authRetry(fn) {
   return r;
 }
 
-/* ---- recording format: newer iPhones say they can record WebM, but often cannot play it. MP4 (AAC) plays on every phone and computer ---- */
+/* ---- recording format: iPhones and Macs use MP4 (they say they can record WebM, but often cannot play it). Windows and Android use WebM, their own reliable format; an iPhone that refuses it gets a repaired copy ---- */
 function newRecorder(stream) {
   const bad = store.get('badfmt') || '', apple = /Apple/.test(navigator.vendor || '');
-  const list = ['audio/mp4;codecs=mp4a.40.2', ...(apple ? ['audio/mp4'] : []), 'audio/webm;codecs=opus', 'audio/webm', 'audio/mp4'];
+  const mp4 = ['audio/mp4;codecs=mp4a.40.2', 'audio/mp4'], webm = ['audio/webm;codecs=opus', 'audio/webm'];
+  const list = apple ? [...mp4, ...webm] : [...webm, ...mp4];
   const can = (m) => { try { return MediaRecorder.isTypeSupported(m); } catch (e) { return false; } };
   for (const m of [...list.filter((x) => x !== bad), ...list.filter((x) => x === bad)].filter(can)) {
-    try { const r = new MediaRecorder(stream, { mimeType: m, audioBitsPerSecond: 48000 }); r.asked = m; return r; } catch (e) { /* try the next one */ }
+    try { const r = new MediaRecorder(stream, { mimeType: m, audioBitsPerSecond: m.includes('mp4') ? 96000 : 48000 }); r.asked = m; return r; } catch (e) { /* try the next one */ }
   }
   return new MediaRecorder(stream);
 }
@@ -3146,15 +3149,24 @@ function recBlob(mr, chunks) {
   blobOf[url] = blob;
   return { blob, url };
 }
+async function decodeAudio(buf) {
+  const OC = window.OfflineAudioContext || window.webkitOfflineAudioContext, ctx = new OC(1, 1, 24000);
+  return new Promise((ok, no) => { const p = ctx.decodeAudioData(buf, ok, no); if (p && p.catch) p.catch(no); });
+}
+async function isSilent(blob) {   // true only when it is certain that nothing was recorded (microphone muted, or the wrong one chosen)
+  try { const d = (await decodeAudio(await blob.arrayBuffer())).getChannelData(0); for (let i = 0; i < d.length; i++) if (Math.abs(d[i]) > 0.004) return false; return d.length > 0; } catch (e) { return false; }
+}
 /* a recording this phone cannot play: decode it another way and give the player a plain WAV copy */
 async function repairAudio(a) {
   const src = a.currentSrc || a.src;
   if (!src || a.dataset.fixed) return false;
   a.dataset.fixed = '1';
+  let info = `player ${(a.error && a.error.code) || '-'}`;   // shown small under the player, so a screenshot tells what is wrong
   try {
-    const buf = blobOf[src] ? await blobOf[src].arrayBuffer() : await fetch(src).then((r) => { if (!r.ok) throw new Error('audio ' + r.status); return r.arrayBuffer(); });
-    const OC = window.OfflineAudioContext || window.webkitOfflineAudioContext, ctx = new OC(1, 1, 24000);
-    const au = await new Promise((ok, no) => { const p = ctx.decodeAudioData(buf, ok, no); if (p && p.catch) p.catch(no); });
+    let type = blobOf[src] && blobOf[src].type;
+    const buf = blobOf[src] ? await blobOf[src].arrayBuffer() : await fetch(src).then((r) => { if (!r.ok) throw new Error('file ' + r.status); type = r.headers.get('content-type'); return r.arrayBuffer(); });
+    info += `, ${type || '?'}, ${buf.byteLength} bytes`;
+    const au = await decodeAudio(buf);
     const n = au.length, chans = Array.from({ length: au.numberOfChannels }, (_, c) => au.getChannelData(c));
     if (!n) throw new Error('empty audio');
     const v = new DataView(new ArrayBuffer(44 + n * 2)), str = (o, x) => { for (let i = 0; i < x.length; i++) v.setUint8(o + i, x.charCodeAt(i)); };
@@ -3164,13 +3176,15 @@ async function repairAudio(a) {
     a.src = URL.createObjectURL(new Blob([v.buffer], { type: 'audio/wav' }));
     a.load();
     return true;
-  } catch (e) { console.error('audio repair', e); return false; }
+  } catch (e) { console.error('audio repair', e); a.dataset.why = `${info}, ${String((e && (e.name + ' ' + e.message)) || e).slice(0, 80)}`; return false; }
 }
 document.addEventListener('error', async (e) => {
   const a = e.target;
   if (!a || a.tagName !== 'AUDIO' || !a.controls || !a.getAttribute('src') || a.dataset.fixed) return;
   const ok = await repairAudio(a);
-  if (!ok) a.dispatchEvent(new CustomEvent('unplayable'));
+  if (ok) return;
+  if (!a.nextElementSibling || !a.nextElementSibling.classList.contains('awhy')) a.insertAdjacentHTML('afterend', `<p class="awhy muted small">${t('audioBad')}<br><bdi>${esc(a.dataset.why || '')}</bdi></p>`);
+  a.dispatchEvent(new CustomEvent('unplayable'));
 }, true);
 
 /* ---- recorder ---- */
@@ -3202,9 +3216,9 @@ function setupRecorder(n, total, allowed) {
       stopLevels();
       btn.classList.remove('recording');
       stream.getTracks().forEach((tr) => tr.stop());
-      const failed = () => {   // never let a recording that cannot be heard reach the teacher
-        store.set('badfmt', mr.asked || ''); unsentRec = false; blob = null; btn.textContent = t('record');
-        result.innerHTML = `<div class="msg err">${t('recBroken')}</div>`;
+      const failed = (e) => {   // never let a recording that cannot be heard reach the teacher
+        store.set('badfmt', mr.asked || ''); unsentRec = false; btn.textContent = t('record');
+        result.innerHTML = `<div class="msg err">${t('recBroken')}<br><small><bdi>${esc((e && e.target && e.target.dataset.why) || `${blob ? blob.size : 0} bytes, ${mr.asked || ''}`)}</bdi></small></div>`;
       };
       const made = recBlob(mr, chunks), url = made.url;
       blob = made.blob; timerEl.innerHTML = '';
@@ -3215,6 +3229,7 @@ function setupRecorder(n, total, allowed) {
       result.innerHTML = `<audio controls src="${url}" style="width:100%;margin:1rem 0"></audio>
         <div class="row"><button class="primary" id="sendbtn">${t('submit')}</button><button class="danger" id="discardbtn" type="button">${t('deleteRec')}</button></div><div id="sendmsg"></div>`;
       $('audio', result).addEventListener('unplayable', failed);
+      isSilent(blob).then((q) => { if (q && $('#sendmsg') && blob === made.blob) $('#sendmsg').innerHTML = `<div class="msg err">${t('recSilent')}</div>`; });
       $('#sendbtn').onclick = send;
       $('#discardbtn').onclick = () => { unsentRec = false; blob = null; chunks = []; result.innerHTML = ''; btn.textContent = t('record'); };
     };
