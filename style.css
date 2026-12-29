@@ -2069,3 +2069,11 @@ body.nohelp #helper { display: none; }                                  /* the r
   @keyframes lgwave { 0%, 100% { transform: none; } 50% { transform: scaleY(.35); } }
   @keyframes lgmoon { 0% { opacity: 0; transform: rotate(-60deg) scale(.3); } 60% { opacity: 1; transform: scale(1.35); } 100% { transform: none; } }
 }
+
+/* My map on phones: the name of each surah instead of its number (Arabic names are shorter, so five fit in a row) */
+@media (max-width: 640px) {
+  .qmap { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; } [dir="rtl"] .qmap { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .qmap .mt { height: 42px; padding: 1px 2px; } .qmap .mt b { display: none; }
+  .qmap .mt span { display: block; white-space: normal; font-size: .72rem; line-height: 1.2; } [dir="rtl"] .qmap .mt span { font-size: .84rem; line-height: 1.35; }
+}
+@media (max-width: 350px) { .qmap { grid-template-columns: repeat(3, minmax(0, 1fr)); } [dir="rtl"] .qmap { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
