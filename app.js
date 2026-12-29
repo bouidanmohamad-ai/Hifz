@@ -255,6 +255,7 @@ Object.assign(I18N.en, {
   pyMonth: 'Received this month', pyFrom: '{n} payments', pyFrom1: '1 payment', pyActive: 'Active students', pyHist: 'Payment history', pyNoHist: 'No payments saved yet.', pyCash: 'Cash', pyFree: 'Free', pyBankS: 'Bank transfer', pyWuMg: 'Western Union / MoneyGram',
   pyTitle: 'Add 1 month of {p}', pyHow: 'How did they pay?', pyAmount: 'Amount received', pyNew: 'New end date', pySave: 'Add the month', pyCancel: 'Cancel', pyNoTable: 'The month was added, but the payment method could not be saved. Run add-payments.sql in Supabase.', pyRemind: 'Remind on WhatsApp', pyHello: 'Write on WhatsApp',
   pyMsgSoon: 'Salam {name}, your Huffaz plan ends on {d}. To keep going without a break, you can renew here: hifzreview.com/pay. Thank you!', pyMsgEnd: 'Salam {name}, your Huffaz plan ended on {d}. Your progress is saved. When you are ready to continue, you can renew here: hifzreview.com/pay', pyMsgNew: 'Salam {name}, welcome to Huffaz! Do you need any help choosing a plan or getting started?',
+  tsTab: 'Test accounts', tsTag: 'Test', tsSw: 'Test account', tsHelp: 'Kept apart from your real students. Payments are not counted.', tsChild: 'Follows {n}, who is a test account.', tsNone: 'No real students yet. When someone signs up, they will appear here.',
   pmAll: 'All', pmNeed: 'Needs attention', pmOn: 'Active', pmManage: 'Manage', pmClose: 'Close', pmLeft: '{n} days left', pmLast: 'Last day today', pmLeft1: '1 day left', pmEnded: 'Ended {d}', pmNever: 'Never had a plan', pmReqN: 'Payments to confirm', pmNoReq: 'No payments waiting for you to confirm.', pmAddH: 'Add one month', pmCallsH: 'Calls', pmCallsLeft: 'Calls left: {n}', pmNextH: 'Next call', pmFind: 'Search a student', pmNone: 'No students here.',
   pmAsk: 'Add 1 month of {p} to {name}? The new end date is {d}.', pmSwitch: 'This also changes the plan from {a} to {b}.', pmCallAsk: 'Mark one call with {name} as done? Calls left will go from {a} to {b}.', pmRejAsk: 'Reject the payment notice from {name}?',
   recBroken: 'This recording did not work on your device. Please press Record and try again.',
@@ -268,6 +269,7 @@ Object.assign(I18N.ar, {
   pyMonth: 'المبلغ المستلم هذا الشهر', pyFrom: 'عدد الدفعات: {n}', pyFrom1: 'دفعة واحدة', pyActive: 'الطلاب المشتركون', pyHist: 'سجل الدفعات', pyNoHist: 'لا توجد دفعات محفوظة بعد.', pyCash: 'نقدًا', pyFree: 'مجانًا', pyBankS: 'تحويل بنكي', pyWuMg: 'ويسترن يونيون / موني غرام',
   pyTitle: 'إضافة شهر: الباقة {p}', pyHow: 'كيف دفع الطالب؟', pyAmount: 'المبلغ المستلم', pyNew: 'تاريخ الانتهاء الجديد', pySave: 'أضف الشهر', pyCancel: 'إلغاء', pyNoTable: 'أُضيف الشهر، لكن تعذّر حفظ طريقة الدفع. شغّل الملف add-payments.sql في Supabase.', pyRemind: 'ذكّره عبر واتساب', pyHello: 'راسله عبر واتساب',
   pyMsgSoon: 'السلام عليكم {name}، ينتهي اشتراكك في حُفَّاظ يوم {d}. لتتابع الحفظ دون انقطاع يمكنك التجديد من هنا: hifzreview.com/pay وشكرًا لك.', pyMsgEnd: 'السلام عليكم {name}، انتهى اشتراكك في حُفَّاظ يوم {d}. تقدّمك محفوظ، ويمكنك التجديد متى شئت من هنا: hifzreview.com/pay', pyMsgNew: 'السلام عليكم {name}، أهلًا بك في حُفَّاظ. هل تحتاج إلى مساعدة في اختيار الباقة أو في البداية؟',
+  tsTab: 'حسابات تجريبية', tsTag: 'تجريبي', tsSw: 'حساب تجريبي', tsHelp: 'يظهر منفصلًا عن طلابك الحقيقيين، ولا تُحسب دفعاته.', tsChild: 'يتبع حساب {n}، وهو حساب تجريبي.', tsNone: 'لا يوجد طلاب حقيقيون بعد. سيظهر هنا كل من ينشئ حسابًا.',
   pmAll: 'الكل', pmNeed: 'تحتاج إلى متابعة', pmOn: 'مفعّلة', pmManage: 'إدارة', pmClose: 'إغلاق', pmLeft: 'الأيام المتبقية: {n}', pmLast: 'اليوم هو الأخير', pmLeft1: 'بقي يوم واحد', pmEnded: 'انتهت في {d}', pmNever: 'لم يشترك بعد', pmReqN: 'دفعات تنتظر التأكيد', pmNoReq: 'لا توجد دفعات تنتظر تأكيدك.', pmAddH: 'أضف شهرًا', pmCallsH: 'المكالمات', pmCallsLeft: 'المكالمات المتبقية: {n}', pmNextH: 'المكالمة القادمة', pmFind: 'ابحث عن طالب', pmNone: 'لا يوجد طلاب هنا.',
   pmAsk: 'هل تريد إضافة شهر من الباقة {p} إلى {name}؟ تاريخ الانتهاء الجديد: {d}.', pmSwitch: 'سيتغير الاشتراك أيضًا من {a} إلى {b}.', pmCallAsk: 'هل تمت مكالمة مع {name}؟ سيتغير عدد المكالمات المتبقية من {a} إلى {b}.', pmRejAsk: 'هل تريد رفض إشعار الدفع من {name}؟',
   recBroken: 'لم ينجح هذا التسجيل على جهازك. اضغط على زر التسجيل وحاول مرة أخرى.',
@@ -3537,7 +3539,7 @@ function viewProfile() {
   };
   $('#plang').onclick = () => $('#langbtn').click();
   $('#ptheme').onclick = () => toggleTheme();
-  const bkpKey = { subscriptions: ['student_id'], teacher_notes: ['student_id'], surah_revisions: ['student_id', 'surah_number'], memorized_claims: ['student_id', 'riwaya', 'surah_number'], placement_calls: ['student_id'], app_settings: ['key'] };
+  const bkpKey = { subscriptions: ['student_id'], teacher_notes: ['student_id'], surah_revisions: ['student_id', 'surah_number'], memorized_claims: ['student_id', 'riwaya', 'surah_number'], placement_calls: ['student_id'], test_accounts: ['student_id'], app_settings: ['key'] };
   const bkpFetch = async (table) => {   // a fixed order, so no row is skipped or saved twice
     const { data, error } = await fetchAll(() => (bkpKey[table] || ['id']).reduce((x, k) => x.order(k), db.from(table).select('*')));
     if (error) throw new Error(table + ': ' + error.message);
@@ -3558,9 +3560,9 @@ function viewProfile() {
   };
   const stamp = () => new Date().toISOString().slice(0, 10);
   if ($('#bkpbtn')) $('#bkpbtn').onclick = (ev) => bkpRun(ev.currentTarget, async () => {
-    const tables = ['profiles', 'subscriptions', 'payment_requests', 'recordings', 'call_log', 'call_slots', 'goal_sets', 'goal_journeys', 'my_goals', 'teacher_notes', 'surah_revisions', 'manual_payments', 'memorized_claims', 'call_checks', 'placement_calls', 'contact_messages', 'app_settings'];
+    const tables = ['profiles', 'subscriptions', 'payment_requests', 'recordings', 'call_log', 'call_slots', 'goal_sets', 'goal_journeys', 'my_goals', 'teacher_notes', 'surah_revisions', 'manual_payments', 'test_accounts', 'memorized_claims', 'call_checks', 'placement_calls', 'contact_messages', 'app_settings'];
     const out = { exported_at: new Date().toISOString(), site: 'hifzreview.com' }, problems = [];
-    for (const tb of tables) { try { out[tb] = await bkpFetch(tb); } catch (e) { if (!['goal_journeys', 'manual_payments', 'memorized_claims', 'call_checks', 'placement_calls'].includes(tb)) problems.push(tb); out[tb] = []; } }   // goal_journeys exists only after add-journeys.sql, the call tables after add-call-checks.sql
+    for (const tb of tables) { try { out[tb] = await bkpFetch(tb); } catch (e) { if (!['goal_journeys', 'manual_payments', 'test_accounts', 'memorized_claims', 'call_checks', 'placement_calls'].includes(tb)) problems.push(tb); out[tb] = []; } }   // goal_journeys exists only after add-journeys.sql, the call tables after add-call-checks.sql
     bkpSave('huffaz-backup-' + stamp() + '.json', JSON.stringify(out, null, 1), 'application/json');
     return problems;
   });
@@ -4262,7 +4264,7 @@ function recCard(r, showStudent) {
     <div class="card rec" data-id="${r.id}" data-stu="${r.student_id}">
       <div class="row"><h3 class="grow">${esc(surahName(r.surah_number))} · ${t('ayahRange')} ${r.from_ayah}–${r.to_ayah}</h3>
         ${rwBadge(r)}${r.is_revision ? `<span class="badge rev">${t('revBadge')}</span> ` : ''}${statusBadge(r.status)}</div>
-      <div class="muted small">${showStudent ? `${t('student')}: <b>${esc((r.student && r.student.full_name) || '—')}</b> · ` : ''}${fmtDateTime(r.created_at)}</div>
+      <div class="muted small">${showStudent ? `${t('student')}: <b>${esc((r.student && r.student.full_name) || '—')}</b> ${testTag(r.student_id)} · ` : ''}${fmtDateTime(r.created_at)}</div>
       <div class="quran-snip ${r.riwaya === 'warsh' ? 'warsh' : ''}${r.status === 'pending' ? ' marktext' : ''}" ${r.status === 'pending' ? 'data-pend="1" ' : ''}data-snip="${r.surah_number}:${r.from_ayah}:${r.to_ayah}:${r.riwaya === 'warsh' ? 'warsh' : 'hafs'}">…</div>
       <audio controls preload="none" data-path="${esc(r.audio_path)}"></audio>
       ${r.status === 'pending' ? `
@@ -4370,6 +4372,18 @@ function payLogo(k) {
   if (art) return `<span class="pylogo ${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${art}</svg></span>`;
   return (L || []).filter(Boolean).map((u) => `<span class="pylogo${/-dark\./.test(u) ? ' dark' : ''}"><img src="${esc(u)}" alt=""></span>`).join('');
 }
+/* test accounts: the teacher's own and friends' accounts, kept apart from real students. A child follows the parent */
+let testIds = new Set(), testRows = null;   // everyone who counts as a test, and only those marked by hand (null before add-test-accounts.sql)
+async function loadTests(profiles) {
+  let r; try { r = await db.from('test_accounts').select('student_id'); } catch (e) { r = { error: e }; }
+  testRows = r.error ? null : new Set((r.data || []).map((x) => x.student_id));
+  testIds = new Set(testRows || []);
+  if (!testIds.size) return;
+  let kids = profiles;
+  if (!kids) { const k = await db.from('profiles').select('id,parent_id').eq('role', 'student'); kids = k.data || []; }
+  kids.forEach((p) => { if (p.parent_id && testRows.has(p.parent_id)) testIds.add(p.id); });
+}
+const testTag = (id) => (testIds.has(id) ? `<span class="tstag">${t('tsTag')}</span>` : '');
 const money = (n) => '$' + Number(n || 0).toLocaleString('en', { maximumFractionDigits: 2 });
 let payOpen = null, payFilter = 'all', payQuery = '';   // payments page: the open student, the filter and the search text
 async function viewReview() {
@@ -4404,12 +4418,13 @@ async function viewReview() {
     const pend = (rq.data || []).filter((r) => r.status === 'pending');
     const famNote = (p) => (p && p.parent_id && names[p.parent_id] ? ` <span class="muted small">\u00b7 ${esc(t('famOf').replace('{name}', names[p.parent_id].full_name || '\u2014'))}</span>` : '');
     const nm = (id) => esc((names[id] && names[id].full_name) || '\u2014') + famNote(names[id]);
+    await loadTests(pr.data || []);
     const canLog = !mp.error;
     const paid = {};   // student -> payments, newest first
     (rq.data || []).filter((r) => r.status === 'confirmed').map((r) => ({ sid: r.student_id, plan: r.plan, way: r.method === 'wu' ? 'wumg' : PAYWAY[r.method] ? r.method : 'bank', at: r.created_at, usd: ((CONFIG.PLANS[r.plan] || {}).usd || 0) * (isYearly(r) ? CONFIG.YEARLY_MONTHS : 1), proof: r.proof_path }))
       .concat((mp.data || []).map((r) => ({ sid: r.student_id, plan: r.plan, way: r.method, at: r.created_at, usd: +r.amount })))
       .sort((a, b) => new Date(b.at) - new Date(a.at)).forEach((x) => { (paid[x.sid] = paid[x.sid] || []).push(x); });
-    const nowD = new Date(), inMonth = Object.values(paid).flat().filter((x) => { const d = new Date(x.at); return x.usd > 0 && d.getMonth() === nowD.getMonth() && d.getFullYear() === nowD.getFullYear(); });
+    const nowD = new Date(), inMonth = Object.values(paid).flat().filter((x) => { if (testIds.has(x.sid)) return false; const d = new Date(x.at); return x.usd > 0 && d.getMonth() === nowD.getMonth() && d.getFullYear() === nowD.getFullYear(); });
     const waTo = (o) => {   // a ready WhatsApp message; a child is reached on the parent's number
       const ph = o.p.phone || (names[o.p.parent_id] || {}).phone;
       if (!ph) return '';
@@ -4421,7 +4436,7 @@ async function viewReview() {
     const info = (p) => {
       const x = subs[p.id], left = x ? Math.round((new Date(x.paid_until + 'T12:00:00Z') - new Date(today + 'T12:00:00Z')) / DAY) : null;
       const on = left !== null && left >= 0;
-      return { p, x, on, left, need: !on || left <= 5, gold: on && x.plan === 'gold' };
+      return { p, x, on, left, test: testIds.has(p.id), need: !on || left <= 5, gold: on && x.plan === 'gold' };
     };
     // first those who need something (ending soon, ended, never had a plan), then the others by end date
     const rank = (o) => (o.on ? (o.need ? 0 : 3) : o.x ? 1 : 2);
@@ -4431,37 +4446,45 @@ async function viewReview() {
       const hist = paid[p.id] || [], wa = o.need ? waTo(o) : '';
       const badge = on ? `<span class="pmb ${x.plan}">${t(x.plan)}</span>` : `<span class="pmb off">${t(x ? 'payExpired' : 'payNoPlan')}</span>`;
       const when = on ? `${esc(t(left === 0 ? 'pmLast' : left === 1 ? 'pmLeft1' : 'pmLeft').replace('{n}', left))} \u00b7 ${t('payUntil')} ${fmtDate(x.paid_until)}` : x ? esc(t('pmEnded').replace('{d}', fmtDate(x.paid_until))) : t('pmNever');
-      return `<div class="pmrow${open ? ' open' : ''}" data-row="${p.id}" data-need="${o.need ? 1 : 0}" data-on="${on ? 1 : 0}" data-name="${esc((plain(p.id) + ' ' + (p.email || '')).toLowerCase())}">
+      return `<div class="pmrow${open ? ' open' : ''}" data-row="${p.id}" data-need="${o.need ? 1 : 0}" data-on="${on ? 1 : 0}" data-test="${o.test ? 1 : 0}" data-name="${esc((plain(p.id) + ' ' + (p.email || '')).toLowerCase())}">
         <div class="pmtop"><button type="button" class="pmhead" data-open="${p.id}" aria-expanded="${open}"><span class="pmav">${esc((p.full_name || '?').trim().charAt(0).toUpperCase())}</span>
-          <span class="pmwho"><span class="pmname"><b>${esc(p.full_name || '\u2014')}</b>${badge}${hist.length ? `<span class="pyway" title="${esc(payWayName(hist[0].way))}">${payLogo(hist[0].way)}<em>${esc(payWayName(hist[0].way))}</em></span>` : ''}</span><small class="${o.need && on ? 'soon' : ''}">${when}${famNote(p)}</small></span>
+          <span class="pmwho"><span class="pmname"><b>${esc(p.full_name || '\u2014')}</b>${testTag(p.id)}${badge}${hist.length ? `<span class="pyway" title="${esc(payWayName(hist[0].way))}">${payLogo(hist[0].way)}<em>${esc(payWayName(hist[0].way))}</em></span>` : ''}</span><small class="${o.need && on ? 'soon' : ''}">${when}${famNote(p)}</small></span>
           <span class="pmgo">${t(open ? 'pmClose' : 'pmManage')}<i class="gchev" aria-hidden="true"></i></span></button>
         ${wa ? `<a class="pywa" href="${wa}" target="_blank" rel="noopener" title="${esc(t(o.x ? 'pyRemind' : 'pyHello'))}" aria-label="${esc(t(o.x ? 'pyRemind' : 'pyHello') + ': ' + plain(p.id))}"><img src="${esc(CONFIG.LOGOS.whatsapp)}" alt=""></a>` : ''}</div>
         <div class="pmbody" ${open ? '' : 'hidden'}>
           <div class="pmsec"><h4>${t('pmAddH')}</h4><div class="row"><button class="pmadd silver" data-add="${p.id}" data-plan="silver">+ ${t('silver')}</button><button class="pmadd gold" data-add="${p.id}" data-plan="gold">+ ${t('gold')}</button></div></div>
           ${o.gold ? `<div class="pmsec"><h4>${esc(t('pmCallsLeft').replace('{n}', Math.max(0, calls[p.id] || 0)))}</h4><div class="row"><button class="chipbtn" data-call="-1" data-sid="${p.id}">${t('callDone')}</button><button class="chipbtn" data-call="1" data-sid="${p.id}">${t('callPlus')}</button></div></div>
           <div class="pmsec"><h4>${t('pmNextH')}</h4><div class="row"><input type="datetime-local" aria-label="${esc(t('callsNext'))}" data-nc="${p.id}" value="${x.next_call ? localInput(x.next_call) : ''}"><button class="chipbtn" data-ncs="${p.id}">${t('callsSave')}</button></div></div>` : ''}
+          ${testRows ? (() => { const par = !testRows.has(p.id) && o.test; return `<label class="tssw${par ? ' off' : ''}"><input type="checkbox" role="switch" data-test-sw="${p.id}" ${o.test ? 'checked' : ''} ${par ? 'disabled' : ''}><i aria-hidden="true"></i><span><b>${t('tsSw')}</b><small>${par ? esc(t('tsChild').replace('{n}', plain(p.parent_id))) : t('tsHelp')}</small></span></label>`; })() : ''}
           <div class="pmsec pyhist"><h4>${t('pyHist')}</h4>${hist.length ? hist.map((h) => `<div class="pyline"><span class="pylogos">${payLogo(h.way)}</span><span class="grow"><b>${esc(payWayName(h.way))}</b><small>${fmtDate(h.at)} \u00b7 ${t(h.plan)}</small></span>${h.proof ? `<button class="chipbtn" data-proof="${esc(h.proof)}">${t('proofView')}</button>` : ''}<b class="pyusd${h.usd ? '' : ' zero'}"><bdi>${h.usd ? money(h.usd) : t('pyFree')}</bdi></b></div>`).join('') : `<p class="muted small">${t('pyNoHist')}</p>`}</div>
         </div></div>`;
     };
-    const cnt = { all: list.length, need: list.filter((o) => o.need).length, on: list.filter((o) => o.on).length };
+    const real = list.filter((o) => !o.test), cnt = { all: real.length, need: real.filter((o) => o.need).length, on: real.filter((o) => o.on).length, test: list.length - real.length };
+    if (payFilter === 'test' && !cnt.test) payFilter = 'all';
     app.innerHTML = `${tabs}
       <div class="pystats"><div class="main"><small>${t('pyMonth')}</small><b><bdi>${money(inMonth.reduce((m, x) => m + x.usd, 0))}</bdi></b><span>${esc(t(inMonth.length === 1 ? 'pyFrom1' : 'pyFrom').replace('{n}', inMonth.length))}</span></div>
         <div><small>${t('pyActive')}</small><b>${cnt.on}</b></div><div class="${cnt.need ? 'warnn' : ''}"><small>${t('pmNeed')}</small><b>${cnt.need}</b></div></div>
       ${pend.length ? `<section class="card pmreqs"><h3>${t('pmReqN')} <em class="nbadge">${pend.length}</em></h3>
-        ${pend.map((r) => `<div class="pmreq"><span class="pylogos">${payLogo(r.method === 'wu' ? 'wumg' : PAYWAY[r.method] ? r.method : 'bank')}</span><div class="grow"><b>${nm(r.student_id)}</b>
+        ${pend.map((r) => `<div class="pmreq"><span class="pylogos">${payLogo(r.method === 'wu' ? 'wumg' : PAYWAY[r.method] ? r.method : 'bank')}</span><div class="grow"><b>${nm(r.student_id)}</b> ${testTag(r.student_id)}
           <div class="muted small">${t(r.plan)} \u00b7 ${t(({ bank: 'mBank', paypal: 'mPaypal', wu: 'mWu', remitly: 'mRemitly' })[r.method] || 'mBank')} \u00b7 ${fmtDate(r.created_at)}${r.reference ? ` \u00b7 <bdi>${esc(r.reference)}</bdi>` : ''}</div></div>
           ${r.proof_path ? `<button class="chipbtn" data-proof="${esc(r.proof_path)}">${t('proofView')}</button>` : ''}
           <button class="primary small" data-ok="${r.id}" data-sid="${r.student_id}" data-plan="${r.plan}" data-days="${isYearly(r) ? 365 : 30}">${isYearly(r) ? t('payYear') : t('payConfirm')}</button>
           <button class="chipbtn pmrej" data-no="${r.id}" data-sid="${r.student_id}">${t('payReject')}</button></div>`).join('')}</section>` : `<p class="pmnone">${ICONS.check}<span>${t('pmNoReq')}</span></p>`}
-      <section class="card pmlist"><div class="pmtools"><div class="chips">${[['all', 'pmAll'], ['need', 'pmNeed'], ['on', 'pmOn']].map(([k, w]) => `<button class="chip ${payFilter === k ? 'active' : ''}" data-pf="${k}">${t(w)} <span>${cnt[k]}</span></button>`).join('')}</div>
+      <section class="card pmlist"><div class="pmtools"><div class="chips">${[['all', 'pmAll'], ['need', 'pmNeed'], ['on', 'pmOn'], ...(cnt.test ? [['test', 'tsTab']] : [])].map(([k, w]) => `<button class="chip ${payFilter === k ? 'active' : ''}" data-pf="${k}">${t(w)} <span>${cnt[k]}</span></button>`).join('')}</div>
         ${list.length > 5 ? `<input type="search" id="pmq" placeholder="${esc(t('pmFind'))}" aria-label="${esc(t('pmFind'))}" value="${esc(payQuery)}">` : ''}</div>
         ${list.map(row).join('')}<p class="muted center" id="pmempty" hidden>${t('pmNone')}</p></section>`;
     const sift = () => {
       let any = false; const q = payQuery.trim().toLowerCase();
-      $$('.pmrow').forEach((r) => { const ok = (payFilter === 'all' || r.dataset[payFilter] === '1') && r.dataset.name.includes(q); r.hidden = !ok; any = any || ok; });
-      $('#pmempty').hidden = any;
+      $$('.pmrow').forEach((r) => { const ok = (payFilter === 'test' ? r.dataset.test === '1' : r.dataset.test === '0' && (payFilter === 'all' || r.dataset[payFilter] === '1')) && r.dataset.name.includes(q); r.hidden = !ok; any = any || ok; });
+      $('#pmempty').hidden = any; $('#pmempty').textContent = t(!cnt.all && payFilter !== 'test' ? 'tsNone' : 'pmNone');
       $$('[data-pf]').forEach((b) => b.classList.toggle('active', b.dataset.pf === payFilter));
     };
+    $$('[data-test-sw]').forEach((c) => { c.onchange = async () => {
+      const id = c.dataset.testSw, on = c.checked; c.disabled = true;
+      const { error } = on ? await db.from('test_accounts').insert({ student_id: id }) : await db.from('test_accounts').delete().eq('student_id', id);
+      if (error) { console.error(error); c.checked = !on; c.disabled = false; alert(t('errGeneric')); return; }
+      payOpen = null; viewReview();
+    }; });
     $$('[data-pf]').forEach((b) => { b.onclick = () => { payFilter = b.dataset.pf; sift(); }; });
     if ($('#pmq')) $('#pmq').oninput = (e) => { payQuery = e.target.value; sift(); }; else payQuery = '';
     $$('[data-open]').forEach((b) => { b.onclick = () => {
@@ -4563,6 +4586,7 @@ async function viewReview() {
     const avatar = (p) => `<span class="avatar stav">${esc(((p.full_name || p.email || '?').trim().charAt(0) || '?').toUpperCase())}</span>`;
     const dayKey = (d) => { const x = new Date(d); return `${x.getFullYear()}-${x.getMonth()}-${x.getDate()}`; };
 
+    await loadTests(pr.data || []);
     const stats = {};
     (pr.data || []).forEach((p) => { stats[p.id] = { p, ayahs: new Set(), pending: 0, last: null, appr: {}, days: new Set(), recent: [] }; });
     (rc.data || []).forEach((r) => {
@@ -4702,9 +4726,13 @@ async function viewReview() {
 
     /* the list */
     const q = stuQuery.trim().toLowerCase();
-    const filters = [['all', t('fAll')], ['review', t('fReview')], ['due', t('fDue')], ['gold', t('fGold')], ['silver', t('fSilver')], ['idle', t('fIdle')]];
+    const nTest = Object.values(stats).filter((st) => testIds.has(st.p.id)).length;
+    if (stuFilter === 'test' && !nTest) stuFilter = 'all';
+    const filters = [['all', t('fAll')], ['review', t('fReview')], ['due', t('fDue')], ['gold', t('fGold')], ['silver', t('fSilver')], ['idle', t('fIdle')], ...(nTest ? [['test', `${t('tsTab')} ${nTest}`]] : [])];
     const keep = (st) => {
       if (q && !`${st.p.full_name || ''} ${st.p.email || ''} ${st.p.phone || ''}`.toLowerCase().includes(q)) return false;
+      if (stuFilter === 'test') return testIds.has(st.p.id);
+      if (testIds.has(st.p.id)) return false;
       if (stuFilter === 'review') return st.pending > 0;
       if (stuFilter === 'due') return st.due > 0;
       if (stuFilter === 'gold' || stuFilter === 'silver') return planOf(st.p.id) === stuFilter;
@@ -4717,7 +4745,7 @@ async function viewReview() {
       return `<button class="card stu" data-stu="${st.p.id}">
           ${avatar(st.p)}
           <div class="grow">
-            <div class="stuname">${esc(st.p.full_name || '\u2014')}${planTag(st.p.id)}${famTagHtml(st.p)}</div>${famLine(st.p)}
+            <div class="stuname">${esc(st.p.full_name || '\u2014')}${testTag(st.p.id)}${planTag(st.p.id)}${famTagHtml(st.p)}</div>${famLine(st.p)}
             <div class="muted small">${st.last ? `${t('stLast')}: ${fmtDate(st.last)}` : t('stNone')}</div>
             <div class="stbar" title="${pct}%"><i style="width:${Math.max(pct, st.ayahs.size ? 2 : 0)}%"></i></div>
           </div>
@@ -4729,7 +4757,7 @@ async function viewReview() {
     app.innerHTML = `${tabs}
       <div class="stfilter"><input type="search" id="stq" value="${esc(stuQuery)}" placeholder="${esc(t('stuSearch'))}" aria-label="${esc(t('stuSearch'))}">
         <div class="chips">${filters.map((f) => `<button class="chip ${stuFilter === f[0] ? 'active' : ''}" data-sf="${f[0]}">${esc(f[1])}</button>`).join('')}</div></div>
-      ${rows.length ? `<div class="stulist">${rows.map(card).join('')}</div>` : `<div class="card center muted">${Object.keys(stats).length ? t('stuNoMatch') : t('noStudents')}</div>`}`;
+      ${rows.length ? `<div class="stulist">${rows.map(card).join('')}</div>` : `<div class="card center muted">${nTest && nTest === Object.keys(stats).length && !q ? t('tsNone') : Object.keys(stats).length ? t('stuNoMatch') : t('noStudents')}</div>`}`;
     wireTabs();
     $$('[data-stu]').forEach((b) => { b.onclick = () => { reviewStudent = b.dataset.stu; stuTab = 'ov'; stuSel = 0; viewReview(); }; });
     $$('[data-sf]').forEach((b) => { b.onclick = () => { stuFilter = b.dataset.sf; viewReview(); }; });
@@ -4739,6 +4767,7 @@ async function viewReview() {
   }
 
   /* ---- review queue ---- */
+  await loadTests();
   let q = db.from('recordings').select('*, student:profiles!student_id(full_name)');
   q = reviewTab === 'pending' ? q.eq('status', 'pending').order('created_at', { ascending: false })
     : q.neq('status', 'pending').order('reviewed_at', { ascending: false }).limit(50);
