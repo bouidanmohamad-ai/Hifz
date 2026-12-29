@@ -251,12 +251,14 @@ Object.assign(I18N.ar, {
 
 /* ---- words for the map and the "surahs I already know" page ---- */
 Object.assign(I18N.en, {
+  recBroken: 'This recording did not work on your device. Please press Record and try again.',
   mpKnown: '{a} of 114 surahs', mpTap: 'Tap a surah to see it.', mpAdd: 'I already know more surahs', mpClose: 'Close',
   mpFix1: '1 ayah to fix', mpFixN: '{n} ayahs to fix', mpAgain: 'Your teacher asked you to memorize it again', mpStrong: 'Strong', mpSoon: 'Revise soon', mpNow: 'Revise now', mpNot: 'Not yet', mpNotL: 'Not memorized yet',
   mpPart: '{a} of {b} ayahs memorized', mpWaitS: 'On your call', mpWaitL: 'Waiting to be heard on your call', mpFixBtn: 'Fix it now', mpRevBtn: 'Revise', mpOpen: 'Open',
   knS1: 'Tick your surahs', knS2: 'Book a call', knS3: 'Recite, and they turn green', knMore: 'Show more hizbs', knPick: 'Which surahs do you know?', knOf: '{a} of {b}',
 });
 Object.assign(I18N.ar, {
+  recBroken: 'لم ينجح هذا التسجيل على جهازك. اضغط على زر التسجيل وحاول مرة أخرى.',
   mpKnown: 'السور: {a} من 114', mpTap: 'اضغط على سورة لترى حالتها.', mpAdd: 'أحفظ سورًا أخرى', mpClose: 'إغلاق',
   mpFix1: 'آية واحدة للتصحيح', mpFixN: 'آيات للتصحيح: {n}', mpAgain: 'طلب منك معلمك أن تحفظها من جديد', mpStrong: 'ثابتة', mpSoon: 'راجعها قريبًا', mpNow: 'راجعها الآن', mpNot: 'ليس بعد', mpNotL: 'لم تحفظها بعد',
   mpPart: 'حفظت {a} من {b} آيات', mpWaitS: 'في المكالمة', mpWaitL: 'تنتظر الاستماع إليها في المكالمة', mpFixBtn: 'صحّحها الآن', mpRevBtn: 'راجعها', mpOpen: 'افتح',
@@ -3127,10 +3129,54 @@ async function authRetry(fn) {
   return r;
 }
 
+/* ---- recording format: newer iPhones say they can record WebM, but often cannot play it. MP4 (AAC) plays on every phone and computer ---- */
+function newRecorder(stream) {
+  const bad = store.get('badfmt') || '', apple = /Apple/.test(navigator.vendor || '');
+  const list = ['audio/mp4;codecs=mp4a.40.2', ...(apple ? ['audio/mp4'] : []), 'audio/webm;codecs=opus', 'audio/webm', 'audio/mp4'];
+  const can = (m) => { try { return MediaRecorder.isTypeSupported(m); } catch (e) { return false; } };
+  for (const m of [...list.filter((x) => x !== bad), ...list.filter((x) => x === bad)].filter(can)) {
+    try { const r = new MediaRecorder(stream, { mimeType: m, audioBitsPerSecond: 48000 }); r.asked = m; return r; } catch (e) { /* try the next one */ }
+  }
+  return new MediaRecorder(stream);
+}
+const blobOf = {};   // local preview address -> its recording, for the repair below
+function recBlob(mr, chunks) {
+  const type = (mr.mimeType || mr.asked || (chunks[0] && chunks[0].type) || 'audio/webm').split(';')[0];
+  const blob = new Blob(chunks, { type }), url = URL.createObjectURL(blob);
+  blobOf[url] = blob;
+  return { blob, url };
+}
+/* a recording this phone cannot play: decode it another way and give the player a plain WAV copy */
+async function repairAudio(a) {
+  const src = a.currentSrc || a.src;
+  if (!src || a.dataset.fixed) return false;
+  a.dataset.fixed = '1';
+  try {
+    const buf = blobOf[src] ? await blobOf[src].arrayBuffer() : await fetch(src).then((r) => { if (!r.ok) throw new Error('audio ' + r.status); return r.arrayBuffer(); });
+    const OC = window.OfflineAudioContext || window.webkitOfflineAudioContext, ctx = new OC(1, 1, 24000);
+    const au = await new Promise((ok, no) => { const p = ctx.decodeAudioData(buf, ok, no); if (p && p.catch) p.catch(no); });
+    const n = au.length, chans = Array.from({ length: au.numberOfChannels }, (_, c) => au.getChannelData(c));
+    if (!n) throw new Error('empty audio');
+    const v = new DataView(new ArrayBuffer(44 + n * 2)), str = (o, x) => { for (let i = 0; i < x.length; i++) v.setUint8(o + i, x.charCodeAt(i)); };
+    str(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); str(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+    v.setUint32(24, au.sampleRate, true); v.setUint32(28, au.sampleRate * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); str(36, 'data'); v.setUint32(40, n * 2, true);
+    for (let i = 0; i < n; i++) { let x = 0; for (const c of chans) x += c[i]; v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, x / chans.length)) * 32767, true); }
+    a.src = URL.createObjectURL(new Blob([v.buffer], { type: 'audio/wav' }));
+    a.load();
+    return true;
+  } catch (e) { console.error('audio repair', e); return false; }
+}
+document.addEventListener('error', async (e) => {
+  const a = e.target;
+  if (!a || a.tagName !== 'AUDIO' || !a.controls || !a.getAttribute('src') || a.dataset.fixed) return;
+  const ok = await repairAudio(a);
+  if (!ok) a.dispatchEvent(new CustomEvent('unplayable'));
+}, true);
+
 /* ---- recorder ---- */
 function setupRecorder(n, total, allowed) {
   if (!$("#recbtn")) return;   // teachers and visitors have no recording panel
-  let mr = null, stream = null, chunks = [], blob = null, mime = '', timer = null, secs = 0;
+  let mr = null, stream = null, chunks = [], blob = null, timer = null, secs = 0;
   const btn = $('#recbtn'), result = $('#recresult'), timerEl = $('#rectimer');
 
   const fmt = (x) => `${Math.floor(x / 60)}:${String(x % 60).padStart(2, '0')}`;
@@ -3148,9 +3194,7 @@ function setupRecorder(n, total, allowed) {
     }
     stopPlayback();
     startLevels(stream);
-    mime = MediaRecorder.isTypeSupported('audio/webm') ? 'audio/webm'
-      : MediaRecorder.isTypeSupported('audio/mp4') ? 'audio/mp4' : '';
-    mr = new MediaRecorder(stream, { ...(mime ? { mimeType: mime } : {}), audioBitsPerSecond: 48000 });
+    mr = newRecorder(stream);
     chunks = [];
     mr.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
     mr.onstop = () => {
@@ -3158,13 +3202,19 @@ function setupRecorder(n, total, allowed) {
       stopLevels();
       btn.classList.remove('recording');
       stream.getTracks().forEach((tr) => tr.stop());
-      blob = new Blob(chunks, { type: mr.mimeType || mime || 'audio/webm' });
+      const failed = () => {   // never let a recording that cannot be heard reach the teacher
+        store.set('badfmt', mr.asked || ''); unsentRec = false; blob = null; btn.textContent = t('record');
+        result.innerHTML = `<div class="msg err">${t('recBroken')}</div>`;
+      };
+      const made = recBlob(mr, chunks), url = made.url;
+      blob = made.blob; timerEl.innerHTML = '';
+      if (blob.size < 200) { failed(); return; }
       unsentRec = true;
       btn.textContent = t('rerecord');
       timerEl.innerHTML = '';
-      const url = URL.createObjectURL(blob);
       result.innerHTML = `<audio controls src="${url}" style="width:100%;margin:1rem 0"></audio>
         <div class="row"><button class="primary" id="sendbtn">${t('submit')}</button><button class="danger" id="discardbtn" type="button">${t('deleteRec')}</button></div><div id="sendmsg"></div>`;
+      $('audio', result).addEventListener('unplayable', failed);
       $('#sendbtn').onclick = send;
       $('#discardbtn').onclick = () => { unsentRec = false; blob = null; chunks = []; result.innerHTML = ''; btn.textContent = t('record'); };
     };
@@ -4150,14 +4200,12 @@ function setupMarker(card, el, ar, f, to) {
     if (q('[data-mrec]')) q('[data-mrec]').onclick = async () => {
       if (mr && mr.state === 'recording') { mr.stop(); return; }
       try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch (e) { alert(t('micDenied')); return; }
-      const mime = MediaRecorder.isTypeSupported('audio/webm') ? 'audio/webm' : MediaRecorder.isTypeSupported('audio/mp4') ? 'audio/mp4' : '';
-      mr = new MediaRecorder(stream, { ...(mime ? { mimeType: mime } : {}), audioBitsPerSecond: 48000 });
+      mr = newRecorder(stream);
       chunks = [];
       mr.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
       mr.onstop = () => {
         stream.getTracks().forEach((x) => x.stop());
-        const blob = new Blob(chunks, { type: (mr && mr.mimeType) || mime || 'audio/webm' });
-        rec = { blob, url: URL.createObjectURL(blob) };
+        rec = recBlob(mr, chunks);
         paint();
       };
       mr.start();
