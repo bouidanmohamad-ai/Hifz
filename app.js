@@ -251,6 +251,7 @@ Object.assign(I18N.ar, {
 
 /* ---- words for the map and the "surahs I already know" page ---- */
 Object.assign(I18N.en, {
+  phAsk: 'Trouble paying?', phGo: 'Contact us', phMsg: 'Salam, I need help with the payment on hifzreview.com.',
   audioBad: 'This recording could not be played on this device.', recSilent: 'We could not hear anything in this recording. Check that your microphone is on and is the right one, then record again.',
   pyMonth: 'Received this month', pyFrom: '{n} payments', pyFrom1: '1 payment', pyActive: 'Active students', pyHist: 'Payment history', pyNoHist: 'No payments saved yet.', pyCash: 'Cash', pyFree: 'Free', pyBankS: 'Bank transfer', pyWuMg: 'Western Union / MoneyGram',
   pyTitle: 'Add 1 month of {p}', pyHow: 'How did they pay?', pyAmount: 'Amount received', pyNew: 'New end date', pySave: 'Add the month', pyCancel: 'Cancel', pyNoTable: 'The month was added, but the payment method could not be saved. Run add-payments.sql in Supabase.', pyRemind: 'Remind on WhatsApp', pyHello: 'Write on WhatsApp',
@@ -265,6 +266,7 @@ Object.assign(I18N.en, {
   knS1: 'Tick your surahs', knS2: 'Book a call', knS3: 'Recite, and they turn green', knMore: 'Show more hizbs', knPick: 'Which surahs do you know?', knOf: '{a} of {b}',
 });
 Object.assign(I18N.ar, {
+  phAsk: 'تواجه مشكلة في الدفع؟', phGo: 'تواصل معنا', phMsg: 'السلام عليكم، أحتاج إلى مساعدة في الدفع على hifzreview.com.',
   audioBad: 'تعذّر تشغيل هذا التسجيل على هذا الجهاز.', recSilent: 'لا يوجد صوت في هذا التسجيل. تأكد من أن الميكروفون يعمل وأنه الميكروفون الصحيح، ثم سجّل مرة أخرى.',
   pyMonth: 'المبلغ المستلم هذا الشهر', pyFrom: 'عدد الدفعات: {n}', pyFrom1: 'دفعة واحدة', pyActive: 'الطلاب المشتركون', pyHist: 'سجل الدفعات', pyNoHist: 'لا توجد دفعات محفوظة بعد.', pyCash: 'نقدًا', pyFree: 'مجانًا', pyBankS: 'تحويل بنكي', pyWuMg: 'ويسترن يونيون / موني غرام',
   pyTitle: 'إضافة شهر: الباقة {p}', pyHow: 'كيف دفع الطالب؟', pyAmount: 'المبلغ المستلم', pyNew: 'تاريخ الانتهاء الجديد', pySave: 'أضف الشهر', pyCancel: 'إلغاء', pyNoTable: 'أُضيف الشهر، لكن تعذّر حفظ طريقة الدفع. شغّل الملف add-payments.sql في Supabase.', pyRemind: 'ذكّره عبر واتساب', pyHello: 'راسله عبر واتساب',
@@ -1427,6 +1429,7 @@ function viewNotFound() {
 }
 
 async function routeInner(my) {
+  document.body.classList.toggle('onpay', location.pathname.replace(/\/+$/, '') === '/pay' && !!waLink(''));
   unsentRec = false;   // the page is being redrawn
   stopPlayback();
   const app = $('#app');
@@ -1608,7 +1611,8 @@ function mountHelper() {
       <div class="hhead"><span class="hbot">${LOGO}</span><b>${t('helperTitle')}</b><button class="hx" id="hclose" aria-label="${esc(t('helperClose'))}">\u00d7</button></div>
       <div class="hbody" id="hbody"></div>
     </div>
-    <button class="hfab" id="hfab" aria-label="${esc(t('helperAria'))}" aria-expanded="false">${ICONS.help}</button>`;
+    <button class="hfab" id="hfab" aria-label="${esc(t('helperAria'))}" aria-expanded="false">${ICONS.help}</button>
+    ${wa ? `<a class="payhelp" href="${waLink(t('phMsg'))}" target="_blank" rel="noopener"><img src="${esc(CONFIG.LOGOS.whatsapp)}" alt=""><span><b>${t('phAsk')}</b>${t('phGo')}</span></a>` : ''}`;   // the WhatsApp badge takes the place of the question mark on the payment page
   document.body.appendChild(el);
   const body = el.querySelector('#hbody');
   const links = `<div class="hlinks">${wa ? `<a class="btn small wabtn" href="${wa}" target="_blank" rel="noopener">${waLabel()}</a>` : ''}<a class="btn small" href="/contact">${t('contactLbl')}</a></div>`;
