@@ -251,6 +251,7 @@ Object.assign(I18N.ar, {
 
 /* ---- words for the map and the "surahs I already know" page ---- */
 Object.assign(I18N.en, {
+  nsOne: 'New student', nsMany: '{n} new students', nsSee: 'See', nsTag: 'New',
   phAsk: 'Trouble paying?', phGo: 'Contact us', phMsg: 'Salam, I need help with the payment on hifzreview.com.',
   audioBad: 'This recording could not be played on this device.', recSilent: 'We could not hear anything in this recording. Check that your microphone is on and is the right one, then record again.',
   pyMonth: 'Received this month', pyFrom: '{n} payments', pyFrom1: '1 payment', pyActive: 'Active students', pyHist: 'Payment history', pyNoHist: 'No payments saved yet.', pyCash: 'Cash', pyFree: 'Free', pyBankS: 'Bank transfer', pyWuMg: 'Western Union / MoneyGram',
@@ -266,6 +267,7 @@ Object.assign(I18N.en, {
   knS1: 'Tick your surahs', knS2: 'Book a call', knS3: 'Recite, and they turn green', knMore: 'Show more hizbs', knPick: 'Which surahs do you know?', knOf: '{a} of {b}',
 });
 Object.assign(I18N.ar, {
+  nsOne: 'طالب جديد', nsMany: 'طلاب جدد: {n}', nsSee: 'عرض', nsTag: 'جديد',
   phAsk: 'تواجه مشكلة في الدفع؟', phGo: 'تواصل معنا', phMsg: 'السلام عليكم، أحتاج إلى مساعدة في الدفع على hifzreview.com.',
   audioBad: 'تعذّر تشغيل هذا التسجيل على هذا الجهاز.', recSilent: 'لا يوجد صوت في هذا التسجيل. تأكد من أن الميكروفون يعمل وأنه الميكروفون الصحيح، ثم سجّل مرة أخرى.',
   pyMonth: 'المبلغ المستلم هذا الشهر', pyFrom: 'عدد الدفعات: {n}', pyFrom1: 'دفعة واحدة', pyActive: 'الطلاب المشتركون', pyHist: 'سجل الدفعات', pyNoHist: 'لا توجد دفعات محفوظة بعد.', pyCash: 'نقدًا', pyFree: 'مجانًا', pyBankS: 'تحويل بنكي', pyWuMg: 'ويسترن يونيون / موني غرام',
@@ -498,8 +500,47 @@ async function loadAyahs(n, rw) {
 let sub = null, subKnown = false;
 const hasAccess = () => !session || isTeacher() || !subKnown || !!(sub && sub.paid_until >= new Date().toISOString().slice(0, 10));
 /* teacher to-do counts: recordings and payments waiting */
-let todo = { rec: 0, pay: 0, goal: 0, call: 0 };
-const todoN = () => todo.rec + todo.pay + todo.goal + todo.call;
+let todo = { rec: 0, pay: 0, goal: 0, call: 0, stu: 0 };
+const todoN = () => todo.rec + todo.pay + todo.goal + todo.call + todo.stu;
+/* teacher: students who joined since the Students page was last opened (test accounts do not count) */
+let newStu = new Set(), newStuTop = '';   // who gets the "New" tag, and the newest join time we know of
+const stuKey = (k) => k + '_' + (session ? session.user.id : '');
+const stuGet = (k) => { try { return localStorage.getItem(stuKey(k)) || ''; } catch (e) { return ''; } };
+const stuSet = (k, v) => { try { localStorage.setItem(stuKey(k), v); } catch (e) { /* ignore */ } };
+async function countNewStudents() {
+  const since = stuGet('seenstu') || new Date(Date.now() - 3 * 864e5).toISOString();   // a browser that has never looked shows the last 3 days
+  const { data, error } = await db.from('profiles').select('*').eq('role', 'student').gt('created_at', since).order('created_at', { ascending: false }).limit(50);
+  if (error || !data || !data.length) return 0;
+  let tests = new Set();
+  try { const x = await db.from('test_accounts').select('student_id'); tests = new Set(((x && x.data) || []).map((y) => y.student_id)); } catch (e) { /* before add-test-accounts.sql */ }
+  const list = data.filter((p) => !tests.has(p.id) && !(p.parent_id && tests.has(p.parent_id)));
+  if (!list.length) return 0;
+  newStuTop = list[0].created_at;
+  list.forEach((p) => newStu.add(p.id));
+  const told = stuGet('toldstu'), fresh = list.filter((p) => !told || Date.parse(p.created_at) > Date.parse(told));
+  if (fresh.length) showNewStudent(fresh); else hideNewStudent();
+  return list.length;
+}
+function hideNewStudent() { const el = document.getElementById('newstu'); if (el) el.remove(); }
+function showNewStudent(list) {   // the small message at the top of the screen, once for each new student
+  if (path() === '/students' || path().startsWith('/session/')) return;   // the list shows them already, and a call must not be disturbed
+  const key = lang + list.map((p) => p.id).join(), old = document.getElementById('newstu');
+  if (old && old.dataset.key === key) return;
+  hideNewStudent();
+  const el = document.createElement('div');
+  el.id = 'newstu'; el.className = 'newstu'; el.dataset.key = key; el.setAttribute('role', 'status');
+  el.innerHTML = `<span class="avatar">${esc((list[0].full_name || list[0].email || '?').trim().charAt(0).toUpperCase())}</span>
+    <div class="grow"><b>${esc(list.length > 1 ? t('nsMany').replace('{n}', list.length) : t('nsOne'))}</b><span><bdi>${esc(list.map((p) => p.full_name || p.email || '\u2014').slice(0, 3).join(lang === 'ar' ? '\u060c ' : ', '))}</bdi></span></div>
+    <a class="btn small primary" href="/students">${t('nsSee')}</a><button class="hx" aria-label="${esc(t('mpClose'))}">\u00d7</button>`;
+  document.body.appendChild(el);
+  el.querySelector('.hx').onclick = () => { stuSet('toldstu', newStuTop); hideNewStudent(); };
+}
+function seenStudents(list) {   // the Students page is open: the red number goes away, the "New" tags stay for this visit
+  const top = list.map((p) => p.created_at).filter(Boolean).sort((a, b) => Date.parse(b) - Date.parse(a))[0];
+  if (top) { stuSet('seenstu', top); stuSet('toldstu', top); }
+  hideNewStudent();
+  if (todo.stu) { todo.stu = 0; document.title = (todoN() ? `(${todoN()}) ` : '') + document.title.replace(/^\(\d+\) /, ''); renderHeader(); }
+}
 const bookKey = () => 'seenbook_' + (session ? session.user.id : '');
 /* student: recordings the teacher reviewed since the student last opened "My recordings" */
 let myNew = 0, myCallNew = 0;
@@ -544,18 +585,19 @@ function syncRealtime() {
 async function loadTodo() {
   syncRealtime();
   if (session && !isTeacher()) { await loadMyNew(); return; }
-  if (!session || !isTeacher()) { todo = { rec: 0, pay: 0, goal: 0, call: 0 }; return; }
+  if (!session || !isTeacher()) { todo = { rec: 0, pay: 0, goal: 0, call: 0, stu: 0 }; hideNewStudent(); return; }
   try {
     let seenB = '';
     try { seenB = localStorage.getItem(bookKey()) || ''; } catch (e) { /* ignore */ }
-    const [r, p, g, c] = await Promise.all([
+    const [r, p, g, c, st] = await Promise.all([
       db.from('recordings').select('id', { count: 'exact', head: true }).eq('status', 'pending'),
       db.from('payment_requests').select('id', { count: 'exact', head: true }).eq('status', 'pending'),
       db.from('my_goals').select('id', { count: 'exact', head: true }).eq('needs_range', true),
       db.from('call_slots').select('id', { count: 'exact', head: true }).not('student_id', 'is', null).gt('starts_at', new Date().toISOString()).gt('booked_at', seenB || '1970-01-01'),
+      countNewStudents().catch(() => 0),
     ]);
-    const n = { rec: r.count || 0, pay: p.count || 0, goal: g.count || 0, call: c.count || 0 };
-    const changed = n.rec !== todo.rec || n.pay !== todo.pay || n.goal !== todo.goal || n.call !== todo.call;
+    const n = { rec: r.count || 0, pay: p.count || 0, goal: g.count || 0, call: c.count || 0, stu: st };
+    const changed = n.rec !== todo.rec || n.pay !== todo.pay || n.goal !== todo.goal || n.call !== todo.call || n.stu !== todo.stu;
     todo = n;
     document.title = (todoN() ? `(${todoN()}) ` : '') + document.title.replace(/^\(\d+\) /, '');
     if (changed) renderHeader();
@@ -1235,7 +1277,7 @@ function renderHeader() {
     : session
     ? [['/', 'home', t('navHome')], ['/goals', 'flag', t('navGoals')], ['/map', 'grid', t('navMap')], ['/mine', 'wave', t('mine')], ['/surahs', 'book', t('surahs')], ...(sub && sub.plan === 'gold' ? [['/calls', 'headset', t('navCalls')]] : []), ['/how-it-works', 'list', t('navHow')]]
     : [['/', 'home', t('navHome')], ['/how-it-works', 'list', t('navHow')], ['/plans', 'money', t('navPlans')], ['/questions', 'help', t('faqTitle')]];
-  const nb = (it) => { const n = session && !isTeacher() ? (it[0] === '/map' ? Object.keys(fixes).length : it[0] === '/mine' ? myNew : it[0] === '/calls' ? myCallNew : 0) : !(session && isTeacher()) ? 0 : it[0] === '/review' ? todo.rec + todo.goal : it[0] === '/payments' ? todo.pay : it[0] === '/calltimes' ? todo.call : 0; const prev = badgeSeen[it[0]], bump = prev !== undefined && n > prev;   // a number that just went up pops once
+  const nb = (it) => { const n = session && !isTeacher() ? (it[0] === '/map' ? Object.keys(fixes).length : it[0] === '/mine' ? myNew : it[0] === '/calls' ? myCallNew : 0) : !(session && isTeacher()) ? 0 : it[0] === '/review' ? todo.rec + todo.goal : it[0] === '/payments' ? todo.pay : it[0] === '/calltimes' ? todo.call : it[0] === '/students' ? todo.stu : 0; const prev = badgeSeen[it[0]], bump = prev !== undefined && n > prev;   // a number that just went up pops once
     badgeNext[it[0]] = n; setTimeout(() => { Object.assign(badgeSeen, badgeNext); }, 0);
     return n ? `<em class="nbadge${bump ? ' bump' : ''}">${n}</em>` : ''; };
   const link = (it, cls = '') => `<a class="${cls}" href="${it[0]}"${it[3] ? ` data-scroll="${it[3]}"` : ''}>${ICONS[it[1]]}<span>${esc(it[2])}</span>${nb(it)}</a>`;
@@ -4729,6 +4771,7 @@ async function viewReview() {
     }
 
     /* the list */
+    seenStudents(pr.data || []);
     const q = stuQuery.trim().toLowerCase();
     const nTest = Object.values(stats).filter((st) => testIds.has(st.p.id)).length;
     if (stuFilter === 'test' && !nTest) stuFilter = 'all';
@@ -4743,13 +4786,13 @@ async function viewReview() {
       if (stuFilter === 'idle') return st.idle;
       return true;
     };
-    const rows = Object.values(stats).filter(keep).sort((a, b) => (b.pending - a.pending) || String(b.last || '').localeCompare(String(a.last || '')));
+    const rows = Object.values(stats).filter(keep).sort((a, b) => (newStu.has(b.p.id) - newStu.has(a.p.id)) || (b.pending - a.pending) || String(b.last || '').localeCompare(String(a.last || '')));
     const card = (st) => {
       const pct = Math.min(100, Math.round(st.ayahs.size / 6236 * 1000) / 10);
       return `<button class="card stu" data-stu="${st.p.id}">
           ${avatar(st.p)}
           <div class="grow">
-            <div class="stuname">${esc(st.p.full_name || '\u2014')}${testTag(st.p.id)}${planTag(st.p.id)}${famTagHtml(st.p)}</div>${famLine(st.p)}
+            <div class="stuname">${esc(st.p.full_name || '\u2014')}${newStu.has(st.p.id) && !testIds.has(st.p.id) ? `<em class="newtag">${t('nsTag')}</em>` : ''}${testTag(st.p.id)}${planTag(st.p.id)}${famTagHtml(st.p)}</div>${famLine(st.p)}
             <div class="muted small">${st.last ? `${t('stLast')}: ${fmtDate(st.last)}` : t('stNone')}</div>
             <div class="stbar" title="${pct}%"><i style="width:${Math.max(pct, st.ayahs.size ? 2 : 0)}%"></i></div>
           </div>
