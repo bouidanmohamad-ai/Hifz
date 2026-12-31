@@ -2133,3 +2133,14 @@ body.onpay .foot { padding-bottom: 6rem; }   /* so the badge never covers the la
 .newstu .grow span { overflow-wrap: anywhere; }
 .newtag { display: inline-block; font-style: normal; font-size: .78rem; font-weight: 700; line-height: 1.6; padding: 0 .6rem; margin-inline: .35rem 0; border-radius: 99px; background: var(--gold); color: #1a1a1a; vertical-align: middle; }
 @media (prefers-reduced-motion: reduce) { .newstu { animation: none; } }
+
+/* ---- Huffaz on the phone: home screen + notifications ---- */
+.phcard { display: flex; gap: 1rem; align-items: flex-start; border-color: var(--gold); }
+.phcard > img { flex: none; border-radius: 14px; }
+.phcard .grow { flex: 1; min-width: 0; } .phcard h3 { margin: 0 0 .2rem; } .phcard p { margin: 0 0 .8rem; }
+.phbtns { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+.phbtns .linkbtn { background: none; border: 0; box-shadow: none; color: var(--muted); text-decoration: underline; padding: .5rem; }
+.phsteps { margin: .9rem 0 0; padding-inline-start: 1.4rem; line-height: 1.8; } .phsteps li { margin: .25rem 0; }
+.shareic { width: 1.25em; height: 1.25em; vertical-align: -.25em; }
+.phmore { margin-top: .8rem; } .phmore summary { cursor: pointer; }
+@media (max-width: 480px) { .phcard > img { width: 46px; height: 46px; } .phbtns button:not(.linkbtn) { flex: 1 1 100%; } }
