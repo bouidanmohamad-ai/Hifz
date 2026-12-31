@@ -36,6 +36,8 @@ const CONFIG = {
   // Official logo files (optional). Upload each file to your GitHub repo, then write its path here, for example
   //   whatsapp: '/whatsapp.png'. Empty = the site shows a simple icon instead. A list [a, b] shows several logos.
   LOGOS: { instagram: '/instagram.png', whatsapp: '/logos/whatsapp.png', paypal: '/logos/paypal.jpg', wu: ['/logos/western-union-dark.png', '/logos/moneygram.png'], remitly: '/logos/remitly.jpg', bank: '/logos/attijariwafa.jpg' },
+  GOOGLE_CLIENT: '673916930142-gch5ae2vtgurb1rgolk60u421itnv752.apps.googleusercontent.com',   // public: it lets Google show hifzreview.com on its login page
+  GOOGLE_HOME: 'https://www.hifzreview.com',   // Google must have this address + /google in its list of redirect addresses
   GOOGLE_LOGIN: true,     // set to true after Google sign-in is set up in Supabase (shows the 'Continue with Google' button)
   INSTAGRAM: 'https://www.instagram.com/hifzreview/',          // your Instagram link, for example 'https://instagram.com/yourname' (empty = hidden)
   // Preview video on the home page. When your video is ready, paste its link here between the quotes:
@@ -3422,7 +3424,7 @@ function viewAuth(mode) {
     </div>`;
   wirePwToggles();
   if ($('#gbtn')) $('#gbtn').onclick = async () => {
-    const { error } = await db.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + '/' } });
+    const { error } = await googleLogin();
     if (error) $('#authmsg').innerHTML = `<div class="msg err">${esc(error.message)}</div>`;
   };
   $('#authform').onsubmit = async (e) => {
@@ -5019,6 +5021,35 @@ db.auth.onAuthStateChange((event, s) => {
 setInterval(() => { if (session && !document.hidden && !unsentRec) loadTodo(); }, 60000);
 window.addEventListener('beforeunload', (e) => { if (unsentRec) { e.preventDefault(); e.returnValue = ''; } });   // warn before leaving with an unsent recording
 
+/* Google login through our own address (/google), so Google's page says "hifzreview.com". If anything is wrong, the older way through Supabase is used. */
+const googleOld = () => db.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + '/' } });
+async function googleLogin() {
+  if (location.origin !== CONFIG.GOOGLE_HOME || !CONFIG.GOOGLE_CLIENT || !(window.crypto && crypto.subtle)) return googleOld();
+  let q;
+  try {
+    const rnd = () => b64u(crypto.getRandomValues(new Uint8Array(24)));
+    const nonce = rnd(), state = rnd();
+    const hash = [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(nonce)))].map((x) => x.toString(16).padStart(2, '0')).join('');
+    localStorage.setItem('g_login', JSON.stringify({ nonce, state, at: Date.now() }));
+    q = new URLSearchParams({ client_id: CONFIG.GOOGLE_CLIENT, redirect_uri: CONFIG.GOOGLE_HOME + '/google', response_type: 'id_token', scope: 'openid email profile', nonce: hash, state, prompt: 'select_account' });
+  } catch (e) { return googleOld(); }   // the browser cannot remember the login: use the older way
+  location.assign('https://accounts.google.com/o/oauth2/v2/auth?' + q);
+  return {};
+}
+async function googleBack() {   // Google sent the person back to /google#id_token=...
+  const h = new URLSearchParams(location.hash.slice(1));
+  let sv = null;
+  try { sv = JSON.parse(localStorage.getItem('g_login') || 'null'); localStorage.removeItem('g_login'); } catch (e) { /* nothing saved */ }
+  history.replaceState(null, '', '/login');   // the answer must not stay in the address bar
+  if (h.get('error') || !h.get('id_token')) return;   // cancelled: back to the login page
+  if (!sv || sv.state !== h.get('state') || Date.now() - sv.at > 30 * 60000) return;   // not started here, or too old
+  let error;
+  try { ({ error } = await db.auth.signInWithIdToken({ provider: 'google', token: h.get('id_token'), nonce: sv.nonce })); } catch (e) { error = e; }
+  if (!error) { history.replaceState(null, '', '/'); return; }
+  console.error(error);
+  try { await googleOld(); await new Promise((ok) => setTimeout(ok, 6000)); } catch (e) { /* the login page is shown */ }
+}
+
 (async function init() {
   if (location.hash.startsWith('#/')) { location.replace(location.hash.slice(1)); return; }   // old-style links
   applyLang();
@@ -5028,6 +5059,7 @@ window.addEventListener('beforeunload', (e) => { if (unsentRec) { e.preventDefau
     try { await db.auth.verifyOtp({ token_hash: qs.get('token_hash'), type: 'recovery' }); } catch (e) { console.error(e); }
     history.replaceState(null, '', '/reset');
   }
+  if (path() === '/google') await googleBack();
   // Never wait forever: if the login check or the first requests are slow, show the page anyway and finish in the background.
   const slow = (p, ms) => Promise.race([p, new Promise((ok) => setTimeout(() => ok('timeout'), ms))]);
   let sess = null;
