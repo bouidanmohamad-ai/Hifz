@@ -251,6 +251,14 @@ Object.assign(I18N.ar, {
 
 /* ---- words for the map and the "surahs I already know" page ---- */
 Object.assign(I18N.en, {
+  phCard: 'Huffaz on your phone', phTitle: 'Keep Huffaz on your phone', phTitlePc: 'Get a message from Huffaz', phTitleT: 'Know when a student needs you',
+  phText: 'Get a message when your teacher answers your recording, and a reminder when a surah needs revision.', phTextT: 'Get a message when a student joins, sends a recording or pays.',
+  phOnBtn: 'Turn on notifications', phAddBtn: 'Add to home screen', phAddPc: 'Add to this computer', phNot: 'Not now', phNotif: 'Notifications',
+  phDone: 'Notifications are on. You will get the first message in a moment.', phDenied: 'Notifications are blocked for this site. Allow them in your browser or phone settings, then come back here.', phAskAgain: 'Please tap “Allow” when the question appears.', phLater: 'Notifications are not ready yet. Please try again later.', phFail: 'It did not work. Please check your connection and try again.',
+  phIos1: 'Tap the Share button {share} (you may need to tap ••• first).', phIos2: 'Choose “Add to Home Screen”, then “Add”.', phIos3: 'Open Huffaz from the new icon and log in one more time.', phIos4: 'Tap “Turn on notifications”.',
+  phAnd1: 'Open the browser menu ⋮ at the top.', phAnd2: 'Choose “Add to Home screen” or “Install app”.', phAnd3: 'Open Huffaz from the new icon.',
+  phApp1: 'You are inside another app (like Instagram or Facebook). Tap ••• or ⋮ in the corner.', phApp2: 'Choose “Open in browser”.', phApp3: 'Log in there, then add Huffaz to your phone.',
+  phPc1: 'In Chrome or Edge, look for the small install icon at the end of the address bar.', phPc2: 'Click it, then click “Install”.',
   nsOne: 'New student', nsMany: '{n} new students', nsSee: 'See', nsTag: 'New',
   phAsk: 'Trouble paying?', phGo: 'Contact us', phMsg: 'Salam, I need help with the payment on hifzreview.com.',
   audioBad: 'This recording could not be played on this device.', recSilent: 'We could not hear anything in this recording. Check that your microphone is on and is the right one, then record again.',
@@ -267,6 +275,14 @@ Object.assign(I18N.en, {
   knS1: 'Tick your surahs', knS2: 'Book a call', knS3: 'Recite, and they turn green', knMore: 'Show more hizbs', knPick: 'Which surahs do you know?', knOf: '{a} of {b}',
 });
 Object.assign(I18N.ar, {
+  phCard: 'حُفَّاظ على هاتفك', phTitle: 'احتفظ بحُفَّاظ على هاتفك', phTitlePc: 'تلقَّ رسائل حُفَّاظ', phTitleT: 'اعرف متى يحتاج إليك الطالب',
+  phText: 'تصلك رسالة عندما يجيب معلمك على تسجيلك، وتذكير عندما تحتاج سورة إلى مراجعة.', phTextT: 'تصلك رسالة عندما ينضم طالب أو يرسل تسجيلًا أو يدفع.',
+  phOnBtn: 'تشغيل الإشعارات', phAddBtn: 'إضافة إلى الشاشة الرئيسية', phAddPc: 'إضافة إلى هذا الحاسوب', phNot: 'ليس الآن', phNotif: 'الإشعارات',
+  phDone: 'تم تشغيل الإشعارات. ستصلك أول رسالة بعد لحظات.', phDenied: 'الإشعارات محظورة لهذا الموقع. اسمح بها من إعدادات المتصفح أو الهاتف ثم عد إلى هنا.', phAskAgain: 'اضغط «سماح» عندما يظهر السؤال.', phLater: 'الإشعارات غير جاهزة بعد. حاول لاحقًا.', phFail: 'لم ينجح الأمر. تحقق من الاتصال وحاول مرة أخرى.',
+  phIos1: 'اضغط زر المشاركة {share} (قد تحتاج إلى الضغط على ••• أولًا).', phIos2: 'اختر «إضافة إلى الشاشة الرئيسية» ثم «إضافة».', phIos3: 'افتح حُفَّاظ من الأيقونة الجديدة وسجّل الدخول مرة أخرى.', phIos4: 'اضغط «تشغيل الإشعارات».',
+  phAnd1: 'افتح قائمة المتصفح ⋮ في الأعلى.', phAnd2: 'اختر «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق».', phAnd3: 'افتح حُفَّاظ من الأيقونة الجديدة.',
+  phApp1: 'أنت داخل تطبيق آخر (مثل إنستغرام أو فيسبوك). اضغط ••• أو ⋮ في الزاوية.', phApp2: 'اختر «فتح في المتصفح».', phApp3: 'سجّل الدخول هناك، ثم أضف حُفَّاظ إلى هاتفك.',
+  phPc1: 'في كروم أو إيدج، ابحث عن أيقونة التثبيت الصغيرة في نهاية شريط العنوان.', phPc2: 'اضغط عليها ثم اضغط «تثبيت».',
   nsOne: 'طالب جديد', nsMany: 'طلاب جدد: {n}', nsSee: 'عرض', nsTag: 'جديد',
   phAsk: 'تواجه مشكلة في الدفع؟', phGo: 'تواصل معنا', phMsg: 'السلام عليكم، أحتاج إلى مساعدة في الدفع على hifzreview.com.',
   audioBad: 'تعذّر تشغيل هذا التسجيل على هذا الجهاز.', recSilent: 'لا يوجد صوت في هذا التسجيل. تأكد من أن الميكروفون يعمل وأنه الميكروفون الصحيح، ثم سجّل مرة أخرى.',
@@ -683,6 +699,7 @@ async function fullSignOut() {
   let sv = null;
   try { sv = JSON.parse(localStorage.getItem(FAM_KEY) || 'null'); } catch (e) { /* nothing saved */ }
   famBusy = true;
+  if (store.get('push_on')) await turnPushOff();   // the next person on this phone must not get these messages
   try { await db.auth.signOut({ scope: 'local' }); } catch (e) { /* already signed out */ }
   if (sv) {
     try { const r = await db.auth.setSession({ access_token: sv.a, refresh_token: sv.r }); if (!r.error) await db.auth.signOut({ scope: 'local' }); } catch (e) { /* expired anyway */ }
@@ -2395,6 +2412,7 @@ async function viewHome() {
   app.innerHTML = `
     ${knownHtml}
     ${homeHero(dash, pending)}
+    ${session ? '<div id="phonehome"></div>' : ''}
     ${callsHtml}
     ${homeWhy()}
     ${homeFeatures()}
@@ -2403,6 +2421,7 @@ async function viewHome() {
     ${homeCta()}`;
   if ($('#gopay')) $('#gopay').addEventListener('click', () => { reviewTab = 'payments'; });
   wireKnownCard();
+  fillPhone();
   if (student) checkCelebrate();
   if (location.hash.length > 1) setTimeout(() => scrollToId(location.hash.slice(1)), 60);   // e.g. /#faq
 }
@@ -3537,6 +3556,7 @@ function viewProfile() {
         <div class="profrow"><span>${t('profLang')}</span><button id="plang">${lang === 'ar' ? 'English' : 'العربية'}</button></div>
         <div class="profrow"><span>${t('darkLabel')}</span><button id="ptheme">${dark ? t('profOn') : t('profOff')}</button></div>
       </div>
+      <div class="card" id="phoneprof"><h3>${t('phCard')}</h3></div>
       ${teacher ? `<div class="card"><h3>${t('bkpTitle')}</h3><p class="muted" style="margin-top:0">${t('bkpText')}</p>
         <p class="row" style="gap:.6rem"><button class="primary" id="bkpbtn">${t('bkpBtn')}</button><button id="bkpcsv">${t('bkpCsv')}</button></p>
         <p class="small muted">${t('bkpNote')}</p><div id="bkpmsg" aria-live="polite"></div></div>` : ''}
@@ -3550,6 +3570,7 @@ function viewProfile() {
 
   wireFamRows();
   wireFamAdd();
+  fillPhone();
   const FIELDS = {
     name: { rpc: 'set_my_name', arg: 'new_name', key: 'full_name', max: 80, req: true, type: 'text', ac: 'name' },
     phone: { rpc: 'set_my_phone', arg: 'new_phone', key: 'phone', max: 30, req: false, type: 'tel', ac: 'tel' },
@@ -4830,6 +4851,138 @@ async function viewReview() {
   wireRecCards();
 }
 
+/* ---------------- Huffaz on the phone: home screen button + notifications ---------------- */
+let installEvt = null, pushKey, pushOn = !!store.get('push_on');   // pushKey: undefined = not asked yet, null = the teacher has not turned it on yet, false = add-notifications.sql is missing
+window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installEvt = e; fillPhone(); });
+window.addEventListener('appinstalled', () => { installEvt = null; store.set('installed', '1'); fillPhone(); });
+const UA = navigator.userAgent || '';
+const isIOS = /iPhone|iPad|iPod/.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1);
+const isPhone = isIOS || /Android/.test(UA);
+const inAppBrowser = /FBAN|FBAV|Instagram|TikTok|musical_ly|Snapchat|Line\//.test(UA);   // opened inside Instagram, Facebook...
+const isStandalone = () => navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+const pushCan = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window && !(isIOS && !isStandalone());
+const b64u = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const unb64u = (x) => Uint8Array.from(atob(x.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
+
+async function loadPushKey() {
+  if (pushKey) return pushKey;
+  const { data, error } = await db.rpc('push_key');
+  pushKey = error ? false : (data || null);
+  return pushKey;
+}
+async function makePushKey() {   // the very first time, on the teacher's browser: the site gets its own keys
+  const k = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify']);
+  const pub = b64u(await crypto.subtle.exportKey('raw', k.publicKey)), jwk = await crypto.subtle.exportKey('jwk', k.privateKey);
+  const { data, error } = await db.rpc('push_setup', { p_pub: pub, p_priv: jwk.d });
+  if (error || !data) throw error || new Error('push_setup');
+  pushKey = data;
+}
+async function savePush() {
+  const reg = await navigator.serviceWorker.register('/sw.js');
+  await navigator.serviceWorker.ready;
+  let sb = await reg.pushManager.getSubscription();
+  if (sb && sb.options && sb.options.applicationServerKey && b64u(sb.options.applicationServerKey) !== pushKey) { await sb.unsubscribe(); sb = null; }
+  if (!sb) sb = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: unb64u(pushKey) });
+  const { error } = await db.rpc('push_save', { p_endpoint: sb.endpoint, p_p256dh: b64u(sb.getKey('p256dh')), p_auth: b64u(sb.getKey('auth')), p_lang: lang });
+  if (error) throw error;
+  pushOn = true; store.set('push_on', '1');
+}
+async function turnPushOn() {   // returns '' when it worked, or the message to show
+  const perm = await Notification.requestPermission();   // must come first: iPhones allow the question only right after a tap
+  if (perm !== 'granted') return t(perm === 'denied' ? 'phDenied' : 'phAskAgain');
+  try {
+    if (!(await loadPushKey())) { if (pushKey === null && isTeacher()) await makePushKey(); else return t('phLater'); }
+    await savePush();
+    saveDue(true);
+    return '';
+  } catch (e) { console.error(e); return t('phFail'); }
+}
+async function turnPushOff() {
+  store.set('push_on', ''); pushOn = false;
+  try {
+    const reg = await navigator.serviceWorker.getRegistration(), sb = reg && await reg.pushManager.getSubscription();
+    if (sb) { await db.rpc('push_remove', { p_endpoint: sb.endpoint }); await sb.unsubscribe(); }
+  } catch (e) { /* nothing to remove */ }
+}
+let pushSynced = '';
+async function syncPush() {   // once per visit: keeps this phone connected, also after its address changed
+  if (!session || !store.get('push_on') || pushSynced === session.user.id) return;
+  pushSynced = session.user.id;
+  if (!pushCan() || Notification.permission !== 'granted') { store.set('push_on', ''); pushOn = false; fillPhone(); return; }
+  try { if (await loadPushKey()) { await savePush(); saveDue(); } } catch (e) { /* next visit */ }
+}
+async function saveDue(force) {   // when each surah turns red on "My map", for the evening reminder
+  if (!session || isTeacher() || !hasAccess() || !pushOn) return;
+  const list = Object.keys(covered).map(Number).map((n) => {
+    const f = rawFreshness(n), rv = revMap[n];
+    if (f.state === 'none') return null;
+    const left = f.state === 'due' ? 0 : CONFIG.STAGES[stageOf(revCount[n], rv && rv.level)][1] - f.days;
+    const d = new Date(); d.setHours(0, 0, 0, 0);
+    return { n, at: new Date(d.getTime() + (f.state === 'due' ? -Math.min(f.days, 999) : left) * DAY).toISOString() };
+  }).filter(Boolean);
+  const mark = session.user.id + JSON.stringify(list);
+  if (!force && store.get('push_due') === mark) return;
+  try { const { error } = await db.rpc('push_due_save', { p_list: list }); if (!error) store.set('push_due', mark); } catch (e) { /* next visit */ }
+}
+
+const SHARE_ICON = '<svg class="shareic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M6 11H5v10h14V11h-1"/></svg>';
+function phoneSteps() {
+  const list = inAppBrowser ? ['phApp1', 'phApp2', 'phApp3'] : isIOS ? ['phIos1', 'phIos2', 'phIos3', 'phIos4'] : isPhone ? ['phAnd1', 'phAnd2', 'phAnd3'] : ['phPc1', 'phPc2'];
+  return `<ol class="phsteps">${list.map((k) => `<li>${t(k).replace('{share}', SHARE_ICON)}</li>`).join('')}</ol>`;
+}
+function phoneParts() {
+  const push = pushCan() && pushKey !== false && pushKey !== undefined && (pushKey || isTeacher());
+  return { push: push && !pushOn && Notification.permission !== 'denied', on: push && pushOn, denied: push && !pushOn && Notification.permission === 'denied',
+    install: !isStandalone() && (!!installEvt || ((isIOS || inAppBrowser) && isPhone)) };
+}
+function phoneBtns(p) {
+  return `${p.push ? `<button class="primary" id="phpush">${ICONS.bell || ''}${t('phOnBtn')}</button>` : ''}${p.install ? `<button class="${p.push ? '' : 'primary'}" id="phinst">${t(isPhone ? 'phAddBtn' : 'phAddPc')}</button>` : ''}`;
+}
+/* fills the card on the home page (#phonehome) and the one on the profile page (#phoneprof) */
+async function fillPhone() {
+  if (!session || !($('#phonehome') || $('#phoneprof'))) return;
+  if (pushKey === undefined && pushCan()) { try { await loadPushKey(); } catch (e) { pushKey = false; } }
+  if (!session) return;
+  const p = phoneParts(), home = $('#phonehome'), prof = $('#phoneprof');
+  if (home) {
+    const snooze = +store.get('ph_later') || 0;
+    if ((p.push || p.install) && Date.now() > snooze) {
+      home.innerHTML = `<section class="card phcard"><img src="/huffaz-icon-192.png" alt="" width="60" height="60"><div class="grow"><h3>${t(isTeacher() ? 'phTitleT' : isPhone ? 'phTitle' : 'phTitlePc')}</h3>
+        <p class="muted">${t(isTeacher() ? 'phTextT' : 'phText')}</p><div class="phbtns">${phoneBtns(p)}<button class="linkbtn" id="phlater">${t('phNot')}</button></div><div id="phmsg" aria-live="polite"></div></div></section>`;
+      wirePhone(home);
+      $('#phlater').onclick = () => { store.set('ph_later', String(Date.now() + 14 * DAY)); home.innerHTML = ''; };
+    } else if (!home.querySelector('.msg.ok')) home.innerHTML = '';
+  }
+  if (prof) {
+    prof.innerHTML = `<h3>${t('phCard')}</h3><p class="muted" style="margin-top:0">${t(isTeacher() ? 'phTextT' : 'phText')}</p>
+      ${p.on ? `<div class="profrow"><span>${t('phNotif')}</span><button id="phoff">${t('profOn')}</button></div>` : p.denied ? `<p class="small muted">${t('phDenied')}</p>` : ''}
+      <div class="phbtns">${phoneBtns(p)}</div><div id="phmsg" aria-live="polite"></div>${!p.install && !isStandalone() ? `<details class="phmore"><summary>${t(isPhone ? 'phAddBtn' : 'phAddPc')}</summary>${phoneSteps()}</details>` : ''}`;
+    wirePhone(prof);
+    if ($('#phoff')) $('#phoff').onclick = async (e) => { e.target.disabled = true; await turnPushOff(); fillPhone(); };
+  }
+}
+function wirePhone(box) {
+  const pb = box.querySelector('#phpush'), ib = box.querySelector('#phinst'), say = (cls, txt) => { const m = box.querySelector('#phmsg'); if (m) m.innerHTML = `<div class="msg ${cls}">${txt}</div>`; };
+  if (pb) pb.onclick = async () => {
+    pb.disabled = true;
+    const err = await turnPushOn();
+    pb.disabled = false;
+    if (err) { say('err', err); return; }
+    if (box.id === 'phonehome') { const again = phoneParts().install; box.querySelector('.phbtns').innerHTML = again ? phoneBtns(phoneParts()) : ''; wirePhone(box); say('ok', t('phDone')); }
+    else { await fillPhone(); say('ok', t('phDone')); }
+  };
+  if (ib) ib.onclick = async () => {
+    if (installEvt) { const ev = installEvt; installEvt = null; ev.prompt(); try { await ev.userChoice; } catch (e) { /* closed */ } fillPhone(); return; }
+    const m = box.querySelector('#phmsg'); m.innerHTML = m.querySelector('.phsteps') ? '' : phoneSteps();
+  };
+}
+if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', (e) => {   // a notification was tapped while the site is open
+  const u = e.data && e.data.huffazGo;
+  if (typeof u !== 'string' || !/^\/(?!\/)/.test(u) || unsentRec) return;   // never leave a recording that is not sent yet
+  if (u.split('?')[0] === '/review') { reviewTab = 'pending'; reviewStudent = null; }
+  history.pushState(null, '', u); markNav(); route();
+});
+
 /* ---------------- start ---------------- */
 async function refreshAuth(s) {
   session = s;
@@ -4837,6 +4990,7 @@ async function refreshAuth(s) {
   await safely(loadProfile);   // the others need to know if this is a teacher or a student
   await Promise.all((session ? [loadFamily, loadSub, loadCovered, loadGoalsDb] : [loadFamily, loadSub, loadCovered, loadTodo]).map((f) => safely(() => f())));   // the badges are counted by route()
   renderHeader();
+  syncPush();
 }
 
 let booting = true, bootSess;
