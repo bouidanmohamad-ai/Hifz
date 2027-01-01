@@ -253,6 +253,7 @@ Object.assign(I18N.ar, {
 
 /* ---- words for the map and the "surahs I already know" page ---- */
 Object.assign(I18N.en, {
+  hvTitle: 'See how your teacher corrects you', hvText: 'In 26 seconds: you recite, your teacher listens, and you see exactly what to fix.', hvPlay: 'Play the video',
   phCard: 'Huffaz on your phone', phTitle: 'Keep Huffaz on your phone', phTitlePc: 'Get a message from Huffaz', phTitleT: 'Know when a student needs you',
   phText: 'Get a message when your teacher answers your recording, and a reminder when a surah needs revision.', phTextT: 'Get a message when a student joins, sends a recording or pays.',
   phOnBtn: 'Turn on notifications', phAddBtn: 'Add to home screen', phAddPc: 'Add to this computer', phNot: 'Not now', phNotif: 'Notifications',
@@ -277,6 +278,7 @@ Object.assign(I18N.en, {
   knS1: 'Tick your surahs', knS2: 'Book a call', knS3: 'Recite, and they turn green', knMore: 'Show more hizbs', knPick: 'Which surahs do you know?', knOf: '{a} of {b}',
 });
 Object.assign(I18N.ar, {
+  hvTitle: 'شاهد كيف يصحح لك معلمك', hvText: 'في 26 ثانية: تقرأ، ويستمع إليك معلمك، وترى بالضبط ما عليك تصحيحه.', hvPlay: 'تشغيل الفيديو',
   phCard: 'حُفَّاظ على هاتفك', phTitle: 'احتفظ بحُفَّاظ على هاتفك', phTitlePc: 'تلقَّ رسائل حُفَّاظ', phTitleT: 'اعرف متى يحتاج إليك الطالب',
   phText: 'تصلك رسالة عندما يجيب معلمك على تسجيلك، وتذكير عندما تحتاج سورة إلى مراجعة.', phTextT: 'تصلك رسالة عندما ينضم طالب أو يرسل تسجيلًا أو يدفع.',
   phOnBtn: 'تشغيل الإشعارات', phAddBtn: 'إضافة إلى الشاشة الرئيسية', phAddPc: 'إضافة إلى هذا الحاسوب', phNot: 'ليس الآن', phNotif: 'الإشعارات',
@@ -2401,6 +2403,20 @@ async function homeStats() {
   return out;
 }
 
+/* the short video for visitors. Nothing is downloaded before the person presses play, only the picture */
+function homeVideo() {
+  if (session) return '';
+  return `<section class="card orn hvid"><div class="hvid-text"><h2>${t('hvTitle')}</h2><p class="muted">${t('hvText')}</p><p><a class="btn primary" href="/signup">${t('signup')}</a></p></div>
+    <div class="hvid-box"><video id="hvid" src="/huffaz-video.mp4" poster="/huffaz-video.jpg" preload="none" playsinline width="720" height="1280" aria-label="${esc(t('hvTitle'))}"></video>
+      <button id="hvplay" aria-label="${esc(t('hvPlay'))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button></div></section>`;
+}
+function wireHomeVideo() {
+  const v = $('#hvid'), b = $('#hvplay');
+  if (!v) return;
+  b.onclick = () => { b.hidden = true; v.controls = true; v.focus(); const p = v.play(); if (p) p.catch(() => { if (v.paused) b.hidden = false; }); };
+  v.onended = () => { v.controls = false; v.load(); b.hidden = false; };   // back to the picture, ready to play again
+}
+
 async function viewHome() {
   const app = $('#app');
   const student = session && !isTeacher();
@@ -2416,6 +2432,7 @@ async function viewHome() {
     ${homeHero(dash, pending)}
     ${session ? '<div id="phonehome"></div>' : ''}
     ${callsHtml}
+    ${homeVideo()}
     ${homeWhy()}
     ${homeFeatures()}
     ${homePricing()}
@@ -2423,6 +2440,7 @@ async function viewHome() {
     ${homeCta()}`;
   if ($('#gopay')) $('#gopay').addEventListener('click', () => { reviewTab = 'payments'; });
   wireKnownCard();
+  wireHomeVideo();
   fillPhone();
   if (student) checkCelebrate();
   if (location.hash.length > 1) setTimeout(() => scrollToId(location.hash.slice(1)), 60);   // e.g. /#faq
